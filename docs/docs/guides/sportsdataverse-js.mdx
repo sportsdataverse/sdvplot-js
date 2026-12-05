@@ -1,0 +1,69 @@
+---
+title: Data from sportsdataverse-js
+sidebar_position: 16.7
+---
+
+[sportsdataverse-js](https://js.sportsdataverse.org) (`sportsdataverse` on npm) fetches ESPN, NBA, NFL and other
+sports data and returns tidy rows. sdvplot-js draws them: team logos and colours from the rows' team ids, a court under
+the rows' shots, a table of the rows' players. The two packages do not depend on each other; the rows are the
+contract.
+
+## Where these examples get their data
+
+Every chart and table on this page is drawn from rows that sportsdataverse-js's ESPN parsers return for real ESPN
+responses, captured once and committed (`fixtures/sdvjs`, with the URL, the capture time and a sha256 for each; the
+[Workflows with sdv-js](../tutorials/index.mdx#workflows-with-sdv-js-live-notebooks) notebooks, such as the
+[game dashboard](pathname:///notebooks/game-dashboard.html), read the same files; the
+[Node scripts](https://js.sportsdataverse.org/docs/tutorials) fetch live). The docs build and CI make no network call.
+`examples/test/sdvjs-data.test.ts` re-parses those responses with the pinned parser and checks that
+every committed row is the mapping of the parser's row, so the numbers here are the ones ESPN served.
+
+To fetch the rows yourself, call sportsdataverse-js (`sportsdataverse` 4.0.0 here; `parsed: true` returns rows):
+
+<Snippet file="sdvjs/capture-and-join.ts" />
+
+## The team id is ESPN's, as a string
+
+sportsdataverse-js returns ESPN's team id as a decimal string: Cleveland is `"5"`, Orlando `"19"`. sdvplot reads that
+as an ESPN id (`idSystem: "espn"`), the documented provider-id mapping. Two checks, both run by that test, on the code shown above: all 30
+`team_id`s of the 2024-25 standings resolve with `idSystem: "espn"`, and they resolve to the same teams as the
+standings' own `team_abbreviation`s (ESPN's `GS`, `NO`, `NY`, `SA`, `UTAH` and `WSH` included). Pass `idSystem: "espn"` where a
+mark takes one, so a number that is another provider's id for another team cannot be read as ESPN's; `"auto"` finds the
+same teams for these ids but is a guess by design. The player ids (`athlete_id`) in the box score are ESPN's too; the
+headshot kind reads them as such.
+
+## Standings: logos on a scatter, in team colours
+
+Final 2024-25 standings, `espnNbaStandings({ season: 2025, parsed: true })`: points scored and allowed per game, a
+logo per team from its `team_id`, and the dot behind it in the team's colour, from the same `team_id`.
+
+<Live id="sdvplot/sdvjs/standings-scatter" />
+
+## Play-by-play: shots by zone
+
+One game's `plays` (`espnNbaSummary({ event_id, parsed: true, section: "plays" })`): the 169 field-goal attempts ESPN
+located, as `sdvplot/shots` reads a shot. ESPN's `coordinate_x` and `coordinate_y` are feet on a half court;
+`(coordinate_x - 25) * 10` and `(coordinate_y - 1) * 10` put them in the tenths of a foot from the hoop that
+`x_legacy` and `y_legacy` are (the mapping the sdv-js notebooks use; in this game no shot worth three is under 22 ft from the
+hoop, the NBA corner-three distance, and none worth two is over 22 ft). The rows have no distance column, so `shot_distance`
+is derived from the coordinates, rounded to the foot; for the 119 shots whose play text names a distance ("makes 26-foot ...") it is
+within 1.1 ft of it. That fixes the hoop offset to about half a foot, but it is a consistency check on this one game's shots, not an
+independent validation of the offsets, and it cannot show which way the court faces: a distance is the same under a left-right
+reflection. ESPN's x axis may be mirrored against the NBA stats convention; that cannot be checked offline, so the
+zones' left and right are an assumption. Each zone is filled by its FG% against the game's, shrunk toward it by 25
+attempts: with a team's handful of shots per zone the shrunk difference is small, so read the counts, not the colours.
+
+<Live id="sdvplot/sdvjs/game-zones" />
+
+## Box score: a sdvtables table
+
+The same game's `boxscore_player` section, the 26 players who played, with the team's logo and the player's headshot
+from their ESPN ids.
+
+<Live id="sdvtables/sdvjs/box-score" />
+
+## Refreshing the data
+
+A refresh changes what the pages say. `notebooks/scripts/snapshot-sdvjs.ts` re-captures the responses and their
+provenance; then `npx tsx scripts/sdvjs-rows.ts --write` (in `examples/`) rewrites the `SDVJS_*` rows in
+`examples/src/data.ts` from the new snapshots, and `sdvjs-data.test.ts` checks them.

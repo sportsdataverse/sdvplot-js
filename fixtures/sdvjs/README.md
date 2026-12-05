@@ -1,6 +1,8 @@
 # sdv-js snapshots
 
 The data of the five "Workflows with sdv-js" notebooks (`notebooks/src/{scoreboard,win-probability,game-dashboard,ratings,player-trend}.md`).
+The "Data from sportsdataverse-js" guide (`docs/docs/guides/sportsdataverse-js.mdx`) draws rows from the standings and
+NBA summary snapshots (`examples/src/data.ts`, `SDVJS_*`, checked by `examples/test/sdvjs-data.test.ts`).
 Each `<name>.json.gz` is one ESPN response exactly as served, gzipped (zlib level 9); `provenance.json` records its
 URL, the sportsdataverse-js call that makes the same request, the capture time (UTC), the size and sha256 of the body
 as served (after gunzip), and, for each parse its page runs, the row count and the sha256 of `JSON.stringify(rows)`.
@@ -45,4 +47,5 @@ cd notebooks && npx tsx scripts/snapshot-sdvjs.ts                     # every sn
 npx tsx scripts/snapshot-sdvjs.ts standings_nba_2025                     # one
 ```
 
-A refresh changes the pages' facts, so rerun the test and update the prose it checks.
+A refresh changes the pages' facts, so rerun the test and update the prose it checks. The guide's rows are rewritten from the
+new snapshots with `cd examples && npx tsx scripts/sdvjs-rows.ts --write`.
