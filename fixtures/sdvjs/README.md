@@ -39,13 +39,16 @@ The rows come from sportsdataverse-js's parser entry, `sportsdataverse/parsers` 
 `notebooks/scripts/sdvjs.ts` finds the examples workspace's install and refuses a version range or an install that is
 not the pinned version. The build bundles that entry into `notebooks/src/_sdv/sdv-parsers.js` with esbuild (one
 minified module, like the chart libraries). The entry also registers KenPom's HTML parser, the one importer of
-cheerio; no page parses KenPom, so the bundle swaps cheerio for a stub that throws on use (about 100 KB minified, 33 KB
-gzipped, instead of 300 KB and 110 KB). It also compiles Node's `Buffer`, `process` and `global` out, as a browser
-lacks them. The build then imports the bundle in Node and checks that it parses every snapshot to its recorded row
-sha256, which proves no page parse needs cheerio or a Node global. In the reader's browser it parses the snapshot and
-a live response alike, and the tests import the same install in Node. Nothing is fetched at build or test time beyond
-the `pnpm install` and the notebooks' `npm ci` that already run, and the pages load no CDN module (the build fails if
-Framework would fetch one).
+cheerio; no page parses KenPom, so the bundle swaps cheerio for a stub that throws on use (about 102 KB minified, 33 KB
+gzipped, instead of 300 KB and 110 KB). The build fails if anything but `dist/parsers/kenpom.js` imports the stub
+(from esbuild's metafile), or if the bundle outgrows 150,000 bytes, so another HTML library cannot come in unnoticed.
+It then imports the bundle in Node and checks that every snapshot, both the whole response and the cut its page
+attaches, parses to its recorded row sha256. That proves no page parse needs cheerio, for the snapshot payloads; it
+says nothing about browser-only behaviour (the bundle's few Node-global uses are guarded reads such as
+`globalThis.process?.emitWarning`). In the reader's browser the bundle parses the snapshot and a live response alike,
+and the tests import the same install in Node. Nothing is fetched at build or test time beyond the `pnpm install` and
+the notebooks' `npm ci` that already run. The pages load no CDN module, and the build fails if Framework would fetch
+one or would serve a `sportsdataverse` import from `notebooks/node_modules`.
 
 To move to another sportsdataverse release, change the exact pin in `examples/package.json` and run `pnpm install`. If
 the new parser gives other rows for a snapshot, the test and the build fail on its row sha256. Rerecord that
@@ -56,6 +59,9 @@ snapshot's hashes from its committed capture, without fetching, by passing its o
 cd notebooks && npx tsx scripts/snapshot-sdvjs.ts --from ../fixtures/sdvjs/standings_nba_2025.json.gz \
   --captured-at 2026-10-08T23:31:13Z standings_nba_2025
 ```
+
+If the guide's rows change too, rewrite them in `examples/src/data.ts` with `cd examples && npx tsx scripts/sdvjs-rows.ts
+--write` (`--check` exits 1 while they are stale).
 
 ## Refreshing
 

@@ -104,19 +104,25 @@ const CHEERIO_STUB =
   'export const load = () => { throw new Error("cheerio is not available in the notebooks bundle (KenPom HTML parsing is Node-only)"); };';
 /**
  * The entry also registers KenPom's HTML parser, the only importer of cheerio (`load` from `cheerio/slim`). No page
- * parses KenPom, so cheerio and the HTML stack under it are a stub that throws on use: about 95 KB minified instead
- * of 300 KB. The rows check below proves no page parse reaches it.
+ * parses KenPom, so cheerio and the HTML stack under it are a stub that throws on use: about 102 KB minified instead
+ * of 300 KB. The metafile check below keeps the stub's importer to kenpom.js, and the size ceiling keeps another
+ * HTML library from coming in some other way.
  */
+const NO_CHEERIO = "no-cheerio";
 const noCheerio: Plugin = {
   name: "notebook-no-cheerio",
   setup(b) {
-    b.onResolve({ filter: /^cheerio(?:\/.*)?$/ }, (a) => ({ path: a.path, namespace: "no-cheerio" }));
-    b.onLoad({ filter: /.*/, namespace: "no-cheerio" }, () => ({ contents: CHEERIO_STUB, loader: "js" }));
+    b.onResolve({ filter: /^cheerio(?:\/.*)?$/ }, (a) => ({ path: a.path, namespace: NO_CHEERIO }));
+    b.onLoad({ filter: /.*/, namespace: NO_CHEERIO }, () => ({ contents: CHEERIO_STUB, loader: "js" }));
   },
 };
+const PARSERS_MAX_BYTES = 150_000;
 const prov = provenance();
 const parsersFile = join(NB, "src/_sdv/sdv-parsers.js");
-await build({
+// No `define` for Node's globals: the bundle's only uses are guarded reads (sdv-js's `globalThis.process?.emitWarning`,
+// PapaParse's `typeof self`/`typeof window`), which a define cannot reach, and `process: "undefined"` would make any
+// `process.env.X` throw. Browser behaviour is not proved by the Node import below, which checks the rows only.
+const parsersBuild = await build({
   entryPoints: [sdvJs().entry],
   plugins: [noCheerio],
   bundle: true,
@@ -125,18 +131,38 @@ await build({
   target: "es2022",
   minify: true,
   legalComments: "eof",
-  // Node's globals are absent in a browser: compiled out here, so the Node import below runs the browser's code paths
-  define: { Buffer: "undefined", process: "undefined", global: "globalThis" },
+  metafile: true,
   outfile: parsersFile,
   logLevel: "warning",
 });
-// the module the pages load gives every snapshot the rows provenance.json records
+const parsersMeta = parsersBuild.metafile;
+const stubImporters = Object.entries(parsersMeta.inputs)
+  .filter(([, input]) => input.imports.some((i) => i.path.startsWith(`${NO_CHEERIO}:`)))
+  .map(([path]) => path);
+if (stubImporters.some((path) => !/(?:^|\/)dist\/parsers\/kenpom\.js$/.test(path)))
+  throw new Error(
+    `src/_sdv/sdv-parsers.js: cheerio is imported outside dist/parsers/kenpom.js: ${stubImporters}`,
+  );
+const parsersBytes = Object.values(parsersMeta.outputs).reduce((n, o) => n + o.bytes, 0);
+if (parsersBytes > PARSERS_MAX_BYTES)
+  throw new Error(
+    `src/_sdv/sdv-parsers.js: ${parsersBytes} bytes, over the ${PARSERS_MAX_BYTES}-byte ceiling`,
+  );
+// the module the pages load parses every snapshot, whole and as cut for its page, to the rows provenance.json records
 const bundled = (await import(pathToFileURL(parsersFile).href)) as { parseEndpoint: ParseEndpoint };
-for (const s of prov.snapshots)
-  parseAll(bundled.parseEndpoint, s, JSON.parse(rawText(s))).forEach((rows, i) => {
-    if (sha256(JSON.stringify(rows)) !== s.parsed[i]?.rows_sha256)
-      throw new Error(`src/_sdv/sdv-parsers.js: ${s.name} ${s.parsed[i]?.endpoint} parses to other rows`);
-  });
+for (const s of prov.snapshots) {
+  const raw = JSON.parse(rawText(s)) as Record<string, unknown>;
+  for (const [what, input] of [
+    ["response", raw],
+    ["attachment", trim(raw, s)],
+  ] as const)
+    parseAll(bundled.parseEndpoint, s, input).forEach((rows, i) => {
+      if (sha256(JSON.stringify(rows)) !== s.parsed[i]?.rows_sha256)
+        throw new Error(
+          `src/_sdv/sdv-parsers.js: ${s.name} ${what} ${s.parsed[i]?.endpoint} parses to other rows`,
+        );
+    });
+}
 
 // 2. Sample data the pages read with FileAttachment (real rows: spec §7; provenance in examples/src/data.ts).
 // Framework stamps each attachment with its file's mtime: a fixed one (the epoch) keeps two builds byte-identical.
@@ -176,6 +202,14 @@ execSync("observable build", { cwd: NB, stdio: "inherit" });
 const dist = join(NB, "dist");
 if (existsSync(join(dist, "_npm")))
   throw new Error("a page pulled an npm: module from jsDelivr; import it instead");
+// a bare `sportsdataverse` import would come from notebooks/node_modules: a second copy, outside the examples pin
+if (
+  existsSync(join(dist, "_node")) &&
+  readdirSync(join(dist, "_node")).some((n) => n.startsWith("sportsdataverse@"))
+)
+  throw new Error(
+    "a page imported sportsdataverse from notebooks/node_modules; import ./_sdv/sdv-parsers.js instead",
+  );
 for (const f of readdirSync(dist).filter((n) => n.endsWith(".html")))
   if (/(?:href|src)="\/_/.test(readFileSync(join(dist, f), "utf8")))
     throw new Error(`${f}: an absolute /_ asset path would break under /notebooks/`);
