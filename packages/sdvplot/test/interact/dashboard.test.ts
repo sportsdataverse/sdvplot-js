@@ -92,7 +92,7 @@ test("fixture sanity: 1998 of the 2000 shots within 35 ft, each in one 1-ft, one
 describe.each<Shape>(["hex", "square"])("%s cells", (shape) => {
   // Plan Step 1 said "the bottom tenth". Measured: the hoop row is 0.757 of the court's height down, because sporty's
   // NBA "defense" range runs to y = -55 (an 8 ft apron behind the baseline at -47): the hoop is 13.25 of 55 ft up.
-  test("hoop at the bottom: the frame runs from the apron to half court; a 0-ft shot maps centred, above the baseline; x < 0 draws left; the ring's centre is it", () => {
+  test("hoop at the bottom: the frame runs from the apron to half court; a 0-ft shot maps centred, above the baseline; x < 0 (the shooter's left) draws right; the ring's centre is it", () => {
     const { d, store } = setup(shape);
     const rim = BKN.find((s) => s.shot_distance === 0 && s.x_legacy === 0 && s.y_legacy === 0);
     if (rim === undefined) throw new Error("no shot at the hoop");
@@ -106,7 +106,7 @@ describe.each<Shape>(["hex", "square"])("%s cells", (shape) => {
     expect(p[0]).toBeCloseTo((x0 + x1) / 2);
     expect(Array.from(d.court.scale("y")?.domain ?? [], (v) => Math.round(Number(v)))).toEqual([-55, 0]); // the top is 1.8e-15 after the rotation
     expect(p[1]).toBeGreaterThan(0.75 * height); // so the hoop, 13.25 of 55 ft up, is in the bottom quarter
-    expect(px(d.court, "x", f.x({ x: -229 }) ?? Number.NaN)).toBeLessThan(p[0] ?? Number.NaN); // main lib/data/court.ts:49
+    expect(px(d.court, "x", f.x({ x: -229 }) ?? Number.NaN)).toBeGreaterThan(p[0] ?? Number.NaN); // a left-corner three, seen from above
     expect(px(d.court, "y", -47)).toBeGreaterThan(p[1] ?? Number.NaN); // the baseline is below the hoop
     expect(px(d.court, "y", 0)).toBe(Math.min(...span(d.court, "y"))); // half court along the top edge
     store.set({ cursor: { field: D, value: 0 } });

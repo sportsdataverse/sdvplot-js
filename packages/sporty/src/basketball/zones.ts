@@ -117,8 +117,8 @@ export interface BasketballZoneArea {
  * units times `scale`. They are not in a surface frame, so map every point through the SAME frame as the shots
  * before drawing. For stats.nba.com legacy shots in the hoop-at-the-bottom chart, build them with `scale: 10` and
  * map each point `[x, y]` through `FRAMES["nba-legacy-vertical"]` (`f.x({ x, y })`, `f.y({ x, y })`), which
- * gives `[x / 10, y / 10 - 41.75]`: feet, with the hoop moved to (0, -41.75). Unmapped, the zones miss the shots
- * by that hoop offset.
+ * gives `[-x / 10, y / 10 - 41.75]`: feet, with the hoop moved to (0, -41.75) and the shooter's left on screen right.
+ * Unmapped, the zones miss the shots by that hoop offset and sit mirrored.
  * Port of blazing-the-nets `main` `lib/data/court.ts:141-175`.
  *
  * @example
