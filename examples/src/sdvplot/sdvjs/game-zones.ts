@@ -12,7 +12,7 @@ export const meta = {
 } satisfies ExampleMeta;
 
 await loadLeague("nba");
-// The shots are ESPN's `plays` rows from sportsdataverse-js, `team_id` the shooter's ESPN id ("19" Orlando, "28"
+// The shots are ESPN's `plays` rows from sportsdataverse-js, `team_id` the shooting team's ESPN id ("19" Orlando, "28"
 // Toronto). Each zone is filled by its FG% minus the game's FG% (both teams), shrunk toward it by 25 attempts.
 const all = SDVJS_NBA_SHOTS_401585607;
 const gameZones = statsByZone(all);
