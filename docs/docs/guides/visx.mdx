@@ -1,0 +1,50 @@
+---
+title: visx
+sidebar_position: 7.52
+---
+
+[visx](https://airbnb.io/visx/) is Airbnb's set of React components over D3's scales and shapes: you build the `<svg>`
+yourself from `@visx/scale`, `@visx/shape`, `@visx/axis` and friends. `@sportsdataverse/sdvplot/visx` gives those
+pieces team identity: team logos as an axis' `tickComponent`, team logos and player headshots as marks you place at a
+scale's output, and team colours for each mark's `fill` or `stroke`. It never imports `@visx/*` (the prop types are
+structural, read from visx 4), and it is synchronous, so load the league first (`loadLeague`). Each chart below is
+drawn by visx in your browser.
+
+## Logos on a band axis, and dark mode
+
+`logoTick({ league, size, orientation })` is an axis' `tickComponent`: each tick that names a team draws the team's
+logo, `size` px tall, where its label would be. A tick that resolves to no logo keeps its text label. visx does not
+tell a tick component which axis it is on, so set `orientation` to the axis' side (`"bottom"`, the default,
+`"left"`, `"top"` or `"right"`).
+
+`teamColorPalette(league, teams, { background })` gives one colour per team, the palette the Recharts adapter gives.
+With `background`, a colour under 3:1 contrast against it gives way to the team's other colour, or is lightened (on a
+dark background) or darkened until it reads, and a colour too close to an earlier team's takes the team's other colour
+or a nearby one that tells the two apart.
+
+<Live id="sdvplot/visx/nba-pacific-logo-axis" />
+
+## A logo at the end of each line
+
+`logoMark({ team, league, size })` returns a function of `{ x, y, datum }`: call it where you place a mark, with the
+position from your scales and the data row; `team` names the row's field holding the team. It returns an SVG `<image>`
+centred on the point (or `null` for a row with no team, or a team with no logo, which warns once). Here it is called
+for each line's last row.
+
+<Live id="sdvplot/visx/afc-west-win-trend" />
+
+## Logos as the points
+
+The same function draws a logo for every row of a scatter.
+
+<Live id="sdvplot/visx/nfl-points-logos" />
+
+`headshotMark({ player, league, size })` is the same for a player's ESPN headshot (600:436), from the row's ESPN
+athlete id; an id with no headshot draws nothing and warns once.
+
+<Live id="sdvplot/visx/afc-qb-headshots" />
+
+`size` is a height in px (1 or more), not a fraction of the plot as the spec adapters' `height` is: a fraction throws.
+Pass `embed` (from `embedSources`) to inline the images, so an exported SVG carries them:
+
+<Live id="sdvplot/visx/embed-sources" />

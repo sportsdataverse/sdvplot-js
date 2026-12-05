@@ -28,6 +28,7 @@ export const SOURCES: Readonly<Record<string, string>> = {
   "@sportsdataverse/sdvplot/vega": "packages/sdvplot/src/vega.ts",
   "@sportsdataverse/sdvplot/echarts": "packages/sdvplot/src/echarts.ts",
   "@sportsdataverse/sdvplot/recharts": "packages/sdvplot/src/recharts.ts",
+  "@sportsdataverse/sdvplot/visx": "packages/sdvplot/src/visx.ts",
   "@sportsdataverse/sdvplot/shadcn": "packages/sdvplot/src/shadcn.ts",
   "@sportsdataverse/sdvplot/mui": "packages/sdvplot/src/mui.ts",
   "@sportsdataverse/sdvplot/tanstack": "packages/sdvplot/src/tanstack.ts",

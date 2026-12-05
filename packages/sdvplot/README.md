@@ -134,6 +134,7 @@ The backgrounds default to `#ffffff` (light) and `#181a1b` (dark); pass `theme: 
 | `@sportsdataverse/sdvplot/vega` | `withLogos`, `withWordmarks`, `withHeadshots`, `logoLayer`, `withAxisLogos`, `teamColorScale`, `embedSources` (no runtime dependency) |
 | `@sportsdataverse/sdvplot/echarts` | `withLogos`, `withWordmarks`, `withHeadshots`, `withAxisLogos`, `teamColorPalette`, `embedSources` (no runtime dependency) |
 | `@sportsdataverse/sdvplot/recharts` | Recharts render props: `logoDot`, `headshotDot` (a series' `dot` / `shape`), `logoTick` (an axis' `tick`), `teamColorPalette` (with `background`: 3:1 contrast for dark mode), `embedSources` (React >= 18; never imports recharts, an optional peer >= 3.8) |
+| `@sportsdataverse/sdvplot/visx` | visx marks and ticks: `logoMark`, `headshotMark` (call with a datum and its position from your scales), `logoTick` (an axis' `tickComponent`), `teamColorPalette` (with `background`: 3:1 contrast for dark mode), `embedSources` (React >= 18; never imports `@visx/*`) |
 | `@sportsdataverse/sdvplot/shadcn` | `teamChartConfig`: shadcn/ui's `ChartConfig` for teams, with CSS-safe `keys`, `theme` light and dark colours (3:1 on shadcn's backgrounds) and team logos as the legend and tooltip `icon` (React >= 18; shadcn's `chart.tsx` is copied into your app, not installed) |
 | `@sportsdataverse/sdvplot/mui` | MUI X Charts: `teamColors` (a chart's `colors`, following MUI's light and dark mode with 3:1 contrast), `teamColorPalette`, `teamColorGetter` (a series' `colorGetter`, a colour per bar or point), `logoMarker` and `headshotMarker` (a scatter's `marker` slot), `logoMark` (a line's `mark` slot: logos at the ends of lines), `logoTickLabel` (an axis' `axisTickLabel` slot), `embedSources` (React >= 18; never imports MUI, `@mui/x-charts` >= 9.15.0 is an optional peer) |
 | `@sportsdataverse/sdvplot/uplot` | `withTeamSeries` (series strokes and fills in team colours; with `background`, 3:1 contrast for dark mode), `logoPlugin` (a uPlot plugin painting team logos on the canvas at data points; rows can follow live data) (no runtime dependency; draw with `uplot` >= 1.6.31, an optional peer) |
@@ -587,6 +588,7 @@ The [**sdvplot-js** documentation website](https://plot.sportsdataverse.org) has
 **Chart libraries:**
 [react-chartjs-2](https://plot.sportsdataverse.org/guides/react-chartjs-2) ·
 [Recharts](https://plot.sportsdataverse.org/guides/recharts) ·
+[visx](https://plot.sportsdataverse.org/guides/visx) ·
 [shadcn/ui charts](https://plot.sportsdataverse.org/guides/shadcn) ·
 [MUI X Charts](https://plot.sportsdataverse.org/guides/mui-x-charts) ·
 [Svelte and LayerChart](https://plot.sportsdataverse.org/guides/svelte) ·

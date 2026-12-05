@@ -70,6 +70,7 @@ install for you, so add the ones for the subpaths you import:
 | `@sportsdataverse/sdvplot/interact` | `d3` >= 7 |
 | `@sportsdataverse/sdvplot/react` | `react` >= 18 (`<Surface3D>` and `<Trajectory>` need React 19 and load `three` and `@react-three/fiber` when they render; `<SurfaceBackdrop>` also loads `recharts` >= 3.8 and `@sportsdataverse/sporty`, `<LogoBump>` loads `@nivo/bump` >= 0.99, when they render; `<LogoTick>` loads `victory` >= 37.3.6 to draw a label as text) |
 | `@sportsdataverse/sdvplot/recharts` | `react` >= 18 (draw with `recharts` >= 3.8) |
+| `@sportsdataverse/sdvplot/visx` | `react` >= 18 (draw with `@visx/*` 4) |
 | `@sportsdataverse/sdvplot/shadcn` | `react` >= 18 (draw with shadcn/ui's copy-paste `chart.tsx` and `recharts` >= 3.8; shadcn is not a package) |
 | `@sportsdataverse/sdvplot/mui` | `react` >= 18 (draw with `@mui/x-charts` >= 9.15.0 and its own peers, `@mui/material` and emotion) |
 | `@sportsdataverse/sdvplot/svelte` | `svelte` >= 5.57 and `layerchart` >= 2.5.1 (`@sportsdataverse/sporty` too for `SurfaceBackdrop`) |
@@ -166,6 +167,7 @@ The [**sdvplot-js** documentation website](https://plot.sportsdataverse.org) has
 **Chart libraries:**
 [react-chartjs-2](https://plot.sportsdataverse.org/guides/react-chartjs-2) ·
 [Recharts](https://plot.sportsdataverse.org/guides/recharts) ·
+[visx](https://plot.sportsdataverse.org/guides/visx) ·
 [shadcn/ui charts](https://plot.sportsdataverse.org/guides/shadcn) ·
 [MUI X Charts](https://plot.sportsdataverse.org/guides/mui-x-charts) ·
 [Svelte and LayerChart](https://plot.sportsdataverse.org/guides/svelte) ·
