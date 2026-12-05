@@ -122,7 +122,7 @@ export interface BasketballZoneArea {
  * map each point `[x, y]` through `FRAMES["nba-legacy-vertical"]` (`f.x({ x, y })`, `f.y({ x, y })`), which
  * gives `[-x / 10, y / 10 - 41.75]`: feet, with the hoop moved to (0, -41.75) and the shooter's left on screen right.
  * Unmapped, the zones miss the shots by that hoop offset and sit mirrored.
- * Port of blazing-the-nets `main` `lib/data/court.ts:141-175`.
+ * Port of blazing-the-nets `main` `lib/data/court.ts:141-175` (drawn unmirrored, unlike blazing-the-nets `main`).
  *
  * @example
  * ```ts

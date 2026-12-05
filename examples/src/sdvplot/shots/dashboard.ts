@@ -134,9 +134,10 @@ const fg = Plot.plot({
 });
 linkCursor(fg, store, { field: D, shape: { axis: "x", scale: fg.scale("x")! } });
 
-// Attempts by side, distance up the y axis, as blazing-the-nets draws them: a FIXED centre column (x == 0) on its own
-// narrower scale, each side growing outward from its edge, so the axis reads each side from its edge. The shooter's
-// right is on the left, as on the hoop-at-the-bottom court beside it (nba-legacy-vertical, seen from above).
+// Attempts by side, distance up the y axis, as blazing-the-nets draws them (drawn unmirrored, unlike blazing-the-nets
+// `main`): a FIXED centre column (x == 0) on its own narrower scale, each side growing outward from its edge, so the
+// axis reads each side from its edge. The shooter's right is on the left, as on the hoop-at-the-bottom court beside it
+// (nba-legacy-vertical, seen from above).
 const top = Math.max(...sides.flatMap((b) => [b.left.attempts, b.centre.attempts, b.right.attempts]));
 const G = (top * 28) / 187; // half the column: main's 56 px beside 187 px a side at its 500 px width
 const mid = (b: SideBin): number => (G * b.centre.attempts) / top; // half a centre bar: `top` fills the column

@@ -65,11 +65,11 @@ const fg = Plot.plot({
 });
 linkCursor(fg, store, { field: D, shape: { axis: "x", scale: fg.scale("x")! } });
 
-// Attempts left and right of the hoop by foot, distance on y: the same value as a horizontal band
+// Attempts on the shooter's left and right of the hoop by foot, distance on y: the same value as a horizontal band
 const side = Plot.plot({
   width: 320,
   height: 420,
-  x: { label: "← left   attempts   right →", tickFormat: Math.abs },
+  x: { label: "← shooter's left   attempts   shooter's right →", tickFormat: Math.abs },
   y: { label: "Shot distance (ft)" },
   marks: [
     Plot.rect(sides, { x1: (b) => -b.left.attempts, x2: 0, y1: "distance", y2: (b) => b.distance + 1 }),

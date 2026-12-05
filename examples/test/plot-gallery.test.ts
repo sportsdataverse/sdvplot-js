@@ -204,8 +204,9 @@ test("linkCursor gallery: every bar of every figure sits inside its plot (FG% is
   expect(bars.slice(0, 3).every((n) => n > 0)).toBe(true); // the share, FG% and side charts draw bars
 });
 
-// main's side chart (blazing-the-nets lib/charts/sideChart.ts:20-22, :66-75): the sides grow from a FIXED centre
-// column's edges (the shooter's right on the left, as on the court), so the 0-ft row (70, 60 centre, 70) reads 70 a side
+// main's side chart (blazing-the-nets lib/charts/sideChart.ts:20-22, :66-75; drawn unmirrored, unlike blazing-the-nets
+// `main`): the sides grow from a FIXED centre column's edges (the shooter's right on the left, as on the court), so the
+// 0-ft row (70, 60 centre, 70) reads 70 a side
 test("shot dashboard: x > 0 shots (the shooter's right) grow left of a fixed centre column, x < 0 right, as on the court; the axis reads attempts from its edges", async () => {
   const side = (await dashboard())[4] as Fig;
   const [left = [], centre = [], right = []] = Array.from(

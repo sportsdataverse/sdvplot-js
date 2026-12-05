@@ -127,8 +127,9 @@ export function dashboard(shape: Shape, document?: Document): Dashboard {
     y: { label: "FG%", percent: true, domain: [0, 100] }, // percent scales by 100 before the domain applies
     marks: [Plot.barY(by3, { x: "distance", y: "fgPct" })],
   });
-  // main's side chart (lib/charts/sideChart.ts:20-22, :66-75): a FIXED centre column on its own narrower scale, each
-  // side growing outward from its edge on one shared scale; the shooter's right (x > 0) on the left, as on the court
+  // main's side chart (lib/charts/sideChart.ts:20-22, :66-75; drawn unmirrored, unlike blazing-the-nets `main`): a
+  // FIXED centre column on its own narrower scale, each side growing outward from its edge on one shared scale; the
+  // shooter's right (x > 0) on the left, as on the court
   const top = Math.max(...sides.flatMap((b) => [b.left.attempts, b.centre.attempts, b.right.attempts]));
   const G = (top * 28) / 187; // half the column: main's 56 px beside 187 px a side at its 500 px width
   const mid = (b: SideBin): number => (G * b.centre.attempts) / top; // half a centre bar: `top` fills the column

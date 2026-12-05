@@ -91,7 +91,10 @@ export function vsLeague(player: readonly DistanceBin[], league: readonly Distan
   });
 }
 
-/** One `statsBySide` bin: left, centre and right of the hoop for the shots in the bin that starts `distance` ft out. */
+/**
+ * One `statsBySide` bin: left, centre and right of the hoop for the shots in the bin that starts `distance` ft out.
+ * Left is the shooter's left facing the basket (stats.nba.com's Left; the screen's right on a hoop-at-the-bottom chart).
+ */
 export interface SideBin {
   readonly distance: number;
   readonly left: Split;
@@ -100,7 +103,8 @@ export interface SideBin {
 }
 
 /**
- * Left / centre / right of the hoop by distance (aggregate.ts:218-240): left is `x < -centreHalfWidth`, right is
+ * Left / centre / right of the hoop by distance (aggregate.ts:218-240): left is `x < -centreHalfWidth`, the shooter's
+ * left facing the basket (stats.nba.com's Left; the screen's right on a hoop-at-the-bottom chart), and right is
  * `x > centreHalfWidth`. The default 0 puts `x == 0` in centre (`main`); `false` drops it, as `master`'s
  * `binLeftRight` did (`src/utils/visuals/bin.ts:36-42`). `binFt` and `maxFt` as for `fgPctByDistance`; a
  * `centreHalfWidth` that is negative or not finite throws InputError.
