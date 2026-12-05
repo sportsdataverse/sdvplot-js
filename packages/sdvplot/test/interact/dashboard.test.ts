@@ -244,8 +244,9 @@ describe.each<Shape>(["hex", "square"])("%s cells", (shape) => {
   });
 });
 
-// main's side chart (lib/charts/sideChart.ts:20-22, :66-75): left and right grow from a FIXED centre column's edges
-test("the side chart: x < 0 shots grow left of a fixed centre column, x > 0 right; the axis reads attempts from its edges", () => {
+// main's side chart (lib/charts/sideChart.ts:20-22, :66-75): the sides grow from a FIXED centre column's edges, the
+// shooter's right on the left to match the hoop-at-the-bottom court
+test("the side chart: x > 0 shots (the shooter's right) grow left of a fixed centre column, x < 0 right, as on the court; the axis reads attempts from its edges", () => {
   const { d } = setup("hex");
   const [left = [], centre = [], right = []] = Array.from(
     d.side.querySelectorAll('g[aria-label="rect"]'),
@@ -262,9 +263,9 @@ test("the side chart: x < 0 shots grow left of a fixed centre column, x > 0 righ
     Math.floor(Number(d.side.scale("y")?.invert?.(at(b, "y") + at(b, "height") / 2)));
   const n = (ft: number, on: (x: number) => boolean): number =>
     BKN.filter((s) => s.shot_distance <= 35 && Math.floor(s.shot_distance) === ft && on(s.x_legacy)).length;
-  for (const b of left) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x < 0) * k);
-  for (const b of right) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x > 0) * k);
-  expect(left.some((b) => n(row(b), (x) => x < 0) !== n(row(b), (x) => x > 0))).toBe(true); // so a swap shows
+  for (const b of left) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x > 0) * k); // screen left: the shooter's right
+  for (const b of right) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x < 0) * k);
+  expect(left.some((b) => n(row(b), (x) => x > 0) !== n(row(b), (x) => x < 0))).toBe(true); // so a swap shows
   const ticks = Array.from(d.side.querySelectorAll('g[aria-label="x-axis tick label"] text'));
   expect(ticks.length).toBeGreaterThan(2);
   for (const t of ticks) {

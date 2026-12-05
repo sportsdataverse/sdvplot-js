@@ -176,7 +176,7 @@ display(Plot.legend({ color: { ...diffScale().plot, label: "FG% vs league (point
 
 ## By distance and by side
 
-The share of attempts from each foot (with a readout), FG% in 3 ft bins, and attempts left, centre and right of the hoop by distance. They share one cursor: point at any of them and every chart on the page marks that distance.
+The share of attempts from each foot (with a readout), FG% in 3 ft bins, and attempts either side of the hoop and down its centre by distance (the shooter's right on the left, as on the court). They share one cursor: point at any of them and every chart on the page marks that distance.
 
 A caveat in the data: ${shots.filter((s) => s.shot_value === 3 && s.shot_distance < 22).length} of these ${shots.filter((s) => s.shot_value === 3).length} threes, all of them corner threes, carry a `shot_distance` of 0 in the release, so they count at 0 ft in the charts below and in a cell's mean distance (their positions, and so the court above, are right).
 
@@ -217,7 +217,8 @@ display(fg);
 ```
 
 ```js
-// a fixed centre column (x == 0) on its own narrower scale, left growing leftward and right rightward from its edges
+// a fixed centre column (x == 0) on its own narrower scale, each side growing outward from its edge; the shooter's
+// right is on the left, as on the hoop-at-the-bottom court above (seen from above)
 const sides = statsBySide(shots, 1, 35, 0);
 const top = Math.max(1, ...sides.flatMap((b) => [b.left.attempts, b.centre.attempts, b.right.attempts]));
 const G = (top * 28) / 187; // half the column, in attempts
@@ -228,16 +229,16 @@ const side = Plot.plot({
   width: Math.min(width, 360),
   height: 440,
   x: {
-    label: "← left   attempts   right →",
+    label: "← shooter's right   attempts   shooter's left →",
     ticks: Array.from({ length: Math.floor(top / step) + 1 }, (_, i) => [-G - step * i, G + step * i]).flat(),
     tickFormat: (v) => String(Math.round(Math.abs(v) - G)),
   },
   y: { label: "↑ Shot distance (ft)" },
   marks: [
     Plot.ruleX([-G, G], { strokeOpacity: 0.3 }),
-    Plot.rect(sides, { ...band, x1: (b) => -G - b.left.attempts, x2: -G }),
+    Plot.rect(sides, { ...band, x1: (b) => -G - b.right.attempts, x2: -G }),
     Plot.rect(sides, { ...band, x1: (b) => -mid(b), x2: mid, fillOpacity: 0.5 }),
-    Plot.rect(sides, { ...band, x1: G, x2: (b) => G + b.right.attempts }),
+    Plot.rect(sides, { ...band, x1: G, x2: (b) => G + b.left.attempts }),
   ],
 });
 invalidation.then(linkCursor(side, store, { field: D, shape: { axis: "y", scale: side.scale("y"), width: 1 }, snap }));

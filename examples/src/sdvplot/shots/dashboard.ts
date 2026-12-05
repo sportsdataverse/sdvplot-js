@@ -135,7 +135,8 @@ const fg = Plot.plot({
 linkCursor(fg, store, { field: D, shape: { axis: "x", scale: fg.scale("x")! } });
 
 // Attempts by side, distance up the y axis, as blazing-the-nets draws them: a FIXED centre column (x == 0) on its own
-// narrower scale, left growing leftward and right rightward from its edges, so the axis reads each side from its edge
+// narrower scale, each side growing outward from its edge, so the axis reads each side from its edge. The shooter's
+// right is on the left, as on the hoop-at-the-bottom court beside it (nba-legacy-vertical, seen from above).
 const top = Math.max(...sides.flatMap((b) => [b.left.attempts, b.centre.attempts, b.right.attempts]));
 const G = (top * 28) / 187; // half the column: main's 56 px beside 187 px a side at its 500 px width
 const mid = (b: SideBin): number => (G * b.centre.attempts) / top; // half a centre bar: `top` fills the column
@@ -144,16 +145,16 @@ const side = Plot.plot({
   width: 300,
   height: 440,
   x: {
-    label: "← left   attempts   right →",
+    label: "← shooter's right   attempts   shooter's left →",
     ticks: Array.from({ length: Math.floor(top / 50) + 1 }, (_, i) => [-G - 50 * i, G + 50 * i]).flat(),
     tickFormat: (v: number) => String(Math.round(Math.abs(v) - G)),
   },
   y: { label: "Shot distance (ft)" },
   marks: [
     Plot.ruleX([-G, G], { strokeOpacity: 0.3 }), // the column's edges
-    Plot.rect(sides, { ...band, x1: (b) => -G - b.left.attempts, x2: -G }),
+    Plot.rect(sides, { ...band, x1: (b) => -G - b.right.attempts, x2: -G }),
     Plot.rect(sides, { ...band, x1: (b) => -mid(b), x2: mid, fillOpacity: 0.5 }),
-    Plot.rect(sides, { ...band, x1: G, x2: (b) => G + b.right.attempts }),
+    Plot.rect(sides, { ...band, x1: G, x2: (b) => G + b.left.attempts }),
   ],
 });
 linkCursor(side, store, { field: D, shape: { axis: "y", scale: side.scale("y")!, width: 1 }, snap });
