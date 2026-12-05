@@ -40,7 +40,8 @@ The same function draws a logo for every row of a scatter.
 <Live id="sdvplot/visx/nfl-points-logos" />
 
 `headshotMark({ player, league, size })` is the same for a player's ESPN headshot (600:436), from the row's ESPN
-athlete id; an id with no headshot draws nothing and warns once.
+athlete id; an id with no headshot draws nothing and warns once. Its `label` option names the datum field that holds
+the player's name, which becomes the image's accessible name (without it, the name is the id).
 
 <Live id="sdvplot/visx/afc-qb-headshots" />
 

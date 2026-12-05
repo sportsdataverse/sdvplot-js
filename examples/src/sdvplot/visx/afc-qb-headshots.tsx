@@ -17,7 +17,7 @@ const margin = { top: 24, right: 32, bottom: 44, left: 48 };
 const inner = { w: width - margin.left - margin.right, h: height - margin.top - margin.bottom };
 const x = scaleLinear<number>({ domain: [270, 540], range: [0, inner.w] });
 const y = scaleLinear<number>({ domain: [280, 450], range: [0, inner.h] }); // points allowed, fewer is higher
-const headshot = headshotMark({ player: "qb_espn_id", league: "nfl", size: 40 });
+const headshot = headshotMark({ player: "qb_espn_id", league: "nfl", size: 40, label: "qb" });
 
 export default (
   <svg

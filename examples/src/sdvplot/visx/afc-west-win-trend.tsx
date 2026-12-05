@@ -33,12 +33,12 @@ const series = west.map(({ team, margins }, i) => {
   };
 });
 
-const [width, height] = [560, 340];
+const [width, height] = [560, 420];
 const margin = { top: 20, right: 40, bottom: 30, left: 32 };
 const x = scaleLinear<number>({ domain: [1, 18], range: [0, width - margin.left - margin.right] });
 const y = scaleLinear<number>({ domain: [0, 16], range: [height - margin.top - margin.bottom, 0] });
 // the series' final point wears the team's logo
-const logo = logoMark({ team: "team", league: "nfl", size: 28 });
+const logo = logoMark({ team: "team", league: "nfl", size: 22 });
 
 export default (
   <svg role="img" aria-label="AFC West wins by week" width={width} height={height}>

@@ -12,7 +12,7 @@ export const meta = {
 } satisfies ExampleMeta;
 
 await loadLeague("nfl");
-// The AFC West's two playoff teams of 2024.
+// The AFC West's two teams with 11 or more wins in 2024 (Kansas City 15-2, Los Angeles 11-6; Denver was 10-7).
 const rows = STANDINGS.filter((s) => s.division === "West" && s.wins >= 11);
 
 // embedSources fetches each distinct URL once and maps it to a data URI; with `embed`, each <image> carries its
@@ -27,7 +27,12 @@ const y = scaleLinear<number>({ domain: [290, 340], range: [0, inner.h] });
 const logo = logoMark({ team: "team", league: "nfl", size: 64, embed });
 
 export default (
-  <svg role="img" aria-label="AFC West playoff teams, points for and against" width={width} height={height}>
+  <svg
+    role="img"
+    aria-label="The AFC West's two teams with 11 or more wins in 2024, points for and against"
+    width={width}
+    height={height}
+  >
     <Group left={margin.left} top={margin.top}>
       {rows.map((r) => (
         <g key={r.team}>{logo({ x: x(r.pf), y: y(r.pa), datum: r })}</g>

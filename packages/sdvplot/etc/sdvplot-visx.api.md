@@ -61,6 +61,7 @@ export interface VisxColorOptions {
 export interface VisxHeadshotOptions extends Shared {
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point visx.d.ts
     idSystem?: HeadshotIdSystem;
+    label?: string;
     // Warning: (ae-forgotten-export) The symbol "EspnHeadshotLeague" needs to be exported by the entry point visx.d.ts
     //
     // (undocumented)
@@ -97,11 +98,21 @@ export interface VisxTickOptions {
 // @public
 export interface VisxTickProps {
     // (undocumented)
+    dx?: number | string | undefined;
+    // (undocumented)
+    dy?: number | string | undefined;
+    // (undocumented)
     fill?: string | undefined;
+    // (undocumented)
+    fontFamily?: string | undefined;
+    // (undocumented)
+    fontSize?: number | string | undefined;
+    // (undocumented)
+    fontWeight?: number | string | undefined;
     formattedValue?: string | undefined;
     // (undocumented)
+    textAnchor?: string | undefined;
     x?: number | string | undefined;
-    // (undocumented)
     y?: number | string | undefined;
 }
 

@@ -17,15 +17,23 @@ export { embedSources } from "./_web.js"; // public: build `embed` with it, as f
 
 /**
  * What visx's `<Axis tickComponent>` hands its component: the tick's anchor in px and its formatted label, here the
- * team (abbreviation, name or id; see `idSystem`). visx adds text props (`fill`, `fontSize`, ...), which a logo ignores
- * and the text fallback uses for `fill`.
+ * team (abbreviation, name or id; see `idSystem`). visx adds the axis' `tickLabelProps` (`fill`, `fontSize`, `dx`, `dy`,
+ * ...): a logo uses `fontSize` for its gap, and the text fallback draws a label with them, as visx's own does.
  */
 export interface VisxTickProps {
+  /** The tick's anchor in px. For a bottom or top axis, a band scale's tick is at the band's centre. */
   x?: number | string | undefined;
+  /** The tick's anchor in px. visx has already added the label's font size (at least 10) to a bottom axis' tick. */
   y?: number | string | undefined;
   /** The tick's label: visx formats the tick value with the axis' `tickFormat`, or `String`. */
   formattedValue?: string | undefined;
   fill?: string | undefined;
+  fontSize?: number | string | undefined;
+  fontFamily?: string | undefined;
+  fontWeight?: number | string | undefined;
+  dx?: number | string | undefined;
+  dy?: number | string | undefined;
+  textAnchor?: string | undefined;
 }
 /** What `logoTick` returns: give it to an axis as `tickComponent`. */
 export type TickRenderer = (props: VisxTickProps) => ReactElement;
@@ -63,6 +71,11 @@ export interface VisxHeadshotOptions extends Shared {
   league: EspnHeadshotLeague;
   /** How the player values are read. Default "espn". */
   idSystem?: HeadshotIdSystem;
+  /**
+   * The field of each datum holding the player's name, for the image's accessible name ("Patrick Mahomes headshot").
+   * Without it, or for a datum with none, the name is the ESPN id.
+   */
+  label?: string;
 }
 /** Options for `logoTick`. */
 export interface VisxTickOptions {
@@ -81,6 +94,8 @@ export interface VisxTickOptions {
   embed?: ReadonlyMap<string, string>;
 }
 
+// checkSize, px and image are the Recharts adapter's, copied: each adapter stays one self-contained module (no shared
+// React helper module exists, and _web.ts is imported by adapters that must not load React).
 function checkSize(size: unknown): number {
   if (!(typeof size === "number" && Number.isFinite(size) && size > 0))
     throw new InputError(`size is an image height in px > 0, got ${String(size)}`);
@@ -154,10 +169,12 @@ function mark(
     const p = ps[0];
     if (p === undefined) return null; // no mark: nothing drawn, one warning (placeSync), as sdvplot/recharts
     const w = h * aspect(p);
+    const name = kind === "headshot" ? (o as VisxHeadshotOptions).label : undefined;
+    const given = name === undefined ? undefined : row[name];
     return image(
       p,
       kind,
-      placedName(p, o.league, raw),
+      typeof given === "string" && given !== "" ? given : placedName(p, o.league, raw),
       { x: cx - w / 2, y: cy - h / 2, cx, cy },
       h,
       alpha,
@@ -194,6 +211,14 @@ export function headshotMark(o: VisxHeadshotOptions): MarkRenderer {
   return mark("headshot", o.player, o);
 }
 
+/** visx's default `tickLabelProps` for each side, which a label takes where the axis' props do not give one. */
+const FALLBACK = {
+  bottom: { dx: 0, dy: "0.25em", anchor: "middle" },
+  top: { dx: 0, dy: "-0.75em", anchor: "middle" },
+  left: { dx: "-0.25em", dy: "0.25em", anchor: "end" },
+  right: { dx: "0.25em", dy: "0.25em", anchor: "start" },
+} as const;
+
 /**
  * An axis' `tickComponent` that draws each tick's team logo, `size` px tall, where its label would be (under a bottom
  * axis, left of a left one). A tick that resolves to no logo keeps its text label. Set `orientation` to the axis'
@@ -225,24 +250,37 @@ export function logoTick(o: VisxTickOptions): TickRenderer {
       ...(o.variant === undefined ? {} : { variant: o.variant }),
       ...(o.idSystem === undefined ? {} : { idSystem: o.idSystem }),
     })[0];
+    const fs = typeof props.fontSize === "number" ? props.fontSize : (px(props.fontSize) ?? 10);
     if (p === undefined) {
-      const anchor = side === "left" ? "end" : side === "right" ? "start" : "middle";
-      const dy = side === "bottom" ? "0.71em" : side === "top" ? "0" : "0.355em";
+      // visx's own label: its tickLabelProps as given, else its defaults for this side
+      const dflt = FALLBACK[side];
       return createElement(
         "text",
-        { x, y, textAnchor: anchor, dy, fill: props.fill ?? "#666" },
+        {
+          x,
+          y,
+          dx: props.dx ?? dflt.dx,
+          dy: props.dy ?? dflt.dy,
+          textAnchor: props.textAnchor ?? dflt.anchor,
+          fill: props.fill ?? "#222",
+          fontFamily: props.fontFamily ?? "Arial",
+          fontSize: props.fontSize ?? 10,
+          ...(props.fontWeight === undefined ? {} : { fontWeight: props.fontWeight }),
+        },
         String(value ?? ""),
       );
     }
     const w = h * aspect(p);
+    const gap = fs / 4; // visx's own 0.25em between a tick and its label
+    // visx moves a bottom axis' tick down by the label's font size (at least 10): the logo starts at the tick's end
     const at =
       side === "left"
-        ? { x: x - w, y: y - h / 2 }
+        ? { x: x - w - gap, y: y - h / 2 }
         : side === "right"
-          ? { x, y: y - h / 2 }
+          ? { x: x + gap, y: y - h / 2 }
           : side === "top"
-            ? { x: x - w / 2, y: y - h }
-            : { x: x - w / 2, y };
+            ? { x: x - w / 2, y: y - h - gap }
+            : { x: x - w / 2, y: y - Math.max(10, fs) + gap };
     return image(p, kind, placedName(p, o.league, value), { ...at, cx: x, cy: y }, h, 1, o.embed);
   };
 }
