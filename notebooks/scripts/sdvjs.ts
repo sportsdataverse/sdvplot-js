@@ -81,9 +81,12 @@ export function sdvJs(): { version: string; entry: string } {
   const examples = JSON.parse(readFileSync(abs("examples/package.json"), "utf8")) as {
     devDependencies?: Record<string, string>;
   };
+  // reads devDependencies only: examples pins sportsdataverse there (moving it to dependencies means updating this)
   const pin = examples.devDependencies?.sportsdataverse;
   if (pin === undefined || !/^\d+\.\d+\.\d+$/.test(pin))
     throw new Error(`examples/package.json must pin sportsdataverse to an exact version, not ${String(pin)}`);
+  // pnpm's default isolated layout (no hoisting, no .npmrc in this repo): each workspace links its direct dependencies
+  // into its own node_modules, so the examples copy is at examples/node_modules/sportsdataverse
   const dir = abs("examples/node_modules/sportsdataverse");
   const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as {
     version: string;

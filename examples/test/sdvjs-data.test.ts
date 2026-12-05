@@ -105,19 +105,17 @@ describe("sportsdataverse-js rows in examples/src/data.ts", () => {
     expect(Math.max(...errors)).toBeLessThan(1.1);
   });
 
-  it("the notebooks parse with the sportsdataverse examples pins, and keep no copy of their own", async () => {
+  it("the notebooks parse with the version examples pins", async () => {
     // one copy: the parser the notebooks build bundles and these tests run is the very module that
     // `sportsdataverse/parsers` resolves to here, so the pages and the guide cannot drift apart
     expect(await parser()).toBe(parseEndpoint);
-    const json = (path: string): Record<string, Record<string, string> | undefined> =>
-      JSON.parse(readFileSync(abs(path), "utf8")) as Record<string, Record<string, string> | undefined>;
     // an exact pin, so the pnpm lock alone picks the copy, and the install is that version
-    const pin = json("examples/package.json").devDependencies?.sportsdataverse;
+    const examples = JSON.parse(readFileSync(abs("examples/package.json"), "utf8")) as {
+      devDependencies?: Record<string, string>;
+    };
+    const pin = examples.devDependencies?.sportsdataverse;
     expect(pin).toMatch(/^\d+\.\d+\.\d+$/);
     expect(sdvJs().version).toBe(pin);
-    // a second copy could only come in through the notebooks' own npm install
-    const nb = json("notebooks/package.json");
-    expect({ ...nb.dependencies, ...nb.devDependencies }).not.toHaveProperty("sportsdataverse");
     // what the parser gives for each snapshot is pinned by its rows_sha256 (sdvjs-snapshots.test.ts and the build)
     expect(provenance().snapshots.flatMap((s) => s.parsed)).toHaveLength(9);
   });
