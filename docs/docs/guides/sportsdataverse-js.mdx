@@ -16,7 +16,7 @@ responses, captured once and committed (`fixtures/sdvjs`, with the URL, the capt
 [game dashboard](pathname:///notebooks/game-dashboard.html), read the same files; the
 [Node scripts](https://js.sportsdataverse.org/docs/tutorials) fetch live). The docs build and CI make no network call.
 `examples/test/sdvjs-data.test.ts` re-parses those responses with the pinned parser and checks that
-every committed row is the parser's row, so the numbers here are the ones ESPN served.
+every committed row is the mapping of the parser's row, so the numbers here are the ones ESPN served.
 
 To fetch the rows yourself, call sportsdataverse-js (`sportsdataverse` 4.0.0 here; `parsed: true` returns rows):
 
@@ -44,10 +44,12 @@ logo per team from its `team_id`, and the dot behind it in the team's colour, fr
 One game's `plays` (`espnNbaSummary({ event_id, parsed: true, section: "plays" })`): the 169 field-goal attempts ESPN
 located, as `sdvplot/shots` reads a shot. ESPN's `coordinate_x` and `coordinate_y` are feet on a half court;
 `(coordinate_x - 25) * 10` and `(coordinate_y - 1) * 10` put them in the tenths of a foot from the hoop that
-`x_legacy` and `y_legacy` are (the mapping the sdv-js notebooks use: no shot is under 23 ft from there and worth three
-points, none over 22 ft and worth two). The rows have no distance column, so `shot_distance` is derived from the
-coordinates, rounded to the foot; for the 119 shots whose play text names a distance ("makes 26-foot ...") it is within
-1.1 ft of it. ESPN's x axis may be mirrored against the NBA stats convention; that cannot be checked offline, so the
+`x_legacy` and `y_legacy` are (the mapping the sdv-js notebooks use; in this game no shot worth three is under 22 ft from the
+hoop, the NBA corner-three distance, and none worth two is over 22 ft). The rows have no distance column, so `shot_distance`
+is derived from the coordinates, rounded to the foot; for the 119 shots whose play text names a distance ("makes 26-foot ...") it is
+within 1.1 ft of it. That fixes the hoop offset to about half a foot, but it is a consistency check on this one game's shots, not an
+independent validation of the offsets, and it cannot show which way the court faces: a distance is the same under a left-right
+reflection. ESPN's x axis may be mirrored against the NBA stats convention; that cannot be checked offline, so the
 zones' left and right are an assumption. Each zone is filled by its FG% against the game's, shrunk toward it by 25
 attempts: with a team's handful of shots per zone the shrunk difference is small, so read the counts, not the colours.
 
@@ -63,5 +65,5 @@ from their ESPN ids.
 ## Refreshing the data
 
 A refresh changes what the pages say. `notebooks/scripts/snapshot-sdvjs.ts` re-captures the responses and their
-provenance; then `tsx scripts/sdvjs-rows.ts --write` (in `examples/`) rewrites the `SDVJS_*` rows in
+provenance; then `npx tsx scripts/sdvjs-rows.ts --write` (in `examples/`) rewrites the `SDVJS_*` rows in
 `examples/src/data.ts` from the new snapshots, and `sdvjs-data.test.ts` checks them.

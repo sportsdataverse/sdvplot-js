@@ -76,7 +76,8 @@ describe("sportsdataverse-js rows in examples/src/data.ts", () => {
       SDVJS_NBA_SHOTS_401585607.filter((s) => s.shot_value === value).map(
         (s) => Math.hypot(s.x_legacy, s.y_legacy) / 10,
       );
-    expect(Math.min(...dist(3))).toBeGreaterThanOrEqual(23);
+    // in this game the shortest three is 23.00 ft; the NBA corner three is 22 ft, so that is the rule asserted
+    expect(Math.min(...dist(3))).toBeGreaterThanOrEqual(22);
     expect(Math.max(...dist(2))).toBeLessThanOrEqual(22);
     expect(new Set(SDVJS_NBA_SHOTS_401585607.map((s) => s.team_id))).toEqual(new Set(["19", "28"]));
   });
@@ -97,26 +98,27 @@ describe("sportsdataverse-js rows in examples/src/data.ts", () => {
     });
     expect(errors).toHaveLength(119); // the guide says 119
     expect(errors.reduce((a, b) => a + b, 0) / errors.length).toBeLessThan(0.5); // about 0.32 ft
-    expect(Math.max(...errors)).toBeLessThan(1.2); // about 1.09 ft
+    // max observed 1.087 ft; a hoop at y = 0.5 instead of 1 gives 1.135 and fails. This fixes the hoop offset to about +-0.5 ft
+    // but cannot detect a mirrored x axis: a distance is the same under a left-right reflection.
+    expect(Math.max(...errors)).toBeLessThan(1.1);
   });
 
-  it("the vendored parser and npm sportsdataverse 4.0.0 give the same rows for the same fixtures", async () => {
-    const raw = (name: string): unknown => {
-      const s = provenance().snapshots.find((x) => x.name === name);
-      if (!s) throw new Error(`no snapshot ${name}`);
-      return JSON.parse(rawText(s));
-    };
-    for (const [name, endpoint, section] of [
-      [STANDINGS, "standings", undefined],
-      [SUMMARY, "summary", "boxscore_player"],
-      [SUMMARY, "summary", "plays"],
-    ] as const) {
-      const npm = parseEndpoint("espn", endpoint, raw(name), section);
-      expect(JSON.stringify(npm), `${name} ${section ?? ""}`).toBe(
-        JSON.stringify(await parsed(name, endpoint, section)),
-      );
-      expect(Array.isArray(npm) && npm.length > 0).toBe(true);
+  it("the vendored parser and npm sportsdataverse 4.0.0 give the same rows for every parse the notebooks rely on", async () => {
+    const snaps = provenance().snapshots;
+    let n = 0;
+    for (const s of snaps) {
+      const raw: unknown = JSON.parse(rawText(s));
+      for (const p of s.parsed) {
+        const npm = parseEndpoint("espn", p.endpoint, raw, p.section);
+        const vendored = await parsed(s.name, p.endpoint, p.section);
+        const label = `${s.name} ${p.endpoint} ${p.section ?? ""}`;
+        expect(Array.isArray(npm) && npm.length > 0, label).toBe(true);
+        expect(npm, label).toStrictEqual(vendored);
+        expect(JSON.stringify(npm), label).toBe(JSON.stringify(vendored));
+        n++;
+      }
     }
+    expect(n).toBe(9); // scoreboard, NFL header/winprobability/drive_plays, NBA header/plays/boxscore_player, standings, gamelog
   });
 
   it("the guide's three examples are registered", () => {

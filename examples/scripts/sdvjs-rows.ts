@@ -1,7 +1,7 @@
 /**
  * The `SDVJS_*` rows of examples/src/data.ts: what sportsdataverse-js's ESPN parsers return for the responses in
  * fixtures/sdvjs, trimmed to the columns the "Data from sportsdataverse-js" guide draws. examples/test/sdvjs-data.test.ts
- * checks data.ts against these functions; `tsx scripts/sdvjs-rows.ts --write` (from examples/) rewrites the three arrays
+ * checks data.ts against these functions; `npx tsx scripts/sdvjs-rows.ts --write` (from examples/; `--check` exits 1 if data.ts is stale) rewrites the three arrays
  * in data.ts after the snapshots change (notebooks/scripts/snapshot-sdvjs.ts), one row per line.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -110,5 +110,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   src = splice(src, "SDVJS_NBA_BOX_401585607", await boxRows());
   src = splice(src, "SDVJS_NBA_SHOTS_401585607", await shotRows());
   if (process.argv.includes("--write")) writeFileSync(file, src);
-  else process.stdout.write("pass --write to rewrite examples/src/data.ts\n");
+  else if (process.argv.includes("--check")) {
+    if (src !== readFileSync(file, "utf8")) {
+      process.stderr.write("examples/src/data.ts is stale: run npx tsx scripts/sdvjs-rows.ts --write\n");
+      process.exit(1);
+    }
+  } else process.stdout.write("pass --write to rewrite examples/src/data.ts, or --check to verify it\n");
 }

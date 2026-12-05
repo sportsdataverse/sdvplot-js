@@ -1033,7 +1033,7 @@ export const NFL_AIRPORTS: readonly NflAirport[] = [
  * Real sportsdataverse-js data (the "Data from sportsdataverse-js" guide). Each constant is what sportsdataverse-js's
  * ESPN parsers return for a response committed in fixtures/sdvjs (provenance: fixtures/sdvjs/provenance.json), trimmed
  * to the columns the examples draw. examples/test/sdvjs-data.test.ts re-parses those snapshots with the pinned parser and
- * checks every row; `tsx scripts/sdvjs-rows.ts --write` (in examples/) rewrites the arrays from them. Ids are what the parsers return: ESPN's decimal strings ("5"), which sdvplot reads as ESPN ids.
+ * checks every row; `npx tsx scripts/sdvjs-rows.ts --write` (in examples/) rewrites the arrays from them. Ids are what the parsers return: ESPN's decimal strings ("5"), which sdvplot reads as ESPN ids.
  *
  * SDVJS_NBA_STANDINGS_2025: the final 2024-25 NBA standings, `sdv.nba.espnNbaStandings({ season: 2025, parsed: true })`: one row per
  * team with its ESPN `team_id`, ESPN's `abbreviation`, `conference`, wins, losses and per-game points for and against.
