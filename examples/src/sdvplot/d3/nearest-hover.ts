@@ -29,8 +29,9 @@ const label = (id: string): { lines: string[] } | null => {
 const store = createSelection();
 
 const k = 0.8; // px per tenth of a foot, hoop at x_legacy = y_legacy = 0
+// Hoop at the bottom, seen from above: the shooter's left (x_legacy < 0) is the screen's right, so x is negated.
 const at = (s: (typeof BKN_SHOTS_2026)[number]): [number, number] => [
-  k * (s.x_legacy + 250),
+  k * (250 - s.x_legacy),
   k * (420 - s.y_legacy),
 ];
 const court = d3

@@ -16,7 +16,8 @@ type Shot = (typeof BKN_SHOTS_2026)[number];
 const shots = BKN_SHOTS_2026.filter((s) => s.y_legacy <= 420);
 const k = 0.6; // px per tenth of a foot
 const [w, h] = [500 * k, 470 * k];
-const x = d3.scaleLinear([-250, 250], [0, w]);
+// Hoop at the bottom, seen from above: the shooter's left (x_legacy < 0) is the screen's right.
+const x = d3.scaleLinear([-250, 250], [w, 0]);
 const y = d3.scaleLinear([-50, 420], [h, 0]);
 const hex = binner({ radius: 15 });
 const panels: { title: string; bins: BinOf<Shot>[]; path: string }[] = [
