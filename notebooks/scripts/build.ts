@@ -100,16 +100,33 @@ await build({
 // sportsdataverse-js's parser for the "Workflows with sdv-js" pages: `sportsdataverse/parsers` from npm, at the exact
 // version examples/package.json pins (sdvJs refuses a range or a stale install), bundled into one minified module
 // like the chart libraries above. The pages parse ESPN JSON with it, from a snapshot or a live fetch.
+const CHEERIO_STUB =
+  'export const load = () => { throw new Error("cheerio is not available in the notebooks bundle (KenPom HTML parsing is Node-only)"); };';
+/**
+ * The entry also registers KenPom's HTML parser, the only importer of cheerio (`load` from `cheerio/slim`). No page
+ * parses KenPom, so cheerio and the HTML stack under it are a stub that throws on use: about 95 KB minified instead
+ * of 300 KB. The rows check below proves no page parse reaches it.
+ */
+const noCheerio: Plugin = {
+  name: "notebook-no-cheerio",
+  setup(b) {
+    b.onResolve({ filter: /^cheerio(?:\/.*)?$/ }, (a) => ({ path: a.path, namespace: "no-cheerio" }));
+    b.onLoad({ filter: /.*/, namespace: "no-cheerio" }, () => ({ contents: CHEERIO_STUB, loader: "js" }));
+  },
+};
 const prov = provenance();
 const parsersFile = join(NB, "src/_sdv/sdv-parsers.js");
 await build({
   entryPoints: [sdvJs().entry],
+  plugins: [noCheerio],
   bundle: true,
   format: "esm",
   platform: "browser",
   target: "es2022",
   minify: true,
   legalComments: "eof",
+  // Node's globals are absent in a browser: compiled out here, so the Node import below runs the browser's code paths
+  define: { Buffer: "undefined", process: "undefined", global: "globalThis" },
   outfile: parsersFile,
   logLevel: "warning",
 });
