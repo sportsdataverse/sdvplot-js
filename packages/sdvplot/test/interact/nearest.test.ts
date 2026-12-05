@@ -28,8 +28,9 @@ const lit = (root: Element): (string | null)[] =>
 /**
  * Brooklyn's 2000 shots drawn the d3 way (blazing-the-nets main's hex chart is d3), one circle per shot stamped with
  * its row index, `k` px per tenth of a foot from the hoop: x_legacy -250..250, y_legacy -50..420 (all 2000 inside).
+ * The hoop is at the bottom, seen from above, so x is negated: the shooter's left (x_legacy < 0) draws on the right.
  */
-const pos = (s: BknShot, k: number): [number, number] => [k * (s.x_legacy + 250), k * (420 - s.y_legacy)];
+const pos = (s: BknShot, k: number): [number, number] => [k * (250 - s.x_legacy), k * (420 - s.y_legacy)];
 const points = (k = 1): HoverPoint[] =>
   BKN.map((s, i) => {
     const [x, y] = pos(s, k);
@@ -66,7 +67,7 @@ test("the fixture: shot 825 is 59.1 px from every other shot, so a pointer up to
   const near = Math.min(...ps.filter((_, i) => i !== P).map((q) => Math.hypot(q.x - PX, q.y - PY)));
   expect(near).toBeCloseTo(59.1, 1);
   expect([BKN[P]?.shot_distance, BKN[P]?.shot_value, BKN[P]?.shot_result]).toEqual([35, 3, "Missed"]);
-  expect([PX, PY]).toEqual([468, 145]);
+  expect([PX, PY]).toEqual([32, 145]);
 });
 test("2-D within 18 px (Review Focus 9): 10 px away hovers the shot and shows its tooltip AT THE POINT; 19 px away clears hover and hides it", () => {
   const svg = shotChart();
@@ -80,10 +81,11 @@ test("2-D within 18 px (Review Focus 9): 10 px away hovers the shot and shows it
     "35 ft, 3PT",
     "Missed",
   ]);
-  // at the shot (468, 145), not at the pointer (478, 145): no room on its right in a 500 px svg, so it flips left
+  // at the shot (32, 145), not at the pointer (42, 145): room on its right, so it sits 12 px right of the shot
   const w = Number(tip?.querySelector("rect")?.getAttribute("width"));
   const h = Number(tip?.querySelector("rect")?.getAttribute("height"));
-  expect(corner(svg)).toEqual([PX - 12 - w, PY - h - 8]);
+  expect(PX + 12 + w).toBeLessThanOrEqual(500); // the tooltip fits on the right, so it does not flip (tooltip.test.ts)
+  expect(corner(svg)).toEqual([PX + 12, PY - h - 8]);
   at(svg, "pointermove", PX, PY + 18); // exactly 18 px: still inside the radius (main clears only beyond it)
   expect(hovered(store)).toEqual(["825"]);
   at(svg, "pointermove", PX + 19, PY);
@@ -175,12 +177,14 @@ test("update(points) after a rescale re-targets", () => {
   at(svg, "pointermove", PX + 10, PY);
   expect(hovered(store)).toEqual(["825"]);
   const w = Number(svg.querySelector("g.sdv-tip rect")?.getAttribute("width"));
-  expect(corner(svg)[0]).toBe(PX - 12 - w);
+  expect(PX + 12 + w).toBeLessThanOrEqual(500);
+  expect(corner(svg)[0]).toBe(PX + 12);
   svg.setAttribute("viewBox", "0 0 250 235"); // the chart is redrawn at 0.5 px per tenth of a foot
   hover.update(points(0.5));
   at(svg, "pointermove", hx + 5, hy);
   expect(hovered(store)).toEqual(["825"]);
-  expect(corner(svg)[0]).toBe(hx - 12 - w); // the same shot, so the same id: the tooltip still moves to it
+  expect(hx + 12 + w).toBeLessThanOrEqual(250);
+  expect(corner(svg)[0]).toBe(hx + 12); // the same shot, so the same id: the tooltip still moves to it
   hover.update([]); // empty points always clear
   at(svg, "pointermove", hx, hy);
   expect(hovered(store)).toEqual([]);
@@ -275,7 +279,7 @@ test("an equal hover the app set first stays the app's: hovering that shot claim
   hover.destroy();
   expect([hovered(store), fn.mock.calls.length]).toEqual([["825"], 0]);
   const again = nearestHover(svg, store, { points: points(), radius: 18 }); // a shot it does write is its own
-  at(svg, "pointermove", PX + 60, PY + 60);
+  at(svg, "pointermove", PX - 60, PY + 60);
   at(svg, "pointermove", PX + 10, PY);
   again.destroy();
   expect(hovered(store)).toEqual([]);
@@ -292,9 +296,9 @@ test("the pointer still over a shot re-writes it once another view hovered somet
   expect([hovered(store), fn.mock.calls.length]).toEqual([["825"], 1]);
   at(svg, "pointermove", PX + 8, PY); // and stays: no churn
   expect(fn).toHaveBeenCalledTimes(1);
-  at(svg, "pointermove", PX + 40, PY + 40); // past 18 px: clears its own hover
+  at(svg, "pointermove", PX - 40, PY + 40); // past 18 px, off the chart's left edge: clears its own hover
   store.set({ hover: ["0"] });
-  at(svg, "pointermove", PX + 41, PY + 41); // still near nothing: another writer's hover is not cleared again
+  at(svg, "pointermove", PX - 41, PY + 41); // still near nothing: another writer's hover is not cleared again
   expect([hovered(store), fn.mock.calls.length]).toEqual([["0"], 3]);
 });
 test("argument errors throw InputError: a negative radius or padding, an unknown dimension, a root that is not an <svg>", () => {
