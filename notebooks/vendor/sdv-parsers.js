@@ -2,8 +2,8 @@
 // Source: https://github.com/sportsdataverse/sportsdataverse-js/blob/a9c7eb807ae1a6552ea4c7f4872329cf8a473984/docs/src/playground/parsers.bundle.mjs
 // (built there by `npm run bundle:parsers`; last changed in da0be9d). sha256 of the bytes below the marker:
 // 48bef6fdc7ba9a61cf5a7e37cc1d5df92dfa22a7698fad2c0013be1d33c0fd72, pinned in fixtures/sdvjs/provenance.json.
-// notebooks/scripts/build.ts refuses to build when the two differ. Once sportsdataverse 4.0.0 is on npm, build.ts
-// bundles `sportsdataverse/parsers` itself (an ENTRIES line) and this copy goes.
+// notebooks/scripts/build.ts refuses to build when the two differ. sportsdataverse 4.0.0 is on npm; the follow-up swaps
+// this copy for `sportsdataverse/parsers` (an ENTRIES line in build.ts). examples/test/sdvjs-data.test.ts pins the two together until then.
 // ---- upstream bytes follow ----
 var __create = Object.create;
 var __defProp = Object.defineProperty;
