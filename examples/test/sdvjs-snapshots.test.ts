@@ -5,7 +5,6 @@ import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
   type Snapshot,
-  checkVendored,
   parseAll,
   parser,
   provenance,
@@ -45,11 +44,6 @@ const rows = (r: unknown, endpoint: string, section?: string): Row[] =>
   parse("espn", endpoint, r, section) as Row[];
 
 describe("sdv-js snapshots", () => {
-  it("vendor the pinned sportsdataverse-js parser bundle", () => {
-    expect(() => checkVendored(prov)).not.toThrow();
-    expect(prov.parser.sdv_js_commit).toMatch(/^[0-9a-f]{40}$/);
-  });
-
   it("are the five the pages read", () => {
     expect(prov.snapshots.map((s) => s.page).sort()).toEqual(
       ["game-dashboard", "player-trend", "ratings", "scoreboard", "win-probability"].sort(),

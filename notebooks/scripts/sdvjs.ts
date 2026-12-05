@@ -1,6 +1,7 @@
 // The "Workflows with sdv-js" snapshots: real ESPN responses, committed verbatim (gzipped) in fixtures/sdvjs with
-// their provenance, and the vendored sportsdataverse-js parser that turns them into rows. Shared by the snapshot
-// script, the notebooks build and examples/test/sdvjs-snapshots.test.ts, so all three trim and hash the same way.
+// their provenance, and sportsdataverse-js's parser (`sportsdataverse/parsers` from npm) that turns them into rows.
+// Shared by the snapshot script, the notebooks build and examples/test/sdvjs-snapshots.test.ts, so all three trim,
+// parse and hash the same way.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -9,8 +10,6 @@ import { gunzipSync } from "node:zlib";
 import { abs } from "../../examples/sources.js";
 
 export const FIXTURES: string = abs("fixtures/sdvjs");
-export const VENDORED: string = abs("notebooks/vendor/sdv-parsers.js");
-const MARKER = "// ---- upstream bytes follow ----\n";
 
 /** One parse a page runs on a snapshot: an ESPN endpoint short name and, for `summary`, the section. */
 export interface Parsed {
@@ -39,7 +38,6 @@ export interface Snapshot {
   parsed: Parsed[];
 }
 export interface Provenance {
-  parser: { file: string; source: string; sdv_js_commit: string; sha256: string };
   snapshots: Snapshot[];
 }
 
@@ -73,36 +71,41 @@ export function trim(
   return Object.fromEntries(keep.filter((k) => k in raw).map((k) => [k, cut_links ? drop(raw[k]) : raw[k]]));
 }
 
-/** The vendored bundle's upstream bytes (below its header). */
-export const vendoredBody = (): string => {
-  const text = readFileSync(VENDORED, "utf8");
-  const at = text.indexOf(MARKER);
-  if (at < 0) throw new Error(`${VENDORED}: no "${MARKER.trim()}" line`);
-  // the pin covers the bytes below the marker; the header above it must not run anything, so: comment lines only
-  if (
-    text
-      .slice(0, at)
-      .split("\n")
-      .some((line) => line !== "" && !line.startsWith("// "))
-  )
-    throw new Error(`${VENDORED}: a header line above the marker is not a comment`);
-  return text.slice(at + MARKER.length);
-};
-
-/** Throws unless the vendored parser is byte-for-byte the pinned sportsdataverse-js bundle. */
-export function checkVendored(p: Provenance = provenance()): void {
-  const got = sha256(vendoredBody());
-  if (got !== p.parser.sha256)
+/**
+ * sportsdataverse-js as the examples workspace pins it: an exact version in examples/package.json, pnpm-locked. The
+ * notebooks keep no copy of their own (their package.json is installed with npm, outside the pnpm workspace): the
+ * build bundles `sportsdataverse/parsers` from this install and the tests import the same file, so there is one copy
+ * and one pin. Throws on a version range, or on an install that is not the pinned version; `version` is the installed
+ * one, read from its package.json.
+ */
+export function sdvJs(): { version: string; entry: string } {
+  const examples = JSON.parse(readFileSync(abs("examples/package.json"), "utf8")) as {
+    devDependencies?: Record<string, string>;
+  };
+  // reads devDependencies only: examples pins sportsdataverse there (moving it to dependencies means updating this)
+  const pin = examples.devDependencies?.sportsdataverse;
+  if (pin === undefined || !/^\d+\.\d+\.\d+$/.test(pin))
+    throw new Error(`examples/package.json must pin sportsdataverse to an exact version, not ${String(pin)}`);
+  // pnpm's default isolated layout (no hoisting, no .npmrc in this repo): each workspace links its direct dependencies
+  // into its own node_modules, so the examples copy is at examples/node_modules/sportsdataverse
+  const dir = abs("examples/node_modules/sportsdataverse");
+  const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")) as {
+    version: string;
+    exports?: Record<string, { import?: string }>;
+  };
+  if (pkg.version !== pin)
     throw new Error(
-      `notebooks/vendor/sdv-parsers.js is not the pinned sportsdataverse-js bundle: sha256 ${got}, pinned ${p.parser.sha256} (fixtures/sdvjs/provenance.json)`,
+      `examples/node_modules has sportsdataverse ${pkg.version}, examples/package.json pins ${pin}: pnpm install`,
     );
+  const entry = pkg.exports?.["./parsers"]?.import;
+  if (entry === undefined) throw new Error(`sportsdataverse ${pin} has no "./parsers" import export`);
+  return { version: pkg.version, entry: join(dir, entry) };
 }
 
-type ParseEndpoint = (kind: "espn", key: string, raw: unknown, section?: string) => unknown;
-/** The vendored parser's `parseEndpoint`, after the pin check. */
+export type ParseEndpoint = (kind: "espn", key: string, raw: unknown, section?: string) => unknown;
+/** `parseEndpoint` from the pinned `sportsdataverse/parsers` (see {@link sdvJs}). */
 export async function parser(): Promise<ParseEndpoint> {
-  checkVendored();
-  const mod = (await import(pathToFileURL(VENDORED).href)) as { parseEndpoint: ParseEndpoint };
+  const mod = (await import(pathToFileURL(sdvJs().entry).href)) as { parseEndpoint: ParseEndpoint };
   return mod.parseEndpoint;
 }
 
