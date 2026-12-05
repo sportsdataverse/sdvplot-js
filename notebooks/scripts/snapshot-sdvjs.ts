@@ -1,5 +1,6 @@
 // Captures the "Workflows with sdv-js" snapshots: each ESPN response verbatim, gzipped into fixtures/sdvjs, with its
-// URL, capture time, size, sha256 and the row counts and row hashes the vendored parser gives, into provenance.json.
+// URL, capture time, size, sha256 and the row counts and row hashes sportsdataverse-js's parser gives (npm
+// `sportsdataverse/parsers` at the version examples/package.json pins), into provenance.json.
 // Never run by a build (the builds read only what is committed); run it by hand to refresh a snapshot:
 //
 //   cd notebooks && npx tsx scripts/snapshot-sdvjs.ts [name ...]          (no name: every snapshot)
