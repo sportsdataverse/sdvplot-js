@@ -92,7 +92,7 @@ test("fixture sanity: 1998 of the 2000 shots within 35 ft, each in one 1-ft, one
 describe.each<Shape>(["hex", "square"])("%s cells", (shape) => {
   // Plan Step 1 said "the bottom tenth". Measured: the hoop row is 0.757 of the court's height down, because sporty's
   // NBA "defense" range runs to y = -55 (an 8 ft apron behind the baseline at -47): the hoop is 13.25 of 55 ft up.
-  test("hoop at the bottom: the frame runs from the apron to half court; a 0-ft shot maps centred, above the baseline; x < 0 draws left; the ring's centre is it", () => {
+  test("hoop at the bottom: the frame runs from the apron to half court; a 0-ft shot maps centred, above the baseline; x < 0 (the shooter's left) draws right; the ring's centre is it", () => {
     const { d, store } = setup(shape);
     const rim = BKN.find((s) => s.shot_distance === 0 && s.x_legacy === 0 && s.y_legacy === 0);
     if (rim === undefined) throw new Error("no shot at the hoop");
@@ -106,7 +106,7 @@ describe.each<Shape>(["hex", "square"])("%s cells", (shape) => {
     expect(p[0]).toBeCloseTo((x0 + x1) / 2);
     expect(Array.from(d.court.scale("y")?.domain ?? [], (v) => Math.round(Number(v)))).toEqual([-55, 0]); // the top is 1.8e-15 after the rotation
     expect(p[1]).toBeGreaterThan(0.75 * height); // so the hoop, 13.25 of 55 ft up, is in the bottom quarter
-    expect(px(d.court, "x", f.x({ x: -229 }) ?? Number.NaN)).toBeLessThan(p[0] ?? Number.NaN); // main lib/data/court.ts:49
+    expect(px(d.court, "x", f.x({ x: -229 }) ?? Number.NaN)).toBeGreaterThan(p[0] ?? Number.NaN); // a left-corner three, seen from above
     expect(px(d.court, "y", -47)).toBeGreaterThan(p[1] ?? Number.NaN); // the baseline is below the hoop
     expect(px(d.court, "y", 0)).toBe(Math.min(...span(d.court, "y"))); // half court along the top edge
     store.set({ cursor: { field: D, value: 0 } });
@@ -244,8 +244,9 @@ describe.each<Shape>(["hex", "square"])("%s cells", (shape) => {
   });
 });
 
-// main's side chart (lib/charts/sideChart.ts:20-22, :66-75): left and right grow from a FIXED centre column's edges
-test("the side chart: x < 0 shots grow left of a fixed centre column, x > 0 right; the axis reads attempts from its edges", () => {
+// main's side chart (lib/charts/sideChart.ts:20-22, :66-75; drawn unmirrored, unlike blazing-the-nets `main`): the
+// sides grow from a FIXED centre column's edges, the shooter's right on the left to match the hoop-at-the-bottom court
+test("the side chart: x > 0 shots (the shooter's right) grow left of a fixed centre column, x < 0 right, as on the court; the axis reads attempts from its edges", () => {
   const { d } = setup("hex");
   const [left = [], centre = [], right = []] = Array.from(
     d.side.querySelectorAll('g[aria-label="rect"]'),
@@ -262,9 +263,9 @@ test("the side chart: x < 0 shots grow left of a fixed centre column, x > 0 righ
     Math.floor(Number(d.side.scale("y")?.invert?.(at(b, "y") + at(b, "height") / 2)));
   const n = (ft: number, on: (x: number) => boolean): number =>
     BKN.filter((s) => s.shot_distance <= 35 && Math.floor(s.shot_distance) === ft && on(s.x_legacy)).length;
-  for (const b of left) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x < 0) * k);
-  for (const b of right) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x > 0) * k);
-  expect(left.some((b) => n(row(b), (x) => x < 0) !== n(row(b), (x) => x > 0))).toBe(true); // so a swap shows
+  for (const b of left) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x > 0) * k); // screen left: the shooter's right
+  for (const b of right) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x < 0) * k);
+  expect(left.some((b) => n(row(b), (x) => x > 0) !== n(row(b), (x) => x < 0))).toBe(true); // so a swap shows
   const ticks = Array.from(d.side.querySelectorAll('g[aria-label="x-axis tick label"] text'));
   expect(ticks.length).toBeGreaterThan(2);
   for (const t of ticks) {
@@ -312,8 +313,10 @@ test("redrawing the court while a cell is hovered: the old link's teardown clear
 
 test("nearestHover on a d3 rendering of the same shots: within 18 px hovers and shows the tooltip; the cursor stays (RF 9)", () => {
   const { d, store } = setup("hex");
-  const k = 0.8; // px per tenth of a foot, hoop at x_legacy = y_legacy = 0 (as the nearestHover gallery draws it)
-  const at = (s: BknShot): [number, number] => [k * (s.x_legacy + 250), k * (420 - s.y_legacy)];
+  // px per tenth of a foot, hoop at x_legacy = y_legacy = 0 (as the nearestHover gallery draws it): the hoop at the
+  // bottom, seen from above, so x is negated and the shooter's left (x_legacy < 0) draws on the right
+  const k = 0.8;
+  const at = (s: BknShot): [number, number] => [k * (250 - s.x_legacy), k * (420 - s.y_legacy)];
   const svg = d3
     .create("svg")
     .attr("viewBox", [0, 0, 500 * k, 470 * k])

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { type Frame, frameBottomLeft, toSurfaceFrame } from "../src/frames.js";
 import { HOCKEY_SPECS } from "../src/specs/hockey.js";
+import { rotateCoords } from "../src/transform.js";
 
 // Real PWHL game 42 (2024-03-02): every shot/goal/faceoff/hit with its canvas x/y (fixtures/hockeytech/README.md).
 const pwhl42 = JSON.parse(
@@ -38,6 +39,68 @@ test("nba-legacy defaults to x_legacy/y_legacy columns; numeric strings coerce, 
   expect(out[0]!.surface_y).toBeCloseTo(-22.4, 12);
   expect(out[0]!.surface_x).toBeCloseTo(-41.75 + 3.9, 12);
   expect(out[1]).toMatchObject({ surface_x: null, surface_y: null });
+});
+
+type Shotchart = { resultSets: { headers: string[]; rowSet: unknown[][] }[] };
+/** A committed stats.nba.com shotchartdetail fixture's shots, with the API's own side and zone labels. */
+const shotRows = (file: string) => {
+  const json = JSON.parse(
+    readFileSync(new URL(`../../../fixtures/examples/${file}`, import.meta.url), "utf8"),
+  ) as Shotchart;
+  const [chart] = json.resultSets;
+  const col = (name: string): number => chart!.headers.indexOf(name);
+  return chart!.rowSet.map((r) => ({
+    area: r[col("SHOT_ZONE_AREA")] as string,
+    basic: r[col("SHOT_ZONE_BASIC")] as string,
+    x_legacy: r[col("LOC_X")] as number,
+    y_legacy: r[col("LOC_Y")] as number,
+  }));
+};
+// Lakers at Nuggets, 2023-10-24, fourth quarter (38 shots; no left-corner three among them)
+const nbaShots = shotRows("nba_shotchartdetail_0022300061_q4.json");
+// One Left Corner 3 and one Right Corner 3 from nba_api's recorded ShotChartDetail response (fixtures/examples/README.md)
+const cornerShots = shotRows("nba_shotchartdetail_corners_1628378.json");
+
+test("nba-legacy-vertical: a missing or non-numeric coordinate gives null, never NaN", () => {
+  const out = toSurfaceFrame(
+    [{ x_legacy: null, y_legacy: 50 }, { y_legacy: 50 }, { x_legacy: "abc", y_legacy: null }],
+    { from: "nba-legacy-vertical" },
+  );
+  expect(out.map((r) => [r.surface_x, r.surface_y])).toEqual([
+    [null, -36.75],
+    [null, -36.75],
+    [null, null],
+  ]);
+});
+
+test("nba-legacy-vertical is nba-legacy rotated by a scene's rotation: 90, on every real row", () => {
+  expect(rotateCoords([[1, 0]], 90)[0]![0]).toBeCloseTo(0, 12); // counter-clockwise, y up: (1, 0) -> (0, 1)
+  expect(rotateCoords([[1, 0]], 90)[0]![1]).toBeCloseTo(1, 12);
+  const flat = toSurfaceFrame(nbaShots, { from: "nba-legacy" });
+  const vertical = toSurfaceFrame(nbaShots, { from: "nba-legacy-vertical" });
+  expect(nbaShots).toHaveLength(38);
+  flat.forEach((p, i) => {
+    const [x, y] = rotateCoords([[p.surface_x!, p.surface_y!]], 90)[0]!;
+    expect(vertical[i]!.surface_x).toBeCloseTo(x, 12);
+    expect(vertical[i]!.surface_y).toBeCloseTo(y, 12);
+  });
+});
+
+test("a shot stats.nba.com calls left or right lands on that side of the shooter facing the basket, in both nba frames", () => {
+  const sided = [...nbaShots, ...cornerShots].filter((s) => /^(Left|Right) Side/.test(s.area));
+  expect(sided.filter((s) => s.area.startsWith("Left")).length).toBeGreaterThanOrEqual(6);
+  expect(sided.filter((s) => s.area.startsWith("Right")).length).toBeGreaterThanOrEqual(9);
+  expect(sided.filter((s) => s.basic === "Left Corner 3").map((s) => s.x_legacy)).toEqual([-230]);
+  expect(sided.filter((s) => s.basic === "Right Corner 3").map((s) => s.x_legacy)).toEqual([234, 233]);
+  const flat = toSurfaceFrame(sided, { from: "nba-legacy" });
+  const vertical = toSurfaceFrame(sided, { from: "nba-legacy-vertical" });
+  sided.forEach((s, i) => {
+    const right = s.area.startsWith("Right");
+    // Hoop on the left (x = -41.75), y up: a shooter facing it has their right toward +y.
+    expect(Math.sign(flat[i]!.surface_y!)).toBe(right ? 1 : -1);
+    // Hoop at the bottom (y = -41.75): a shooter facing it has their right toward screen left.
+    expect(Math.sign(vertical[i]!.surface_x!)).toBe(right ? -1 : 1);
+  });
 });
 
 test("bottom-left(200,85): (100, 42.5) is centre ice", () => {

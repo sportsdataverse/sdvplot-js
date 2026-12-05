@@ -204,9 +204,10 @@ test("linkCursor gallery: every bar of every figure sits inside its plot (FG% is
   expect(bars.slice(0, 3).every((n) => n > 0)).toBe(true); // the share, FG% and side charts draw bars
 });
 
-// main's side chart (blazing-the-nets lib/charts/sideChart.ts:20-22, :66-75): left and right grow from a FIXED centre
-// column's edges, so the 0-ft row (70 left, 60 centre, 70 right) reads 70 a side
-test("shot dashboard: x < 0 shots grow left of a fixed centre column, x > 0 right; the axis reads attempts from its edges", async () => {
+// main's side chart (blazing-the-nets lib/charts/sideChart.ts:20-22, :66-75; drawn unmirrored, unlike blazing-the-nets
+// `main`): the sides grow from a FIXED centre column's edges (the shooter's right on the left, as on the court), so the
+// 0-ft row (70, 60 centre, 70) reads 70 a side
+test("shot dashboard: x > 0 shots (the shooter's right) grow left of a fixed centre column, x < 0 right, as on the court; the axis reads attempts from its edges", async () => {
   const side = (await dashboard())[4] as Fig;
   const [left = [], centre = [], right = []] = Array.from(
     side.querySelectorAll('g[aria-label="rect"]'),
@@ -224,9 +225,9 @@ test("shot dashboard: x < 0 shots grow left of a fixed centre column, x > 0 righ
     BKN_SHOTS_2026.filter(
       (s) => s.shot_distance <= 35 && Math.floor(s.shot_distance) === ft && on(s.x_legacy),
     ).length;
-  for (const b of left) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x < 0) * k);
-  for (const b of right) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x > 0) * k);
-  expect(left.some((b) => n(row(b), (x) => x < 0) !== n(row(b), (x) => x > 0))).toBe(true); // so a swap shows
+  for (const b of left) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x > 0) * k); // screen left: the shooter's right
+  for (const b of right) expect(at(b, "width")).toBeCloseTo(n(row(b), (x) => x < 0) * k);
+  expect(left.some((b) => n(row(b), (x) => x > 0) !== n(row(b), (x) => x < 0))).toBe(true); // so a swap shows
   const ticks = Array.from(side.querySelectorAll('g[aria-label="x-axis tick label"] text'));
   expect(ticks.length).toBeGreaterThan(2);
   for (const t of ticks) {

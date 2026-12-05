@@ -65,9 +65,9 @@ test("the six areas tile the half court: every grid point is in exactly one ring
   }
   expect(n).toBeGreaterThan(4500);
 });
-test("nba-legacy-vertical puts the hoop at (0, -41.75) and keeps legacy x's sign", () => {
+test("nba-legacy-vertical puts the hoop at (0, -41.75) and negates legacy x (shooter's left is screen right)", () => {
   const [p] = toSurfaceFrame([{ x_legacy: -100, y_legacy: 0 }], { from: "nba-legacy-vertical" });
-  expect([p?.surface_x, p?.surface_y]).toEqual([-10, -41.75]);
+  expect([p?.surface_x, p?.surface_y]).toEqual([10, -41.75]);
   expect(FRAMES["nba-legacy-vertical"].description).toMatch(/bottom/);
 });
 test("labels come from the league's own lines: every fiba (metres) label is on the court and in its own zone", () => {

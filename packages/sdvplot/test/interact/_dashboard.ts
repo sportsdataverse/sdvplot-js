@@ -127,8 +127,9 @@ export function dashboard(shape: Shape, document?: Document): Dashboard {
     y: { label: "FG%", percent: true, domain: [0, 100] }, // percent scales by 100 before the domain applies
     marks: [Plot.barY(by3, { x: "distance", y: "fgPct" })],
   });
-  // main's side chart (lib/charts/sideChart.ts:20-22, :66-75): a FIXED centre column on its own narrower scale, left
-  // growing leftward and right rightward from its edges on one shared scale
+  // main's side chart (lib/charts/sideChart.ts:20-22, :66-75; drawn unmirrored, unlike blazing-the-nets `main`): a
+  // FIXED centre column on its own narrower scale, each side growing outward from its edge on one shared scale; the
+  // shooter's right (x > 0) on the left, as on the court
   const top = Math.max(...sides.flatMap((b) => [b.left.attempts, b.centre.attempts, b.right.attempts]));
   const G = (top * 28) / 187; // half the column: main's 56 px beside 187 px a side at its 500 px width
   const mid = (b: SideBin): number => (G * b.centre.attempts) / top; // half a centre bar: `top` fills the column
@@ -143,16 +144,16 @@ export function dashboard(shape: Shape, document?: Document): Dashboard {
     width: 320,
     height: 420,
     x: {
-      label: "← left   attempts   right →",
+      label: "← shooter's right   attempts   shooter's left →",
       ticks: Array.from({ length: Math.floor(top / 50) + 1 }, (_, i) => [-G - 50 * i, G + 50 * i]).flat(),
       tickFormat: (v: number) => String(Math.round(Math.abs(v) - G)),
     },
     y: { label: "Shot distance (ft)" },
     marks: [
       Plot.ruleX([-G, G], { strokeOpacity: 0.3 }), // the column's edges
-      Plot.rect(sides, { ...band, x1: (b) => -G - b.left.attempts, x2: -G }),
+      Plot.rect(sides, { ...band, x1: (b) => -G - b.right.attempts, x2: -G }),
       Plot.rect(sides, { ...band, x1: (b) => -mid(b), x2: mid, fillOpacity: 0.5 }),
-      Plot.rect(sides, { ...band, x1: G, x2: (b) => G + b.right.attempts }),
+      Plot.rect(sides, { ...band, x1: G, x2: (b) => G + b.left.attempts }),
     ],
   });
   return { court, signature, share, fg, side, figures: [court, signature, share, fg, side], cells };

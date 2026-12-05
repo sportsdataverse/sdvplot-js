@@ -39,6 +39,24 @@ context_measure_simple="FGA", return_parsed=False)` (181 rows). Trimmed: `Shot_C
 `PERIOD` 4 (38 rows, each unchanged) and the `LeagueAverages` result set is dropped; `resource` and `parameters` are as
 served. `examples/src/data.ts` `NBA_SHOTS` is these rows with the columns renamed.
 
+`nba_shotchartdetail_corners_1628378.json`: two real stats.nba.com `shotchartdetail` rows, a "Left Corner 3"
+(`LOC_X` -230; Donovan Mitchell, game 0022500091, event 155) and a "Right Corner 3" (`LOC_X` 233; game 0022500069,
+event 619), so the frame tests cover both corners (the 0022300061 fourth quarter has no left-corner three). Taken from
+the response nba_api records for its ShotChartDetail smoke test (github.com/swar/nba_api, git 71b97df,
+`tests/integration/smoke/cassettes/test_endpoints[ShotChartDetail].yaml`: PlayerID 1628378, TeamID 1610612739,
+ContextMeasure PTS, 532 rows). Trimmed: `Shot_Chart_Detail` keeps the first row of each corner zone, unchanged, and the
+`LeagueAverages` result set is dropped; `resource` and `parameters` are as served. Consumed by
+`packages/sporty/test/frames.test.ts`.
+
+`nba_shotchartdetail_0022300979_side.json`: stats.nba.com `shotchartdetail` for Toronto at Orlando on 2024-03-17
+(game 0022300979, ESPN event 401585607, the game `fixtures/sdvjs/summary_nba_401585607.json.gz` holds), every
+field-goal attempt by either team (169 rows). Fetched 2026-12-05 from
+`stats.nba.com/stats/shotchartdetail` (GameID 0022300979, PlayerID 0, TeamID 0, Season 2023-24, ContextMeasure FGA)
+with curl_cffi impersonating Chrome; the game id came from `scoreboardv2` for that date. Trimmed: `Shot_Chart_Detail`
+keeps only `PERIOD`, `MINUTES_REMAINING`, `SECONDS_REMAINING` and `LOC_X` (values unchanged, rows in served order) and
+`LeagueAverages` is dropped; `resource` and `parameters` are as served. `examples/test/sdvjs-data.test.ts` matches it to
+the ESPN plays by period and clock to check the sign of the derived `x_legacy`.
+
 ## 2024 NFL season (nflverse)
 
 Written by `uv run tools/sample-data/nfl_2024.py` from nflverse-data release assets (fetched 2026-10-08):

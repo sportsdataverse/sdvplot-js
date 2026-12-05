@@ -115,7 +115,7 @@ const { width, height } = drawScene(ctx, basketballCourt("nba"), { width: 800 })
 | Name | Source | Formula |
 | --- | --- | --- |
 | `nba-legacy` | stats.nba.com shots (tenths of a foot, hoop origin; inputs default to `x_legacy`/`y_legacy`). Shots land on the -x half: pair with `displayRange: "defense"` | `surface_x = -47 + 5.25 + y/10`, `surface_y = x/10` |
-| `nba-legacy-vertical` | The same shots with the hoop at the bottom, for a `rotation: 90` scene: points come out already in the rotated frame (do not rotate them again); x across with its sign kept, y toward half court | `surface_x = x/10`, `surface_y = -47 + 5.25 + y/10` |
+| `nba-legacy-vertical` | The same shots with the hoop at the bottom, for a `rotation: 90` scene: points come out already in the rotated frame (do not rotate them again), equal to `nba-legacy` turned by `rotateCoords(…, 90)` (counter-clockwise, y up); x across, negated so the shooter's right (positive `LOC_X`) is screen left, y toward half court | `surface_x = -x/10`, `surface_y = -47 + 5.25 + y/10` |
 | `hockeytech` | HockeyTech play-by-play 600x300 canvas, top-left origin, centre ice at (300, 150), every league (fastRhockey). The canvas is stylised rather than true to scale: end-zone faceoff dots convert to about ±67 ft and ±52 ft against regulation ±69 ft, so the feet are approximate | `x/3 - 100`, `42.5 - y*85/300` |
 | `espn-football-0-100` | ESPN yardline 0-100 | `x - 50`, `y` unchanged |
 

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import * as Plot from "@observablehq/plot";
+import { FRAMES } from "@sportsdataverse/sporty";
 import * as d3 from "d3";
 import { expect, test, vi } from "vitest";
 import { InputError } from "../../src/errors.js";
@@ -45,13 +46,21 @@ const signature = (): Fig =>
     height: 300,
     marks: [Plot.line(byFoot, { x: (b) => b.distance + 0.5, y: "fgPct" })],
   });
+// The hoop at the bottom, seen from above: the shooter's left (x_legacy < 0) on the right
+const vertical = FRAMES["nba-legacy-vertical"];
 const court = (): Fig =>
   Plot.plot({
     width: 500,
     height: 470,
     x: { domain: [-25, 25] },
     y: { domain: [-47, 0] },
-    marks: [Plot.dot(BKN, { x: (s) => s.x_legacy / 10, y: (s) => s.y_legacy / 10 - 41.75, r: 1 })],
+    marks: [
+      Plot.dot(BKN, {
+        x: (s) => vertical.x({ x: s.x_legacy }),
+        y: (s) => vertical.y({ y: s.y_legacy }),
+        r: 1,
+      }),
+    ],
   });
 
 const scale = (f: Fig, n: "x" | "y"): Plot.Scale => {

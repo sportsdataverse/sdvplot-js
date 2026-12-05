@@ -106,6 +106,34 @@ describe("sportsdataverse-js rows in examples/src/data.ts", () => {
     expect(Math.max(...errors)).toBeLessThan(1.1);
   });
 
+  it("the derived x_legacy has stats.nba.com's LOC_X sign: negative is the shooter's left (game 0022300979)", async () => {
+    // stats.nba.com's own shot chart of the same game (fixtures/examples/README.md), matched by period and game clock
+    const nba = JSON.parse(
+      readFileSync(abs("fixtures/examples/nba_shotchartdetail_0022300979_side.json"), "utf8"),
+    ) as { resultSets: { headers: string[]; rowSet: [number, number, number, number][] }[] };
+    const [chart] = nba.resultSets;
+    expect(chart?.headers).toEqual(["PERIOD", "MINUTES_REMAINING", "SECONDS_REMAINING", "LOC_X"]);
+    const byClock = new Map<string, number[]>();
+    for (const [period, m, sec, x] of chart?.rowSet ?? []) {
+      const key = `${period} ${m}:${sec}`;
+      byClock.set(key, [...(byClock.get(key) ?? []), x]);
+    }
+    const counts = { agree: 0, disagree: 0, centre: 0, unmatched: 0 };
+    (await locatedPlays()).forEach((p, i) => {
+      const clock = String(p.clock_display_value); // "11:42", or seconds alone ("45.3") in a period's last minute
+      const [m = 0, sec = 0] = clock.includes(":") ? clock.split(":").map(Number) : [0, Number(clock)];
+      const match = byClock.get(`${String(p.period_number)} ${m}:${Math.floor(sec)}`);
+      const espn = SDVJS_NBA_SHOTS_401585607[i]?.x_legacy;
+      if (match?.length !== 1 || espn === undefined)
+        counts.unmatched += 1; // none, or two shots in one second
+      else if (Math.abs(espn) < 30 || Math.abs(match[0] ?? 0) < 30)
+        counts.centre += 1; // within 3 ft of centre
+      else if (Math.sign(espn) === Math.sign(match[0] ?? 0)) counts.agree += 1;
+      else counts.disagree += 1;
+    });
+    expect(counts).toEqual({ agree: 94, disagree: 0, centre: 71, unmatched: 4 });
+  });
+
   it("the notebooks parse with the version examples pins", async () => {
     // one copy: the parser the notebooks build bundles and these tests run is the very module that
     // `sportsdataverse/parsers` resolves to here, so the pages and the guide cannot drift apart

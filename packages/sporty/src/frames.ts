@@ -39,14 +39,17 @@ const canvasY = (v: unknown, h: number): number | null => {
 export const FRAMES: {
   /**
    * stats.nba.com legacy shots. The hoop lands at `x = -41.75`, so every shot is on the -x half: pair it with
-   * `displayRange: "defense"` (as sdvplot's `court_coords` documents).
+   * `displayRange: "defense"` (as sdvplot's `court_coords` documents). Positive `LOC_X` (the shooter's right facing the
+   * basket) lands at positive `y`, so a left-corner three is at negative `y`.
    */
   readonly "nba-legacy": Frame;
   /**
-   * stats.nba.com legacy shots with the hoop at the BOTTOM (blazing-the-nets' orientation): `x = x/10`,
-   * `y = -41.75 + y/10`, legacy x keeping its sign. The points come out ALREADY in the rotated (screen) frame of a
-   * `rotation: 90, displayRange: "defense"` scene: draw them on that court as they are and never rotate them again.
-   * (`"nba-legacy"` instead gives unrotated points.)
+   * stats.nba.com legacy shots with the hoop at the BOTTOM: `x = -x/10`, `y = -41.75 + y/10`. The points come out
+   * ALREADY in the rotated (screen) frame of a `rotation: 90, displayRange: "defense"` scene: draw them on that court
+   * as they are and never rotate them again. (`"nba-legacy"` instead gives unrotated points.) A scene's `rotation` turns
+   * counter-clockwise with y up (`rotateCoords`: `(x, y)` to `(-y, x)` at 90), so this is exactly `"nba-legacy"`
+   * rotated by 90. Legacy x is negated because positive `LOC_X` is the shooter's right facing the basket (stats.nba.com
+   * labels it "Right Corner 3" / "Right Side"), which is the screen's left once the hoop is at the bottom.
    */
   readonly "nba-legacy-vertical": Frame;
   /**
@@ -73,14 +76,14 @@ export const FRAMES: {
   "nba-legacy-vertical": {
     x: (r: Row): number | null => {
       const x = num(r.x);
-      return x === null ? null : x / 10;
+      return x === null ? null : -x / 10;
     },
     y: (r: Row): number | null => {
       const y = num(r.y);
       return y === null ? null : -47 + 5.25 + y / 10;
     },
     description:
-      "stats.nba.com shot frame with the hoop at the bottom: points already in a rotation-90 scene's rotated frame (do not rotate them again); x across with its sign kept, y toward half court",
+      "stats.nba.com shot frame with the hoop at the bottom: points already in a rotation-90 scene's rotated frame (do not rotate them again); x across, negated so the shooter's right (positive LOC_X) is screen left, y toward half court",
   },
   hockeytech: {
     x: (r: Row): number | null => canvasX(r.x, 600),
