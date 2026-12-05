@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { cleanup, render } from "@testing-library/react";
-import { AxisBottom, AxisLeft, AxisRight, AxisTop } from "@visx/axis";
+import { Axis, AxisBottom, AxisLeft, AxisRight, AxisTop } from "@visx/axis";
 import { scaleBand } from "@visx/scale";
 import type { ReactElement } from "react";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { InputError } from "../src/errors.js";
-import { HEADSHOT_ASPECT, headshotUrl } from "../src/headshots.js";
-import { logoUrlSync, resetWarnings, resolveSync, setWarningHandler } from "../src/index.js";
+import { HEADSHOT_ASPECT, headshotUrl, loadGsis } from "../src/headshots.js";
+import { loadLeague, logoUrlSync, resetWarnings, resolveSync, setWarningHandler } from "../src/index.js";
 import { teamColorPalette as rechartsPalette } from "../src/recharts.js";
 import { drawnMarks } from "../src/testing/index.js";
 import { headshotMark, logoMark, logoTick, teamColorPalette } from "../src/visx.js";
@@ -74,6 +74,36 @@ describe("logoMark", () => {
     const el = logoMark({ team: "team", league: "nfl", embed })({ x: 1, y: 1, datum: { team: KC } });
     expect(svg(el).querySelector("image")?.getAttribute("href")).toBe("data:image/png;base64,AAAA");
   });
+
+  test("variant picks the logo variant, and season names a datum field holding each mark's season", async () => {
+    await loadLeague("nba"); // NFL's dark logos are its default ones; NBA's differ
+    const href = (o: object, datum: object, league: "nfl" | "nba" = "nba") =>
+      svg(logoMark({ team: "team", league, ...o })({ x: 1, y: 1, datum }))
+        .querySelector("image")
+        ?.getAttribute("href");
+    const nba = (o = {}) => logoUrlSync("LAL", "nba", o) as string;
+    expect(nba({ variant: "dark" })).not.toBe(nba());
+    expect(href({ variant: "dark" }, { team: "LAL" })).toBe(nba({ variant: "dark" }));
+    expect(href({}, { team: "LAL" })).toBe(nba());
+    expect(URL_OF("LV", { season: 2005 })).not.toBe(URL_OF("LV")); // the Raiders' 2005 logo is not today's
+    expect(href({ season: "yr" }, { team: "LV", yr: 2005 }, "nfl")).toBe(URL_OF("LV", { season: 2005 }));
+    expect(href({ season: "yr" }, { team: "LV", yr: 2024 }, "nfl")).toBe(URL_OF("LV", { season: 2024 }));
+  });
+
+  test("given a key, the element carries it, so a .map of marks logs no React key warning", () => {
+    const logo = logoMark({ team: "team", league: "nfl" });
+    expect(logo({ key: "kc", x: 1, y: 1, datum: { team: KC } })?.key).toBe("kc");
+    expect(logo({ x: 1, y: 1, datum: { team: KC } })?.key).toBeNull();
+    const errors: unknown[] = [];
+    const spy = vi.spyOn(console, "error").mockImplementation((...a) => void errors.push(a));
+    svg(<g>{[KC, BUF].map((t) => logo({ key: t, x: 1, y: 1, datum: { team: t } }))}</g>);
+    spy.mockRestore();
+    expect(errors).toEqual([]);
+  });
+
+  test("a position that is undefined (a band scale's miss) draws nothing", () => {
+    expect(logoMark({ team: "team", league: "nfl" })({ x: undefined, y: 1, datum: { team: KC } })).toBeNull();
+  });
 });
 
 describe("headshotMark", () => {
@@ -118,6 +148,25 @@ describe("headshotMark", () => {
     ).toBe("0.4");
     expect(m({ x: 1, y: 1, datum: {} })).toBeNull();
     expect(m({ x: 1, y: Number.NaN, datum: { id: "3139477" } })).toBeNull();
+  });
+
+  test("idSystem gsis reads nflverse ids (after loadGsis), and embed swaps the url for its data URI", async () => {
+    await loadGsis();
+    const gsis = headshotUrl("00-0033873", "nfl", { idSystem: "gsis" }) as string;
+    expect(gsis).not.toBe(headshotUrl("00-0033873", "nfl", { idSystem: "espn" }));
+    const m = headshotMark({ player: "id", league: "nfl", idSystem: "gsis" });
+    expect(
+      svg(m({ x: 1, y: 1, datum: { id: "00-0033873" } }))
+        .querySelector("image")
+        ?.getAttribute("href"),
+    ).toBe(gsis);
+    const embed = new Map([[gsis, "data:image/png;base64,BBBB"]]);
+    const e = headshotMark({ player: "id", league: "nfl", idSystem: "gsis", embed });
+    expect(
+      svg(e({ x: 1, y: 1, datum: { id: "00-0033873" } }))
+        .querySelector("image")
+        ?.getAttribute("href"),
+    ).toBe("data:image/png;base64,BBBB");
   });
 
   test("an id that is no headshot draws nothing and warns once", () => {
@@ -229,42 +278,93 @@ describe("logoTick, in visx's own axes", () => {
     expect(new Set(xs.map((x) => Math.round(x))).size).toBe(2);
   });
 
-  test("a tick that is no team keeps a text label that is visx's own, at its position and in its style", () => {
+  test("a tick that is no team draws exactly the markup visx's own <Text> draws, for whatever props the axis gives", () => {
     const warnings: string[] = [];
     setWarningHandler((m) => warnings.push(m));
-    const odd = scaleBand<string>({ domain: ["Nobody"], range: [0, 100] });
+    const odd = scaleBand<string>({ domain: ["Nobody", "Nowhere"], range: [0, 100] });
     const sides = [
       ["bottom", AxisBottom],
       ["left", AxisLeft],
       ["top", AxisTop],
       ["right", AxisRight],
     ] as const;
-    for (const [side, Axis] of sides)
-      for (const tickLabelProps of [
-        {} as Record<string, never>,
-        { fontSize: 14, fill: "crimson", fontFamily: "Georgia", dy: "0.5em" },
-      ]) {
+    const propsCases: [string, object | (() => object)][] = [
+      ["defaults", {}],
+      ["styled", { fontSize: 14, fill: "crimson", fontFamily: "Georgia", fontWeight: 700, dy: "0.5em" }],
+      ["angle", { angle: -45 }],
+      ["verticalAnchor middle", { verticalAnchor: "middle" }],
+      ["verticalAnchor start", { verticalAnchor: "start", angle: 30 }],
+      ["passed through", { className: "tick-label", opacity: 0.5, style: { letterSpacing: 2 } }],
+      ["function form", () => ({ fill: "teal", fontSize: 12, textAnchor: "middle", dy: -3 })],
+    ];
+    const tickSvgs = (c: Element) => [...c.querySelectorAll(".visx-axis-tick > svg")].map((e) => e.outerHTML);
+    for (const [side, A] of sides)
+      for (const [name, tickLabelProps] of propsCases) {
+        const label = `${side} ${name}`;
         const mine = draw(
-          <Axis
+          <A
             scale={odd}
-            tickComponent={logoTick({ league: "nfl", orientation: side })}
-            tickLabelProps={tickLabelProps}
+            tickComponent={logoTick({ league: "nfl" })}
+            tickLabelProps={tickLabelProps as never}
           />,
         );
-        const stock = draw(<Axis scale={odd} tickLabelProps={tickLabelProps} />);
-        const m = mine.querySelector("text") as Element;
-        const s = stock.querySelector("text") as Element;
-        const sw = s.parentElement as Element; // visx's Text wraps its <text> in an <svg> carrying dx, dy
-        const label = `${side} ${JSON.stringify(tickLabelProps)}`;
-        expect(m.textContent, label).toBe("Nobody");
-        for (const a of ["x", "y", "font-family", "font-size", "fill", "text-anchor"])
-          expect(m.getAttribute(a), `${label} ${a}`).toBe(s.getAttribute(a));
-        expect(m.getAttribute("dx") ?? "0", `${label} dx`).toBe(sw.getAttribute("x") ?? "0");
-        expect(m.getAttribute("dy") ?? "0", `${label} dy`).toBe(sw.getAttribute("y") ?? "0");
-        expect(imgs(mine)).toHaveLength(0);
+        const stock = draw(<A scale={odd} tickLabelProps={tickLabelProps as never} />);
+        expect(tickSvgs(mine), label).toEqual(tickSvgs(stock));
+        expect(tickSvgs(mine), label).toHaveLength(2);
+        expect(imgs(mine), label).toHaveLength(0);
       }
+    // a generic <Axis>: no per-side defaults at all
+    for (const orientation of ["bottom", "left", "top", "right"] as const) {
+      const mine = draw(
+        <Axis orientation={orientation} scale={odd} tickComponent={logoTick({ league: "nfl" })} />,
+      );
+      const stock = draw(<Axis orientation={orientation} scale={odd} />);
+      expect(tickSvgs(mine), `generic ${orientation}`).toEqual(tickSvgs(stock));
+    }
     expect(warnings.length).toBeGreaterThan(0);
     setWarningHandler(null);
+  });
+
+  test("a tick at a position that is not finite draws no text, as visx's <Text> does", () => {
+    const t = logoTick({ league: "nfl" });
+    const mine = render(
+      <svg role="img" aria-label="t">
+        {t({ x: Number.NaN, y: 3, formattedValue: "Nobody" })}
+      </svg>,
+    );
+    expect(mine.container.querySelector("text")).toBeNull();
+  });
+
+  test("without orientation, the side is read from the tick's own label placement", () => {
+    const c = (Ax: typeof AxisLeft, o = {}) =>
+      draw(<Ax scale={scale} tickLength={L} tickComponent={logoTick({ league: "nfl", size: 20, ...o })} />);
+    const left = at(c(AxisLeft), KC);
+    expect(left.x + left.width).toBeCloseTo(-L - GAP);
+    expect(at(c(AxisRight), KC).x).toBeCloseTo(L + GAP);
+    const top = at(c(AxisTop), KC);
+    expect(top.y + top.height).toBeCloseTo(-L - GAP);
+    expect(at(c(AxisBottom), KC).y).toBeCloseTo(L + GAP);
+  });
+
+  test("a tick's idSystem reads an axis of ids", () => {
+    const ids = scaleBand<string>({ domain: [String(ID(KC)), String(ID(BUF))], range: [0, 200] });
+    const c = draw(<AxisBottom scale={ids} tickComponent={logoTick({ league: "nfl", idSystem: "espn" })} />);
+    expect(imgs(c).map((i) => i.getAttribute("href"))).toEqual([URL_OF(KC), URL_OF(BUF)]);
+    // the option is passed on: a system these ids are not in reads no team (the label stays text)
+    setWarningHandler(() => undefined);
+    const other = draw(
+      <AxisBottom scale={ids} tickComponent={logoTick({ league: "nfl", idSystem: "nhl_id" })} />,
+    );
+    setWarningHandler(null);
+    expect(imgs(other)).toHaveLength(0);
+  });
+
+  test("a font size given as a string does not move a bottom logo into the tick line", () => {
+    const c = draw(
+      <AxisBottom scale={scale} tickLength={L} tickLabelProps={{ fontSize: "14" }} tickComponent={tick} />,
+    );
+    // visx adds max(10, 0) for a string size; the logo takes back that 10, then 0.25em of 14
+    expect(at(c, KC).y).toBeCloseTo(L + 3.5);
   });
 
   test("markType, variant, season and embed reach the logo", () => {
@@ -281,6 +381,14 @@ describe("logoTick, in visx's own axes", () => {
     expect(imgs(dark)[0]?.getAttribute("href")).toBe(URL_OF(KC, { variant: "dark" }));
     const old = c({ season: 2005 });
     expect(imgs(old)[0]?.getAttribute("href")).toBe(URL_OF(KC, { season: 2005 }));
+    const raiders = draw(
+      <AxisBottom
+        scale={scaleBand<string>({ domain: ["LV"], range: [0, 100] })}
+        tickComponent={logoTick({ league: "nfl", season: 2005 })}
+      />,
+    );
+    expect(imgs(raiders)[0]?.getAttribute("href")).toBe(URL_OF("LV", { season: 2005 }));
+    expect(URL_OF("LV", { season: 2005 })).not.toBe(URL_OF("LV"));
     const embed = new Map([[URL_OF(KC), "data:image/png;base64,AAAA"]]);
     const e = c({ embed });
     expect(imgs(e)[0]?.getAttribute("href")).toBe("data:image/png;base64,AAAA");

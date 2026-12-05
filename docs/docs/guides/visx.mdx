@@ -14,8 +14,11 @@ drawn by visx in your browser.
 
 `logoTick({ league, size, orientation })` is an axis' `tickComponent`: each tick that names a team draws the team's
 logo, `size` px tall, where its label would be. A tick that resolves to no logo keeps its text label. visx does not
-tell a tick component which axis it is on, so set `orientation` to the axis' side (`"bottom"`, the default,
-`"left"`, `"top"` or `"right"`).
+tell a tick component which axis it is on, so set `orientation` to the axis' side (`"bottom"`, `"left"`, `"top"` or
+`"right"`); without it the side is read from the tick's `textAnchor`, which is right for visx's own `<AxisLeft>`,
+`<AxisRight>` and `<AxisTop>` with their default `tickLabelProps`, and "bottom" otherwise. A tick with no logo is drawn
+as visx's `<Text>` draws it from the props the axis gives (`fill`, `fontSize`, `angle`, `verticalAnchor`, `className`,
+...) and has no styling of its own, so set the label's colour through `tickLabelProps`, as on this dark chart.
 
 `teamColorPalette(league, teams, { background })` gives one colour per team, the palette the Recharts adapter gives.
 With `background`, a colour under 3:1 contrast against it gives way to the team's other colour, or is lightened (on a
@@ -27,7 +30,8 @@ or a nearby one that tells the two apart.
 ## A logo at the end of each line
 
 `logoMark({ team, league, size })` returns a function of `{ x, y, datum }`: call it where you place a mark, with the
-position from your scales and the data row; `team` names the row's field holding the team. It returns an SVG `<image>`
+position from your scales and the data row; `team` names the row's field holding the team. Inside a `.map`, give it a
+`key` (`logo({ key: r.team, x, y, datum: r })`) as for any React element. It returns an SVG `<image>`
 centred on the point (or `null` for a row with no team, or a team with no logo, which warns once). Here it is called
 for each line's last row.
 
@@ -39,9 +43,12 @@ The same function draws a logo for every row of a scatter.
 
 <Live id="sdvplot/visx/nfl-points-logos" />
 
-`headshotMark({ player, league, size })` is the same for a player's ESPN headshot (600:436), from the row's ESPN
-athlete id; an id with no headshot draws nothing and warns once. Its `label` option names the datum field that holds
-the player's name, which becomes the image's accessible name (without it, the name is the id).
+`headshotMark({ player, league, size })` is the same for a player's headshot (600:436), from the row's ESPN athlete id
+(or an nflverse gsis id with `idSystem: "gsis"`, which needs `loadGsis()` first); an id with no headshot draws nothing and
+warns once. Its `label` option names the datum field that holds the player's name, which becomes the image's accessible
+name (without it, the name is the player id). That per-mark name is exposed only when the container is not
+`role="img"`, which makes its children presentational: the example below gives its `<svg>` `role="figure"` and an
+`aria-label`.
 
 <Live id="sdvplot/visx/afc-qb-headshots" />
 

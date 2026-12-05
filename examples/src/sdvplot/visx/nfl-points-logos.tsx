@@ -8,7 +8,7 @@ import { scaleLinear } from "@visx/scale";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "visx: AFC points scored against points allowed, a logo for each team",
+  title: "visx: AFC East and West points scored against points allowed, a logo for each team",
   tags: ["react", "visx", "logoMark", "nfl"],
 } satisfies ExampleMeta;
 
@@ -26,9 +26,7 @@ export default (
     <Group left={margin.left} top={margin.top}>
       <GridRows scale={y} width={inner.w} stroke="#e2e2e2" />
       <GridColumns scale={x} height={inner.h} stroke="#e2e2e2" />
-      {STANDINGS.map((r) => (
-        <g key={r.team}>{logo({ x: x(r.pf), y: y(r.pa), datum: r })}</g>
-      ))}
+      {STANDINGS.map((r) => logo({ key: r.team, x: x(r.pf), y: y(r.pa), datum: r }))}
       <AxisLeft scale={y} label="Points against" />
       <AxisBottom scale={x} top={inner.h} label="Points for" />
     </Group>

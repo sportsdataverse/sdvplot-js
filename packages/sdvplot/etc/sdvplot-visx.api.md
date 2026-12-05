@@ -4,6 +4,7 @@
 
 ```ts
 
+import { Key } from 'react';
 import { ReactElement } from 'react';
 
 // @public
@@ -23,9 +24,10 @@ export function logoTick(o: VisxTickOptions): TickRenderer;
 
 // @public
 export type MarkRenderer = (props: {
-    x: number;
-    y: number;
+    x?: number | undefined;
+    y?: number | undefined;
     datum: object;
+    key?: Key | undefined;
 }) => ReactElement | null;
 
 // @public (undocumented)
@@ -63,8 +65,6 @@ export interface VisxHeadshotOptions extends Shared {
     idSystem?: HeadshotIdSystem;
     label?: string;
     // Warning: (ae-forgotten-export) The symbol "EspnHeadshotLeague" needs to be exported by the entry point visx.d.ts
-    //
-    // (undocumented)
     league: EspnHeadshotLeague;
     player: string;
 }
@@ -81,22 +81,21 @@ export interface VisxMarkOptions extends Shared {
 
 // @public
 export interface VisxTickOptions {
-    // (undocumented)
     embed?: ReadonlyMap<string, string>;
     idSystem?: IdSystem;
-    // (undocumented)
     league: League;
     // Warning: (ae-forgotten-export) The symbol "MarkType" needs to be exported by the entry point visx.d.ts
     markType?: MarkType;
     orientation?: AxisSide;
     season?: SeasonInput;
     size?: number;
-    // (undocumented)
     variant?: Variant;
 }
 
 // @public
 export interface VisxTickProps {
+    [prop: string]: unknown;
+    angle?: number | undefined;
     // (undocumented)
     dx?: number | string | undefined;
     // (undocumented)
@@ -112,6 +111,7 @@ export interface VisxTickProps {
     formattedValue?: string | undefined;
     // (undocumented)
     textAnchor?: string | undefined;
+    verticalAnchor?: string | undefined;
     x?: number | string | undefined;
     y?: number | string | undefined;
 }

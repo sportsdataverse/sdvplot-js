@@ -34,9 +34,7 @@ export default (
     height={height}
   >
     <Group left={margin.left} top={margin.top}>
-      {rows.map((r) => (
-        <g key={r.team}>{logo({ x: x(r.pf), y: y(r.pa), datum: r })}</g>
-      ))}
+      {rows.map((r) => logo({ key: r.team, x: x(r.pf), y: y(r.pa), datum: r }))}
       <AxisLeft scale={y} />
       <AxisBottom scale={x} top={inner.h} />
     </Group>

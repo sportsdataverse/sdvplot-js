@@ -57,7 +57,8 @@ export default (
           top={y(0)}
           stroke="#c8c6c3"
           hideTicks
-          tickComponent={logoTick({ league: "nba", size: 36 })}
+          tickComponent={logoTick({ league: "nba", size: 36, variant: "dark" })}
+          tickLabelProps={{ fill: "#c8c6c3" }}
         />
       </Group>
     </svg>
