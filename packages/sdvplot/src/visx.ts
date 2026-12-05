@@ -20,7 +20,9 @@ export { embedSources } from "./_web.js"; // public: build `embed` with it, as f
  * team (abbreviation, name or id; see `idSystem`). visx adds the axis' `tickLabelProps` (`fill`, `fontSize`, `dx`, `dy`,
  * `angle`, `verticalAnchor`, ...): a logo uses `fontSize` for its gap, and a tick with no logo is drawn from the same
  * props the way visx's own `<Text>` draws a single line (a rotation, a vertical anchor, every other prop passed
- * through). The text has no styling of its own: set `fill` and `fontSize` through the axis' `tickLabelProps`.
+ * through). The text has no styling of its own: set `fill` and `fontSize` through the axis' `tickLabelProps`. It is a
+ * single line: `width` and `scaleToFit` are ignored (visx measures the text in the DOM to shrink it; this adapter does
+ * not), so a long label is not shrunk.
  */
 export interface VisxTickProps {
   /** The tick's anchor in px. For a bottom or top axis, a band scale's tick is at the band's centre. */
@@ -64,7 +66,11 @@ interface Shared {
   size?: number;
   /** Opacity in [0, 1]. Default 1. */
   alpha?: number;
-  /** url → data URI map from `embedSources`, to inline the images. */
+  /**
+   * url → data URI map from `embedSources`, to inline the images. Its keys must be the exact image URLs the mark
+   * requests, so build it for the same players and `league` (and `idSystem`) you render; a URL with no entry stays a
+   * remote URL, with no warning.
+   */
   embed?: ReadonlyMap<string, string>;
 }
 /** Options for `logoMark`. */
@@ -113,7 +119,11 @@ export interface VisxTickOptions {
    * middle with a negative `dy` is top), else "bottom". Set it when you give your own `tickLabelProps`.
    */
   orientation?: AxisSide;
-  /** url → data URI map from `embedSources`, to inline the logos. */
+  /**
+   * url → data URI map from `embedSources`, to inline the logos. Its keys must be the exact image URLs the ticks
+   * request, so build it with the same `season`, `variant`, `markType` and `idSystem` you render with; a URL with no
+   * entry stays a remote URL, with no warning.
+   */
   embed?: ReadonlyMap<string, string>;
 }
 
@@ -128,6 +138,9 @@ function checkSize(size: unknown): number {
     );
   return size;
 }
+/** A CSS px length: a number, or a string such as "40px" or "40" (not "2em"). */
+const cssPx = (v: unknown): number | undefined =>
+  typeof v === "string" && /^\s*\d+(\.\d+)?(px)?\s*$/.test(v) ? Number.parseFloat(v) : px(v);
 const px = (v: unknown): number | undefined => {
   const n = typeof v === "string" ? Number(v) : v;
   return typeof n === "number" && Number.isFinite(n) ? n : undefined;
@@ -232,8 +245,9 @@ export function logoMark(o: VisxMarkOptions): MarkRenderer {
 /**
  * A player's headshot centred on a point, for each datum: `size` px tall (default 24), the aspect ESPN serves
  * (600:436). The player is an ESPN athlete id, or an nflverse gsis id (needs `loadGsis()` first; set `idSystem`). An id
- * with no headshot draws nothing and warns once; an ESPN id's URL is built without checking the image exists, so an id
- * ESPN has no photo for draws an image that fails to load, with no warning.
+ * with no headshot draws nothing and warns once. A datum whose player field is absent or null is skipped silently; a
+ * non-null value that is no id warns once; an ESPN id's URL is built without checking the image exists, so an id ESPN
+ * has no photo for draws an image that fails to load, with no warning.
  *
  * @example
  * ```tsx
@@ -263,9 +277,14 @@ function tickText(props: VisxTickProps, value: string): ReactElement {
     formattedValue,
     x = 0,
     y = 0,
+    width,
+    scaleToFit,
+    lineHeight,
+    capHeight,
     ...text
   } = props;
-  void formattedValue; // the label is `value`, formatted by the caller
+  // the label is `value`, formatted by the caller; the others are visx <Text> props that are no SVG attribute
+  void [formattedValue, width, scaleToFit, lineHeight, capHeight];
   const valid = (v: unknown) => (typeof v === "number" && Number.isFinite(v)) || typeof v === "string";
   const frame = { x: dx, y: dy, fontSize: props.fontSize, style: { overflow: "visible" } };
   if (!(valid(x) && valid(y))) return createElement("svg", frame); // visx draws no text for a non-finite position
@@ -321,7 +340,7 @@ export function logoTick(o: VisxTickOptions): TickRenderer {
       ...(o.variant === undefined ? {} : { variant: o.variant }),
       ...(o.idSystem === undefined ? {} : { idSystem: o.idSystem }),
     })[0];
-    const fs = px(props.fontSize) ?? 10;
+    const fs = cssPx(props.fontSize) ?? 10;
     if (p === undefined) return tickText(props, String(value ?? ""));
     const w = h * aspect(p);
     const gap = fs / 4; // visx's own 0.25em between a tick and its label

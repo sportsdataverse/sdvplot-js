@@ -359,6 +359,48 @@ describe("logoTick, in visx's own axes", () => {
     expect(imgs(other)).toHaveLength(0);
   });
 
+  test("a font size in CSS px ('40px') sets the gap like the number 40; the bottom offset stays number-only", () => {
+    const side = (fontSize: number | string) =>
+      at(
+        draw(
+          <AxisLeft
+            scale={scale}
+            tickLength={L}
+            tickLabelProps={{ fontSize, dx: "-0.25em", dy: "0.25em", textAnchor: "end" }}
+            tickComponent={logoTick({ league: "nfl", size: 20 })}
+          />,
+        ),
+        KC,
+      );
+    expect(side("40px").x).toBeCloseTo(side(40).x); // gap 10, not 2.5
+    expect(side("40").x).toBeCloseTo(side(40).x);
+    const bottom = draw(
+      <AxisBottom scale={scale} tickLength={L} tickLabelProps={{ fontSize: "40px" }} tickComponent={tick} />,
+    );
+    expect(at(bottom, KC).y).toBeCloseTo(L + 10); // visx adds max(10, 0); the logo takes back 10, then 0.25em of 40
+  });
+
+  test("the fallback label is one line: width, scaleToFit, lineHeight and capHeight are not SVG attributes on it", () => {
+    const t = logoTick({ league: "nfl" });
+    const c = render(
+      <svg role="img" aria-label="t">
+        {t({
+          x: 10,
+          y: 5,
+          formattedValue: "Nobody",
+          width: 50,
+          scaleToFit: "shrink-only",
+          lineHeight: "2em",
+          capHeight: "1em",
+        })}
+      </svg>,
+    ).container;
+    const text = c.querySelector("text") as Element;
+    expect(text.textContent).toBe("Nobody");
+    for (const a of ["width", "scaletofit", "lineheight", "capheight"])
+      expect(text.hasAttribute(a), a).toBe(false);
+  });
+
   test("a font size given as a string does not move a bottom logo into the tick line", () => {
     const c = draw(
       <AxisBottom scale={scale} tickLength={L} tickLabelProps={{ fontSize: "14" }} tickComponent={tick} />,
