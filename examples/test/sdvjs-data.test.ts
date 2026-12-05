@@ -1,5 +1,6 @@
 // The rows the "Data from sportsdataverse-js" guide draws (examples/src/data.ts, SDVJS_*) are what sportsdataverse-js's
 // ESPN parsers return for the committed responses in fixtures/sdvjs, and sdvplot reads their ids as ESPN's.
+import { readFileSync } from "node:fs";
 import { loadLeague, resolveSync } from "@sportsdataverse/sdvplot";
 import { parseEndpoint } from "sportsdataverse/parsers";
 import { describe, expect, it } from "vitest";
@@ -14,6 +15,7 @@ import {
   standingsRows,
 } from "../scripts/sdvjs-rows.js";
 import { checkTeamIds } from "../snippets/sdvjs/capture-and-join.js";
+import { abs } from "../sources.js";
 import { SDVJS_NBA_BOX_401585607, SDVJS_NBA_SHOTS_401585607, SDVJS_NBA_STANDINGS_2025 } from "../src/data.js";
 import { EXAMPLES } from "../src/registry.gen.js";
 
@@ -101,6 +103,34 @@ describe("sportsdataverse-js rows in examples/src/data.ts", () => {
     // max observed 1.087 ft; a hoop at y = 0.5 instead of 1 gives 1.135 and fails. This fixes the hoop offset to about +-0.5 ft
     // but cannot detect a mirrored x axis: a distance is the same under a left-right reflection.
     expect(Math.max(...errors)).toBeLessThan(1.1);
+  });
+
+  it("the derived x_legacy has stats.nba.com's LOC_X sign: negative is the shooter's left (game 0022300979)", async () => {
+    // stats.nba.com's own shot chart of the same game (fixtures/examples/README.md), matched by period and game clock
+    const nba = JSON.parse(
+      readFileSync(abs("fixtures/examples/nba_shotchartdetail_0022300979_side.json"), "utf8"),
+    ) as { resultSets: { headers: string[]; rowSet: [number, number, number, number][] }[] };
+    const [chart] = nba.resultSets;
+    expect(chart?.headers).toEqual(["PERIOD", "MINUTES_REMAINING", "SECONDS_REMAINING", "LOC_X"]);
+    const byClock = new Map<string, number[]>();
+    for (const [period, m, sec, x] of chart?.rowSet ?? []) {
+      const key = `${period} ${m}:${sec}`;
+      byClock.set(key, [...(byClock.get(key) ?? []), x]);
+    }
+    const counts = { agree: 0, disagree: 0, centre: 0, unmatched: 0 };
+    (await locatedPlays()).forEach((p, i) => {
+      const clock = String(p.clock_display_value); // "11:42", or seconds alone ("45.3") in a period's last minute
+      const [m = 0, sec = 0] = clock.includes(":") ? clock.split(":").map(Number) : [0, Number(clock)];
+      const match = byClock.get(`${String(p.period_number)} ${m}:${Math.floor(sec)}`);
+      const espn = SDVJS_NBA_SHOTS_401585607[i]?.x_legacy;
+      if (match?.length !== 1 || espn === undefined)
+        counts.unmatched += 1; // none, or two shots in one second
+      else if (Math.abs(espn) < 30 || Math.abs(match[0] ?? 0) < 30)
+        counts.centre += 1; // within 3 ft of centre
+      else if (Math.sign(espn) === Math.sign(match[0] ?? 0)) counts.agree += 1;
+      else counts.disagree += 1;
+    });
+    expect(counts).toEqual({ agree: 94, disagree: 0, centre: 71, unmatched: 4 });
   });
 
   it("the vendored parser and npm sportsdataverse 4.0.0 give the same rows for every parse the notebooks rely on", async () => {

@@ -48,6 +48,15 @@ ContextMeasure PTS, 532 rows). Trimmed: `Shot_Chart_Detail` keeps the first row 
 `LeagueAverages` result set is dropped; `resource` and `parameters` are as served. Consumed by
 `packages/sporty/test/frames.test.ts`.
 
+`nba_shotchartdetail_0022300979_side.json`: stats.nba.com `shotchartdetail` for Toronto at Orlando on 2024-03-17
+(game 0022300979, ESPN event 401585607, the game `fixtures/sdvjs/summary_nba_401585607.json.gz` holds), every
+field-goal attempt by either team (169 rows). Fetched 2026-12-05 from
+`stats.nba.com/stats/shotchartdetail` (GameID 0022300979, PlayerID 0, TeamID 0, Season 2023-24, ContextMeasure FGA)
+with curl_cffi impersonating Chrome; the game id came from `scoreboardv2` for that date. Trimmed: `Shot_Chart_Detail`
+keeps only `PERIOD`, `MINUTES_REMAINING`, `SECONDS_REMAINING` and `LOC_X` (values unchanged, rows in served order) and
+`LeagueAverages` is dropped; `resource` and `parameters` are as served. `examples/test/sdvjs-data.test.ts` matches it to
+the ESPN plays by period and clock to check the sign of the derived `x_legacy`.
+
 ## 2024 NFL season (nflverse)
 
 Written by `uv run tools/sample-data/nfl_2024.py` from nflverse-data release assets (fetched 2026-10-08):

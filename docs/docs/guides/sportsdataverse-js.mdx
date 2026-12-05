@@ -49,11 +49,12 @@ hoop, the NBA corner-three distance, and none worth two is over 22 ft). The rows
 is derived from the coordinates, rounded to the foot; for the 119 shots whose play text names a distance ("makes 26-foot ...") it is
 within 1.1 ft of it. That fixes the hoop offset to about half a foot, but it is a consistency check on this one game's shots, not an
 independent validation of the offsets, and it cannot show which way the court faces: a distance is the same under a left-right
-reflection. The side was checked separately: matched by period and clock to stats.nba.com's shot chart for the same
-game (0022300979), the derived `x_legacy` has the sign of `LOC_X` on all 94 matched shots more than 3 ft off centre, so
-negative is the shooter's left. Since the `nba-legacy-vertical` fix, the Toronto and Orlando zones draw mirrored from
-how they used to: the shooter's left on the screen's right, as seen from above. Each zone is filled by its FG% against the game's, shrunk toward it by 25
-attempts: with a team's handful of shots per zone the shrunk difference is small, so read the counts, not the colours.
+reflection. The side is checked separately: matched by period and game clock to stats.nba.com's own shot chart of the
+game (0022300979, committed as `fixtures/examples/nba_shotchartdetail_0022300979_side.json`), the derived `x_legacy`
+has the sign of `LOC_X` on all 94 shots more than 3 ft off centre on both sides, with none against (71 are nearer the
+centre, and 4 have no single match), as `examples/test/sdvjs-data.test.ts` asserts. So negative `x_legacy` is the
+shooter's left, which the hoop-at-the-bottom chart below draws on the screen's right, as seen from above.
+Each zone is filled by its FG% against the game's, shrunk toward it by 25 attempts: with a team's handful of shots per zone the shrunk difference is small, so read the counts, not the colours.
 
 <Live id="sdvplot/sdvjs/game-zones" />
 
