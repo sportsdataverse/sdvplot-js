@@ -86,8 +86,10 @@ export function generate(): readonly ExampleEntry[] {
     for (const f of walk(abs(`packages/${p}/src`), (rel) => rel === "data" || rel === "specs")) {
       const from = posix(relative(abs(""), f));
       for (const ex of extractDocExamples(readFileSync(f, "utf8"), from)) {
-        const k = (seen.get(ex.symbol) ?? 0) + 1;
-        seen.set(ex.symbol, k);
+        // keyed by lowercase: `LogoTick` and `logoTick` are one file name on a case-insensitive volume
+        const key = ex.symbol.toLowerCase();
+        const k = (seen.get(key) ?? 0) + 1;
+        seen.set(key, k);
         out.push({
           path: `src/generated/api/${p}/${k === 1 ? ex.symbol : `${ex.symbol}-${k}`}.${ex.lang}`,
           text: docModule({ ...ex, from, contract: "../../../contract.js" }),

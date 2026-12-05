@@ -232,7 +232,8 @@ export function logoMark(o: VisxMarkOptions): MarkRenderer {
 /**
  * A player's headshot centred on a point, for each datum: `size` px tall (default 24), the aspect ESPN serves
  * (600:436). The player is an ESPN athlete id, or an nflverse gsis id (needs `loadGsis()` first; set `idSystem`). An id
- * with no headshot draws nothing and warns once.
+ * with no headshot draws nothing and warns once; an ESPN id's URL is built without checking the image exists, so an id
+ * ESPN has no photo for draws an image that fails to load, with no warning.
  *
  * @example
  * ```tsx
@@ -349,9 +350,10 @@ export interface VisxColorOptions {
   /** The colour of a team that does not resolve. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. A colour under 3:1 contrast against it gives way to the team's other colour, or is
-   * lightened (on a dark background) or darkened until it reads, and one too close to an earlier team's takes the
-   * team's other colour or a nearby one that tells the two apart.
+   * The chart's background. A resolved team's colour under 3:1 contrast against it gives way to the team's other
+   * colour, or is lightened (on a dark background) or darkened until it reads, and one too close to an earlier team's
+   * takes the team's other colour or a nearby one that tells the two apart. `fallback` (an unresolved team) is never
+   * adjusted, so pick one that reads on your background.
    */
   background?: string;
 }
