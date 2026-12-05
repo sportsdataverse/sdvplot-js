@@ -49,8 +49,10 @@ hoop, the NBA corner-three distance, and none worth two is over 22 ft). The rows
 is derived from the coordinates, rounded to the foot; for the 119 shots whose play text names a distance ("makes 26-foot ...") it is
 within 1.1 ft of it. That fixes the hoop offset to about half a foot, but it is a consistency check on this one game's shots, not an
 independent validation of the offsets, and it cannot show which way the court faces: a distance is the same under a left-right
-reflection. ESPN's x axis may be mirrored against the NBA stats convention; that cannot be checked offline, so the
-zones' left and right are an assumption. Each zone is filled by its FG% against the game's, shrunk toward it by 25
+reflection. The side was checked separately: matched by period and clock to stats.nba.com's shot chart for the same
+game (0022300979), the derived `x_legacy` has the sign of `LOC_X` on all 94 matched shots more than 3 ft off centre, so
+negative is the shooter's left. Since the `nba-legacy-vertical` fix, the Toronto and Orlando zones draw mirrored from
+how they used to: the shooter's left on the screen's right, as seen from above. Each zone is filled by its FG% against the game's, shrunk toward it by 25
 attempts: with a team's handful of shots per zone the shrunk difference is small, so read the counts, not the colours.
 
 <Live id="sdvplot/sdvjs/game-zones" />

@@ -27,7 +27,10 @@ export const BASKETBALL_ZONE_LABELS: Readonly<Record<BasketballZone, string>> = 
   above_break_3: "Above-the-break 3",
 };
 
-/** Basket-centred zone frame: `x` across the court (negative = left of a hoop-at-the-bottom chart), `y` toward half court. */
+/**
+ * Basket-centred zone frame: `x` across the court (negative = the shooter's left facing the basket, stats.nba.com's
+ * Left; drawn on the screen's right once mapped through `nba-legacy-vertical`), `y` toward half court.
+ */
 export interface ZoneOptions {
   /** Default `"nba"`; case-insensitive, any basketball league sporty draws. */
   league?: BasketballLeague | (string & {});
