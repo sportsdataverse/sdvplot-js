@@ -1,10 +1,4 @@
 {
-  "parser": {
-    "file": "notebooks/vendor/sdv-parsers.js",
-    "source": "https://github.com/sportsdataverse/sportsdataverse-js/blob/a9c7eb807ae1a6552ea4c7f4872329cf8a473984/docs/src/playground/parsers.bundle.mjs",
-    "sdv_js_commit": "a9c7eb807ae1a6552ea4c7f4872329cf8a473984",
-    "sha256": "48bef6fdc7ba9a61cf5a7e37cc1d5df92dfa22a7698fad2c0013be1d33c0fd72"
-  },
   "snapshots": [
     {
       "name": "scoreboard_nba_20240317",

@@ -1,9 +1,10 @@
 // The rows the "Data from sportsdataverse-js" guide draws (examples/src/data.ts, SDVJS_*) are what sportsdataverse-js's
 // ESPN parsers return for the committed responses in fixtures/sdvjs, and sdvplot reads their ids as ESPN's.
+import { readFileSync } from "node:fs";
 import { loadLeague, resolveSync } from "@sportsdataverse/sdvplot";
 import { parseEndpoint } from "sportsdataverse/parsers";
 import { describe, expect, it } from "vitest";
-import { provenance, rawText } from "../../notebooks/scripts/sdvjs.js";
+import { parser, provenance, sdvJs } from "../../notebooks/scripts/sdvjs.js";
 import {
   STANDINGS,
   SUMMARY,
@@ -14,6 +15,7 @@ import {
   standingsRows,
 } from "../scripts/sdvjs-rows.js";
 import { checkTeamIds } from "../snippets/sdvjs/capture-and-join.js";
+import { abs } from "../sources.js";
 import { SDVJS_NBA_BOX_401585607, SDVJS_NBA_SHOTS_401585607, SDVJS_NBA_STANDINGS_2025 } from "../src/data.js";
 import { EXAMPLES } from "../src/registry.gen.js";
 
@@ -103,22 +105,21 @@ describe("sportsdataverse-js rows in examples/src/data.ts", () => {
     expect(Math.max(...errors)).toBeLessThan(1.1);
   });
 
-  it("the vendored parser and npm sportsdataverse 4.0.0 give the same rows for every parse the notebooks rely on", async () => {
-    const snaps = provenance().snapshots;
-    let n = 0;
-    for (const s of snaps) {
-      const raw: unknown = JSON.parse(rawText(s));
-      for (const p of s.parsed) {
-        const npm = parseEndpoint("espn", p.endpoint, raw, p.section);
-        const vendored = await parsed(s.name, p.endpoint, p.section);
-        const label = `${s.name} ${p.endpoint} ${p.section ?? ""}`;
-        expect(Array.isArray(npm) && npm.length > 0, label).toBe(true);
-        expect(npm, label).toStrictEqual(vendored);
-        expect(JSON.stringify(npm), label).toBe(JSON.stringify(vendored));
-        n++;
-      }
-    }
-    expect(n).toBe(9); // scoreboard, NFL header/winprobability/drive_plays, NBA header/plays/boxscore_player, standings, gamelog
+  it("the notebooks parse with the sportsdataverse examples pins, and keep no copy of their own", async () => {
+    // one copy: the parser the notebooks build bundles and these tests run is the very module that
+    // `sportsdataverse/parsers` resolves to here, so the pages and the guide cannot drift apart
+    expect(await parser()).toBe(parseEndpoint);
+    const json = (path: string): Record<string, Record<string, string> | undefined> =>
+      JSON.parse(readFileSync(abs(path), "utf8")) as Record<string, Record<string, string> | undefined>;
+    // an exact pin, so the pnpm lock alone picks the copy, and the install is that version
+    const pin = json("examples/package.json").devDependencies?.sportsdataverse;
+    expect(pin).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(sdvJs().version).toBe(pin);
+    // a second copy could only come in through the notebooks' own npm install
+    const nb = json("notebooks/package.json");
+    expect({ ...nb.dependencies, ...nb.devDependencies }).not.toHaveProperty("sportsdataverse");
+    // what the parser gives for each snapshot is pinned by its rows_sha256 (sdvjs-snapshots.test.ts and the build)
+    expect(provenance().snapshots.flatMap((s) => s.parsed)).toHaveLength(9);
   });
 
   it("the guide's three examples are registered", () => {

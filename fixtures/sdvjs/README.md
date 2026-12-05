@@ -34,11 +34,18 @@ the dashboard's join with every player's charted attempts equal to the box score
 
 ## The parser
 
-`notebooks/vendor/sdv-parsers.js` is sportsdataverse-js's browser-safe parser bundle (`sportsdataverse/parsers`,
-`docs/src/playground/parsers.bundle.mjs` at sportsdataverse-js a9c7eb8), verbatim below a header comment. Its sha256
-(of the bytes below the header) is pinned in `provenance.json`; the build and the test refuse a copy that differs. The
-build minifies it into `notebooks/src/_sdv/sdv-parsers.js`; in the reader's browser it parses the snapshot and a live
-response alike, and the test runs it in Node.
+The rows come from sportsdataverse-js's parser entry, `sportsdataverse/parsers` from npm, at the exact version
+`examples/package.json` pins (pnpm-locked). The notebooks keep no copy of their own: `sdvJs()` in
+`notebooks/scripts/sdvjs.ts` finds the examples workspace's install and refuses a version range or an install that is
+not the pinned version. The build bundles that entry into `notebooks/src/_sdv/sdv-parsers.js` with esbuild (one
+minified module, like the chart libraries) and checks that the bundle parses every snapshot to its recorded row sha256;
+in the reader's browser it parses the snapshot and a live response alike, and the tests import the same install in
+Node. Nothing is fetched at build or test time beyond the `pnpm install` and the notebooks' `npm ci` that already
+run, and the pages load no CDN module (the build fails if Framework would fetch one).
+
+To move to another sportsdataverse release, change the exact pin in `examples/package.json` and run `pnpm install`. If
+the new parser gives other rows for a snapshot, the test and the build fail on its row sha256: rerecord the hashes with
+`snapshot-sdvjs.ts` (the `--from` form records an existing capture without fetching) and recheck the prose.
 
 ## Refreshing
 

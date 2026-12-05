@@ -14,7 +14,7 @@ type Row = Record<string, unknown>;
 export const SUMMARY = "summary_nba_401585607";
 export const STANDINGS = "standings_nba_2025";
 
-/** The parser's rows for one snapshot (the pinned, vendored sportsdataverse-js parser). */
+/** The parser's rows for one snapshot (`sportsdataverse/parsers` at the version examples/package.json pins). */
 export async function parsed(snapshot: string, endpoint: string, section?: string): Promise<Row[]> {
   const parse = await parser();
   const s = provenance().snapshots.find((x) => x.name === snapshot);

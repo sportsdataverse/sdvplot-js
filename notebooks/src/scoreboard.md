@@ -109,7 +109,7 @@ ${games.length} game${games.length === 1 ? "" : "s"}: ${counts[2]} final, ${coun
 ## What to take from it
 
 - **The browser can be the client.** ESPN's site API sends `Access-Control-Allow-Origin: *`, so a page can fetch it directly, with no proxy and no server. One catch for anyone testing it headless: `site.api.espn.com` leaves that header out when the user agent says `HeadlessChrome`, so an automated check must send a normal Chrome user agent.
-- **One parser, two runtimes.** sdv-js's parsers are browser-safe (`sportsdataverse/parsers`); this page uses that bundle, vendored at a pinned commit and sha256. The rows a Node script gets from `espnNbaScoreboard({ parsed: true })` and the rows this page draws are the same rows.
+- **One parser, two runtimes.** sdv-js's parsers are browser-safe (`sportsdataverse/parsers`); this page runs that entry from npm, bundled at the exact sportsdataverse version the docs' examples pin. The rows a Node script gets from `espnNbaScoreboard({ parsed: true })` and the rows this page draws are the same rows.
 - **Pairs, not single colours.** Two teams' primary colours often clash (two reds, two navies). `matchupColors` checks the pair against the page's background and against each other, falling back to a secondary colour or a lighter shade only when it must.
 
 **Script it in Node:** sdv-js's [nightly scores card](https://js.sportsdataverse.org/docs/tutorials/sdvplot-scores-card) draws the same slate as a PNG with `socialCard` and posts it from a GitHub Action.

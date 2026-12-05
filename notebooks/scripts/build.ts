@@ -1,7 +1,8 @@
 import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Plugin, build, transform } from "esbuild";
+import { pathToFileURL } from "node:url";
+import { type Plugin, build } from "esbuild";
 import { DEFINES, SOURCES, abs } from "../../examples/sources.js";
 import {
   BKN_SHOTS_2026,
@@ -18,7 +19,7 @@ import {
   SUPER_BOWL_LIX_TDS,
 } from "../../examples/src/data.js";
 import { BKN_GAMES } from "../../packages/sdvplot/test/shots/fixture.js";
-import { checkVendored, provenance, rawText, trim, vendoredBody } from "./sdvjs.js";
+import { type ParseEndpoint, parseAll, provenance, rawText, sdvJs, sha256, trim } from "./sdvjs.js";
 
 const NB = abs("notebooks");
 const ENTRIES: Readonly<Record<string, string>> = {
@@ -96,17 +97,29 @@ await build({
   logLevel: "warning",
 });
 
-// sportsdataverse-js's parser for the "Workflows with sdv-js" pages: the vendored bundle, refused unless it is the
-// pinned upstream bytes, then minified. The pages parse ESPN JSON with it, from a snapshot or a live fetch.
+// sportsdataverse-js's parser for the "Workflows with sdv-js" pages: `sportsdataverse/parsers` from npm, at the exact
+// version examples/package.json pins (sdvJs refuses a range or a stale install), bundled into one minified module
+// like the chart libraries above. The pages parse ESPN JSON with it, from a snapshot or a live fetch.
 const prov = provenance();
-checkVendored(prov);
-const parsers = await transform(vendoredBody(), {
+const parsersFile = join(NB, "src/_sdv/sdv-parsers.js");
+await build({
+  entryPoints: [sdvJs().entry],
+  bundle: true,
   format: "esm",
-  minify: true,
+  platform: "browser",
   target: "es2022",
+  minify: true,
   legalComments: "eof",
+  outfile: parsersFile,
+  logLevel: "warning",
 });
-writeFileSync(join(NB, "src/_sdv/sdv-parsers.js"), parsers.code);
+// the module the pages load gives every snapshot the rows provenance.json records
+const bundled = (await import(pathToFileURL(parsersFile).href)) as { parseEndpoint: ParseEndpoint };
+for (const s of prov.snapshots)
+  parseAll(bundled.parseEndpoint, s, JSON.parse(rawText(s))).forEach((rows, i) => {
+    if (sha256(JSON.stringify(rows)) !== s.parsed[i]?.rows_sha256)
+      throw new Error(`src/_sdv/sdv-parsers.js: ${s.name} ${s.parsed[i]?.endpoint} parses to other rows`);
+  });
 
 // 2. Sample data the pages read with FileAttachment (real rows: spec §7; provenance in examples/src/data.ts).
 // Framework stamps each attachment with its file's mtime: a fixed one (the epoch) keeps two builds byte-identical.
