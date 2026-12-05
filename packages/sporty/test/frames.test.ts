@@ -61,6 +61,18 @@ const nbaShots = shotRows("nba_shotchartdetail_0022300061_q4.json");
 // One Left Corner 3 and one Right Corner 3 from nba_api's recorded ShotChartDetail response (fixtures/examples/README.md)
 const cornerShots = shotRows("nba_shotchartdetail_corners_1628378.json");
 
+test("nba-legacy-vertical: a missing or non-numeric coordinate gives null, never NaN", () => {
+  const out = toSurfaceFrame(
+    [{ x_legacy: null, y_legacy: 50 }, { y_legacy: 50 }, { x_legacy: "abc", y_legacy: null }],
+    { from: "nba-legacy-vertical" },
+  );
+  expect(out.map((r) => [r.surface_x, r.surface_y])).toEqual([
+    [null, -36.75],
+    [null, -36.75],
+    [null, null],
+  ]);
+});
+
 test("nba-legacy-vertical is nba-legacy rotated by a scene's rotation: 90, on every real row", () => {
   expect(rotateCoords([[1, 0]], 90)[0]![0]).toBeCloseTo(0, 12); // counter-clockwise, y up: (1, 0) -> (0, 1)
   expect(rotateCoords([[1, 0]], 90)[0]![1]).toBeCloseTo(1, 12);
