@@ -92,6 +92,21 @@ test("2-D within 18 px (Review Focus 9): 10 px away hovers the shot and shows it
   expect(hovered(store)).toEqual([]);
   expect(tip?.getAttribute("display")).toBe("none");
 });
+test("the rightmost shot: no room on its right in a 500 px svg, so the tooltip flips to its left, anchored at the shot", () => {
+  const svg = shotChart();
+  const store = createSelection<BknShot>();
+  const ps = points();
+  const edge = ps.reduce((a, b) => (b.x > a.x ? b : a));
+  expect(ps.filter((q) => q.x === edge.x && q.y === edge.y)).toHaveLength(1); // no other shot on the same spot
+  nearestHover(svg, store, { points: ps, radius: 18, label });
+  at(svg, "pointermove", edge.x, edge.y);
+  expect(hovered(store)).toEqual([edge.id]);
+  const rect = svg.querySelector("g.sdv-tip rect");
+  const w = Number(rect?.getAttribute("width"));
+  const h = Number(rect?.getAttribute("height"));
+  expect(edge.x + 12 + w).toBeGreaterThan(500);
+  expect(corner(svg)).toEqual([edge.x - 12 - w, edge.y - h - 8]);
+});
 test("one store update per distinct shot; pointerleave and pointercancel each clear once and hide the tooltip", () => {
   const svg = shotChart();
   const store = createSelection<BknShot>();

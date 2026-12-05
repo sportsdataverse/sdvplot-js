@@ -244,8 +244,8 @@ describe.each<Shape>(["hex", "square"])("%s cells", (shape) => {
   });
 });
 
-// main's side chart (lib/charts/sideChart.ts:20-22, :66-75): the sides grow from a FIXED centre column's edges, the
-// shooter's right on the left to match the hoop-at-the-bottom court
+// main's side chart (lib/charts/sideChart.ts:20-22, :66-75; drawn unmirrored, unlike blazing-the-nets `main`): the
+// sides grow from a FIXED centre column's edges, the shooter's right on the left to match the hoop-at-the-bottom court
 test("the side chart: x > 0 shots (the shooter's right) grow left of a fixed centre column, x < 0 right, as on the court; the axis reads attempts from its edges", () => {
   const { d } = setup("hex");
   const [left = [], centre = [], right = []] = Array.from(
@@ -313,8 +313,10 @@ test("redrawing the court while a cell is hovered: the old link's teardown clear
 
 test("nearestHover on a d3 rendering of the same shots: within 18 px hovers and shows the tooltip; the cursor stays (RF 9)", () => {
   const { d, store } = setup("hex");
-  const k = 0.8; // px per tenth of a foot, hoop at x_legacy = y_legacy = 0 (as the nearestHover gallery draws it)
-  const at = (s: BknShot): [number, number] => [k * (s.x_legacy + 250), k * (420 - s.y_legacy)];
+  // px per tenth of a foot, hoop at x_legacy = y_legacy = 0 (as the nearestHover gallery draws it): the hoop at the
+  // bottom, seen from above, so x is negated and the shooter's left (x_legacy < 0) draws on the right
+  const k = 0.8;
+  const at = (s: BknShot): [number, number] => [k * (250 - s.x_legacy), k * (420 - s.y_legacy)];
   const svg = d3
     .create("svg")
     .attr("viewBox", [0, 0, 500 * k, 470 * k])
