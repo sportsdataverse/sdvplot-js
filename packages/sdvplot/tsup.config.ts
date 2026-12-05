@@ -19,6 +19,7 @@ export default defineConfig({
     vega: "src/vega.ts",
     echarts: "src/echarts.ts",
     recharts: "src/recharts.ts",
+    visx: "src/visx.ts",
     shadcn: "src/shadcn.ts",
     mui: "src/mui.ts",
     uplot: "src/uplot.ts",

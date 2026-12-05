@@ -163,6 +163,7 @@ const config: Config = {
           `${sdvplot}/src/vega.ts`,
           `${sdvplot}/src/echarts.ts`,
           `${sdvplot}/src/recharts.ts`,
+          `${sdvplot}/src/visx.ts`,
           `${sdvplot}/src/shadcn.ts`,
           `${sdvplot}/src/mui.ts`,
           `${sdvplot}/src/tanstack.ts`,

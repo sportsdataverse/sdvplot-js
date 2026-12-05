@@ -1,0 +1,63 @@
+---
+title: visx
+sidebar_position: 7.52
+---
+
+[visx](https://airbnb.io/visx/) is Airbnb's set of React components over D3's scales and shapes: you build the `<svg>`
+yourself from `@visx/scale`, `@visx/shape`, `@visx/axis` and friends. `@sportsdataverse/sdvplot/visx` gives those
+pieces team identity: team logos as an axis' `tickComponent`, team logos and player headshots as marks you place at a
+scale's output, and team colours for each mark's `fill` or `stroke`. It never imports `@visx/*` (the prop types are
+structural, read from visx 4), and it is synchronous, so load the league first (`loadLeague`). Each chart below is
+drawn by visx in your browser, except the last (the `embed` example), which makes network requests when it runs and so shows
+its prerendered output.
+
+## Logos on a band axis, and dark mode
+
+`logoTick({ league, size, orientation })` is an axis' `tickComponent`: each tick that names a team draws the team's
+logo, `size` px tall, where its label would be. A tick that resolves to no logo keeps its text label. visx does not
+tell a tick component which axis it is on, so set `orientation` to the axis' side (`"bottom"`, `"left"`, `"top"` or
+`"right"`); without it the side is read from the tick's `textAnchor`, which is right for visx's own `<AxisLeft>`,
+`<AxisRight>` and `<AxisTop>` with their default `tickLabelProps`, and "bottom" otherwise. A tick with no logo is drawn
+as visx's `<Text>` draws it from the props the axis gives (`fill`, `fontSize`, `angle`, `verticalAnchor`, `className`,
+...) and has no styling of its own, so set the label's colour through `tickLabelProps`, as on this dark chart. It is a single
+line: `width` and `scaleToFit` are ignored (visx measures the text in the DOM to shrink it), so a long label is not shrunk.
+
+`teamColorPalette(league, teams, { background })` gives one colour per team, the palette the Recharts adapter gives.
+With `background`, a resolved team's colour under 3:1 contrast against it gives way to the team's other colour, or is lightened (on a
+dark background) or darkened until it reads, and a colour too close to an earlier team's takes the team's other colour
+or a nearby one that tells the two apart. The `fallback` colour for a team that does not resolve is never adjusted.
+
+<Live id="sdvplot/visx/nba-pacific-logo-axis" />
+
+## A logo at the end of each line
+
+`logoMark({ team, league, size })` returns a function of `{ x, y, datum }`: call it where you place a mark, with the
+position from your scales and the data row; `team` names the row's field holding the team. Inside a `.map`, give it a
+`key` (`logo({ key: r.team, x, y, datum: r })`) as for any React element. It returns an SVG `<image>`
+centred on the point (or `null` for a row with no team, or a team with no logo, which warns once). Here it is called
+for each line's last row.
+
+<Live id="sdvplot/visx/afc-west-win-trend" />
+
+## Logos as the points
+
+The same function draws a logo for every row of a scatter.
+
+<Live id="sdvplot/visx/nfl-points-logos" />
+
+`headshotMark({ player, league, size })` is the same for a player's headshot (600:436), from the row's ESPN athlete id
+(or an nflverse gsis id with `idSystem: "gsis"`, which needs `loadGsis()` first); an nflverse id with no headshot draws nothing and warns once. A
+datum whose player field is absent or null is skipped silently, and a non-null value that is no id warns once. An ESPN id's URL is built without checking the image exists, so an id ESPN has no
+photo for draws an image that fails to load, with no warning. Its `label` option names the datum field that holds the player's name, which becomes the image's accessible
+name (without it, the name is the player id). That per-mark name is exposed only when the container is not
+`role="img"`, which makes its children presentational: the example below gives its `<svg>` `role="figure"` and an
+`aria-label`.
+
+<Live id="sdvplot/visx/afc-qb-headshots" />
+
+`size` is a height in px (1 or more), not a fraction of the plot as the spec adapters' `height` is: a fraction throws.
+Pass `embed` (from `embedSources`) to inline the images, so an exported SVG carries them. The map's keys must be the exact
+image URLs the marks request, so build it with the same `season`, `variant`, `markType` and `idSystem` you render with; a
+URL with no entry stays a remote URL, with no warning:
+
+<Live id="sdvplot/visx/embed-sources" />
