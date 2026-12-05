@@ -1,6 +1,7 @@
 // The rows the "Data from sportsdataverse-js" guide draws (examples/src/data.ts, SDVJS_*) are what sportsdataverse-js's
 // ESPN parsers return for the committed responses in fixtures/sdvjs, and sdvplot reads their ids as ESPN's.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { loadLeague, resolveSync } from "@sportsdataverse/sdvplot";
 import { parseEndpoint } from "sportsdataverse/parsers";
 import { describe, expect, it } from "vitest";
@@ -118,6 +119,18 @@ describe("sportsdataverse-js rows in examples/src/data.ts", () => {
     expect(sdvJs().version).toBe(pin);
     // what the parser gives for each snapshot is pinned by its rows_sha256 (sdvjs-snapshots.test.ts and the build)
     expect(provenance().snapshots.flatMap((s) => s.parsed)).toHaveLength(9);
+  });
+
+  it("no notebook imports sportsdataverse itself: pages use the bundled ./_sdv/sdv-parsers.js", () => {
+    // Framework would resolve a bare (or npm:) import from notebooks/node_modules or jsDelivr: a second, unpinned copy
+    const src = abs("notebooks/src");
+    const generated = /^(?:_sdv|data|\.observablehq)[\\/]/;
+    const files = (readdirSync(src, { recursive: true }) as string[]).filter(
+      (f) => /\.(?:md|js|ts)$/.test(f) && !generated.test(f),
+    );
+    expect(files.length).toBeGreaterThan(5);
+    const bare = /(?:from\s*|import\s*\(\s*)["'](?:npm:)?sportsdataverse(?:@[^/"']*)?(?:\/[^"']*)?["']/;
+    expect(files.filter((f) => bare.test(readFileSync(join(src, f), "utf8")))).toEqual([]);
   });
 
   it("the guide's three examples are registered", () => {

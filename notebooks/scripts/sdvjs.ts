@@ -75,7 +75,8 @@ export function trim(
  * sportsdataverse-js as the examples workspace pins it: an exact version in examples/package.json, pnpm-locked. The
  * notebooks keep no copy of their own (their package.json is installed with npm, outside the pnpm workspace): the
  * build bundles `sportsdataverse/parsers` from this install and the tests import the same file, so there is one copy
- * and one pin. Throws on a version range, or on an install that is not the pinned version.
+ * and one pin. Throws on a version range, or on an install that is not the pinned version; `version` is the installed
+ * one, read from its package.json.
  */
 export function sdvJs(): { version: string; entry: string } {
   const examples = JSON.parse(readFileSync(abs("examples/package.json"), "utf8")) as {
@@ -98,7 +99,7 @@ export function sdvJs(): { version: string; entry: string } {
     );
   const entry = pkg.exports?.["./parsers"]?.import;
   if (entry === undefined) throw new Error(`sportsdataverse ${pin} has no "./parsers" import export`);
-  return { version: pin, entry: join(dir, entry) };
+  return { version: pkg.version, entry: join(dir, entry) };
 }
 
 export type ParseEndpoint = (kind: "espn", key: string, raw: unknown, section?: string) => unknown;
