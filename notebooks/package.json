@@ -9,7 +9,14 @@
   "devDependencies": {
     "@observablehq/framework": "1.13.4",
     "@observablehq/plot": "0.6.17",
-    "esbuild": "^0.27.3",
+    "esbuild": "^0.28.1",
     "tsx": "^4.7.1"
+  },
+  "overrides": {
+    "@rollup/plugin-commonjs": "^28.0.9",
+    "esbuild": "$esbuild",
+    "glob@>=9.0.0 <14.0.6": "^14.0.6",
+    "minimatch@>=7.0.0 <11.0.8": "^11.0.8",
+    "tar@<8.1.4": "^8.1.4"
   }
 }
