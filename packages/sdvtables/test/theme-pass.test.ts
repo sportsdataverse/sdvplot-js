@@ -47,8 +47,8 @@ describe.skipIf(DIR === undefined)("A46: one PNG per theme (render:themes, SDV_T
       const dir = resolve(DIR as string);
       await mkdir(dir, { recursive: true });
       // a failed theme (a throw or a timeout) leaves <name>.error.txt beside the PNGs; the CI summary names it
-      onTestFailed(({ errors }) =>
-        writeFile(join(dir, `${name}.error.txt`), `${errors?.[0]?.message ?? "failed"}\n`),
+      onTestFailed(({ task }) =>
+        writeFile(join(dir, `${name}.error.txt`), `${task.result?.errors?.[0]?.message ?? "failed"}\n`),
       );
       const html = themePreview(PASS, STANDINGS, [name], { n: STANDINGS.length })[name] as string;
       // tableToPNG(spec, rows) is htmlToPNG(renderHTML(spec, rows)); themePreview returns that HTML, themed
