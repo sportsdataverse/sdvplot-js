@@ -1,5 +1,18 @@
 # @sportsdataverse/sporty
 
+## 0.3.0
+
+### Minor Changes
+
+- 446a525: The README and the type declarations' comments no longer cite internal decision or plan ids.
+- 38d699e: Behaviour change: `FRAMES["nba-legacy-vertical"]` no longer draws stats.nba.com shots mirrored. It now negates legacy x (`surface_x = -x/10`), so a shot stats.nba.com calls a left-corner three (negative `LOC_X`, the shooter's left facing the basket) lands on the right of a hoop-at-the-bottom court seen from above. Its points now equal `"nba-legacy"` turned by a scene's `rotation: 90`, which they did not before. The same input gives a different output: every shot, zone ring and cell drawn through this frame (sdvplot's `shotCells` and `shotZones` with `frame: "nba-legacy-vertical"` included) moves to the other side of the hoop, and code that worked around the mirror by negating x itself now draws mirrored again and should drop that step. `y`, distances, zone membership and the `"nba-legacy"` frame are unchanged.
+- 065b53b: Surfaces follow sportyR 2.4.5 (re-vendored at e021040, every oracle fixture regenerated). A feature with no area and no visible outline is no longer drawn, as in sportyR 2.4.1: zero-thickness lines such as the NLL sidelines and end lines, the NCAA men's goal arc and the NCAA men's neutral zone are left out (NBA draws 104 features, was 106), and the all-zero `custom` baseball, hockey and softball surfaces have no features. Hockey and lacrosse features are simple closed rings: the goaltender's trapezoid is two strips, the second set of faceoff lines mirrors the first, the centre faceoff circle and the benches close on their first point, the nhl98 crease's inner arc meets its inner sides, the nhl92 crease is its arc band and two L-marks, the lacrosse goal frame and net close, and the lacrosse goal mouth's stubs end on the inner arc. Rectangular lacrosse fields stop their defensive and offensive zones at the neutral zone. The contrasting lacrosse centre face-off marker compares hex colours by value, so a `center_line` of `#FFFFFF` or `#ffffffff` still gets it. Circles are drawn with `cospi`/`sinpi`, so quarter points sit exactly on the axes.
+
+### Patch Changes
+
+- fffc941: The nhl98 goal crease outline's inner arc now ends exactly on its inner straight sides instead of about 4e-16 ft across them, so a renderer that splits rings where they cross (sdvplot's deck.gl `surfaceLayer`) no longer drops the crease's corner points.
+- 065b53b: `toSVG`, `drawScene` (`/canvas`), `appendSurface` (`/d3`) and `sceneToGeoJSON`/`surfaceMark` (`/plot`) fill each closed ring of a feature as its own sub-path, wound so a ring inside another is a hole and any other ring is filled once. sportyR fills the nhl92 crease's band and L-marks (and the goaltender trapezoid's two strips) as separate polygons; drawn as one joined path, the OHL and QMJHL creases showed a red triangle inside them. The lacrosse contrasting centre marker also matches a centre line given as a CSS colour name or short hex (`"white"`, `"#fff"`).
+
 ## 0.2.0
 
 ### Minor Changes
