@@ -41,7 +41,7 @@
     "@perspective-dev/viewer-charts": "5.5.1",
     "@perspective-dev/viewer-datagrid": "5.5.1",
     "@react-three/fiber": "9.8.1",
-    "@sveltejs/vite-plugin-svelte": "4.0.4",
+    "@sveltejs/vite-plugin-svelte": "5.1.1",
     "@tanstack/charts": "1.1.0",
     "@tanstack/react-table": "9.3.1",
     "@tanstack/svelte-table": "9.3.1",

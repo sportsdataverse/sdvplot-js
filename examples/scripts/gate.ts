@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import type { Task } from "vitest";
+import type { RunnerTask as Task } from "vitest";
 import { startVitest } from "vitest/node";
 import type { Prerendered } from "../src/contract.js";
 import { overLimit, staticFile, svgDocument } from "./remark-live.js";

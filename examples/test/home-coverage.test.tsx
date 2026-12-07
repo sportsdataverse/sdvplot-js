@@ -10,8 +10,8 @@ import { abs } from "../sources.js";
 // The home page's "What's covered" (docs/src/components/Coverage.tsx), fed by the docs plugin that reads the
 // registries at build time (docs/plugins/sdv-home.ts), checked against the packages' public API. Strings, not
 // literals: the examples' tsc stays out of the docs, as in live.test.tsx.
-const PLUGIN: string = "../../docs/plugins/sdv-home.ts";
-const COMPONENT: string = "../../docs/src/components/Coverage.tsx";
+const PLUGIN: string = `${import.meta.dirname}/../../docs/plugins/sdv-home.ts`;
+const COMPONENT: string = `${import.meta.dirname}/../../docs/src/components/Coverage.tsx`;
 
 const fmt = (n: number): string => n.toLocaleString("en-US");
 

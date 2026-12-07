@@ -5,7 +5,7 @@ import base from "./vitest.config.js";
 
 /**
  * The ./svelte layer's tests: Svelte compiles the components, and under jsdom the `browser` condition picks Svelte's
- * client runtime. Its own project (vitest.workspace.ts), so the rest of sdvplot keeps Node's resolution.
+ * client runtime. Its own project (the root vitest.config.ts projects), so the rest of sdvplot keeps Node's resolution.
  */
 export default defineConfig({
   plugins: [svelte(), svelteTesting()],

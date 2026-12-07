@@ -23,7 +23,7 @@ vi.mock("@sportsdataverse/examples/browser", async () => ({
   ),
 }));
 // A string, not a literal: the examples' tsc stays out of the docs (its @docusaurus and @theme aliases)
-const LIVE: string = "../../docs/src/components/Live.tsx";
+const LIVE: string = `${import.meta.dirname}/../../docs/src/components/Live.tsx`;
 
 // The first wait covers the first dynamic import of Live's browser table and draw(), which can take well over
 // vi.waitFor's default 1 s when the machine is busy (a full `pnpm test` beside a typecheck): it timed out once on
