@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sdvplot_commit": "7f2fe062f2fda4b209b58489e50e32e2e4619b35",
+  "sdvplot_commit": "95506da61e7830aa0efb1eb87634dd91b1e716a3",
   "perspective_py_commit": "519695e2ee4b968b76bd7f2e167116e8ab81ec8a",
   "sdvplot_version": "0.3.0",
   "table_themes_py_commit": "6c5d2050c071549df5937aefde868917dd2e6a4a",
   "table_themes_json_commit": "6c5d2050c071549df5937aefde868917dd2e6a4a",
   "perspective_python": "5.5.1",
-  "index_version": "abd1a34c1550",
-  "manifest_etag": "\"ff1fb76e5cdb83ccf156673b1c84e0a2\"",
-  "manifest_last_modified": "Wed, 25 Nov 2026 12:04:44 GMT",
-  "manifest_sha256": "c8b28283f63eeefec4b82d6553dd701238ca90db03228fc1f13b8517f4bd2ad1"
+  "index_version": "c2040e5f2334",
+  "manifest_etag": null,
+  "manifest_last_modified": null,
+  "manifest_sha256": "348a68215f5a77f476525fe090b4994d8d2fa732d89db357f7e6c7db3724c188"
  },
  "cases": [
   {
@@ -6510,7 +6510,7 @@
     },
     {
      "team": "LA",
-     "team_logo": "https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/bc/bcab950eb0446f08fbde39df8910db2cb6849708d68157d45b0ada7242124945.png",
+     "team_logo": "https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/66/6691ee9c4f561322aa0091f7bec7cdeeea77251c3d743b8afbfe9844ca0464f2.png",
      "plays": 1074,
      "epa_per_play": 0.03389467877094972,
      "def_epa_per_play": 0.0496864036199095

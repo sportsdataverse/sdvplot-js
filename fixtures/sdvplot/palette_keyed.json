@@ -2021,6 +2021,231 @@
 }
 },
 {
+"league": "cba",
+"value": "上海久事",
+"season": null,
+"id_system": "auto",
+"palette": {
+"上海久事": "#0f1d61"
+}
+},
+{
+"league": "cba",
+"value": "上海久事",
+"season": null,
+"id_system": "name",
+"palette": {
+"上海久事": "#0f1d61"
+}
+},
+{
+"league": "cba",
+"value": "北京控股",
+"season": null,
+"id_system": "auto",
+"palette": {
+"北京控股": "#5b108b"
+}
+},
+{
+"league": "cba",
+"value": "北京控股",
+"season": null,
+"id_system": "name",
+"palette": {
+"北京控股": "#5b108b"
+}
+},
+{
+"league": "cba",
+"value": "北京首钢",
+"season": null,
+"id_system": "auto",
+"palette": {
+"北京首钢": "#322a27"
+}
+},
+{
+"league": "cba",
+"value": "北京首钢",
+"season": null,
+"id_system": "name",
+"palette": {
+"北京首钢": "#322a27"
+}
+},
+{
+"league": "cba",
+"value": "南京同曦宙光",
+"season": null,
+"id_system": "auto",
+"palette": {
+"南京同曦宙光": "#172820"
+}
+},
+{
+"league": "cba",
+"value": "南京同曦宙光",
+"season": null,
+"id_system": "name",
+"palette": {
+"南京同曦宙光": "#172820"
+}
+},
+{
+"league": "cba",
+"value": "四川锦城",
+"season": null,
+"id_system": "auto",
+"palette": {
+"四川锦城": "#025487"
+}
+},
+{
+"league": "cba",
+"value": "四川锦城",
+"season": null,
+"id_system": "name",
+"palette": {
+"四川锦城": "#025487"
+}
+},
+{
+"league": "cba",
+"value": "天津先行者",
+"season": null,
+"id_system": "auto",
+"palette": {
+"天津先行者": "#003097"
+}
+},
+{
+"league": "cba",
+"value": "天津先行者",
+"season": null,
+"id_system": "name",
+"palette": {
+"天津先行者": "#003097"
+}
+},
+{
+"league": "cba",
+"value": "宁波町渥",
+"season": null,
+"id_system": "auto",
+"palette": {
+"宁波町渥": "#004097"
+}
+},
+{
+"league": "cba",
+"value": "宁波町渥",
+"season": null,
+"id_system": "name",
+"palette": {
+"宁波町渥": "#004097"
+}
+},
+{
+"league": "cba",
+"value": "山东高速",
+"season": null,
+"id_system": "auto",
+"palette": {
+"山东高速": "#132f56"
+}
+},
+{
+"league": "cba",
+"value": "山东高速",
+"season": null,
+"id_system": "name",
+"palette": {
+"山东高速": "#132f56"
+}
+},
+{
+"league": "cba",
+"value": "山西汾酒",
+"season": null,
+"id_system": "auto",
+"palette": {
+"山西汾酒": "#f9b816"
+}
+},
+{
+"league": "cba",
+"value": "山西汾酒",
+"season": null,
+"id_system": "name",
+"palette": {
+"山西汾酒": "#f9b816"
+}
+},
+{
+"league": "cba",
+"value": "广东东阳光",
+"season": null,
+"id_system": "auto",
+"palette": {
+"广东东阳光": "#ffef02"
+}
+},
+{
+"league": "cba",
+"value": "广东东阳光",
+"season": null,
+"id_system": "name",
+"palette": {
+"广东东阳光": "#ffef02"
+}
+},
+{
+"league": "cba",
+"value": "广州智都集团",
+"season": null,
+"id_system": "auto",
+"palette": {
+"广州智都集团": "#0c1933"
+}
+},
+{
+"league": "cba",
+"value": "广州智都集团",
+"season": null,
+"id_system": "name",
+"palette": {
+"广州智都集团": "#0c1933"
+}
+},
+{
+"league": "cba",
+"value": "新疆广汇能源",
+"season": null,
+"id_system": "auto",
+"palette": {
+"新疆广汇能源": "#00479d"
+}
+},
+{
+"league": "cba",
+"value": "新疆广汇能源",
+"season": null,
+"id_system": "name",
+"palette": {
+"新疆广汇能源": "#00479d"
+}
+},
+{
+"league": "cba",
+"value": "江苏肯帝亚",
+"season": null,
+"id_system": "auto",
+"palette": {
+"江苏肯帝亚": "#febb00"
+}
+},
+{
 "league": "cchl",
 "value": "1",
 "season": null,
@@ -2098,7 +2323,7 @@
 "season": null,
 "id_system": "auto",
 "palette": {
-"179": "#fab702"
+"179": "#d89139"
 }
 },
 {
@@ -2107,7 +2332,7 @@
 "season": null,
 "id_system": "hockeytech",
 "palette": {
-"179": "#fab702"
+"179": "#d89139"
 }
 },
 {
@@ -3793,6 +4018,231 @@
 }
 },
 {
+"league": "del",
+"value": "Adler Mannheim",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Adler Mannheim": "#1b458f"
+}
+},
+{
+"league": "del",
+"value": "Adler Mannheim",
+"season": null,
+"id_system": "name",
+"palette": {
+"Adler Mannheim": "#1b458f"
+}
+},
+{
+"league": "del",
+"value": "Augsburger Panther",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Augsburger Panther": "#80161f"
+}
+},
+{
+"league": "del",
+"value": "Augsburger Panther",
+"season": null,
+"id_system": "name",
+"palette": {
+"Augsburger Panther": "#80161f"
+}
+},
+{
+"league": "del",
+"value": "EHC Red Bull München",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EHC Red Bull München": "#e31449"
+}
+},
+{
+"league": "del",
+"value": "EHC Red Bull München",
+"season": null,
+"id_system": "name",
+"palette": {
+"EHC Red Bull München": "#e31449"
+}
+},
+{
+"league": "del",
+"value": "ERC Ingolstadt",
+"season": null,
+"id_system": "auto",
+"palette": {
+"ERC Ingolstadt": "#146293"
+}
+},
+{
+"league": "del",
+"value": "ERC Ingolstadt",
+"season": null,
+"id_system": "name",
+"palette": {
+"ERC Ingolstadt": "#146293"
+}
+},
+{
+"league": "del",
+"value": "Eisbären Berlin",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Eisbären Berlin": "#1d1d1b"
+}
+},
+{
+"league": "del",
+"value": "Eisbären Berlin",
+"season": null,
+"id_system": "name",
+"palette": {
+"Eisbären Berlin": "#1d1d1b"
+}
+},
+{
+"league": "del",
+"value": "Grizzlys Wolfsburg",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Grizzlys Wolfsburg": "#f25c19"
+}
+},
+{
+"league": "del",
+"value": "Grizzlys Wolfsburg",
+"season": null,
+"id_system": "name",
+"palette": {
+"Grizzlys Wolfsburg": "#f25c19"
+}
+},
+{
+"league": "del",
+"value": "Iserlohn Roosters",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Iserlohn Roosters": "#305d8b"
+}
+},
+{
+"league": "del",
+"value": "Iserlohn Roosters",
+"season": null,
+"id_system": "name",
+"palette": {
+"Iserlohn Roosters": "#305d8b"
+}
+},
+{
+"league": "del",
+"value": "Krefeld Pinguine",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Krefeld Pinguine": "#cfbb6f"
+}
+},
+{
+"league": "del",
+"value": "Krefeld Pinguine",
+"season": null,
+"id_system": "name",
+"palette": {
+"Krefeld Pinguine": "#cfbb6f"
+}
+},
+{
+"league": "del",
+"value": "Kölner Haie",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Kölner Haie": "#ed1c24"
+}
+},
+{
+"league": "del",
+"value": "Kölner Haie",
+"season": null,
+"id_system": "name",
+"palette": {
+"Kölner Haie": "#ed1c24"
+}
+},
+{
+"league": "del",
+"value": "Löwen Frankfurt",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Löwen Frankfurt": "#937871"
+}
+},
+{
+"league": "del",
+"value": "Löwen Frankfurt",
+"season": null,
+"id_system": "name",
+"palette": {
+"Löwen Frankfurt": "#937871"
+}
+},
+{
+"league": "del",
+"value": "Nürnberg Ice Tigers",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Nürnberg Ice Tigers": "#ed1c24"
+}
+},
+{
+"league": "del",
+"value": "Nürnberg Ice Tigers",
+"season": null,
+"id_system": "name",
+"palette": {
+"Nürnberg Ice Tigers": "#ed1c24"
+}
+},
+{
+"league": "del",
+"value": "Pinguins Bremerhaven",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Pinguins Bremerhaven": "#ed2129"
+}
+},
+{
+"league": "del",
+"value": "Pinguins Bremerhaven",
+"season": null,
+"id_system": "name",
+"palette": {
+"Pinguins Bremerhaven": "#ed2129"
+}
+},
+{
+"league": "del",
+"value": "Schwenninger Wild Wings",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Schwenninger Wild Wings": "#1e274a"
+}
+},
+{
 "league": "easl",
 "value": "Abra Weavers",
 "season": null,
@@ -4240,6 +4690,231 @@
 "id_system": "auto",
 "palette": {
 "12": "#fcf02c"
+}
+},
+{
+"league": "eihl",
+"value": "Belfast Giants",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Belfast Giants": "#d49503"
+}
+},
+{
+"league": "eihl",
+"value": "Belfast Giants",
+"season": null,
+"id_system": "name",
+"palette": {
+"Belfast Giants": "#d49503"
+}
+},
+{
+"league": "eihl",
+"value": "Cardiff Devils",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Cardiff Devils": "#f90000"
+}
+},
+{
+"league": "eihl",
+"value": "Cardiff Devils",
+"season": null,
+"id_system": "name",
+"palette": {
+"Cardiff Devils": "#f90000"
+}
+},
+{
+"league": "eihl",
+"value": "Coventry Blaze",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Coventry Blaze": "#183553"
+}
+},
+{
+"league": "eihl",
+"value": "Coventry Blaze",
+"season": null,
+"id_system": "name",
+"palette": {
+"Coventry Blaze": "#183553"
+}
+},
+{
+"league": "eihl",
+"value": "Dundee Stars",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Dundee Stars": "#002557"
+}
+},
+{
+"league": "eihl",
+"value": "Dundee Stars",
+"season": null,
+"id_system": "name",
+"palette": {
+"Dundee Stars": "#002557"
+}
+},
+{
+"league": "eihl",
+"value": "Fife Flyers",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Fife Flyers": "#0e1c41"
+}
+},
+{
+"league": "eihl",
+"value": "Fife Flyers",
+"season": null,
+"id_system": "name",
+"palette": {
+"Fife Flyers": "#0e1c41"
+}
+},
+{
+"league": "eihl",
+"value": "Glasgow Clan",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Glasgow Clan": "#624996"
+}
+},
+{
+"league": "eihl",
+"value": "Glasgow Clan",
+"season": null,
+"id_system": "name",
+"palette": {
+"Glasgow Clan": "#624996"
+}
+},
+{
+"league": "eihl",
+"value": "Guildford Flames",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Guildford Flames": "#7c002b"
+}
+},
+{
+"league": "eihl",
+"value": "Guildford Flames",
+"season": null,
+"id_system": "name",
+"palette": {
+"Guildford Flames": "#7c002b"
+}
+},
+{
+"league": "eihl",
+"value": "Manchester Storm",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Manchester Storm": "#edea4a"
+}
+},
+{
+"league": "eihl",
+"value": "Manchester Storm",
+"season": null,
+"id_system": "name",
+"palette": {
+"Manchester Storm": "#edea4a"
+}
+},
+{
+"league": "eihl",
+"value": "Nottingham Panthers",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Nottingham Panthers": "#d09a15"
+}
+},
+{
+"league": "eihl",
+"value": "Nottingham Panthers",
+"season": null,
+"id_system": "name",
+"palette": {
+"Nottingham Panthers": "#d09a15"
+}
+},
+{
+"league": "eihl",
+"value": "Sheffield Steelers",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Sheffield Steelers": "#f55d22"
+}
+},
+{
+"league": "eihl",
+"value": "Sheffield Steelers",
+"season": null,
+"id_system": "name",
+"palette": {
+"Sheffield Steelers": "#f55d22"
+}
+},
+{
+"league": "eihl",
+"value": "100",
+"season": null,
+"id_system": "auto",
+"palette": {
+"100": "#f55d22"
+}
+},
+{
+"league": "eihl",
+"value": "100",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"100": "#f55d22"
+}
+},
+{
+"league": "eihl",
+"value": "91",
+"season": null,
+"id_system": "auto",
+"palette": {
+"91": "#d49503"
+}
+},
+{
+"league": "eihl",
+"value": "91",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"91": "#d49503"
+}
+},
+{
+"league": "eihl",
+"value": "92",
+"season": null,
+"id_system": "auto",
+"palette": {
+"92": "#f90000"
 }
 },
 {
@@ -4896,7 +5571,7 @@
 "season": null,
 "id_system": "auto",
 "palette": {
-"HRT": "#ff0000"
+"HRT": "#1a191e"
 }
 },
 {
@@ -4905,7 +5580,7 @@
 "season": null,
 "id_system": "name",
 "palette": {
-"HRT": "#ff0000"
+"HRT": "#1a191e"
 }
 },
 {
@@ -5333,7 +6008,7 @@
 "season": null,
 "id_system": "auto",
 "palette": {
-"73": "#fa7e24"
+"73": "#b38881"
 }
 },
 {
@@ -5342,7 +6017,7 @@
 "season": null,
 "id_system": "hockeytech",
 "palette": {
-"73": "#fa7e24"
+"73": "#b38881"
 }
 },
 {
@@ -5423,7 +6098,7 @@
 "season": null,
 "id_system": "auto",
 "palette": {
-"55": "#ffc156"
+"55": "#ebd6ad"
 }
 },
 {
@@ -5432,7 +6107,7 @@
 "season": null,
 "id_system": "hockeytech",
 "palette": {
-"55": "#ffc156"
+"55": "#ebd6ad"
 }
 },
 {
@@ -5531,7 +6206,7 @@
 "season": null,
 "id_system": "auto",
 "palette": {
-"38": "#096c90"
+"38": "#0d6c90"
 }
 },
 {
@@ -5540,7 +6215,7 @@
 "season": null,
 "id_system": "hockeytech",
 "palette": {
-"38": "#096c90"
+"38": "#0d6c90"
 }
 },
 {
@@ -6000,6 +6675,231 @@
 "id_system": "auto",
 "palette": {
 "Ironi Hai Motors Ness Ziona": "#06203e"
+}
+},
+{
+"league": "icehl",
+"value": "EC Red Bull Salzburg",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EC Red Bull Salzburg": "#d10031"
+}
+},
+{
+"league": "icehl",
+"value": "EC Red Bull Salzburg",
+"season": null,
+"id_system": "name",
+"palette": {
+"EC Red Bull Salzburg": "#d10031"
+}
+},
+{
+"league": "icehl",
+"value": "EC iDM Wärmepumpen VSV",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EC iDM Wärmepumpen VSV": "#0d2b7c"
+}
+},
+{
+"league": "icehl",
+"value": "EC iDM Wärmepumpen VSV",
+"season": null,
+"id_system": "name",
+"palette": {
+"EC iDM Wärmepumpen VSV": "#0d2b7c"
+}
+},
+{
+"league": "icehl",
+"value": "EC-KAC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EC-KAC": "#d9000d"
+}
+},
+{
+"league": "icehl",
+"value": "EC-KAC",
+"season": null,
+"id_system": "name",
+"palette": {
+"EC-KAC": "#d9000d"
+}
+},
+{
+"league": "icehl",
+"value": "FTC-Telekom",
+"season": null,
+"id_system": "auto",
+"palette": {
+"FTC-Telekom": "#98810d"
+}
+},
+{
+"league": "icehl",
+"value": "FTC-Telekom",
+"season": null,
+"id_system": "name",
+"palette": {
+"FTC-Telekom": "#98810d"
+}
+},
+{
+"league": "icehl",
+"value": "HC Falkensteiner Pustertal",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC Falkensteiner Pustertal": "#ffcc01"
+}
+},
+{
+"league": "icehl",
+"value": "HC Falkensteiner Pustertal",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC Falkensteiner Pustertal": "#ffcc01"
+}
+},
+{
+"league": "icehl",
+"value": "HC TIWAG Innsbruck - Die Haie",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC TIWAG Innsbruck - Die Haie": "#dd171b"
+}
+},
+{
+"league": "icehl",
+"value": "HC TIWAG Innsbruck - Die Haie",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC TIWAG Innsbruck - Die Haie": "#dd171b"
+}
+},
+{
+"league": "icehl",
+"value": "HCB Südtirol Alperia",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HCB Südtirol Alperia": "#dd1a1e"
+}
+},
+{
+"league": "icehl",
+"value": "HCB Südtirol Alperia",
+"season": null,
+"id_system": "name",
+"palette": {
+"HCB Südtirol Alperia": "#dd1a1e"
+}
+},
+{
+"league": "icehl",
+"value": "Hydro Fehervar AV 19",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Hydro Fehervar AV 19": "#001f40"
+}
+},
+{
+"league": "icehl",
+"value": "Hydro Fehervar AV 19",
+"season": null,
+"id_system": "name",
+"palette": {
+"Hydro Fehervar AV 19": "#001f40"
+}
+},
+{
+"league": "icehl",
+"value": "Milano HC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Milano HC": "#a87b57"
+}
+},
+{
+"league": "icehl",
+"value": "Milano HC",
+"season": null,
+"id_system": "name",
+"palette": {
+"Milano HC": "#a87b57"
+}
+},
+{
+"league": "icehl",
+"value": "Moser Medical Graz99ers",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Moser Medical Graz99ers": "#ff6600"
+}
+},
+{
+"league": "icehl",
+"value": "Moser Medical Graz99ers",
+"season": null,
+"id_system": "name",
+"palette": {
+"Moser Medical Graz99ers": "#ff6600"
+}
+},
+{
+"league": "icehl",
+"value": "Olimpija Ljubljana",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Olimpija Ljubljana": "#2db279"
+}
+},
+{
+"league": "icehl",
+"value": "Olimpija Ljubljana",
+"season": null,
+"id_system": "name",
+"palette": {
+"Olimpija Ljubljana": "#2db279"
+}
+},
+{
+"league": "icehl",
+"value": "Pioneers Vorarlberg",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Pioneers Vorarlberg": "#b90320"
+}
+},
+{
+"league": "icehl",
+"value": "Pioneers Vorarlberg",
+"season": null,
+"id_system": "name",
+"palette": {
+"Pioneers Vorarlberg": "#b90320"
+}
+},
+{
+"league": "icehl",
+"value": "Steinbach Black Wings Linz",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Steinbach Black Wings Linz": "#f28900"
 }
 },
 {
@@ -7128,6 +8028,231 @@
 }
 },
 {
+"league": "liiga",
+"value": "HIFK",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HIFK": "#092768"
+}
+},
+{
+"league": "liiga",
+"value": "HIFK",
+"season": null,
+"id_system": "name",
+"palette": {
+"HIFK": "#092768"
+}
+},
+{
+"league": "liiga",
+"value": "HPK",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HPK": "#ed7e23"
+}
+},
+{
+"league": "liiga",
+"value": "HPK",
+"season": null,
+"id_system": "name",
+"palette": {
+"HPK": "#ed7e23"
+}
+},
+{
+"league": "liiga",
+"value": "Ilves",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Ilves": "#ffcb09"
+}
+},
+{
+"league": "liiga",
+"value": "Ilves",
+"season": null,
+"id_system": "name",
+"palette": {
+"Ilves": "#ffcb09"
+}
+},
+{
+"league": "liiga",
+"value": "JYP",
+"season": null,
+"id_system": "auto",
+"palette": {
+"JYP": "#ed1c28"
+}
+},
+{
+"league": "liiga",
+"value": "JYP",
+"season": null,
+"id_system": "name",
+"palette": {
+"JYP": "#ed1c28"
+}
+},
+{
+"league": "liiga",
+"value": "Jokerit",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Jokerit": "#ffe601"
+}
+},
+{
+"league": "liiga",
+"value": "Jokerit",
+"season": null,
+"id_system": "name",
+"palette": {
+"Jokerit": "#ffe601"
+}
+},
+{
+"league": "liiga",
+"value": "Jukurit",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Jukurit": "#f9d30a"
+}
+},
+{
+"league": "liiga",
+"value": "Jukurit",
+"season": null,
+"id_system": "name",
+"palette": {
+"Jukurit": "#f9d30a"
+}
+},
+{
+"league": "liiga",
+"value": "K-Espoo",
+"season": null,
+"id_system": "auto",
+"palette": {
+"K-Espoo": "#0177ce"
+}
+},
+{
+"league": "liiga",
+"value": "K-Espoo",
+"season": null,
+"id_system": "name",
+"palette": {
+"K-Espoo": "#0177ce"
+}
+},
+{
+"league": "liiga",
+"value": "KalPa",
+"season": null,
+"id_system": "auto",
+"palette": {
+"KalPa": "#fecb04"
+}
+},
+{
+"league": "liiga",
+"value": "KalPa",
+"season": null,
+"id_system": "name",
+"palette": {
+"KalPa": "#fecb04"
+}
+},
+{
+"league": "liiga",
+"value": "KooKoo",
+"season": null,
+"id_system": "auto",
+"palette": {
+"KooKoo": "#f1701f"
+}
+},
+{
+"league": "liiga",
+"value": "KooKoo",
+"season": null,
+"id_system": "name",
+"palette": {
+"KooKoo": "#f1701f"
+}
+},
+{
+"league": "liiga",
+"value": "Kärpät",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Kärpät": "#febb15"
+}
+},
+{
+"league": "liiga",
+"value": "Kärpät",
+"season": null,
+"id_system": "name",
+"palette": {
+"Kärpät": "#febb15"
+}
+},
+{
+"league": "liiga",
+"value": "Lukko",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Lukko": "#041843"
+}
+},
+{
+"league": "liiga",
+"value": "Lukko",
+"season": null,
+"id_system": "name",
+"palette": {
+"Lukko": "#041843"
+}
+},
+{
+"league": "liiga",
+"value": "Pelicans",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Pelicans": "#f68a1f"
+}
+},
+{
+"league": "liiga",
+"value": "Pelicans",
+"season": null,
+"id_system": "name",
+"palette": {
+"Pelicans": "#f68a1f"
+}
+},
+{
+"league": "liiga",
+"value": "SaiPa",
+"season": null,
+"id_system": "auto",
+"palette": {
+"SaiPa": "#fff60e"
+}
+},
+{
 "league": "lkl",
 "value": "Gargždai",
 "season": null,
@@ -7719,6 +8844,231 @@
 "season": null,
 "id_system": "auto",
 "palette": {}
+},
+{
+"league": "metal",
+"value": "Aalborg Pirates",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Aalborg Pirates": "#13212e"
+}
+},
+{
+"league": "metal",
+"value": "Aalborg Pirates",
+"season": null,
+"id_system": "name",
+"palette": {
+"Aalborg Pirates": "#13212e"
+}
+},
+{
+"league": "metal",
+"value": "Esbjerg Energy",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Esbjerg Energy": "#111935"
+}
+},
+{
+"league": "metal",
+"value": "Esbjerg Energy",
+"season": null,
+"id_system": "name",
+"palette": {
+"Esbjerg Energy": "#111935"
+}
+},
+{
+"league": "metal",
+"value": "Frederikshavn White Hawks",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Frederikshavn White Hawks": "#011a3f"
+}
+},
+{
+"league": "metal",
+"value": "Frederikshavn White Hawks",
+"season": null,
+"id_system": "name",
+"palette": {
+"Frederikshavn White Hawks": "#011a3f"
+}
+},
+{
+"league": "metal",
+"value": "Herlev Eagles",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Herlev Eagles": "#ffcb08"
+}
+},
+{
+"league": "metal",
+"value": "Herlev Eagles",
+"season": null,
+"id_system": "name",
+"palette": {
+"Herlev Eagles": "#ffcb08"
+}
+},
+{
+"league": "metal",
+"value": "Herning Blue Fox",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Herning Blue Fox": "#01518b"
+}
+},
+{
+"league": "metal",
+"value": "Herning Blue Fox",
+"season": null,
+"id_system": "name",
+"palette": {
+"Herning Blue Fox": "#01518b"
+}
+},
+{
+"league": "metal",
+"value": "Odense Bulldogs",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Odense Bulldogs": "#e58330"
+}
+},
+{
+"league": "metal",
+"value": "Odense Bulldogs",
+"season": null,
+"id_system": "name",
+"palette": {
+"Odense Bulldogs": "#e58330"
+}
+},
+{
+"league": "metal",
+"value": "Rungsted Seier Capital",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Rungsted Seier Capital": "#032f60"
+}
+},
+{
+"league": "metal",
+"value": "Rungsted Seier Capital",
+"season": null,
+"id_system": "name",
+"palette": {
+"Rungsted Seier Capital": "#032f60"
+}
+},
+{
+"league": "metal",
+"value": "Rødovre Mighty Bulls",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Rødovre Mighty Bulls": "#822126"
+}
+},
+{
+"league": "metal",
+"value": "Rødovre Mighty Bulls",
+"season": null,
+"id_system": "name",
+"palette": {
+"Rødovre Mighty Bulls": "#822126"
+}
+},
+{
+"league": "metal",
+"value": "Sønderjyske Ishockey",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Sønderjyske Ishockey": "#223763"
+}
+},
+{
+"league": "metal",
+"value": "Sønderjyske Ishockey",
+"season": null,
+"id_system": "name",
+"palette": {
+"Sønderjyske Ishockey": "#223763"
+}
+},
+{
+"league": "metal",
+"value": "1",
+"season": null,
+"id_system": "auto",
+"palette": {
+"1": "#032f60"
+}
+},
+{
+"league": "metal",
+"value": "1",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"1": "#032f60"
+}
+},
+{
+"league": "metal",
+"value": "2",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2": "#223763"
+}
+},
+{
+"league": "metal",
+"value": "2",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"2": "#223763"
+}
+},
+{
+"league": "metal",
+"value": "3",
+"season": null,
+"id_system": "auto",
+"palette": {
+"3": "#011a3f"
+}
+},
+{
+"league": "metal",
+"value": "3",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"3": "#011a3f"
+}
+},
+{
+"league": "metal",
+"value": "4",
+"season": null,
+"id_system": "auto",
+"palette": {
+"4": "#13212e"
+}
 },
 {
 "league": "mhl",
@@ -10659,6 +12009,231 @@
 "palette": {}
 },
 {
+"league": "nl",
+"value": "EHC Biel-Bienne",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EHC Biel-Bienne": "#123453"
+}
+},
+{
+"league": "nl",
+"value": "EHC Biel-Bienne",
+"season": null,
+"id_system": "name",
+"palette": {
+"EHC Biel-Bienne": "#123453"
+}
+},
+{
+"league": "nl",
+"value": "EHC Kloten",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EHC Kloten": "#324b9b"
+}
+},
+{
+"league": "nl",
+"value": "EHC Kloten",
+"season": null,
+"id_system": "name",
+"palette": {
+"EHC Kloten": "#324b9b"
+}
+},
+{
+"league": "nl",
+"value": "EV Zug",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EV Zug": "#033f85"
+}
+},
+{
+"league": "nl",
+"value": "EV Zug",
+"season": null,
+"id_system": "name",
+"palette": {
+"EV Zug": "#033f85"
+}
+},
+{
+"league": "nl",
+"value": "Fribourg-Gottéron",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Fribourg-Gottéron": "#5c7482"
+}
+},
+{
+"league": "nl",
+"value": "Fribourg-Gottéron",
+"season": null,
+"id_system": "name",
+"palette": {
+"Fribourg-Gottéron": "#5c7482"
+}
+},
+{
+"league": "nl",
+"value": "Genève-Servette HC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Genève-Servette HC": "#820924"
+}
+},
+{
+"league": "nl",
+"value": "Genève-Servette HC",
+"season": null,
+"id_system": "name",
+"palette": {
+"Genève-Servette HC": "#820924"
+}
+},
+{
+"league": "nl",
+"value": "HC Ajoie",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC Ajoie": "#ffcc00"
+}
+},
+{
+"league": "nl",
+"value": "HC Ajoie",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC Ajoie": "#ffcc00"
+}
+},
+{
+"league": "nl",
+"value": "HC Ambri-Piotta",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC Ambri-Piotta": "#202c59"
+}
+},
+{
+"league": "nl",
+"value": "HC Ambri-Piotta",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC Ambri-Piotta": "#202c59"
+}
+},
+{
+"league": "nl",
+"value": "HC Davos",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC Davos": "#005a9a"
+}
+},
+{
+"league": "nl",
+"value": "HC Davos",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC Davos": "#005a9a"
+}
+},
+{
+"league": "nl",
+"value": "HC Lugano",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC Lugano": "#000000"
+}
+},
+{
+"league": "nl",
+"value": "HC Lugano",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC Lugano": "#000000"
+}
+},
+{
+"league": "nl",
+"value": "Lausanne HC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Lausanne HC": "#e40f29"
+}
+},
+{
+"league": "nl",
+"value": "Lausanne HC",
+"season": null,
+"id_system": "name",
+"palette": {
+"Lausanne HC": "#e40f29"
+}
+},
+{
+"league": "nl",
+"value": "SC Bern",
+"season": null,
+"id_system": "auto",
+"palette": {
+"SC Bern": "#e30613"
+}
+},
+{
+"league": "nl",
+"value": "SC Bern",
+"season": null,
+"id_system": "name",
+"palette": {
+"SC Bern": "#e30613"
+}
+},
+{
+"league": "nl",
+"value": "SCL Tigers",
+"season": null,
+"id_system": "auto",
+"palette": {
+"SCL Tigers": "#e30613"
+}
+},
+{
+"league": "nl",
+"value": "SCL Tigers",
+"season": null,
+"id_system": "name",
+"palette": {
+"SCL Tigers": "#e30613"
+}
+},
+{
+"league": "nl",
+"value": "SCRJ Lakers",
+"season": null,
+"id_system": "auto",
+"palette": {
+"SCRJ Lakers": "#03326d"
+}
+},
+{
 "league": "nojhl",
 "value": "1",
 "season": null,
@@ -11551,6 +13126,231 @@
 }
 },
 {
+"league": "plg",
+"value": "勇士",
+"season": null,
+"id_system": "auto",
+"palette": {
+"勇士": "#00254b"
+}
+},
+{
+"league": "plg",
+"value": "勇士",
+"season": null,
+"id_system": "name",
+"palette": {
+"勇士": "#00254b"
+}
+},
+{
+"league": "plg",
+"value": "國王",
+"season": null,
+"id_system": "auto",
+"palette": {
+"國王": "#f4de24"
+}
+},
+{
+"league": "plg",
+"value": "國王",
+"season": null,
+"id_system": "name",
+"palette": {
+"國王": "#f4de24"
+}
+},
+{
+"league": "plg",
+"value": "夢想家",
+"season": null,
+"id_system": "auto",
+"palette": {
+"夢想家": "#000000"
+}
+},
+{
+"league": "plg",
+"value": "夢想家",
+"season": null,
+"id_system": "name",
+"palette": {
+"夢想家": "#000000"
+}
+},
+{
+"league": "plg",
+"value": "攻城獅",
+"season": null,
+"id_system": "auto",
+"palette": {
+"攻城獅": "#453c53"
+}
+},
+{
+"league": "plg",
+"value": "攻城獅",
+"season": null,
+"id_system": "name",
+"palette": {
+"攻城獅": "#453c53"
+}
+},
+{
+"league": "plg",
+"value": "方舟",
+"season": null,
+"id_system": "auto",
+"palette": {
+"方舟": "#29ad85"
+}
+},
+{
+"league": "plg",
+"value": "方舟",
+"season": null,
+"id_system": "name",
+"palette": {
+"方舟": "#29ad85"
+}
+},
+{
+"league": "plg",
+"value": "獵鷹",
+"season": null,
+"id_system": "auto",
+"palette": {
+"獵鷹": "#4f0108"
+}
+},
+{
+"league": "plg",
+"value": "獵鷹",
+"season": null,
+"id_system": "name",
+"palette": {
+"獵鷹": "#4f0108"
+}
+},
+{
+"league": "plg",
+"value": "鋼鐵人",
+"season": null,
+"id_system": "auto",
+"palette": {
+"鋼鐵人": "#e10028"
+}
+},
+{
+"league": "plg",
+"value": "鋼鐵人",
+"season": null,
+"id_system": "name",
+"palette": {
+"鋼鐵人": "#e10028"
+}
+},
+{
+"league": "plg",
+"value": "領航猿",
+"season": null,
+"id_system": "auto",
+"palette": {
+"領航猿": "#161455"
+}
+},
+{
+"league": "plg",
+"value": "領航猿",
+"season": null,
+"id_system": "name",
+"palette": {
+"領航猿": "#161455"
+}
+},
+{
+"league": "plg",
+"value": "1",
+"season": null,
+"id_system": "auto",
+"palette": {
+"1": "#00254b"
+}
+},
+{
+"league": "plg",
+"value": "1",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"1": "#00254b"
+}
+},
+{
+"league": "plg",
+"value": "2",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2": "#161455"
+}
+},
+{
+"league": "plg",
+"value": "2",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"2": "#161455"
+}
+},
+{
+"league": "plg",
+"value": "3",
+"season": null,
+"id_system": "auto",
+"palette": {
+"3": "#453c53"
+}
+},
+{
+"league": "plg",
+"value": "3",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"3": "#453c53"
+}
+},
+{
+"league": "plg",
+"value": "4",
+"season": null,
+"id_system": "auto",
+"palette": {
+"4": "#000000"
+}
+},
+{
+"league": "plg",
+"value": "4",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"4": "#000000"
+}
+},
+{
+"league": "plg",
+"value": "5",
+"season": null,
+"id_system": "auto",
+"palette": {
+"5": "#e10028"
+}
+},
+{
 "league": "pwhl",
 "value": "1",
 "season": null,
@@ -11574,7 +13374,7 @@
 "season": null,
 "id_system": "auto",
 "palette": {
-"10": "#c12e30"
+"10": "#472e2e"
 }
 },
 {
@@ -11583,7 +13383,7 @@
 "season": null,
 "id_system": "hockeytech",
 "palette": {
-"10": "#c12e30"
+"10": "#472e2e"
 }
 },
 {
@@ -11592,7 +13392,7 @@
 "season": null,
 "id_system": "auto",
 "palette": {
-"11": "#5c0a17"
+"11": "#411118"
 }
 },
 {
@@ -11601,7 +13401,7 @@
 "season": null,
 "id_system": "hockeytech",
 "palette": {
-"11": "#5c0a17"
+"11": "#411118"
 }
 },
 {
@@ -11610,7 +13410,7 @@
 "season": null,
 "id_system": "auto",
 "palette": {
-"12": "#717237"
+"12": "#676d2d"
 }
 },
 {
@@ -11619,7 +13419,7 @@
 "season": null,
 "id_system": "hockeytech",
 "palette": {
-"12": "#717237"
+"12": "#676d2d"
 }
 },
 {
@@ -11628,7 +13428,7 @@
 "season": null,
 "id_system": "auto",
 "palette": {
-"13": "#f69245"
+"13": "#0a233e"
 }
 },
 {
@@ -11637,7 +13437,7 @@
 "season": null,
 "id_system": "hockeytech",
 "palette": {
-"13": "#f69245"
+"13": "#0a233e"
 }
 },
 {
@@ -12226,6 +14026,231 @@
 }
 },
 {
+"league": "sihf",
+"value": "EHC Biel-Bienne",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EHC Biel-Bienne": "#123453"
+}
+},
+{
+"league": "sihf",
+"value": "EHC Biel-Bienne",
+"season": null,
+"id_system": "name",
+"palette": {
+"EHC Biel-Bienne": "#123453"
+}
+},
+{
+"league": "sihf",
+"value": "EHC Kloten",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EHC Kloten": "#324b9b"
+}
+},
+{
+"league": "sihf",
+"value": "EHC Kloten",
+"season": null,
+"id_system": "name",
+"palette": {
+"EHC Kloten": "#324b9b"
+}
+},
+{
+"league": "sihf",
+"value": "EV Zug",
+"season": null,
+"id_system": "auto",
+"palette": {
+"EV Zug": "#033f85"
+}
+},
+{
+"league": "sihf",
+"value": "EV Zug",
+"season": null,
+"id_system": "name",
+"palette": {
+"EV Zug": "#033f85"
+}
+},
+{
+"league": "sihf",
+"value": "Fribourg-Gottéron",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Fribourg-Gottéron": "#5c7482"
+}
+},
+{
+"league": "sihf",
+"value": "Fribourg-Gottéron",
+"season": null,
+"id_system": "name",
+"palette": {
+"Fribourg-Gottéron": "#5c7482"
+}
+},
+{
+"league": "sihf",
+"value": "Genève-Servette HC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Genève-Servette HC": "#820924"
+}
+},
+{
+"league": "sihf",
+"value": "Genève-Servette HC",
+"season": null,
+"id_system": "name",
+"palette": {
+"Genève-Servette HC": "#820924"
+}
+},
+{
+"league": "sihf",
+"value": "HC Ajoie",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC Ajoie": "#ffcc00"
+}
+},
+{
+"league": "sihf",
+"value": "HC Ajoie",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC Ajoie": "#ffcc00"
+}
+},
+{
+"league": "sihf",
+"value": "HC Ambri-Piotta",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC Ambri-Piotta": "#202c59"
+}
+},
+{
+"league": "sihf",
+"value": "HC Ambri-Piotta",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC Ambri-Piotta": "#202c59"
+}
+},
+{
+"league": "sihf",
+"value": "HC Davos",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC Davos": "#005a9a"
+}
+},
+{
+"league": "sihf",
+"value": "HC Davos",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC Davos": "#005a9a"
+}
+},
+{
+"league": "sihf",
+"value": "HC Lugano",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HC Lugano": "#000000"
+}
+},
+{
+"league": "sihf",
+"value": "HC Lugano",
+"season": null,
+"id_system": "name",
+"palette": {
+"HC Lugano": "#000000"
+}
+},
+{
+"league": "sihf",
+"value": "Lausanne HC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Lausanne HC": "#e40f29"
+}
+},
+{
+"league": "sihf",
+"value": "Lausanne HC",
+"season": null,
+"id_system": "name",
+"palette": {
+"Lausanne HC": "#e40f29"
+}
+},
+{
+"league": "sihf",
+"value": "SC Bern",
+"season": null,
+"id_system": "auto",
+"palette": {
+"SC Bern": "#e30613"
+}
+},
+{
+"league": "sihf",
+"value": "SC Bern",
+"season": null,
+"id_system": "name",
+"palette": {
+"SC Bern": "#e30613"
+}
+},
+{
+"league": "sihf",
+"value": "SCL Tigers",
+"season": null,
+"id_system": "auto",
+"palette": {
+"SCL Tigers": "#e30613"
+}
+},
+{
+"league": "sihf",
+"value": "SCL Tigers",
+"season": null,
+"id_system": "name",
+"palette": {
+"SCL Tigers": "#e30613"
+}
+},
+{
+"league": "sihf",
+"value": "SCRJ Lakers",
+"season": null,
+"id_system": "auto",
+"palette": {
+"SCRJ Lakers": "#03326d"
+}
+},
+{
 "league": "sjhl",
 "value": "10",
 "season": null,
@@ -12480,29 +14505,29 @@
 },
 {
 "league": "soccer",
-"value": "uefa.euro.u19",
+"value": "uefa.euro",
 "season": null,
 "id_system": "auto",
 "palette": {}
 },
 {
 "league": "soccer",
-"value": "uefa.euro.u19",
+"value": "uefa.euro",
 "season": null,
 "id_system": "competition",
 "error": "InputError"
 },
 {
 "league": "soccer",
-"value": "uefa.euro.u19",
-"season": 2026,
+"value": "uefa.euro",
+"season": 2024,
 "id_system": "auto",
 "palette": {}
 },
 {
 "league": "soccer",
-"value": "uefa.euro.u19",
-"season": 2027,
+"value": "uefa.euro",
+"season": 2025,
 "id_system": "auto",
 "palette": {}
 },
@@ -12848,6 +14873,231 @@
 "id_system": "auto",
 "palette": {
 "6": "#4a3170"
+}
+},
+{
+"league": "tpbl",
+"value": "新北中信特攻",
+"season": null,
+"id_system": "auto",
+"palette": {
+"新北中信特攻": "#e9c22f"
+}
+},
+{
+"league": "tpbl",
+"value": "新北中信特攻",
+"season": null,
+"id_system": "name",
+"palette": {
+"新北中信特攻": "#e9c22f"
+}
+},
+{
+"league": "tpbl",
+"value": "新北國王",
+"season": null,
+"id_system": "auto",
+"palette": {
+"新北國王": "#f7e325"
+}
+},
+{
+"league": "tpbl",
+"value": "新北國王",
+"season": null,
+"id_system": "name",
+"palette": {
+"新北國王": "#f7e325"
+}
+},
+{
+"league": "tpbl",
+"value": "新竹御嵿攻城獅",
+"season": null,
+"id_system": "auto",
+"palette": {
+"新竹御嵿攻城獅": "#533290"
+}
+},
+{
+"league": "tpbl",
+"value": "新竹御嵿攻城獅",
+"season": null,
+"id_system": "name",
+"palette": {
+"新竹御嵿攻城獅": "#533290"
+}
+},
+{
+"league": "tpbl",
+"value": "桃園台啤永豐雲豹",
+"season": null,
+"id_system": "auto",
+"palette": {
+"桃園台啤永豐雲豹": "#c49629"
+}
+},
+{
+"league": "tpbl",
+"value": "桃園台啤永豐雲豹",
+"season": null,
+"id_system": "name",
+"palette": {
+"桃園台啤永豐雲豹": "#c49629"
+}
+},
+{
+"league": "tpbl",
+"value": "福爾摩沙夢想家",
+"season": null,
+"id_system": "auto",
+"palette": {
+"福爾摩沙夢想家": "#000000"
+}
+},
+{
+"league": "tpbl",
+"value": "福爾摩沙夢想家",
+"season": null,
+"id_system": "name",
+"palette": {
+"福爾摩沙夢想家": "#000000"
+}
+},
+{
+"league": "tpbl",
+"value": "臺北台新戰神",
+"season": null,
+"id_system": "auto",
+"palette": {
+"臺北台新戰神": "#843a40"
+}
+},
+{
+"league": "tpbl",
+"value": "臺北台新戰神",
+"season": null,
+"id_system": "name",
+"palette": {
+"臺北台新戰神": "#843a40"
+}
+},
+{
+"league": "tpbl",
+"value": "高雄全家海神",
+"season": null,
+"id_system": "auto",
+"palette": {
+"高雄全家海神": "#1e2d47"
+}
+},
+{
+"league": "tpbl",
+"value": "高雄全家海神",
+"season": null,
+"id_system": "name",
+"palette": {
+"高雄全家海神": "#1e2d47"
+}
+},
+{
+"league": "tpbl",
+"value": "2",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2": "#1e2d47"
+}
+},
+{
+"league": "tpbl",
+"value": "2",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"2": "#1e2d47"
+}
+},
+{
+"league": "tpbl",
+"value": "3",
+"season": null,
+"id_system": "auto",
+"palette": {
+"3": "#000000"
+}
+},
+{
+"league": "tpbl",
+"value": "3",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"3": "#000000"
+}
+},
+{
+"league": "tpbl",
+"value": "4",
+"season": null,
+"id_system": "auto",
+"palette": {
+"4": "#533290"
+}
+},
+{
+"league": "tpbl",
+"value": "4",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"4": "#533290"
+}
+},
+{
+"league": "tpbl",
+"value": "5",
+"season": null,
+"id_system": "auto",
+"palette": {
+"5": "#c49629"
+}
+},
+{
+"league": "tpbl",
+"value": "5",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"5": "#c49629"
+}
+},
+{
+"league": "tpbl",
+"value": "6",
+"season": null,
+"id_system": "auto",
+"palette": {
+"6": "#e9c22f"
+}
+},
+{
+"league": "tpbl",
+"value": "6",
+"season": null,
+"id_system": "team_id",
+"palette": {
+"6": "#e9c22f"
+}
+},
+{
+"league": "tpbl",
+"value": "7",
+"season": null,
+"id_system": "auto",
+"palette": {
+"7": "#f7e325"
 }
 },
 {

@@ -58,7 +58,7 @@ afterEach(() => setWarningHandler(null));
 describe("perspectiveConfig equals Python's perspective_sdv_config", () => {
   test("the fixture is the recorded one, from sdvplot's perspective.py of 519695e2 on perspective-python 5.5.1", () => {
     expect(createHash("sha256").update(readFileSync(FILE)).digest("hex")).toBe(
-      "23d9bf9aab6fdbcbe4584603ea503aa683e56741c10b23b2df42bff3851ec1e6",
+      "9227053a1a552e15e02ce2a89cc4cb8fe171f1e106bc7c552d56bd46f093f684",
     );
     expect(oracle.meta).toMatchObject({
       perspective_py_commit: "519695e2ee4b968b76bd7f2e167116e8ab81ec8a",
@@ -113,15 +113,16 @@ describe("perspectiveConfig equals Python's perspective_sdv_config", () => {
 describe("perspectiveLogoColumn equals Python's perspective_logo_column", () => {
   test("the logo columns cover string and numeric teams, unresolved and null ones, a variant, a name and seasons", () => {
     expect(oracle.meta).toMatchObject({
-      manifest_etag: '"ff1fb76e5cdb83ccf156673b1c84e0a2"',
-      manifest_last_modified: "Wed, 25 Nov 2026 12:04:44 GMT",
-      manifest_sha256: "c8b28283f63eeefec4b82d6553dd701238ca90db03228fc1f13b8517f4bd2ad1",
+      // read from the sdv-assets repository's marks.csv rather than the CDN, so no HTTP headers
+      manifest_etag: null,
+      manifest_last_modified: null,
+      manifest_sha256: "348a68215f5a77f476525fe090b4994d8d2fa732d89db357f7e6c7db3724c188",
     });
     // both snapshots pinned: a rebuilt index can move a URL (a rebrand) without any port change, so re-run the oracle
     expect(
       INDEX_VERSION,
       "the bundled index changed: re-run tools/oracle/perspective.py, then update this pin",
-    ).toBe("abd1a34c1550");
+    ).toBe("c2040e5f2334");
     const cases = oracle.logo_columns;
     const has = (f: (c: LogoCase) => boolean) => cases.some(f);
     expect(has((c) => typeof c.rows[0]?.[c.team_col] === "number")).toBe(true);
