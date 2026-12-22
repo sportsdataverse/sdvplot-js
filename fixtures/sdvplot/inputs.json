@@ -6972,6 +6972,486 @@
 "id_system": "team_id"
 },
 {
+"league": "cba",
+"value": "上海久事",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "上海久事",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "北京控股",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "北京控股",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "北京首钢",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "北京首钢",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "南京同曦宙光",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "南京同曦宙光",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "四川锦城",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "四川锦城",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "天津先行者",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "天津先行者",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "宁波町渥",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "宁波町渥",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "山东高速",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "山东高速",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "山西汾酒",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "山西汾酒",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "广东东阳光",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "广东东阳光",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "广州智都集团",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "广州智都集团",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "新疆广汇能源",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "新疆广汇能源",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "江苏肯帝亚",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "江苏肯帝亚",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "浙江浙商证券",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "浙江浙商证券",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "浙江稠州金租",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "浙江稠州金租",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "深圳马可波罗",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "深圳马可波罗",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "福建晋江文旅",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "福建晋江文旅",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "辽宁本钢",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "辽宁本钢",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "长白山恩都里",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "长白山恩都里",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "青岛崂山啤酒",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "青岛崂山啤酒",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cba",
+"value": "100074683",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "100074683",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29115",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29115",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29117",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29117",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29118",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29118",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29124",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29124",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29125",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29125",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29127",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29127",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29128",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29128",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29129",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29129",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29130",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29130",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29131",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29131",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29132",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29132",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29133",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29133",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29134",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29134",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29135",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29135",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29136",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29136",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29137",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29137",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29138",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29138",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29139",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29139",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "cba",
+"value": "29140",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cba",
+"value": "29140",
+"season": null,
+"id_system": "team_id"
+},
+{
 "league": "cchl",
 "value": "1",
 "season": null,
@@ -8293,13 +8773,13 @@
 },
 {
 "league": "cfb",
-"value": "Sioux Falls",
+"value": "Simpson (IA)",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Sioux Falls",
+"value": "Simpson (IA)",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8317,13 +8797,13 @@
 },
 {
 "league": "cfb",
-"value": "Simpson (IA)",
+"value": "Simpson",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Simpson (IA)",
+"value": "Simpson",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8341,13 +8821,13 @@
 },
 {
 "league": "cfb",
-"value": "New Mexico St",
+"value": "New Mexico Highlands",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "New Mexico St",
+"value": "New Mexico Highlands",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8365,37 +8845,37 @@
 },
 {
 "league": "cfb",
-"value": "Minnesota St",
+"value": "Minnesota Morris",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Minnesota St",
+"value": "Minnesota Morris",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "Boise State",
+"value": "ACU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Boise State",
+"value": "ACU",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "COE",
+"value": "COLG",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "COE",
+"value": "COLG",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8413,37 +8893,37 @@
 },
 {
 "league": "cfb",
-"value": "HUSS",
+"value": "HSTU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "HUSS",
+"value": "HSTU",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "BTLR",
+"value": "BUCK",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "BTLR",
+"value": "BUCK",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "KENN",
+"value": "KALC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "KENN",
+"value": "KALC",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8473,25 +8953,25 @@
 },
 {
 "league": "cfb",
-"value": "NC Central",
+"value": "NC A&T",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "NC Central",
+"value": "NC A&T",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "MO Western",
+"value": "MNST",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "MO Western",
+"value": "MNST",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8509,25 +8989,25 @@
 },
 {
 "league": "cfb",
-"value": "Pac Lutheran",
+"value": "PV",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Pac Lutheran",
+"value": "PV",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "FP",
+"value": "FMSU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "FP",
+"value": "FMSU",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8545,61 +9025,61 @@
 },
 {
 "league": "cfb",
-"value": "Central College",
+"value": "Central Connecticut",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Central College",
+"value": "Central Connecticut",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "LENR",
+"value": "LEH",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "LENR",
+"value": "LEH",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "East Central",
+"value": "EWU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "East Central",
+"value": "EWU",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "Northwest Missouri State",
+"value": "Northern State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Northwest Missouri State",
+"value": "Northern State",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "Columbia",
+"value": "Concord",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Columbia",
+"value": "Concord",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8617,13 +9097,13 @@
 },
 {
 "league": "cfb",
-"value": "OK Panhandle",
+"value": "OK Baptist",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "OK Panhandle",
+"value": "OK Baptist",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8641,37 +9121,37 @@
 },
 {
 "league": "cfb",
-"value": "North Dakota",
+"value": "North Central College",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "North Dakota",
+"value": "North Central College",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "Portland St",
+"value": "Pomona Pitzer",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Portland St",
+"value": "Pomona Pitzer",
 "season": null,
 "id_system": "cfbd"
 },
 {
 "league": "cfb",
-"value": "Michigan Tech",
+"value": "Michigan State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Michigan Tech",
+"value": "Michigan State",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8701,13 +9181,13 @@
 },
 {
 "league": "cfb",
-"value": "HBRT",
+"value": "HAW",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "HBRT",
+"value": "HAW",
 "season": null,
 "id_system": "cfbd"
 },
@@ -8749,13 +9229,13 @@
 },
 {
 "league": "cfb",
-"value": "SFA",
+"value": "SF Austin",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "SFA",
+"value": "SF Austin",
 "season": null,
 "id_system": "cfbd"
 },
@@ -9265,13 +9745,13 @@
 },
 {
 "league": "cfb",
-"value": "167",
+"value": "166",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "167",
+"value": "166",
 "season": null,
 "id_system": "espn"
 },
@@ -9301,13 +9781,13 @@
 },
 {
 "league": "cfb",
-"value": "2646",
+"value": "2644",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2646",
+"value": "2644",
 "season": null,
 "id_system": "espn"
 },
@@ -9325,25 +9805,25 @@
 },
 {
 "league": "cfb",
-"value": "256",
+"value": "2559",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "256",
+"value": "2559",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "cfb",
-"value": "172",
+"value": "171",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "172",
+"value": "171",
 "season": null,
 "id_system": "espn"
 },
@@ -9385,37 +9865,37 @@
 },
 {
 "league": "cfb",
-"value": "154",
+"value": "153",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "154",
+"value": "153",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "cfb",
-"value": "2373",
+"value": "2371",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2373",
+"value": "2371",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "cfb",
-"value": "173",
+"value": "172",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "173",
+"value": "172",
 "season": null,
 "id_system": "espn"
 },
@@ -9433,25 +9913,25 @@
 },
 {
 "league": "cfb",
-"value": "262",
+"value": "2619",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "262",
+"value": "2619",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "cfb",
-"value": "2487",
+"value": "2486",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2487",
+"value": "2486",
 "season": null,
 "id_system": "espn"
 },
@@ -9505,37 +9985,37 @@
 },
 {
 "league": "cfb",
-"value": "2060",
+"value": "2056",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2060",
+"value": "2056",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "cfb",
-"value": "241",
+"value": "2405",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "241",
+"value": "2405",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "cfb",
-"value": "2175",
+"value": "2171",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2175",
+"value": "2171",
 "season": null,
 "id_system": "espn"
 },
@@ -9553,13 +10033,13 @@
 },
 {
 "league": "cfb",
-"value": "2105",
+"value": "2102",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2105",
+"value": "2102",
 "season": null,
 "id_system": "espn"
 },
@@ -9577,13 +10057,13 @@
 },
 {
 "league": "cfb",
-"value": "2695",
+"value": "2692",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2695",
+"value": "2692",
 "season": null,
 "id_system": "espn"
 },
@@ -9601,13 +10081,13 @@
 },
 {
 "league": "cfb",
-"value": "2674",
+"value": "2673",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2674",
+"value": "2673",
 "season": null,
 "id_system": "espn"
 },
@@ -9637,13 +10117,13 @@
 },
 {
 "league": "cfb",
-"value": "2706",
+"value": "2704",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2706",
+"value": "2704",
 "season": null,
 "id_system": "espn"
 },
@@ -9661,25 +10141,25 @@
 },
 {
 "league": "cfb",
-"value": "23",
+"value": "2296",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "23",
+"value": "2296",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "cfb",
-"value": "2022",
+"value": "202",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2022",
+"value": "202",
 "season": null,
 "id_system": "espn"
 },
@@ -9757,13 +10237,13 @@
 },
 {
 "league": "cfb",
-"value": "ABSU",
+"value": "SUU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "ABSU",
+"value": "SUU",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -9781,13 +10261,13 @@
 },
 {
 "league": "cfb",
-"value": "NWST",
+"value": "NWOK",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "NWST",
+"value": "NWOK",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -9805,13 +10285,13 @@
 },
 {
 "league": "cfb",
-"value": "MS&T",
+"value": "MRTT",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "MS&T",
+"value": "MRTT",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -9841,49 +10321,49 @@
 },
 {
 "league": "cfb",
-"value": "WCHT",
+"value": "WAYN",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "WCHT",
+"value": "WAYN",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "HSTU",
+"value": "HRTW",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "HSTU",
+"value": "HRTW",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "BOW",
+"value": "BOWE",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "BOW",
+"value": "BOWE",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "KWC",
+"value": "KUTZ",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "KWC",
+"value": "KUTZ",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -9913,25 +10393,25 @@
 },
 {
 "league": "cfb",
-"value": "NEBK",
+"value": "NEB",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "NEBK",
+"value": "NEB",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "MINN",
+"value": "MILL",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "MINN",
+"value": "MILL",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -9949,25 +10429,25 @@
 },
 {
 "league": "cfb",
-"value": "RHDS",
+"value": "RGV",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "RHDS",
+"value": "RGV",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "FSU",
+"value": "FRSU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "FSU",
+"value": "FRSU",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -9997,49 +10477,49 @@
 },
 {
 "league": "cfb",
-"value": "LKLD",
+"value": "LKER",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "LKLD",
+"value": "LKER",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "FC",
+"value": "FBSU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "FC",
+"value": "FBSU",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "OSU",
+"value": "ORST",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "OSU",
+"value": "ORST",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "DPU",
+"value": "DRKE",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "DPU",
+"value": "DRKE",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -10069,13 +10549,13 @@
 },
 {
 "league": "cfb",
-"value": "STO",
+"value": "STNC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "STO",
+"value": "STNC",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -10093,37 +10573,37 @@
 },
 {
 "league": "cfb",
-"value": "RUTG",
+"value": "RPI",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "RUTG",
+"value": "RPI",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "MSK",
+"value": "MSJ",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "MSK",
+"value": "MSJ",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "PRST",
+"value": "PRIN",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "PRST",
+"value": "PRIN",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -10141,13 +10621,13 @@
 },
 {
 "league": "cfb",
-"value": "HUSS",
+"value": "HSU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "HUSS",
+"value": "HSU",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -10165,13 +10645,13 @@
 },
 {
 "league": "cfb",
-"value": "SVSU",
+"value": "ABSU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "SVSU",
+"value": "ABSU",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -10189,45 +10669,45 @@
 },
 {
 "league": "cfb",
-"value": "SHSU",
+"value": "SHOU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "SHSU",
+"value": "SHOU",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "cfb",
-"value": "60",
+"value": "600",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "60",
+"value": "600",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "60",
+"value": "52",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "52",
+"season": null,
+"id_system": "fox"
+},
+{
+"league": "cfb",
+"value": "52",
 "season": 2012,
 "id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "519",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "519",
-"season": null,
-"id_system": "fox"
 },
 {
 "league": "cfb",
@@ -10244,62 +10724,62 @@
 {
 "league": "cfb",
 "value": "13",
-"season": 2012,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "1",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "1",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "1",
-"season": 2012,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "158",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "158",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "158",
 "season": 2005,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "327",
+"value": "1",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "327",
+"value": "1",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "327",
-"season": 2005,
+"value": "1",
+"season": 2012,
 "id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "159",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "159",
+"season": null,
+"id_system": "fox"
+},
+{
+"league": "cfb",
+"value": "159",
+"season": 2006,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "159",
+"season": 2011,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "329",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "329",
+"season": null,
+"id_system": "fox"
 },
 {
 "league": "cfb",
@@ -10334,13 +10814,7 @@
 {
 "league": "cfb",
 "value": "284",
-"season": 2018,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "284",
-"season": 2021,
+"season": 2016,
 "id_system": "auto"
 },
 {
@@ -10358,31 +10832,25 @@
 {
 "league": "cfb",
 "value": "130",
-"season": 2006,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "130",
-"season": 2011,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "141",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "141",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "141",
 "season": 2012,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "141",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "141",
+"season": null,
+"id_system": "fox"
+},
+{
+"league": "cfb",
+"value": "141",
+"season": 2005,
 "id_system": "auto"
 },
 {
@@ -10411,20 +10879,26 @@
 },
 {
 "league": "cfb",
-"value": "21",
+"value": "210",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "21",
+"value": "210",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "21",
-"season": 2012,
+"value": "210",
+"season": 2006,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "210",
+"season": 2011,
 "id_system": "auto"
 },
 {
@@ -10447,92 +10921,104 @@
 },
 {
 "league": "cfb",
-"value": "225",
+"value": "226",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "225",
+"value": "226",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "225",
+"value": "226",
+"season": 2006,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "226",
+"season": 2011,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "1",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "1",
+"season": null,
+"id_system": "fox"
+},
+{
+"league": "cfb",
+"value": "1",
 "season": 2005,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "13",
+"value": "151",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "13",
+"value": "151",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "13",
-"season": 2005,
+"value": "151",
+"season": 2006,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "150",
+"value": "151",
+"season": 2011,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "308",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "150",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "150",
-"season": 2005,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "304",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "304",
+"value": "308",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "304",
-"season": 2012,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "259",
+"value": "26",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "259",
+"value": "26",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "259",
-"season": 2021,
+"value": "26",
+"season": 2006,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "26",
+"season": 2011,
 "id_system": "auto"
 },
 {
@@ -10555,21 +11041,15 @@
 },
 {
 "league": "cfb",
-"value": "40",
+"value": "402",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "40",
+"value": "402",
 "season": null,
 "id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "40",
-"season": 2005,
-"id_system": "auto"
 },
 {
 "league": "cfb",
@@ -10597,15 +11077,27 @@
 },
 {
 "league": "cfb",
-"value": "574",
+"value": "58",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "574",
+"value": "58",
 "season": null,
 "id_system": "fox"
+},
+{
+"league": "cfb",
+"value": "58",
+"season": 2006,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "58",
+"season": 2011,
+"id_system": "auto"
 },
 {
 "league": "cfb",
@@ -10622,62 +11114,68 @@
 {
 "league": "cfb",
 "value": "153",
-"season": 2012,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "232",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "232",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "232",
 "season": 2005,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "183",
+"value": "233",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "183",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "183",
-"season": 2005,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "34",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "34",
+"value": "233",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "34",
-"season": 2012,
+"value": "233",
+"season": 2006,
 "id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "233",
+"season": 2011,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "184",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "184",
+"season": null,
+"id_system": "fox"
+},
+{
+"league": "cfb",
+"value": "184",
+"season": 2006,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "184",
+"season": 2011,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "340",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "340",
+"season": null,
+"id_system": "fox"
 },
 {
 "league": "cfb",
@@ -10717,108 +11215,96 @@
 },
 {
 "league": "cfb",
-"value": "352",
+"value": "358",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "352",
+"value": "358",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "50",
+"value": "501",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "50",
+"value": "501",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "50",
-"season": 2005,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "336",
+"value": "338",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "336",
+"value": "338",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "42",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "42",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "42",
+"value": "338",
 "season": 2006,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "42",
+"value": "338",
 "season": 2011,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "282",
+"value": "42",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "282",
+"value": "42",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "282",
-"season": 2021,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "38",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "38",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "38",
+"value": "42",
 "season": 2005,
 "id_system": "auto"
 },
 {
 "league": "cfb",
+"value": "283",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "283",
+"season": null,
+"id_system": "fox"
+},
+{
+"league": "cfb",
+"value": "381",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "381",
+"season": null,
+"id_system": "fox"
+},
+{
+"league": "cfb",
 "value": "86",
 "season": null,
 "id_system": "auto"
@@ -10850,77 +11336,59 @@
 {
 "league": "cfb",
 "value": "209",
+"season": 2005,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "141",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "141",
+"season": null,
+"id_system": "fox"
+},
+{
+"league": "cfb",
+"value": "141",
 "season": 2012,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "101",
+"value": "518",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "101",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "101",
-"season": 2006,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "101",
-"season": 2011,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "51",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "51",
+"value": "518",
 "season": null,
 "id_system": "fox"
 },
 {
 "league": "cfb",
-"value": "51",
+"value": "78",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "78",
+"season": null,
+"id_system": "fox"
+},
+{
+"league": "cfb",
+"value": "78",
 "season": 2005,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "78",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "78",
-"season": null,
-"id_system": "fox"
-},
-{
-"league": "cfb",
-"value": "78",
-"season": 2006,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "78",
-"season": 2011,
-"id_system": "auto"
-},
-{
-"league": "cfb",
 "value": "469",
 "season": null,
 "id_system": "auto"
@@ -10934,13 +11402,7 @@
 {
 "league": "cfb",
 "value": "469",
-"season": 2006,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "469",
-"season": 2011,
+"season": 2005,
 "id_system": "auto"
 },
 {
@@ -10952,30 +11414,6 @@
 {
 "league": "cfb",
 "value": "Texas Lutheran Bulldogs",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "cfb",
-"value": "South Florida Bulls",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "South Florida Bulls",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "cfb",
-"value": "Bridgewater St.",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "Bridgewater St.",
 "season": null,
 "id_system": "name"
 },
@@ -10993,13 +11431,37 @@
 },
 {
 "league": "cfb",
-"value": "Colorado St",
+"value": "Bridgewater State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Colorado St",
+"value": "Bridgewater State",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cfb",
+"value": "South Dakota State Jackrabbits",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "South Dakota State Jackrabbits",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "cfb",
+"value": "Colorado State",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "Colorado State",
 "season": null,
 "id_system": "name"
 },
@@ -11029,61 +11491,61 @@
 },
 {
 "league": "cfb",
-"value": "Missouri Southern State",
+"value": "Missouri So St",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Missouri Southern State",
+"value": "Missouri So St",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Abilene Christian",
+"value": "Bridgewater St.",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Abilene Christian",
+"value": "Bridgewater St.",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Centenary (LA)",
+"value": "Centenary (LA) Gentlemen",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Centenary (LA)",
+"value": "Centenary (LA) Gentlemen",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Weber State Wildcats",
+"value": "Wesleyan (CT)",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Weber State Wildcats",
+"value": "Wesleyan (CT)",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Henderson State",
+"value": "Henderson St",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Henderson State",
+"value": "Henderson St",
 "season": null,
 "id_system": "name"
 },
@@ -11101,37 +11563,37 @@
 },
 {
 "league": "cfb",
-"value": "Kansas Jayhawks",
+"value": "Kansas",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Kansas Jayhawks",
+"value": "Kansas",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Bowling Green Falcons",
+"value": "Brevard",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Bowling Green Falcons",
+"value": "Brevard",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Chicago State Cougars",
+"value": "Chowan",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Chicago State Cougars",
+"value": "Chowan",
 "season": null,
 "id_system": "name"
 },
@@ -11173,97 +11635,97 @@
 },
 {
 "league": "cfb",
-"value": "Ouachita Baptist Tigers",
+"value": "Ouachita Baptist",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Ouachita Baptist Tigers",
+"value": "Ouachita Baptist",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Findlay Oilers",
+"value": "Findlay",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Findlay Oilers",
+"value": "Findlay",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Syracuse Orange",
+"value": "Syracuse",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Syracuse Orange",
+"value": "Syracuse",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Claremont Mudd Scripps",
+"value": "Claremont-M-S",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Claremont Mudd Scripps",
+"value": "Claremont-M-S",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Lafayette",
+"value": "LaGrange Panthers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Lafayette",
+"value": "LaGrange Panthers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Eastern Washington Eagles",
+"value": "Eastern Washington",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Eastern Washington Eagles",
+"value": "Eastern Washington",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Northern Iowa",
+"value": "Northern Illinois",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Northern Iowa",
+"value": "Northern Illinois",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Cornell",
+"value": "Cornell (IA)",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Cornell",
+"value": "Cornell (IA)",
 "season": null,
 "id_system": "name"
 },
@@ -11281,49 +11743,49 @@
 },
 {
 "league": "cfb",
-"value": "Northwestern State",
+"value": "Northwestern (OK) Rangers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Northwestern State",
+"value": "Northwestern (OK) Rangers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Shorter",
+"value": "Shippensburg Raiders",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Shorter",
+"value": "Shippensburg Raiders",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "North Greenville Trailblazers",
+"value": "North Dakota State Bison",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "North Greenville Trailblazers",
+"value": "North Dakota State Bison",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Pittsburgh",
+"value": "Pittsburg State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Pittsburgh",
+"value": "Pittsburg State",
 "season": null,
 "id_system": "name"
 },
@@ -11341,13 +11803,13 @@
 },
 {
 "league": "cfb",
-"value": "Ohio Dominican Panthers",
+"value": "Ohio Dominican",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Ohio Dominican Panthers",
+"value": "Ohio Dominican",
 "season": null,
 "id_system": "name"
 },
@@ -11365,37 +11827,37 @@
 },
 {
 "league": "cfb",
-"value": "Hampton",
+"value": "Hampden Sydney",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Hampton",
+"value": "Hampden Sydney",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "Capital",
+"value": "Capital Comets",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "Capital",
+"value": "Capital Comets",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "cfb",
-"value": "South Alabama Jaguars",
+"value": "South Alabama",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "South Alabama Jaguars",
+"value": "South Alabama",
 "season": null,
 "id_system": "name"
 },
@@ -11413,13 +11875,13 @@
 },
 {
 "league": "cfb",
-"value": "SMU",
+"value": "SF Austin",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "SMU",
+"value": "SF Austin",
 "season": null,
 "id_system": "name"
 },
@@ -13369,13 +13831,13 @@
 },
 {
 "league": "cfb",
-"value": "167",
+"value": "166",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "167",
+"value": "166",
 "season": null,
 "id_system": "team_id"
 },
@@ -13393,13 +13855,13 @@
 },
 {
 "league": "cfb",
-"value": "2065",
+"value": "2064",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2065",
+"value": "2064",
 "season": null,
 "id_system": "team_id"
 },
@@ -13441,25 +13903,25 @@
 },
 {
 "league": "cfb",
-"value": "172",
+"value": "171",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "172",
+"value": "171",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "2013",
+"value": "2011",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2013",
+"value": "2011",
 "season": null,
 "id_system": "team_id"
 },
@@ -13477,25 +13939,25 @@
 },
 {
 "league": "cfb",
-"value": "2294",
+"value": "2292",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2294",
+"value": "2292",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "154",
+"value": "153",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "154",
+"value": "153",
 "season": null,
 "id_system": "team_id"
 },
@@ -13513,25 +13975,25 @@
 },
 {
 "league": "cfb",
-"value": "173",
+"value": "172",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "173",
+"value": "172",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "2045",
+"value": "2044",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2045",
+"value": "2044",
 "season": null,
 "id_system": "team_id"
 },
@@ -13573,25 +14035,25 @@
 },
 {
 "league": "cfb",
-"value": "2725",
+"value": "2723",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2725",
+"value": "2723",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "2206",
+"value": "2205",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2206",
+"value": "2205",
 "season": null,
 "id_system": "team_id"
 },
@@ -13609,61 +14071,61 @@
 },
 {
 "league": "cfb",
-"value": "2060",
+"value": "2056",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2060",
+"value": "2056",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "241",
+"value": "2405",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "241",
+"value": "2405",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "2175",
+"value": "2171",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2175",
+"value": "2171",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "2682",
+"value": "2681",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2682",
+"value": "2681",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "2105",
+"value": "2102",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2105",
+"value": "2102",
 "season": null,
 "id_system": "team_id"
 },
@@ -13717,25 +14179,25 @@
 },
 {
 "league": "cfb",
-"value": "2743",
+"value": "2741",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2743",
+"value": "2741",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "2564",
+"value": "2560",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2564",
+"value": "2560",
 "season": null,
 "id_system": "team_id"
 },
@@ -13765,25 +14227,25 @@
 },
 {
 "league": "cfb",
-"value": "23",
+"value": "2296",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "23",
+"value": "2296",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "cfb",
-"value": "2022",
+"value": "202",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2022",
+"value": "202",
 "season": null,
 "id_system": "team_id"
 },
@@ -13813,13 +14275,13 @@
 },
 {
 "league": "cfb",
-"value": "2815",
+"value": "2812",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "2815",
+"value": "2812",
 "season": null,
 "id_system": "team_id"
 },
@@ -13843,54 +14305,6 @@
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.368",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.368",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.368",
-"season": 2018,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.368",
-"season": 2021,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.134",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.134",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.134",
-"season": 2006,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.134",
-"season": 2011,
-"id_system": "auto"
-},
-{
-"league": "cfb",
 "value": "ncaaf.t.364",
 "season": null,
 "id_system": "auto"
@@ -13905,84 +14319,6 @@
 "league": "cfb",
 "value": "ncaaf.t.364",
 "season": 2016,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.169",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.169",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.169",
-"season": 2015,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.284",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.284",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.284",
-"season": 2016,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.94",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.94",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.94",
-"season": 2012,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2630",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2630",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2630",
-"season": 2018,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2630",
-"season": 2021,
 "id_system": "auto"
 },
 {
@@ -14011,6 +14347,120 @@
 },
 {
 "league": "cfb",
+"value": "ncaaf.t.1",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.1",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.1",
+"season": 2012,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.169",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.169",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.169",
+"season": 2015,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.284",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.284",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.284",
+"season": 2018,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.284",
+"season": 2021,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.94",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.94",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.94",
+"season": 2012,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.263",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.263",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.263",
+"season": 2012,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.1",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.1",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.1",
+"season": 2005,
+"id_system": "auto"
+},
+{
+"league": "cfb",
 "value": "ncaaf.t.150",
 "season": null,
 "id_system": "auto"
@@ -14066,7 +14516,7 @@
 {
 "league": "cfb",
 "value": "ncaaf.t.2295",
-"season": 2026,
+"season": 2016,
 "id_system": "auto"
 },
 {
@@ -14102,7 +14552,7 @@
 {
 "league": "cfb",
 "value": "ncaaf.t.2357",
-"season": 2012,
+"season": 2011,
 "id_system": "auto"
 },
 {
@@ -14120,13 +14570,13 @@
 {
 "league": "cfb",
 "value": "ncaaf.t.133",
-"season": 2015,
+"season": 2018,
 "id_system": "auto"
 },
 {
 "league": "cfb",
 "value": "ncaaf.t.133",
-"season": 2016,
+"season": 2021,
 "id_system": "auto"
 },
 {
@@ -14168,13 +14618,13 @@
 {
 "league": "cfb",
 "value": "ncaaf.t.273",
-"season": 2012,
+"season": 2006,
 "id_system": "auto"
 },
 {
 "league": "cfb",
 "value": "ncaaf.t.273",
-"season": 2014,
+"season": 2011,
 "id_system": "auto"
 },
 {
@@ -14192,349 +14642,367 @@
 {
 "league": "cfb",
 "value": "ncaaf.t.254",
-"season": 2015,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.254",
-"season": 2016,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.82",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.82",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.82",
-"season": 2012,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.311",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.311",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.311",
-"season": 2005,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2002",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2002",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2002",
-"season": 2015,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2002",
-"season": 2016,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.468",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.468",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.468",
-"season": 2018,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.468",
-"season": 2020,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.163",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.163",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.163",
-"season": 2005,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2375",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2375",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.2375",
-"season": 2026,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.1920",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.1920",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.1920",
-"season": 2021,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.291",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.291",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.291",
-"season": 2016,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.174",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.174",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.174",
-"season": 2005,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.92",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.92",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.92",
-"season": 2012,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.297",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.297",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.297",
-"season": 2018,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.297",
-"season": 2021,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.36",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.36",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.36",
-"season": 2012,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.289",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.289",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.289",
-"season": 2026,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.322",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.322",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.322",
-"season": 2024,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.322",
 "season": 2025,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.2618",
+"value": "ncaaf.t.82",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.2618",
+"value": "ncaaf.t.82",
 "season": null,
 "id_system": "yahoo"
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.2618",
-"season": 2026,
+"value": "ncaaf.t.82",
+"season": 2012,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.30",
+"value": "ncaaf.t.311",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.30",
-"season": null,
-"id_system": "yahoo"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.30",
-"season": 2005,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.81",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.81",
+"value": "ncaaf.t.311",
 "season": null,
 "id_system": "yahoo"
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.81",
+"value": "ncaaf.t.311",
+"season": 2012,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2002",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2002",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2002",
+"season": 2018,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2002",
+"season": 2020,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.468",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.468",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.468",
+"season": 2015,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.468",
+"season": 2016,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.164",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.164",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.164",
 "season": 2006,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.81",
+"value": "ncaaf.t.164",
 "season": 2011,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2377",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2377",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2377",
+"season": 2018,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2377",
+"season": 2021,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.193",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.193",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.193",
+"season": 2006,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.193",
+"season": 2011,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.291",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.291",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.291",
+"season": 2026,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.175",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.175",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.175",
+"season": 2006,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.175",
+"season": 2011,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.92",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.92",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.92",
+"season": 2012,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.296",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.296",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.296",
+"season": 2016,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.36",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.36",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.36",
+"season": 2006,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.36",
+"season": 2011,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.289",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.289",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.289",
+"season": 2018,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.289",
+"season": 2021,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.322",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.322",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.322",
+"season": 2018,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.322",
+"season": 2021,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2617",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2617",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.2617",
+"season": 2016,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.30",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.30",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.30",
+"season": 2012,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.80",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.80",
+"season": null,
+"id_system": "yahoo"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.80",
+"season": 2005,
 "id_system": "auto"
 },
 {
@@ -14552,7 +15020,7 @@
 {
 "league": "cfb",
 "value": "ncaaf.t.228",
-"season": 2026,
+"season": 2016,
 "id_system": "auto"
 },
 {
@@ -14575,26 +15043,20 @@
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.363",
+"value": "ncaaf.t.361",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.363",
+"value": "ncaaf.t.361",
 "season": null,
 "id_system": "yahoo"
 },
 {
 "league": "cfb",
-"value": "ncaaf.t.363",
-"season": 2006,
-"id_system": "auto"
-},
-{
-"league": "cfb",
-"value": "ncaaf.t.363",
-"season": 2011,
+"value": "ncaaf.t.361",
+"season": 2016,
 "id_system": "auto"
 },
 {
@@ -14630,7 +15092,13 @@
 {
 "league": "cfb",
 "value": "ncaaf.t.345",
-"season": 2026,
+"season": 2018,
+"id_system": "auto"
+},
+{
+"league": "cfb",
+"value": "ncaaf.t.345",
+"season": 2021,
 "id_system": "auto"
 },
 {
@@ -18750,6 +19218,342 @@
 "id_system": "team_id"
 },
 {
+"league": "del",
+"value": "Adler Mannheim",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Adler Mannheim",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Augsburger Panther",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Augsburger Panther",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "EHC Red Bull München",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "EHC Red Bull München",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "ERC Ingolstadt",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "ERC Ingolstadt",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Eisbären Berlin",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Eisbären Berlin",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Grizzlys Wolfsburg",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Grizzlys Wolfsburg",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Iserlohn Roosters",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Iserlohn Roosters",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Krefeld Pinguine",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Krefeld Pinguine",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Kölner Haie",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Kölner Haie",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Löwen Frankfurt",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Löwen Frankfurt",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Nürnberg Ice Tigers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Nürnberg Ice Tigers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Pinguins Bremerhaven",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Pinguins Bremerhaven",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Schwenninger Wild Wings",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Schwenninger Wild Wings",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "Straubing Tigers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "Straubing Tigers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "del",
+"value": "1",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "1",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "11",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "11",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "12",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "12",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "13",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "13",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "14",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "14",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "15",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "15",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "2",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "2",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "3",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "3",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "44",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "44",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "5",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "5",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "6",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "6",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "7",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "7",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "8",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "8",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "del",
+"value": "9",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "del",
+"value": "9",
+"season": null,
+"id_system": "team_id"
+},
+{
 "league": "easl",
 "value": "Abra Weavers",
 "season": null,
@@ -20474,6 +21278,246 @@
 {
 "league": "echl",
 "value": "79",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "Belfast Giants",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Belfast Giants",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "Cardiff Devils",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Cardiff Devils",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "Coventry Blaze",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Coventry Blaze",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "Dundee Stars",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Dundee Stars",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "Fife Flyers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Fife Flyers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "Glasgow Clan",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Glasgow Clan",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "Guildford Flames",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Guildford Flames",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "Manchester Storm",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Manchester Storm",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "Nottingham Panthers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Nottingham Panthers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "Sheffield Steelers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "Sheffield Steelers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "eihl",
+"value": "100",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "100",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "91",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "91",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "92",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "92",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "93",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "93",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "94",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "94",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "95",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "95",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "96",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "96",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "97",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "97",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "98",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "98",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "eihl",
+"value": "99",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "eihl",
+"value": "99",
 "season": null,
 "id_system": "team_id"
 },
@@ -27822,6 +28866,342 @@
 "id_system": "team_id"
 },
 {
+"league": "icehl",
+"value": "EC Red Bull Salzburg",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "EC Red Bull Salzburg",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "EC iDM Wärmepumpen VSV",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "EC iDM Wärmepumpen VSV",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "EC-KAC",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "EC-KAC",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "FTC-Telekom",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "FTC-Telekom",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "HC Falkensteiner Pustertal",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "HC Falkensteiner Pustertal",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "HC TIWAG Innsbruck - Die Haie",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "HC TIWAG Innsbruck - Die Haie",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "HCB Südtirol Alperia",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "HCB Südtirol Alperia",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "Hydro Fehervar AV 19",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "Hydro Fehervar AV 19",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "Milano HC",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "Milano HC",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "Moser Medical Graz99ers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "Moser Medical Graz99ers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "Olimpija Ljubljana",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "Olimpija Ljubljana",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "Pioneers Vorarlberg",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "Pioneers Vorarlberg",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "Steinbach Black Wings Linz",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "Steinbach Black Wings Linz",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "Vienna Capitals",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "Vienna Capitals",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "icehl",
+"value": "1",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "1",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "10",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "10",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "11",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "11",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "12",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "12",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "13",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "13",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "2",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "2",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "3",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "3",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "4",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "4",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "5",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "5",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "6",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "6",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "7",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "7",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "8",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "8",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "85",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "85",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "icehl",
+"value": "9",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "icehl",
+"value": "9",
+"season": null,
+"id_system": "team_id"
+},
+{
 "league": "iihf",
 "value": "132244",
 "season": null,
@@ -30498,6 +31878,414 @@
 "id_system": "team_id"
 },
 {
+"league": "liiga",
+"value": "HIFK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "HIFK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "HPK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "HPK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "Ilves",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "Ilves",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "JYP",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "JYP",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "Jokerit",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "Jokerit",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "Jukurit",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "Jukurit",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "K-Espoo",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "K-Espoo",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "KalPa",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "KalPa",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "KooKoo",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "KooKoo",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "Kärpät",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "Kärpät",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "Lukko",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "Lukko",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "Pelicans",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "Pelicans",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "SaiPa",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "SaiPa",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "Sport",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "Sport",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "TPS",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "TPS",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "Tappara",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "Tappara",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "Ässät",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "Ässät",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "liiga",
+"value": "1368624751",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "1368624751",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "168761288",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "168761288",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "219244634",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "219244634",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "238306801",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "238306801",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "292293444",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "292293444",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "362185137",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "362185137",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "461765763",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "461765763",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "495643563",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "495643563",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "55786244",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "55786244",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "624554857",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "624554857",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "626537494",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "626537494",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "651304385",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "651304385",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "679171680",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "679171680",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "859884935",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "859884935",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "875886777",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "875886777",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "933686567",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "933686567",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "liiga",
+"value": "951626834",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "liiga",
+"value": "951626834",
+"season": null,
+"id_system": "team_id"
+},
+{
 "league": "lkl",
 "value": "Gargždai",
 "season": null,
@@ -31771,25 +33559,25 @@
 },
 {
 "league": "mbb",
-"value": "295",
+"value": "299",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "295",
+"value": "299",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2754",
+"value": "2755",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2754",
+"value": "2755",
 "season": null,
 "id_system": "espn"
 },
@@ -31807,13 +33595,13 @@
 },
 {
 "league": "mbb",
-"value": "104",
+"value": "276",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "104",
+"value": "276",
 "season": null,
 "id_system": "espn"
 },
@@ -31831,13 +33619,13 @@
 },
 {
 "league": "mbb",
-"value": "2569",
+"value": "257",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2569",
+"value": "257",
 "season": null,
 "id_system": "espn"
 },
@@ -31855,13 +33643,13 @@
 },
 {
 "league": "mbb",
-"value": "2509",
+"value": "2511",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2509",
+"value": "2511",
 "season": null,
 "id_system": "espn"
 },
@@ -31891,25 +33679,25 @@
 },
 {
 "league": "mbb",
-"value": "52",
+"value": "526",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "52",
+"value": "526",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2344",
+"value": "2348",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2344",
+"value": "2348",
 "season": null,
 "id_system": "espn"
 },
@@ -31927,13 +33715,13 @@
 },
 {
 "league": "mbb",
-"value": "24",
+"value": "2400",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "24",
+"value": "2400",
 "season": null,
 "id_system": "espn"
 },
@@ -31963,109 +33751,109 @@
 },
 {
 "league": "mbb",
-"value": "2546",
+"value": "2547",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2546",
+"value": "2547",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2473",
+"value": "248",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2473",
+"value": "248",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "77",
+"value": "79",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "77",
+"value": "79",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2638",
+"value": "264",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2638",
+"value": "264",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2261",
+"value": "227",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2261",
+"value": "227",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2934",
+"value": "294",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2934",
+"value": "294",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2117",
+"value": "2127",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2117",
+"value": "2127",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2439",
+"value": "2440",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2439",
+"value": "2440",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2241",
+"value": "2244",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2241",
+"value": "2244",
 "season": null,
 "id_system": "espn"
 },
@@ -32083,13 +33871,13 @@
 },
 {
 "league": "mbb",
-"value": "218",
+"value": "2181",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "218",
+"value": "2181",
 "season": null,
 "id_system": "espn"
 },
@@ -32119,13 +33907,13 @@
 },
 {
 "league": "mbb",
-"value": "276",
+"value": "277",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "276",
+"value": "277",
 "season": null,
 "id_system": "espn"
 },
@@ -32143,13 +33931,13 @@
 },
 {
 "league": "mbb",
-"value": "265",
+"value": "2653",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "265",
+"value": "2653",
 "season": null,
 "id_system": "espn"
 },
@@ -32179,25 +33967,25 @@
 },
 {
 "league": "mbb",
-"value": "71",
+"value": "77",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "71",
+"value": "77",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2368",
+"value": "2377",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2368",
+"value": "2377",
 "season": null,
 "id_system": "espn"
 },
@@ -32215,37 +34003,37 @@
 },
 {
 "league": "mbb",
-"value": "278",
+"value": "279",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "278",
+"value": "279",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "48",
+"value": "5",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "48",
+"value": "5",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "mbb",
-"value": "2729",
+"value": "2737",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "2729",
+"value": "2737",
 "season": null,
 "id_system": "espn"
 },
@@ -33727,37 +35515,13 @@
 },
 {
 "league": "mbb",
-"value": "Tennessee St",
+"value": "Tennessee",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Tennessee St",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mbb",
-"value": "South Carolina Gamecocks",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mbb",
-"value": "South Carolina Gamecocks",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mbb",
-"value": "Cal Poly Mustangs",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mbb",
-"value": "Cal Poly Mustangs",
+"value": "Tennessee",
 "season": null,
 "id_system": "name"
 },
@@ -33775,61 +35539,85 @@
 },
 {
 "league": "mbb",
-"value": "Denver",
+"value": "Cal Poly Mustangs",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Denver",
+"value": "Cal Poly Mustangs",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Northwestern State",
+"value": "Abilene Christian",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Northwestern State",
+"value": "Abilene Christian",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Wright State",
+"value": "Denver Pioneers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Wright State",
+"value": "Denver Pioneers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "NC State",
+"value": "Northwestern Wildcats",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "NC State",
+"value": "Northwestern Wildcats",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Cal State Bakersfield Roadrunners",
+"value": "Wright St",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Cal State Bakersfield Roadrunners",
+"value": "Wright St",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mbb",
+"value": "NJIT",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mbb",
+"value": "NJIT",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mbb",
+"value": "Cal State Fullerton",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mbb",
+"value": "Cal State Fullerton",
 "season": null,
 "id_system": "name"
 },
@@ -33859,13 +35647,13 @@
 },
 {
 "league": "mbb",
-"value": "Jackson State Tigers",
+"value": "Jacksonville Dolphins",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Jackson State Tigers",
+"value": "Jacksonville Dolphins",
 "season": null,
 "id_system": "name"
 },
@@ -33883,61 +35671,61 @@
 },
 {
 "league": "mbb",
-"value": "Little Rock Trojans",
+"value": "Long Beach St",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Little Rock Trojans",
+"value": "Long Beach St",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Alabama",
+"value": "Cal State Bakersfield Roadrunners",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Alabama",
+"value": "Cal State Bakersfield Roadrunners",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Creighton Bluejays",
+"value": "Dartmouth",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Creighton Bluejays",
+"value": "Dartmouth",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "North Carolina Central Eagles",
+"value": "North Dakota",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "North Carolina Central Eagles",
+"value": "North Dakota",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Mississippi St",
+"value": "Mississippi State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Mississippi St",
+"value": "Mississippi State",
 "season": null,
 "id_system": "name"
 },
@@ -33955,97 +35743,97 @@
 },
 {
 "league": "mbb",
-"value": "Presbyterian",
+"value": "Princeton",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Presbyterian",
+"value": "Princeton",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Georgia State",
+"value": "Georgia State Panthers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Georgia State",
+"value": "Georgia State Panthers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Syracuse",
+"value": "Stony Brook Seawolves",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Syracuse",
+"value": "Stony Brook Seawolves",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "DePaul Blue Demons",
+"value": "Delaware",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "DePaul Blue Demons",
+"value": "Delaware",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "MD Eastern",
+"value": "MTSU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "MD Eastern",
+"value": "MTSU",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Fresno State Bulldogs",
+"value": "Fullerton",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Fresno State Bulldogs",
+"value": "Fullerton",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Ole Miss Rebels",
+"value": "Omaha Mavericks",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Ole Miss Rebels",
+"value": "Omaha Mavericks",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "East Carolina Pirates",
+"value": "East Tennessee State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "East Carolina Pirates",
+"value": "East Tennessee State",
 "season": null,
 "id_system": "name"
 },
@@ -34063,73 +35851,73 @@
 },
 {
 "league": "mbb",
-"value": "Oregon State",
+"value": "Pacific",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Oregon State",
+"value": "Pacific",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Seton Hall",
+"value": "Seattle U Redhawks",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Seton Hall",
+"value": "Seattle U Redhawks",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Oklahoma St",
+"value": "Oklahoma State Cowboys",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Oklahoma St",
+"value": "Oklahoma State Cowboys",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Purdue Fort Wayne Mastodons",
+"value": "Queens University",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Purdue Fort Wayne Mastodons",
+"value": "Queens University",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "NC Central",
+"value": "NC State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "NC Central",
+"value": "NC State",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mbb",
-"value": "Pepperdine",
+"value": "Pitt",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Pepperdine",
+"value": "Pitt",
 "season": null,
 "id_system": "name"
 },
@@ -34147,13 +35935,13 @@
 },
 {
 "league": "mbb",
-"value": "Alabama Crimson Tide",
+"value": "Jacksonville",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Alabama Crimson Tide",
+"value": "Jacksonville",
 "season": null,
 "id_system": "name"
 },
@@ -34195,13 +35983,13 @@
 },
 {
 "league": "mbb",
-"value": "Saint Francis Red Wolves",
+"value": "Sacred Heart Pioneers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mbb",
-"value": "Saint Francis Red Wolves",
+"value": "Sacred Heart Pioneers",
 "season": null,
 "id_system": "name"
 },
@@ -37894,6 +39682,222 @@
 "value": "ncaab.t.508",
 "season": 2014,
 "id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Aalborg Pirates",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Aalborg Pirates",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "metal",
+"value": "Esbjerg Energy",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Esbjerg Energy",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "metal",
+"value": "Frederikshavn White Hawks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Frederikshavn White Hawks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "metal",
+"value": "Herlev Eagles",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Herlev Eagles",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "metal",
+"value": "Herning Blue Fox",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Herning Blue Fox",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "metal",
+"value": "Odense Bulldogs",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Odense Bulldogs",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "metal",
+"value": "Rungsted Seier Capital",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Rungsted Seier Capital",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "metal",
+"value": "Rødovre Mighty Bulls",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Rødovre Mighty Bulls",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "metal",
+"value": "Sønderjyske Ishockey",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "Sønderjyske Ishockey",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "metal",
+"value": "1",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "1",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "metal",
+"value": "2",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "2",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "metal",
+"value": "3",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "3",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "metal",
+"value": "4",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "4",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "metal",
+"value": "5",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "5",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "metal",
+"value": "6",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "6",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "metal",
+"value": "7",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "7",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "metal",
+"value": "8",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "8",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "metal",
+"value": "9",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "metal",
+"value": "9",
+"season": null,
+"id_system": "team_id"
 },
 {
 "league": "mhl",
@@ -55903,25 +57907,25 @@
 },
 {
 "league": "ncaa_baseball",
-"value": "ACU",
+"value": "STO",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "ACU",
+"value": "STO",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "ncaa_baseball",
-"value": "DAV",
+"value": "DAY",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "DAV",
+"value": "DAY",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -55987,13 +57991,13 @@
 },
 {
 "league": "ncaa_baseball",
-"value": "UVU",
+"value": "UWP",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "UVU",
+"value": "UWP",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -56107,37 +58111,37 @@
 },
 {
 "league": "ncaa_baseball",
-"value": "GT",
+"value": "GTWN",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "GT",
+"value": "GTWN",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "ncaa_baseball",
-"value": "UAB",
+"value": "UAPB",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "UAB",
+"value": "UAPB",
 "season": null,
 "id_system": "espn_abbr"
 },
 {
 "league": "ncaa_baseball",
-"value": "DEN",
+"value": "DEP",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "DEN",
+"value": "DEP",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -56155,13 +58159,13 @@
 },
 {
 "league": "ncaa_baseball",
-"value": "GASO",
+"value": "GAST",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "GASO",
+"value": "GAST",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -56179,13 +58183,13 @@
 },
 {
 "league": "ncaa_baseball",
-"value": "EMP",
+"value": "EMPO",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "EMP",
+"value": "EMPO",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -56239,13 +58243,13 @@
 },
 {
 "league": "ncaa_baseball",
-"value": "SCU",
+"value": "SCUP",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "SCU",
+"value": "SCUP",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -56287,13 +58291,13 @@
 },
 {
 "league": "ncaa_baseball",
-"value": "KENN",
+"value": "KENT",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "KENN",
+"value": "KENT",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -56323,13 +58327,13 @@
 },
 {
 "league": "ncaa_baseball",
-"value": "UTPA",
+"value": "UTSA",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_baseball",
-"value": "UTPA",
+"value": "UTSA",
 "season": null,
 "id_system": "espn_abbr"
 },
@@ -74466,6 +76470,342 @@
 "id_system": "yahoo"
 },
 {
+"league": "nl",
+"value": "EHC Biel-Bienne",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "EHC Biel-Bienne",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "EHC Kloten",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "EHC Kloten",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "EV Zug",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "EV Zug",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "Fribourg-Gottéron",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "Fribourg-Gottéron",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "Genève-Servette HC",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "Genève-Servette HC",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "HC Ajoie",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "HC Ajoie",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "HC Ambri-Piotta",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "HC Ambri-Piotta",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "HC Davos",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "HC Davos",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "HC Lugano",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "HC Lugano",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "Lausanne HC",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "Lausanne HC",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "SC Bern",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "SC Bern",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "SCL Tigers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "SCL Tigers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "SCRJ Lakers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "SCRJ Lakers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "ZSC Lions",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "ZSC Lions",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nl",
+"value": "101060",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "101060",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "101139",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "101139",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "101144",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "101144",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "101149",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "101149",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "101150",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "101150",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "101151",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "101151",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "101152",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "101152",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "102126",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "102126",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "102127",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "102127",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "102128",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "102128",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "103138",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "103138",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "103140",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "103140",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "103141",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "103141",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "nl",
+"value": "103144",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nl",
+"value": "103144",
+"season": null,
+"id_system": "team_id"
+},
+{
 "league": "nojhl",
 "value": "1",
 "season": null,
@@ -77610,6 +79950,198 @@
 "id_system": "team_id"
 },
 {
+"league": "plg",
+"value": "勇士",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "勇士",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "plg",
+"value": "國王",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "國王",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "plg",
+"value": "夢想家",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "夢想家",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "plg",
+"value": "攻城獅",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "攻城獅",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "plg",
+"value": "方舟",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "方舟",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "plg",
+"value": "獵鷹",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "獵鷹",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "plg",
+"value": "鋼鐵人",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "鋼鐵人",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "plg",
+"value": "領航猿",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "領航猿",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "plg",
+"value": "1",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "1",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "plg",
+"value": "2",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "2",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "plg",
+"value": "3",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "3",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "plg",
+"value": "4",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "4",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "plg",
+"value": "5",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "5",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "plg",
+"value": "6",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "6",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "plg",
+"value": "7",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "7",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "plg",
+"value": "8",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "plg",
+"value": "8",
+"season": null,
+"id_system": "team_id"
+},
+{
 "league": "pwhl",
 "value": "1",
 "season": null,
@@ -77767,6 +80299,30 @@
 },
 {
 "league": "pwhl",
+"value": "Detroit Clutch",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "pwhl",
+"value": "Detroit Clutch",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "pwhl",
+"value": "Hamilton Havoc",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "pwhl",
+"value": "Hamilton Havoc",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "pwhl",
 "value": "Minnesota Frost",
 "season": null,
 "id_system": "auto"
@@ -77863,6 +80419,18 @@
 },
 {
 "league": "pwhl",
+"value": "San Jose Sea Lions",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "pwhl",
+"value": "San Jose Sea Lions",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "pwhl",
 "value": "Seattle Torrent",
 "season": null,
 "id_system": "auto"
@@ -77894,6 +80462,18 @@
 {
 "league": "pwhl",
 "value": "Vancouver Goldeneyes",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "pwhl",
+"value": "Vegas Vanguards",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "pwhl",
+"value": "Vegas Vanguards",
 "season": null,
 "id_system": "name"
 },
@@ -79578,6 +82158,342 @@
 "id_system": "team_id"
 },
 {
+"league": "sihf",
+"value": "EHC Biel-Bienne",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "EHC Biel-Bienne",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "EHC Kloten",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "EHC Kloten",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "EV Zug",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "EV Zug",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "Fribourg-Gottéron",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "Fribourg-Gottéron",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "Genève-Servette HC",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "Genève-Servette HC",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "HC Ajoie",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "HC Ajoie",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "HC Ambri-Piotta",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "HC Ambri-Piotta",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "HC Davos",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "HC Davos",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "HC Lugano",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "HC Lugano",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "Lausanne HC",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "Lausanne HC",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "SC Bern",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "SC Bern",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "SCL Tigers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "SCL Tigers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "SCRJ Lakers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "SCRJ Lakers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "ZSC Lions",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "ZSC Lions",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "sihf",
+"value": "101060",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "101060",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "101139",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "101139",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "101144",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "101144",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "101149",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "101149",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "101150",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "101150",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "101151",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "101151",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "101152",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "101152",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "102126",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "102126",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "102127",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "102127",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "102128",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "102128",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "103138",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "103138",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "103140",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "103140",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "103141",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "103141",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "sihf",
+"value": "103144",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "sihf",
+"value": "103144",
+"season": null,
+"id_system": "team_id"
+},
+{
 "league": "sjhl",
 "value": "10",
 "season": null,
@@ -80071,26 +82987,26 @@
 },
 {
 "league": "soccer",
-"value": "uefa.euro.u19",
+"value": "uefa.euro",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "uefa.euro.u19",
+"value": "uefa.euro",
 "season": null,
 "id_system": "competition"
 },
 {
 "league": "soccer",
-"value": "uefa.euro.u19",
-"season": 2026,
+"value": "uefa.euro",
+"season": 2024,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "uefa.euro.u19",
-"season": 2027,
+"value": "uefa.euro",
+"season": 2025,
 "id_system": "auto"
 },
 {
@@ -80455,26 +83371,26 @@
 },
 {
 "league": "soccer",
-"value": "fifa.olympics",
+"value": "fifa.intercontinental_cup",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "fifa.olympics",
+"value": "fifa.intercontinental_cup",
 "season": null,
 "id_system": "competition"
 },
 {
 "league": "soccer",
-"value": "fifa.olympics",
-"season": 2024,
+"value": "fifa.intercontinental_cup",
+"season": 2026,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "fifa.olympics",
-"season": 2025,
+"value": "fifa.intercontinental_cup",
+"season": 2027,
 "id_system": "auto"
 },
 {
@@ -80503,25 +83419,25 @@
 },
 {
 "league": "soccer",
-"value": "ned.1",
+"value": "mex.w.1",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "ned.1",
+"value": "mex.w.1",
 "season": null,
 "id_system": "competition"
 },
 {
 "league": "soccer",
-"value": "ned.1",
+"value": "mex.w.1",
 "season": 2026,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "ned.1",
+"value": "mex.w.1",
 "season": 2027,
 "id_system": "auto"
 },
@@ -80719,25 +83635,25 @@
 },
 {
 "league": "soccer",
-"value": "ita.coppa_italia",
+"value": "ita.2",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "ita.coppa_italia",
+"value": "ita.2",
 "season": null,
 "id_system": "competition"
 },
 {
 "league": "soccer",
-"value": "ita.coppa_italia",
+"value": "ita.2",
 "season": 2026,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "ita.coppa_italia",
+"value": "ita.2",
 "season": 2027,
 "id_system": "auto"
 },
@@ -80767,26 +83683,26 @@
 },
 {
 "league": "soccer",
-"value": "global.w.finalissima",
+"value": "global.pinatar_cup",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "global.w.finalissima",
+"value": "global.pinatar_cup",
 "season": null,
 "id_system": "competition"
 },
 {
 "league": "soccer",
-"value": "global.w.finalissima",
-"season": 2023,
+"value": "global.pinatar_cup",
+"season": 2025,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "global.w.finalissima",
-"season": 2024,
+"value": "global.pinatar_cup",
+"season": 2026,
 "id_system": "auto"
 },
 {
@@ -80911,25 +83827,25 @@
 },
 {
 "league": "soccer",
-"value": "caf.cosafa",
+"value": "caf.nations",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "caf.cosafa",
+"value": "caf.nations",
 "season": null,
 "id_system": "competition"
 },
 {
 "league": "soccer",
-"value": "caf.cosafa",
+"value": "caf.nations",
 "season": 2025,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "caf.cosafa",
+"value": "caf.nations",
 "season": 2026,
 "id_system": "auto"
 },
@@ -80983,97 +83899,97 @@
 },
 {
 "league": "soccer",
-"value": "sco.1.promotion.relegation",
+"value": "sco.1",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "sco.1.promotion.relegation",
+"value": "sco.1",
 "season": null,
 "id_system": "competition"
 },
 {
 "league": "soccer",
-"value": "sco.1.promotion.relegation",
-"season": 2025,
-"id_system": "auto"
-},
-{
-"league": "soccer",
-"value": "sco.1.promotion.relegation",
+"value": "sco.1",
 "season": 2026,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Somalia",
+"value": "sco.1",
+"season": 2027,
+"id_system": "auto"
+},
+{
+"league": "soccer",
+"value": "South Africa U20",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Somalia",
+"value": "South Africa U20",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Romania U21",
+"value": "Ross County",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Romania U21",
+"value": "Ross County",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Barnet",
+"value": "Barranquilla FC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Barnet",
+"value": "Barranquilla FC",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Romania",
+"value": "Rosario Central",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Romania",
+"value": "Rosario Central",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Charlotte 49ers",
+"value": "Charlotte Independence",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Charlotte 49ers",
+"value": "Charlotte Independence",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Morocco U23",
+"value": "Mount St. Joseph",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Morocco U23",
+"value": "Mount St. Joseph",
 "season": null,
 "id_system": "name"
 },
@@ -81091,421 +84007,421 @@
 },
 {
 "league": "soccer",
-"value": "Long Island University Sharks",
+"value": "Lorient",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Long Island University Sharks",
+"value": "Lorient",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Barbados",
+"value": "Barcelona SC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Barbados",
+"value": "Barcelona SC",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Brighton & Hove Albion",
+"value": "Bristol City",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Brighton & Hove Albion",
+"value": "Bristol City",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "United Arab Emirates",
+"value": "United States",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "United Arab Emirates",
+"value": "United States",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Fiorentina",
+"value": "Flandria",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Fiorentina",
+"value": "Flandria",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Atlas",
+"value": "Atletico Balboa",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Atlas",
+"value": "Atletico Balboa",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Guinea",
+"value": "Guiseley",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Guinea",
+"value": "Guiseley",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "BK Häcken",
+"value": "Bahamas",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "BK Häcken",
+"value": "Bahamas",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Cal State Northridge Matadors",
+"value": "California Golden Bears",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Cal State Northridge Matadors",
+"value": "California Golden Bears",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Melbourne Victory ",
+"value": "Memphis Tigers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Melbourne Victory ",
+"value": "Memphis Tigers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Kashiwa Reysol",
+"value": "Kawasaki Frontale",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Kashiwa Reysol",
+"value": "Kawasaki Frontale",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Vllaznia Shkoder",
+"value": "Vizela",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Vllaznia Shkoder",
+"value": "Vizela",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "OH Leuven",
+"value": "OL Lyonnes",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "OH Leuven",
+"value": "OL Lyonnes",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Djibouti",
+"value": "Dominican Republic",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Djibouti",
+"value": "Dominican Republic",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Sevilla",
+"value": "Shamrock Rovers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Sevilla",
+"value": "Shamrock Rovers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Campbell Fighting Camels",
+"value": "Canada U17",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Campbell Fighting Camels",
+"value": "Canada U17",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Hofstra Pride",
+"value": "Honduras",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Hofstra Pride",
+"value": "Honduras",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "De Graafschap",
+"value": "DePaul Blue Demons",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "De Graafschap",
+"value": "DePaul Blue Demons",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Neftchi",
+"value": "Netherlands",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Neftchi",
+"value": "Netherlands",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Chicago Fire FC",
+"value": "Chicago State Cougars",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Chicago Fire FC",
+"value": "Chicago State Cougars",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Wisconsin Badgers",
+"value": "Winthrop Eagles",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Wisconsin Badgers",
+"value": "Winthrop Eagles",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "New Zealand U17",
+"value": "New Zealand U20",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "New Zealand U17",
+"value": "New Zealand U20",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Real Zaragoza",
+"value": "Red Star Belgrade",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Real Zaragoza",
+"value": "Red Star Belgrade",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "NEC Nijmegen",
+"value": "NJIT Highlanders",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "NEC Nijmegen",
+"value": "NJIT Highlanders",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Olympiacos",
+"value": "Omaha Mavericks",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Olympiacos",
+"value": "Omaha Mavericks",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Lille",
+"value": "Lincoln Red Imps",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Lille",
+"value": "Lincoln Red Imps",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "North Carolina Courage",
+"value": "North Carolina Tar Heels",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "North Carolina Courage",
+"value": "North Carolina Tar Heels",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Virginia Tech Hokies",
+"value": "Virginia State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Virginia Tech Hokies",
+"value": "Virginia State",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "FC Zorya Luhansk",
+"value": "FK Kukesi",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "FC Zorya Luhansk",
+"value": "FK Kukesi",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Bohemians",
+"value": "Bolivia",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Bohemians",
+"value": "Bolivia",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Rhode Island Rams",
+"value": "Richmond Kickers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Rhode Island Rams",
+"value": "Richmond Kickers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "UConn Huskies",
+"value": "UD Ibiza",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "UConn Huskies",
+"value": "UD Ibiza",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Portland Thorns FC",
+"value": "Portsmouth",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Portland Thorns FC",
+"value": "Portsmouth",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "5682",
+"value": "5684",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "5682",
+"value": "5684",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "497",
+"value": "4956",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "497",
+"value": "4956",
 "season": null,
 "id_system": "team_id"
 },
@@ -81523,37 +84439,37 @@
 },
 {
 "league": "soccer",
-"value": "494",
+"value": "4939",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "494",
+"value": "4939",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "17733",
+"value": "17702",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "17733",
+"value": "17702",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "2757",
+"value": "2753",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "2757",
+"value": "2753",
 "season": null,
 "id_system": "team_id"
 },
@@ -81571,37 +84487,37 @@
 },
 {
 "league": "soccer",
-"value": "22344",
+"value": "22330",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "22344",
+"value": "22330",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "131719",
+"value": "131718",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "131719",
+"value": "131718",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "13884",
+"value": "13584",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "13884",
+"value": "13584",
 "season": null,
 "id_system": "team_id"
 },
@@ -81619,13 +84535,13 @@
 },
 {
 "league": "soccer",
-"value": "20490",
+"value": "20487",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "20490",
+"value": "20487",
 "season": null,
 "id_system": "team_id"
 },
@@ -81643,13 +84559,13 @@
 },
 {
 "league": "soccer",
-"value": "20628",
+"value": "20627",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "20628",
+"value": "20627",
 "season": null,
 "id_system": "team_id"
 },
@@ -81667,97 +84583,97 @@
 },
 {
 "league": "soccer",
-"value": "171",
+"value": "169",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "171",
+"value": "169",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "262",
+"value": "260",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "262",
+"value": "260",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "21538",
+"value": "21539",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "21538",
+"value": "21539",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "8519",
+"value": "8514",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "8519",
+"value": "8514",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "3456",
+"value": "3448",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "3456",
+"value": "3448",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "20063",
+"value": "20039",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "20063",
+"value": "20039",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "5636",
+"value": "5637",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "5636",
+"value": "5637",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "17360",
+"value": "17317",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "17360",
+"value": "17317",
 "season": null,
 "id_system": "team_id"
 },
@@ -81775,193 +84691,193 @@
 },
 {
 "league": "soccer",
-"value": "19212",
+"value": "19195",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "19212",
+"value": "19195",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "290",
+"value": "2894",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "290",
+"value": "2894",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "17856",
+"value": "17830",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "17856",
+"value": "17830",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "9693",
+"value": "9681",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "9693",
+"value": "9681",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "3010",
+"value": "2991",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "3010",
+"value": "2991",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "480",
+"value": "4789",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "480",
+"value": "4789",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "2832",
+"value": "2812",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "2832",
+"value": "2812",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "3616",
+"value": "361",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "3616",
+"value": "361",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "22137",
+"value": "22130",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "22137",
+"value": "22130",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "315",
+"value": "313",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "315",
+"value": "313",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "8448",
+"value": "8447",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "8448",
+"value": "8447",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "20445",
+"value": "20442",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "20445",
+"value": "20442",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "132653",
+"value": "132648",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "132653",
+"value": "132648",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "4861",
+"value": "484",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "4861",
+"value": "484",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "7120",
+"value": "7116",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "7120",
+"value": "7116",
 "season": null,
 "id_system": "team_id"
 },
 {
 "league": "soccer",
-"value": "4153",
+"value": "414",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "4153",
+"value": "414",
 "season": null,
 "id_system": "team_id"
 },
@@ -82538,6 +85454,174 @@
 {
 "league": "sphl",
 "value": "9",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "tpbl",
+"value": "新北中信特攻",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "新北中信特攻",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "tpbl",
+"value": "新北國王",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "新北國王",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "tpbl",
+"value": "新竹御嵿攻城獅",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "新竹御嵿攻城獅",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "tpbl",
+"value": "桃園台啤永豐雲豹",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "桃園台啤永豐雲豹",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "tpbl",
+"value": "福爾摩沙夢想家",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "福爾摩沙夢想家",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "tpbl",
+"value": "臺北台新戰神",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "臺北台新戰神",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "tpbl",
+"value": "高雄全家海神",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "高雄全家海神",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "tpbl",
+"value": "2",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "2",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "tpbl",
+"value": "3",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "3",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "tpbl",
+"value": "4",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "4",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "tpbl",
+"value": "5",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "5",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "tpbl",
+"value": "6",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "6",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "tpbl",
+"value": "7",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "7",
+"season": null,
+"id_system": "team_id"
+},
+{
+"league": "tpbl",
+"value": "8",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "tpbl",
+"value": "8",
 "season": null,
 "id_system": "team_id"
 },
@@ -86071,13 +89155,13 @@
 },
 {
 "league": "wbb",
-"value": "248",
+"value": "2473",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "248",
+"value": "2473",
 "season": null,
 "id_system": "espn"
 },
@@ -86095,13 +89179,13 @@
 },
 {
 "league": "wbb",
-"value": "2638",
+"value": "2636",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "2638",
+"value": "2636",
 "season": null,
 "id_system": "espn"
 },
@@ -86131,25 +89215,25 @@
 },
 {
 "league": "wbb",
-"value": "2117",
+"value": "2127",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "2117",
+"value": "2127",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "wbb",
-"value": "2440",
+"value": "2439",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "2440",
+"value": "2439",
 "season": null,
 "id_system": "espn"
 },
@@ -86167,25 +89251,25 @@
 },
 {
 "league": "wbb",
-"value": "2612",
+"value": "261",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "2612",
+"value": "261",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "wbb",
-"value": "218",
+"value": "2181",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "218",
+"value": "2181",
 "season": null,
 "id_system": "espn"
 },
@@ -86203,37 +89287,37 @@
 },
 {
 "league": "wbb",
-"value": "2627",
+"value": "2623",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "2627",
+"value": "2623",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "wbb",
-"value": "2771",
+"value": "277",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "2771",
+"value": "277",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "wbb",
-"value": "261",
+"value": "2608",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "261",
+"value": "2608",
 "season": null,
 "id_system": "espn"
 },
@@ -86251,25 +89335,25 @@
 },
 {
 "league": "wbb",
-"value": "2529",
+"value": "2523",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "2529",
+"value": "2523",
 "season": null,
 "id_system": "espn"
 },
 {
 "league": "wbb",
-"value": "2635",
+"value": "2634",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "2635",
+"value": "2634",
 "season": null,
 "id_system": "espn"
 },
@@ -87331,13 +90415,13 @@
 },
 {
 "league": "wbb",
-"value": "Temple",
+"value": "Tarleton State Texans",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Temple",
+"value": "Tarleton State Texans",
 "season": null,
 "id_system": "name"
 },
@@ -87367,13 +90451,13 @@
 },
 {
 "league": "wbb",
-"value": "Abilene Christian",
+"value": "Seton Hall Pirates",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Abilene Christian",
+"value": "Seton Hall Pirates",
 "season": null,
 "id_system": "name"
 },
@@ -87451,13 +90535,13 @@
 },
 {
 "league": "wbb",
-"value": "VCU Rams",
+"value": "VCU",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "VCU Rams",
+"value": "VCU",
 "season": null,
 "id_system": "name"
 },
@@ -87535,13 +90619,13 @@
 },
 {
 "league": "wbb",
-"value": "Miss Valley St",
+"value": "Minnesota Golden Gophers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Miss Valley St",
+"value": "Minnesota Golden Gophers",
 "season": null,
 "id_system": "name"
 },
@@ -87559,25 +90643,25 @@
 },
 {
 "league": "wbb",
-"value": "Prairie View A&M",
+"value": "Prairie View",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Prairie View A&M",
+"value": "Prairie View",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "wbb",
-"value": "Georgia St",
+"value": "Georgia State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Georgia St",
+"value": "Georgia State",
 "season": null,
 "id_system": "name"
 },
@@ -87607,13 +90691,13 @@
 },
 {
 "league": "wbb",
-"value": "Loyola Maryland Greyhounds",
+"value": "Loyola Marymount",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Loyola Maryland Greyhounds",
+"value": "Loyola Marymount",
 "season": null,
 "id_system": "name"
 },
@@ -87631,13 +90715,13 @@
 },
 {
 "league": "wbb",
-"value": "Old Dominion Monarchs",
+"value": "Old Dominion",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Old Dominion Monarchs",
+"value": "Old Dominion",
 "season": null,
 "id_system": "name"
 },
@@ -87667,13 +90751,13 @@
 },
 {
 "league": "wbb",
-"value": "Oregon Ducks",
+"value": "Oregon",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Oregon Ducks",
+"value": "Oregon",
 "season": null,
 "id_system": "name"
 },
@@ -87703,13 +90787,13 @@
 },
 {
 "league": "wbb",
-"value": "Purdue FW",
+"value": "Purdue Boilermakers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Purdue FW",
+"value": "Purdue Boilermakers",
 "season": null,
 "id_system": "name"
 },
@@ -87727,13 +90811,13 @@
 },
 {
 "league": "wbb",
-"value": "Pennsylvania",
+"value": "Penn State Lady Lions",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Pennsylvania",
+"value": "Penn State Lady Lions",
 "season": null,
 "id_system": "name"
 },
@@ -87775,25 +90859,25 @@
 },
 {
 "league": "wbb",
-"value": "Seton Hall Pirates",
+"value": "Seton Hall",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "Seton Hall Pirates",
+"value": "Seton Hall",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "wbb",
-"value": "UTEP Miners",
+"value": "UTEP",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wbb",
-"value": "UTEP Miners",
+"value": "UTEP",
 "season": null,
 "id_system": "name"
 },
