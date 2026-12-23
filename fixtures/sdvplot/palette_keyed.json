@@ -671,6 +671,227 @@
 }
 },
 {
+"league": "afl",
+"value": "Australian Football League",
+"season": null,
+"id_system": "auto",
+"palette": {}
+},
+{
+"league": "afl",
+"value": "Australian Football League",
+"season": null,
+"id_system": "conference",
+"error": "InputError"
+},
+{
+"league": "afl",
+"value": "1",
+"season": null,
+"id_system": "auto",
+"palette": {
+"1": "#5d368f"
+}
+},
+{
+"league": "afl",
+"value": "1",
+"season": null,
+"id_system": "espn",
+"palette": {
+"1": "#5d368f"
+}
+},
+{
+"league": "afl",
+"value": "10",
+"season": null,
+"id_system": "auto",
+"palette": {
+"10": "#b1212b"
+}
+},
+{
+"league": "afl",
+"value": "10",
+"season": null,
+"id_system": "espn",
+"palette": {
+"10": "#b1212b"
+}
+},
+{
+"league": "afl",
+"value": "11",
+"season": null,
+"id_system": "auto",
+"palette": {
+"11": "#6d144a"
+}
+},
+{
+"league": "afl",
+"value": "11",
+"season": null,
+"id_system": "espn",
+"palette": {
+"11": "#6d144a"
+}
+},
+{
+"league": "afl",
+"value": "12",
+"season": null,
+"id_system": "auto",
+"palette": {
+"12": "#e6b843"
+}
+},
+{
+"league": "afl",
+"value": "12",
+"season": null,
+"id_system": "espn",
+"palette": {
+"12": "#e6b843"
+}
+},
+{
+"league": "afl",
+"value": "13",
+"season": null,
+"id_system": "auto",
+"palette": {
+"13": "#462d22"
+}
+},
+{
+"league": "afl",
+"value": "13",
+"season": null,
+"id_system": "espn",
+"palette": {
+"13": "#462d22"
+}
+},
+{
+"league": "afl",
+"value": "14",
+"season": null,
+"id_system": "auto",
+"palette": {
+"14": "#173246"
+}
+},
+{
+"league": "afl",
+"value": "14",
+"season": null,
+"id_system": "espn",
+"palette": {
+"14": "#173246"
+}
+},
+{
+"league": "afl",
+"value": "15",
+"season": null,
+"id_system": "auto",
+"palette": {
+"15": "#002a6f"
+}
+},
+{
+"league": "afl",
+"value": "15",
+"season": null,
+"id_system": "espn",
+"palette": {
+"15": "#002a6f"
+}
+},
+{
+"league": "afl",
+"value": "16",
+"season": null,
+"id_system": "auto",
+"palette": {
+"16": "#b93535"
+}
+},
+{
+"league": "afl",
+"value": "16",
+"season": null,
+"id_system": "espn",
+"palette": {
+"16": "#b93535"
+}
+},
+{
+"league": "afl",
+"value": "17",
+"season": null,
+"id_system": "auto",
+"palette": {
+"17": "#222222"
+}
+},
+{
+"league": "afl",
+"value": "17",
+"season": null,
+"id_system": "espn",
+"palette": {
+"17": "#222222"
+}
+},
+{
+"league": "afl",
+"value": "18",
+"season": null,
+"id_system": "auto",
+"palette": {
+"18": "#b12526"
+}
+},
+{
+"league": "afl",
+"value": "18",
+"season": null,
+"id_system": "espn",
+"palette": {
+"18": "#b12526"
+}
+},
+{
+"league": "afl",
+"value": "2",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2": "#00274d"
+}
+},
+{
+"league": "afl",
+"value": "2",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2": "#00274d"
+}
+},
+{
+"league": "afl",
+"value": "3",
+"season": null,
+"id_system": "auto",
+"palette": {
+"3": "#24275a"
+}
+},
+{
 "league": "ahl",
 "value": "406",
 "season": null,
@@ -5369,6 +5590,20 @@
 },
 {
 "league": "f1",
+"value": "Formula 1",
+"season": null,
+"id_system": "auto",
+"palette": {}
+},
+{
+"league": "f1",
+"value": "Formula 1",
+"season": null,
+"id_system": "conference",
+"error": "InputError"
+},
+{
+"league": "f1",
 "value": "Alfa Romeo",
 "season": null,
 "id_system": "auto",
@@ -5572,24 +5807,6 @@
 "id_system": "auto",
 "palette": {
 "HRT": "#1a191e"
-}
-},
-{
-"league": "f1",
-"value": "HRT",
-"season": null,
-"id_system": "name",
-"palette": {
-"HRT": "#1a191e"
-}
-},
-{
-"league": "f1",
-"value": "Haas F1 Team",
-"season": null,
-"id_system": "auto",
-"palette": {
-"Haas F1 Team": "#9c9fa2"
 }
 },
 {
@@ -11028,6 +11245,231 @@
 "palette": {}
 },
 {
+"league": "ncaa_fieldhockey",
+"value": "2803",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2803": "#000000"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "2803",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2803": "#000000"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "261",
+"season": null,
+"id_system": "auto",
+"palette": {
+"261": "#204631"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "261",
+"season": null,
+"id_system": "espn",
+"palette": {
+"261": "#204631"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "139",
+"season": null,
+"id_system": "auto",
+"palette": {
+"139": "#00428c"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "139",
+"season": null,
+"id_system": "espn",
+"palette": {
+"139": "#00428c"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "104",
+"season": null,
+"id_system": "auto",
+"palette": {
+"104": "#cc0000"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "104",
+"season": null,
+"id_system": "espn",
+"palette": {
+"104": "#cc0000"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "171",
+"season": null,
+"id_system": "auto",
+"palette": {
+"171": "#00295a"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "171",
+"season": null,
+"id_system": "espn",
+"palette": {
+"171": "#00295a"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "2441",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2441": "#041e42"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "2441",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2441": "#041e42"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "91",
+"season": null,
+"id_system": "auto",
+"palette": {
+"91": "#7a303f"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "91",
+"season": null,
+"id_system": "espn",
+"palette": {
+"91": "#7a303f"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "2349",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2349": "#000000"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "2349",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2349": "#000000"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "160",
+"season": null,
+"id_system": "auto",
+"palette": {
+"160": "#004371"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "160",
+"season": null,
+"id_system": "espn",
+"palette": {
+"160": "#004371"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "172",
+"season": null,
+"id_system": "auto",
+"palette": {
+"172": "#d60027"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "172",
+"season": null,
+"id_system": "espn",
+"palette": {
+"172": "#d60027"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "46",
+"season": null,
+"id_system": "auto",
+"palette": {
+"46": "#38427a"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "46",
+"season": null,
+"id_system": "espn",
+"palette": {
+"46": "#38427a"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "222",
+"season": null,
+"id_system": "auto",
+"palette": {
+"222": "#006699"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "222",
+"season": null,
+"id_system": "espn",
+"palette": {
+"222": "#006699"
+}
+},
+{
+"league": "ncaa_fieldhockey",
+"value": "164",
+"season": null,
+"id_system": "auto",
+"palette": {
+"164": "#ce0e2d"
+}
+},
+{
 "league": "ncaa_mhockey",
 "value": "Atlantic Hockey America",
 "season": null,
@@ -11210,6 +11652,681 @@
 "id_system": "auto",
 "palette": {
 "126807": "#9a112b"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "269",
+"season": null,
+"id_system": "auto",
+"palette": {
+"269": "#083963"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "269",
+"season": null,
+"id_system": "espn",
+"palette": {
+"269": "#083963"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "2603",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2603": "#bb003a"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "2603",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2603": "#bb003a"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "150",
+"season": null,
+"id_system": "auto",
+"palette": {
+"150": "#004a7b"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "150",
+"season": null,
+"id_system": "espn",
+"palette": {
+"150": "#004a7b"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "261",
+"season": null,
+"id_system": "auto",
+"palette": {
+"261": "#204631"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "261",
+"season": null,
+"id_system": "espn",
+"palette": {
+"261": "#204631"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "183",
+"season": null,
+"id_system": "auto",
+"palette": {
+"183": "#1a3e86"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "183",
+"season": null,
+"id_system": "espn",
+"palette": {
+"183": "#1a3e86"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "2507",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2507": "#000000"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "2507",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2507": "#000000"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "91",
+"season": null,
+"id_system": "auto",
+"palette": {
+"91": "#7a303f"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "91",
+"season": null,
+"id_system": "espn",
+"palette": {
+"91": "#7a303f"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "2382",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2382": "#ff7f29"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "2382",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2382": "#ff7f29"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "172",
+"season": null,
+"id_system": "auto",
+"palette": {
+"172": "#d60027"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "172",
+"season": null,
+"id_system": "espn",
+"palette": {
+"172": "#d60027"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "194",
+"season": null,
+"id_system": "auto",
+"palette": {
+"194": "#de3129"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "194",
+"season": null,
+"id_system": "espn",
+"palette": {
+"194": "#de3129"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "399",
+"season": null,
+"id_system": "auto",
+"palette": {
+"399": "#56438e"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "399",
+"season": null,
+"id_system": "espn",
+"palette": {
+"399": "#56438e"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "2272",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2272": "#b0b7bc"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "2272",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2272": "#b0b7bc"
+}
+},
+{
+"league": "ncaa_mlacrosse",
+"value": "179",
+"season": null,
+"id_system": "auto",
+"palette": {
+"179": "#712a1b"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "2815",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2815": "#b3a068"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "2815",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2815": "#b3a068"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "26",
+"season": null,
+"id_system": "auto",
+"palette": {
+"26": "#005a94"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "26",
+"season": null,
+"id_system": "espn",
+"palette": {
+"26": "#005a94"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "125314",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125314": "#002f85"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "125314",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125314": "#002f85"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "116459",
+"season": null,
+"id_system": "auto",
+"palette": {
+"116459": "#b20838"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "116459",
+"season": null,
+"id_system": "espn",
+"palette": {
+"116459": "#b20838"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "127336",
+"season": null,
+"id_system": "auto",
+"palette": {
+"127336": "#f0dbaa"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "127336",
+"season": null,
+"id_system": "espn",
+"palette": {
+"127336": "#f0dbaa"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "2492",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2492": "#009c98"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "2492",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2492": "#009c98"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "94",
+"season": null,
+"id_system": "auto",
+"palette": {
+"94": "#ffc82e"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "94",
+"season": null,
+"id_system": "espn",
+"palette": {
+"94": "#ffc82e"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "2444",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2444": "#d02030"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "2444",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2444": "#d02030"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "127262",
+"season": null,
+"id_system": "auto",
+"palette": {
+"127262": "#2f4f93"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "127262",
+"season": null,
+"id_system": "espn",
+"palette": {
+"127262": "#2f4f93"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "128930",
+"season": null,
+"id_system": "auto",
+"palette": {
+"128930": "#f9bd0a"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "128930",
+"season": null,
+"id_system": "espn",
+"palette": {
+"128930": "#f9bd0a"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "300",
+"season": null,
+"id_system": "auto",
+"palette": {
+"300": "#00108c"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "300",
+"season": null,
+"id_system": "espn",
+"palette": {
+"300": "#00108c"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "2244",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2244": "#016600"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "2244",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2244": "#016600"
+}
+},
+{
+"league": "ncaa_mvolleyball",
+"value": "125354",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125354": "#50c9f7"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "163",
+"season": null,
+"id_system": "auto",
+"palette": {
+"163": "#ff9408"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "163",
+"season": null,
+"id_system": "espn",
+"palette": {
+"163": "#ff9408"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "2230",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2230": "#a50019"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "2230",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2230": "#a50019"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "2351",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2351": "#880029"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "2351",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2351": "#880029"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "24",
+"season": null,
+"id_system": "auto",
+"palette": {
+"24": "#b72931"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "24",
+"season": null,
+"id_system": "espn",
+"palette": {
+"24": "#b72931"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "25",
+"season": null,
+"id_system": "auto",
+"palette": {
+"25": "#002942"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "25",
+"season": null,
+"id_system": "espn",
+"palette": {
+"25": "#002942"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "26",
+"season": null,
+"id_system": "auto",
+"palette": {
+"26": "#005a94"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "26",
+"season": null,
+"id_system": "espn",
+"palette": {
+"26": "#005a94"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "299",
+"season": null,
+"id_system": "auto",
+"palette": {
+"299": "#000000"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "299",
+"season": null,
+"id_system": "espn",
+"palette": {
+"299": "#000000"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "506",
+"season": null,
+"id_system": "auto",
+"palette": {
+"506": "#004c23"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "506",
+"season": null,
+"id_system": "espn",
+"palette": {
+"506": "#004c23"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "CAL",
+"season": null,
+"id_system": "auto",
+"palette": {
+"CAL": "#002942"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "CAL",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"CAL": "#002942"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "CUI",
+"season": null,
+"id_system": "auto",
+"palette": {
+"CUI": "#004c23"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "CUI",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"CUI": "#004c23"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "FOR",
+"season": null,
+"id_system": "auto",
+"palette": {
+"FOR": "#a50019"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "FOR",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"FOR": "#a50019"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "LBSU",
+"season": null,
+"id_system": "auto",
+"palette": {
+"LBSU": "#000000"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "LBSU",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"LBSU": "#000000"
+}
+},
+{
+"league": "ncaa_mwaterpolo",
+"value": "LMU",
+"season": null,
+"id_system": "auto",
+"palette": {
+"LMU": "#880029"
 }
 },
 {
@@ -11582,6 +12699,681 @@
 "id_system": "auto",
 "palette": {
 "2528": "#ed3023"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "295",
+"season": null,
+"id_system": "auto",
+"palette": {
+"295": "#00507d"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "295",
+"season": null,
+"id_system": "espn",
+"palette": {
+"295": "#00507d"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2747",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2747": "#533b23"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2747",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2747": "#533b23"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "161",
+"season": null,
+"id_system": "auto",
+"palette": {
+"161": "#00449c"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "161",
+"season": null,
+"id_system": "espn",
+"palette": {
+"161": "#00449c"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "104",
+"season": null,
+"id_system": "auto",
+"palette": {
+"104": "#cc0000"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "104",
+"season": null,
+"id_system": "espn",
+"palette": {
+"104": "#cc0000"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2097",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2097": "#ff4713"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2097",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2097": "#ff4713"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2514",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2514": "#002162"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2514",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2514": "#002162"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "9",
+"season": null,
+"id_system": "auto",
+"palette": {
+"9": "#942139"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "9",
+"season": null,
+"id_system": "espn",
+"palette": {
+"9": "#942139"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2405",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2405": "#0d217b"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2405",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2405": "#0d217b"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "179",
+"season": null,
+"id_system": "auto",
+"palette": {
+"179": "#712a1b"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "179",
+"season": null,
+"id_system": "espn",
+"palette": {
+"179": "#712a1b"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2066",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2066": "#00614a"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2066",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2066": "#00614a"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "47",
+"season": null,
+"id_system": "auto",
+"palette": {
+"47": "#9e0b0e"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "47",
+"season": null,
+"id_system": "espn",
+"palette": {
+"47": "#9e0b0e"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2272",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2272": "#b0b7bc"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "2272",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2272": "#b0b7bc"
+}
+},
+{
+"league": "ncaa_wlacrosse",
+"value": "120",
+"season": null,
+"id_system": "auto",
+"palette": {
+"120": "#d60039"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "30",
+"season": null,
+"id_system": "auto",
+"palette": {
+"30": "#a50010"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "30",
+"season": null,
+"id_system": "espn",
+"palette": {
+"30": "#a50010"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2755",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2755": "#ee8601"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2755",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2755": "#ee8601"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "183",
+"season": null,
+"id_system": "auto",
+"palette": {
+"183": "#1a3e86"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "183",
+"season": null,
+"id_system": "espn",
+"palette": {
+"183": "#1a3e86"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "107",
+"season": null,
+"id_system": "auto",
+"palette": {
+"107": "#0a0a0a"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "107",
+"season": null,
+"id_system": "espn",
+"palette": {
+"107": "#0a0a0a"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2099",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2099": "#004a81"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2099",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2099": "#004a81"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2561",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2561": "#006953"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2561",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2561": "#006953"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "94",
+"season": null,
+"id_system": "auto",
+"palette": {
+"94": "#ffc82e"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "94",
+"season": null,
+"id_system": "espn",
+"palette": {
+"94": "#ffc82e"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2507",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2507": "#000000"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2507",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2507": "#000000"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "195",
+"season": null,
+"id_system": "auto",
+"palette": {
+"195": "#006342"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "195",
+"season": null,
+"id_system": "espn",
+"palette": {
+"195": "#006342"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2031",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2031": "#ad0000"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2031",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2031": "#ad0000"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "56",
+"season": null,
+"id_system": "auto",
+"palette": {
+"56": "#18581c"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "56",
+"season": null,
+"id_system": "espn",
+"palette": {
+"56": "#18581c"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2341",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2341": "#50c9f7"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "2341",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2341": "#50c9f7"
+}
+},
+{
+"league": "ncaa_wvolleyball",
+"value": "108",
+"season": null,
+"id_system": "auto",
+"palette": {
+"108": "#990000"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "108",
+"season": null,
+"id_system": "auto",
+"palette": {
+"108": "#990000"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "108",
+"season": null,
+"id_system": "espn",
+"palette": {
+"108": "#990000"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "2351",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2351": "#880029"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "2351",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2351": "#880029"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "24",
+"season": null,
+"id_system": "auto",
+"palette": {
+"24": "#b72931"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "24",
+"season": null,
+"id_system": "espn",
+"palette": {
+"24": "#b72931"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "25",
+"season": null,
+"id_system": "auto",
+"palette": {
+"25": "#002942"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "25",
+"season": null,
+"id_system": "espn",
+"palette": {
+"25": "#002942"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "26",
+"season": null,
+"id_system": "auto",
+"palette": {
+"26": "#005a94"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "26",
+"season": null,
+"id_system": "espn",
+"palette": {
+"26": "#005a94"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "2681",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2681": "#003e22"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "2681",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2681": "#003e22"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "30",
+"season": null,
+"id_system": "auto",
+"palette": {
+"30": "#a50010"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "30",
+"season": null,
+"id_system": "espn",
+"palette": {
+"30": "#a50010"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "506",
+"season": null,
+"id_system": "auto",
+"palette": {
+"506": "#004c23"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "506",
+"season": null,
+"id_system": "espn",
+"palette": {
+"506": "#004c23"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "62",
+"season": null,
+"id_system": "auto",
+"palette": {
+"62": "#004231"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "62",
+"season": null,
+"id_system": "espn",
+"palette": {
+"62": "#004231"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "CAL",
+"season": null,
+"id_system": "auto",
+"palette": {
+"CAL": "#002942"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "CAL",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"CAL": "#002942"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "CUI",
+"season": null,
+"id_system": "auto",
+"palette": {
+"CUI": "#004c23"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "CUI",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"CUI": "#004c23"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "HARV",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HARV": "#990000"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "HARV",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"HARV": "#990000"
+}
+},
+{
+"league": "ncaa_wwaterpolo",
+"value": "HAW",
+"season": null,
+"id_system": "auto",
+"palette": {
+"HAW": "#004231"
 }
 },
 {
@@ -12234,6 +14026,227 @@
 }
 },
 {
+"league": "nll",
+"value": "National Lacrosse League",
+"season": null,
+"id_system": "auto",
+"palette": {}
+},
+{
+"league": "nll",
+"value": "National Lacrosse League",
+"season": null,
+"id_system": "conference",
+"error": "InputError"
+},
+{
+"league": "nll",
+"value": "125422",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125422": "#8a2432"
+}
+},
+{
+"league": "nll",
+"value": "125422",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125422": "#8a2432"
+}
+},
+{
+"league": "nll",
+"value": "125423",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125423": "#97999b"
+}
+},
+{
+"league": "nll",
+"value": "125423",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125423": "#97999b"
+}
+},
+{
+"league": "nll",
+"value": "125424",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125424": "#7a303f"
+}
+},
+{
+"league": "nll",
+"value": "125424",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125424": "#7a303f"
+}
+},
+{
+"league": "nll",
+"value": "125425",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125425": "#002855"
+}
+},
+{
+"league": "nll",
+"value": "125425",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125425": "#002855"
+}
+},
+{
+"league": "nll",
+"value": "125426",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125426": "#582c83"
+}
+},
+{
+"league": "nll",
+"value": "125426",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125426": "#582c83"
+}
+},
+{
+"league": "nll",
+"value": "125428",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125428": "#4d5a31"
+}
+},
+{
+"league": "nll",
+"value": "125428",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125428": "#4d5a31"
+}
+},
+{
+"league": "nll",
+"value": "125429",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125429": "#ff671f"
+}
+},
+{
+"league": "nll",
+"value": "125429",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125429": "#ff671f"
+}
+},
+{
+"league": "nll",
+"value": "125430",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125430": "#c5b783"
+}
+},
+{
+"league": "nll",
+"value": "125430",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125430": "#c5b783"
+}
+},
+{
+"league": "nll",
+"value": "125431",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125431": "#70bf4a"
+}
+},
+{
+"league": "nll",
+"value": "125431",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125431": "#70bf4a"
+}
+},
+{
+"league": "nll",
+"value": "125432",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125432": "#b3a168"
+}
+},
+{
+"league": "nll",
+"value": "125432",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125432": "#b3a168"
+}
+},
+{
+"league": "nll",
+"value": "125433",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125433": "#003da5"
+}
+},
+{
+"league": "nll",
+"value": "125433",
+"season": null,
+"id_system": "espn",
+"palette": {
+"125433": "#003da5"
+}
+},
+{
+"league": "nll",
+"value": "125435",
+"season": null,
+"id_system": "auto",
+"palette": {
+"125435": "#62269e"
+}
+},
+{
 "league": "nojhl",
 "value": "1",
 "season": null,
@@ -12456,6 +14469,227 @@
 "id_system": "auto",
 "palette": {
 "20": "#131728"
+}
+},
+{
+"league": "nrl",
+"value": "National Rugby League",
+"season": null,
+"id_system": "auto",
+"palette": {}
+},
+{
+"league": "nrl",
+"value": "National Rugby League",
+"season": null,
+"id_system": "conference",
+"error": "InputError"
+},
+{
+"league": "nrl",
+"value": "289194",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289194": "#013ca6"
+}
+},
+{
+"league": "nrl",
+"value": "289194",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289194": "#013ca6"
+}
+},
+{
+"league": "nrl",
+"value": "289195",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289195": "#540c2f"
+}
+},
+{
+"league": "nrl",
+"value": "289195",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289195": "#540c2f"
+}
+},
+{
+"league": "nrl",
+"value": "289196",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289196": "#6c1d45"
+}
+},
+{
+"league": "nrl",
+"value": "289196",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289196": "#6c1d45"
+}
+},
+{
+"league": "nrl",
+"value": "289197",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289197": "#0e2f7d"
+}
+},
+{
+"league": "nrl",
+"value": "289197",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289197": "#0e2f7d"
+}
+},
+{
+"league": "nrl",
+"value": "289198",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289198": "#0e9b52"
+}
+},
+{
+"league": "nrl",
+"value": "289198",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289198": "#0e9b52"
+}
+},
+{
+"league": "nrl",
+"value": "289199",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289199": "#0d687d"
+}
+},
+{
+"league": "nrl",
+"value": "289199",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289199": "#0d687d"
+}
+},
+{
+"league": "nrl",
+"value": "289200",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289200": "#ab5d10"
+}
+},
+{
+"league": "nrl",
+"value": "289200",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289200": "#ab5d10"
+}
+},
+{
+"league": "nrl",
+"value": "289201",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289201": "#231f20"
+}
+},
+{
+"league": "nrl",
+"value": "289201",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289201": "#231f20"
+}
+},
+{
+"league": "nrl",
+"value": "289202",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289202": "#0e2240"
+}
+},
+{
+"league": "nrl",
+"value": "289202",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289202": "#0e2240"
+}
+},
+{
+"league": "nrl",
+"value": "289203",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289203": "#0080bc"
+}
+},
+{
+"league": "nrl",
+"value": "289203",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289203": "#0080bc"
+}
+},
+{
+"league": "nrl",
+"value": "289204",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289204": "#da232e"
+}
+},
+{
+"league": "nrl",
+"value": "289204",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289204": "#da232e"
+}
+},
+{
+"league": "nrl",
+"value": "289205",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289205": "#005c30"
 }
 },
 {
@@ -13351,6 +15585,227 @@
 }
 },
 {
+"league": "pll",
+"value": "Premier Lacrosse League",
+"season": null,
+"id_system": "auto",
+"palette": {}
+},
+{
+"league": "pll",
+"value": "Premier Lacrosse League",
+"season": null,
+"id_system": "conference",
+"error": "InputError"
+},
+{
+"league": "pll",
+"value": "122896",
+"season": null,
+"id_system": "auto",
+"palette": {
+"122896": "#ff4d00"
+}
+},
+{
+"league": "pll",
+"value": "122896",
+"season": null,
+"id_system": "espn",
+"palette": {
+"122896": "#ff4d00"
+}
+},
+{
+"league": "pll",
+"value": "122997",
+"season": null,
+"id_system": "auto",
+"palette": {
+"122997": "#011e41"
+}
+},
+{
+"league": "pll",
+"value": "122997",
+"season": null,
+"id_system": "espn",
+"palette": {
+"122997": "#011e41"
+}
+},
+{
+"league": "pll",
+"value": "127631",
+"season": null,
+"id_system": "auto",
+"palette": {
+"127631": "#072442"
+}
+},
+{
+"league": "pll",
+"value": "127631",
+"season": null,
+"id_system": "espn",
+"palette": {
+"127631": "#072442"
+}
+},
+{
+"league": "pll",
+"value": "127632",
+"season": null,
+"id_system": "auto",
+"palette": {
+"127632": "#011e41"
+}
+},
+{
+"league": "pll",
+"value": "127632",
+"season": null,
+"id_system": "espn",
+"palette": {
+"127632": "#011e41"
+}
+},
+{
+"league": "pll",
+"value": "127634",
+"season": null,
+"id_system": "auto",
+"palette": {
+"127634": "#ff0000"
+}
+},
+{
+"league": "pll",
+"value": "127634",
+"season": null,
+"id_system": "espn",
+"palette": {
+"127634": "#ff0000"
+}
+},
+{
+"league": "pll",
+"value": "127636",
+"season": null,
+"id_system": "auto",
+"palette": {
+"127636": "#004b37"
+}
+},
+{
+"league": "pll",
+"value": "127636",
+"season": null,
+"id_system": "espn",
+"palette": {
+"127636": "#004b37"
+}
+},
+{
+"league": "pll",
+"value": "127637",
+"season": null,
+"id_system": "auto",
+"palette": {
+"127637": "#000000"
+}
+},
+{
+"league": "pll",
+"value": "127637",
+"season": null,
+"id_system": "espn",
+"palette": {
+"127637": "#000000"
+}
+},
+{
+"league": "pll",
+"value": "127638",
+"season": null,
+"id_system": "auto",
+"palette": {
+"127638": "#ff0000"
+}
+},
+{
+"league": "pll",
+"value": "127638",
+"season": null,
+"id_system": "espn",
+"palette": {
+"127638": "#ff0000"
+}
+},
+{
+"league": "pll",
+"value": "131095",
+"season": null,
+"id_system": "auto",
+"palette": {
+"131095": "#145392"
+}
+},
+{
+"league": "pll",
+"value": "131095",
+"season": null,
+"id_system": "espn",
+"palette": {
+"131095": "#145392"
+}
+},
+{
+"league": "pll",
+"value": "131096",
+"season": null,
+"id_system": "auto",
+"palette": {
+"131096": "#145392"
+}
+},
+{
+"league": "pll",
+"value": "131096",
+"season": null,
+"id_system": "espn",
+"palette": {
+"131096": "#145392"
+}
+},
+{
+"league": "pll",
+"value": "131276",
+"season": null,
+"id_system": "auto",
+"palette": {
+"131276": "#011e41"
+}
+},
+{
+"league": "pll",
+"value": "131276",
+"season": null,
+"id_system": "espn",
+"palette": {
+"131276": "#011e41"
+}
+},
+{
+"league": "pll",
+"value": "131277",
+"season": null,
+"id_system": "auto",
+"palette": {
+"131277": "#00b1ff"
+}
+},
+{
 "league": "pwhl",
 "value": "1",
 "season": null,
@@ -13798,6 +16253,231 @@
 "id_system": "auto",
 "palette": {
 "3": "#d4d3d4"
+}
+},
+{
+"league": "rugby",
+"value": "289531",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289531": "#0038a8"
+}
+},
+{
+"league": "rugby",
+"value": "289531",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289531": "#0038a8"
+}
+},
+{
+"league": "rugby",
+"value": "289319",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289319": "#00adbc"
+}
+},
+{
+"league": "rugby",
+"value": "289319",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289319": "#00adbc"
+}
+},
+{
+"league": "rugby",
+"value": "2",
+"season": null,
+"id_system": "auto",
+"palette": {
+"2": "#003366"
+}
+},
+{
+"league": "rugby",
+"value": "2",
+"season": null,
+"id_system": "espn",
+"palette": {
+"2": "#003366"
+}
+},
+{
+"league": "rugby",
+"value": "10",
+"season": null,
+"id_system": "auto",
+"palette": {
+"10": "#0099ff"
+}
+},
+{
+"league": "rugby",
+"value": "10",
+"season": null,
+"id_system": "espn",
+"palette": {
+"10": "#0099ff"
+}
+},
+{
+"league": "rugby",
+"value": "25907",
+"season": null,
+"id_system": "auto",
+"palette": {
+"25907": "#006633"
+}
+},
+{
+"league": "rugby",
+"value": "25907",
+"season": null,
+"id_system": "espn",
+"palette": {
+"25907": "#006633"
+}
+},
+{
+"league": "rugby",
+"value": "289234",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289234": "#213065"
+}
+},
+{
+"league": "rugby",
+"value": "289234",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289234": "#213065"
+}
+},
+{
+"league": "rugby",
+"value": "9",
+"season": null,
+"id_system": "auto",
+"palette": {
+"9": "#0000cc"
+}
+},
+{
+"league": "rugby",
+"value": "9",
+"season": null,
+"id_system": "espn",
+"palette": {
+"9": "#0000cc"
+}
+},
+{
+"league": "rugby",
+"value": "289221",
+"season": null,
+"id_system": "auto",
+"palette": {
+"289221": "#ed1c24"
+}
+},
+{
+"league": "rugby",
+"value": "289221",
+"season": null,
+"id_system": "espn",
+"palette": {
+"289221": "#ed1c24"
+}
+},
+{
+"league": "rugby",
+"value": "25889",
+"season": null,
+"id_system": "auto",
+"palette": {
+"25889": "#ffcc00"
+}
+},
+{
+"league": "rugby",
+"value": "25889",
+"season": null,
+"id_system": "espn",
+"palette": {
+"25889": "#ffcc00"
+}
+},
+{
+"league": "rugby",
+"value": "25901",
+"season": null,
+"id_system": "auto",
+"palette": {
+"25901": "#cccccc"
+}
+},
+{
+"league": "rugby",
+"value": "25901",
+"season": null,
+"id_system": "espn",
+"palette": {
+"25901": "#cccccc"
+}
+},
+{
+"league": "rugby",
+"value": "6461",
+"season": null,
+"id_system": "auto",
+"palette": {
+"6461": "#00a6c8"
+}
+},
+{
+"league": "rugby",
+"value": "6461",
+"season": null,
+"id_system": "espn",
+"palette": {
+"6461": "#00a6c8"
+}
+},
+{
+"league": "rugby",
+"value": "25946",
+"season": null,
+"id_system": "auto",
+"palette": {
+"25946": "#ff0000"
+}
+},
+{
+"league": "rugby",
+"value": "25946",
+"season": null,
+"id_system": "espn",
+"palette": {
+"25946": "#ff0000"
+}
+},
+{
+"league": "rugby",
+"value": "143736",
+"season": null,
+"id_system": "auto",
+"palette": {
+"143736": "#cc0000"
 }
 },
 {
@@ -14873,6 +17553,231 @@
 "id_system": "auto",
 "palette": {
 "6": "#4a3170"
+}
+},
+{
+"league": "tgl",
+"value": "130349",
+"season": null,
+"id_system": "auto",
+"palette": {
+"130349": "#e4002b"
+}
+},
+{
+"league": "tgl",
+"value": "130349",
+"season": null,
+"id_system": "espn",
+"palette": {
+"130349": "#e4002b"
+}
+},
+{
+"league": "tgl",
+"value": "130350",
+"season": null,
+"id_system": "auto",
+"palette": {
+"130350": "#004203"
+}
+},
+{
+"league": "tgl",
+"value": "130350",
+"season": null,
+"id_system": "espn",
+"palette": {
+"130350": "#004203"
+}
+},
+{
+"league": "tgl",
+"value": "130351",
+"season": null,
+"id_system": "auto",
+"palette": {
+"130351": "#1e3a4b"
+}
+},
+{
+"league": "tgl",
+"value": "130351",
+"season": null,
+"id_system": "espn",
+"palette": {
+"130351": "#1e3a4b"
+}
+},
+{
+"league": "tgl",
+"value": "130352",
+"season": null,
+"id_system": "auto",
+"palette": {
+"130352": "#000000"
+}
+},
+{
+"league": "tgl",
+"value": "130352",
+"season": null,
+"id_system": "espn",
+"palette": {
+"130352": "#000000"
+}
+},
+{
+"league": "tgl",
+"value": "130353",
+"season": null,
+"id_system": "auto",
+"palette": {
+"130353": "#0b0032"
+}
+},
+{
+"league": "tgl",
+"value": "130353",
+"season": null,
+"id_system": "espn",
+"palette": {
+"130353": "#0b0032"
+}
+},
+{
+"league": "tgl",
+"value": "130354",
+"season": null,
+"id_system": "auto",
+"palette": {
+"130354": "#28443f"
+}
+},
+{
+"league": "tgl",
+"value": "130354",
+"season": null,
+"id_system": "espn",
+"palette": {
+"130354": "#28443f"
+}
+},
+{
+"league": "tgl",
+"value": "133932",
+"season": null,
+"id_system": "auto",
+"palette": {
+"133932": "#0a0941"
+}
+},
+{
+"league": "tgl",
+"value": "133932",
+"season": null,
+"id_system": "espn",
+"palette": {
+"133932": "#0a0941"
+}
+},
+{
+"league": "tgl",
+"value": "ATL",
+"season": null,
+"id_system": "auto",
+"palette": {
+"ATL": "#e4002b"
+}
+},
+{
+"league": "tgl",
+"value": "ATL",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"ATL": "#e4002b"
+}
+},
+{
+"league": "tgl",
+"value": "BAY",
+"season": null,
+"id_system": "auto",
+"palette": {
+"BAY": "#28443f"
+}
+},
+{
+"league": "tgl",
+"value": "BAY",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"BAY": "#28443f"
+}
+},
+{
+"league": "tgl",
+"value": "BOS",
+"season": null,
+"id_system": "auto",
+"palette": {
+"BOS": "#004203"
+}
+},
+{
+"league": "tgl",
+"value": "BOS",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"BOS": "#004203"
+}
+},
+{
+"league": "tgl",
+"value": "JUP",
+"season": null,
+"id_system": "auto",
+"palette": {
+"JUP": "#1e3a4b"
+}
+},
+{
+"league": "tgl",
+"value": "JUP",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"JUP": "#1e3a4b"
+}
+},
+{
+"league": "tgl",
+"value": "LA",
+"season": null,
+"id_system": "auto",
+"palette": {
+"LA": "#000000"
+}
+},
+{
+"league": "tgl",
+"value": "LA",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"LA": "#000000"
+}
+},
+{
+"league": "tgl",
+"value": "MC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"MC": "#0a0941"
 }
 },
 {
@@ -17298,6 +20203,231 @@
 "id_system": "auto",
 "palette": {
 "7146a2c3-9927-11f1-8d62-8f97f45d3bf8": "#f6b522"
+}
+},
+{
+"league": "wtgl",
+"value": "134431",
+"season": null,
+"id_system": "auto",
+"palette": {
+"134431": "#004203"
+}
+},
+{
+"league": "wtgl",
+"value": "134431",
+"season": null,
+"id_system": "espn",
+"palette": {
+"134431": "#004203"
+}
+},
+{
+"league": "wtgl",
+"value": "134432",
+"season": null,
+"id_system": "auto",
+"palette": {
+"134432": "#000000"
+}
+},
+{
+"league": "wtgl",
+"value": "134432",
+"season": null,
+"id_system": "espn",
+"palette": {
+"134432": "#000000"
+}
+},
+{
+"league": "wtgl",
+"value": "134433",
+"season": null,
+"id_system": "auto",
+"palette": {
+"134433": "#0a0941"
+}
+},
+{
+"league": "wtgl",
+"value": "134433",
+"season": null,
+"id_system": "espn",
+"palette": {
+"134433": "#0a0941"
+}
+},
+{
+"league": "wtgl",
+"value": "134697",
+"season": null,
+"id_system": "auto",
+"palette": {
+"134697": "#e4002b"
+}
+},
+{
+"league": "wtgl",
+"value": "134697",
+"season": null,
+"id_system": "espn",
+"palette": {
+"134697": "#e4002b"
+}
+},
+{
+"league": "wtgl",
+"value": "134698",
+"season": null,
+"id_system": "auto",
+"palette": {
+"134698": "#0b0032"
+}
+},
+{
+"league": "wtgl",
+"value": "134698",
+"season": null,
+"id_system": "espn",
+"palette": {
+"134698": "#0b0032"
+}
+},
+{
+"league": "wtgl",
+"value": "ATL",
+"season": null,
+"id_system": "auto",
+"palette": {
+"ATL": "#e4002b"
+}
+},
+{
+"league": "wtgl",
+"value": "ATL",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"ATL": "#e4002b"
+}
+},
+{
+"league": "wtgl",
+"value": "BOS",
+"season": null,
+"id_system": "auto",
+"palette": {
+"BOS": "#004203"
+}
+},
+{
+"league": "wtgl",
+"value": "BOS",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"BOS": "#004203"
+}
+},
+{
+"league": "wtgl",
+"value": "LA",
+"season": null,
+"id_system": "auto",
+"palette": {
+"LA": "#000000"
+}
+},
+{
+"league": "wtgl",
+"value": "LA",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"LA": "#000000"
+}
+},
+{
+"league": "wtgl",
+"value": "MC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"MC": "#0a0941"
+}
+},
+{
+"league": "wtgl",
+"value": "MC",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"MC": "#0a0941"
+}
+},
+{
+"league": "wtgl",
+"value": "NY",
+"season": null,
+"id_system": "auto",
+"palette": {
+"NY": "#0b0032"
+}
+},
+{
+"league": "wtgl",
+"value": "NY",
+"season": null,
+"id_system": "espn_abbr",
+"palette": {
+"NY": "#0b0032"
+}
+},
+{
+"league": "wtgl",
+"value": "Atlanta",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Atlanta": "#e4002b"
+}
+},
+{
+"league": "wtgl",
+"value": "Atlanta",
+"season": null,
+"id_system": "name",
+"palette": {
+"Atlanta": "#e4002b"
+}
+},
+{
+"league": "wtgl",
+"value": "Atlanta Drive GC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Atlanta Drive GC": "#e4002b"
+}
+},
+{
+"league": "wtgl",
+"value": "Atlanta Drive GC",
+"season": null,
+"id_system": "name",
+"palette": {
+"Atlanta Drive GC": "#e4002b"
+}
+},
+{
+"league": "wtgl",
+"value": "Boston",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Boston": "#004203"
 }
 },
 {

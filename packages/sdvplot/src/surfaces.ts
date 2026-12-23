@@ -123,6 +123,7 @@ export const SURFACE_BASE = {
   soccer: "#196f0c",
   baseball: "#395d33",
   softball: "#395d33",
+  lacrosse: "#195f0c",
 } as const;
 /** A diamond's centre logo is this fraction of the centre-field distance across (sdvplotR's `field_logo_fraction`). */
 const FIELD_LOGO_FRACTION = 0.15;

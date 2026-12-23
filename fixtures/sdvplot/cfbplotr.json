@@ -1,8 +1,8 @@
 {
 "meta": {
 "sdvplot_version": "0.3.0",
-"index_version": "c2040e5f2334",
-"sdvplotr_commit": "9aeca72fb4274ba28b7612a728b82dc4f26167c3"
+"index_version": "634fffa93de4",
+"sdvplotr_commit": "c3ffbc8f1991f0250ab9cbb22f4183d65f8134c9"
 },
 "divisions": [
 {
@@ -4853,6 +4853,11 @@
 "md5": "f4140e1d595a8d8c545dfba54593a2ea"
 },
 {
+"league": "afl",
+"rows": 92,
+"md5": "49025ff191b38e4b4c3546c183cc041e"
+},
+{
 "league": "ahl",
 "rows": 244,
 "md5": "e8ab006bd39376b55f65639d13e26f15"
@@ -4959,8 +4964,8 @@
 },
 {
 "league": "f1",
-"rows": 96,
-"md5": "40cd5e00ae3d67c94df7a9409c7e5ab8"
+"rows": 98,
+"md5": "4ee858ca0952c795fd9327067f28fe0c"
 },
 {
 "league": "feb",
@@ -5088,9 +5093,29 @@
 "md5": "a0b79baf29fd147546a07b5ed1f476d2"
 },
 {
+"league": "ncaa_fieldhockey",
+"rows": 510,
+"md5": "db5b52edc09edd1188188ea406559ca8"
+},
+{
 "league": "ncaa_mhockey",
 "rows": 680,
 "md5": "8079e4e77ea5d60fffcfc1792559dfcf"
+},
+{
+"league": "ncaa_mlacrosse",
+"rows": 465,
+"md5": "87df21f86bdc941d9180d09d704e9b51"
+},
+{
+"league": "ncaa_mvolleyball",
+"rows": 347,
+"md5": "bb65f85f4319e6f72d1d70608d534e81"
+},
+{
+"league": "ncaa_mwaterpolo",
+"rows": 49,
+"md5": "2ae812db68734b9487f6872a242771bd"
 },
 {
 "league": "ncaa_softball",
@@ -5101,6 +5126,21 @@
 "league": "ncaa_whockey",
 "rows": 303,
 "md5": "6717d0d239d0b65cc89b4b16cee9b595"
+},
+{
+"league": "ncaa_wlacrosse",
+"rows": 809,
+"md5": "5178715df7ebde1ec416e9f7e0e64574"
+},
+{
+"league": "ncaa_wvolleyball",
+"rows": 2190,
+"md5": "d0cb4325b05743ea1ddf3e27a2b75517"
+},
+{
+"league": "ncaa_wwaterpolo",
+"rows": 56,
+"md5": "10bac01c4aebe10e9101f49157a3fbdc"
 },
 {
 "league": "nfl",
@@ -5118,9 +5158,19 @@
 "md5": "4970602f8469ced99e26d8db8ae6ce3c"
 },
 {
+"league": "nll",
+"rows": 100,
+"md5": "d9aaf9d6f72fe2e2d1d45367942f1715"
+},
+{
 "league": "nojhl",
 "rows": 108,
 "md5": "06e0676ce775db9d92dfcc84623d2683"
+},
+{
+"league": "nrl",
+"rows": 121,
+"md5": "f35709d9f040feec5a654a962b4d074f"
 },
 {
 "league": "ohl",
@@ -5143,6 +5193,11 @@
 "md5": "3143a2e355c5c22872938e5e6710d606"
 },
 {
+"league": "pll",
+"rows": 134,
+"md5": "b26bf4b9cf3167c06d75b1508894aabb"
+},
+{
 "league": "pwhl",
 "rows": 52,
 "md5": "988d3b83e0afbd6ff35d1faefb2ff1dc"
@@ -5151,6 +5206,11 @@
 "league": "qmjhl",
 "rows": 104,
 "md5": "d79c1960939ff1d66269b400be57acad"
+},
+{
+"league": "rugby",
+"rows": 675,
+"md5": "dfdf783b80d77079b32433fa01b34561"
 },
 {
 "league": "shl",
@@ -5176,6 +5236,11 @@
 "league": "sphl",
 "rows": 64,
 "md5": "128b9a889ec9f6c720597b6ef204b3da"
+},
+{
+"league": "tgl",
+"rows": 43,
+"md5": "42eebeac8cbc714c9cf912ab754e0163"
 },
 {
 "league": "tpbl",
@@ -5231,6 +5296,11 @@
 "league": "wnbl",
 "rows": 33,
 "md5": "48d4d9a180bf698ac1ffa53503470b61"
+},
+{
+"league": "wtgl",
+"rows": 31,
+"md5": "1bc174591913028896a081d9ad4e9f47"
 },
 {
 "league": "xfl",

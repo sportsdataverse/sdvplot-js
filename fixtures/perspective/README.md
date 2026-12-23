@@ -21,16 +21,14 @@ the same warnings by reason, count and teams named (the same parity test). Pytho
   `.meta.json`, copied from a user cache, which is left untouched) and
   `SDVPLOT_CACHE_TTL=36500`, so the copy counts as fresh. The script refuses the network (any socket it opens raises),
   so a manifest refresh would fail the run rather than download. The sdvplot checkout is only read and run.
-- **Logo manifest (Python side):** etag `"2b13d9cab12913e507f4b72d702562a7"`, last modified Thu, 01 Oct 2026
-  07:44:07 GMT, 18,077,210 bytes, sha256 `39579c55…df571da8` (all but the size recorded in `meta`). JavaScript's
-  side is this repo's bundled index `1c025b69f8cf`, built from the manifest of 2026-10-06
-  (`MANIFEST_LAST_MODIFIED` in `packages/sdvplot/src/data/index.ts`): the JavaScript snapshot is the newer one, and
-  every URL here still agrees.
-- **sdvplot:** commit `fc6c77add684a9698319c12f31e0548ae3bbc263` (0.1.1); `src/sdvplot/perspective.py` last changed
+- **Logo manifest (Python side):** the sdv-assets repository's `marks.csv` (56,584 rows, sha256 `bc021c3a…6d60dd9d`,
+  recorded in `meta`; read from the repository rather than the CDN, so `meta` holds no etag or last-modified date).
+  JavaScript's side is this repo's bundled index `634fffa93de4`, built from the same manifest.
+- **sdvplot:** commit `a452dd52268e254eccfccd7c5e7304f8ad88b523` (0.3.0); `src/sdvplot/perspective.py` last changed
   in `519695e2ee4b968b76bd7f2e167116e8ab81ec8a`, `src/sdvplot/_table_themes.py` and its
   `data/table_themes.json` in `6c5d2050c071549df5937aefde868917dd2e6a4a` (the JSON's sha256 is sdvtables'
-  `data/table_themes.json`'s, `041e0790…`); perspective-python 5.5.1; sdvplot index `0aeef853ec2b` (this repo's
-  is `1c025b69f8cf`: every colour here still agrees). All recorded in `meta`.
+  `data/table_themes.json`'s, `041e0790…`); perspective-python 5.5.1; sdvplot index `634fffa93de4`,
+  the one this repo bundles. All recorded in `meta`.
 - **Inputs (real frames):**
   - the 2024 NFL regular season by offence, from `fixtures/examples/nfl_epa_2024_reg.csv` (nflverse play-by-play):
     plays, EPA per play (`off_epa / off_plays`) and EPA per play allowed, best offence first;

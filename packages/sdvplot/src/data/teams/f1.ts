@@ -31,5 +31,6 @@ export const teams: readonly Team[] = [
   {"league":"f1","team_id":"toro_rosso","abbr":null,"name":"Toro Rosso","short_name":null,"location":null,"program":"pro","conference_id":null,"conference":null,"color_primary":"#1b0a9c","color_secondary":"#ffffff","color_source":"logo","division":null},
   {"league":"f1","team_id":"toyota","abbr":null,"name":"Toyota","short_name":null,"location":null,"program":"pro","conference_id":null,"conference":null,"color_primary":"#d7404c","color_secondary":"#0a4982","color_source":"logo","division":null},
   {"league":"f1","team_id":"virgin","abbr":null,"name":"Virgin","short_name":null,"location":null,"program":"pro","conference_id":null,"conference":null,"color_primary":"#cc0000","color_secondary":"#000000","color_source":"logo","division":null},
-  {"league":"f1","team_id":"williams","abbr":null,"name":"Williams","short_name":null,"location":null,"program":"pro","conference_id":null,"conference":null,"color_primary":"#1868db","color_secondary":null,"color_source":"openf1","division":null}
+  {"league":"f1","team_id":"williams","abbr":null,"name":"Williams","short_name":null,"location":null,"program":"pro","conference_id":null,"conference":null,"color_primary":"#1868db","color_secondary":null,"color_source":"openf1","division":null},
+  {"league":"f1","team_id":"F1","abbr":"F1","name":"Formula 1","short_name":"F1","location":null,"program":"league","conference_id":null,"conference":null,"color_primary":"#9c755f","color_secondary":"#bab0ac","color_source":"fallback","division":null}
 ] as const satisfies readonly Team[];

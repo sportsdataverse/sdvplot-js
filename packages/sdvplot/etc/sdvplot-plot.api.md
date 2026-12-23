@@ -247,6 +247,7 @@ export const SURFACE_BASE: {
     readonly soccer: "#196f0c";
     readonly baseball: "#395d33";
     readonly softball: "#395d33";
+    readonly lacrosse: "#195f0c";
 };
 
 // Warning: (ae-forgotten-export) The symbol "SurfaceSceneOptions" needs to be exported by the entry point plot.d.ts
