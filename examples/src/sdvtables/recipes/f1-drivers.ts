@@ -16,7 +16,7 @@ const spec = defineTable<(typeof rows)[number]>()
     c.int("points", { label: "PTS" }),
     c.int("wins", { label: "Wins" }),
     c.int("podiums", { label: "Podiums" }),
-    c.int("first_on_grid", { label: "First on grid" }),
+    c.int("first_on_grid", { label: "1st on grid" }),
     c.int("not_classified", { label: "Not classified" }),
   ])
   .titleHeader("Formula 1's top ten", { kicker: "2026", subtitle: "Grands Prix only, all 23 rounds" })
