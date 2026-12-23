@@ -993,6 +993,35 @@ export {
   NLL_STANDINGS_2026,
   VOLLEYBALL_BEST_RECORDS_2026,
 } from "./teamsports.js";
+export type {
+  CflSeason,
+  ChlTeam,
+  F1Circuit,
+  F1Driver,
+  F1GridWins,
+  F1RunningTotal,
+  F1Winner,
+  LastNight,
+  LeadChance,
+  LeadsHeld,
+} from "./f1cfljunior.js";
+/**
+ * Formula 1's 2026 season (Jolpica), the CFL's 2021 and 2022 (ESPN has no later ones) and the OHL, WHL and QMJHL in
+ * 2025-26 (HockeyTech), captured 2026-12-23 as sdvplotR's article fixtures. The other five are summaries: what the
+ * recipes in sdvplot's tutorials work out from past seasons.
+ */
+export {
+  CFL_NFL_LEADS_2015_2025,
+  CFL_STANDINGS_2021_2022,
+  CHL_TEAMS_2026,
+  F1_CIRCUITS_2014_2026,
+  F1_CONSTRUCTORS_2026,
+  F1_DRIVERS_2026,
+  F1_GRID_WINS_2014_2025,
+  F1_WINNERS_2026,
+  JUNIOR_LAST_NIGHT_2022_2026,
+  NFL_LEAD_CURVE_2015_2025,
+} from "./f1cfljunior.js";
 export type { ShlGame } from "./shl.js";
 /** The 364 games of the SHL's 2025-26 regular season, from shl.se (same capture). Loaded on demand. */
 export const shlGames2026 = async (): Promise<readonly import("./shl.js").ShlGame[]> =>

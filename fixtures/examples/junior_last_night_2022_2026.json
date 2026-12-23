@@ -1,0 +1,6 @@
+[
+  {"who":"Only the visitors","games":5084,"home_win_pct":57.7,"home_margin":0.62},
+  {"who":"Neither","games":19670,"home_win_pct":54.6,"home_margin":0.38},
+  {"who":"Both","games":7445,"home_win_pct":54.5,"home_margin":0.33},
+  {"who":"Only the home team","games":2789,"home_win_pct":50.0,"home_margin":0.02}
+]

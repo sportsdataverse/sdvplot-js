@@ -9,12 +9,21 @@ import {
   ATP_TOP_TEN_2026,
   BKN_SHOTS_2026,
   BLEAGUE_STANDINGS_2026,
+  CFL_NFL_LEADS_2015_2025,
+  CFL_STANDINGS_2021_2022,
+  CHL_TEAMS_2026,
   EUROLEAGUE_FIRST_HALF_2017_2026,
   EUROLEAGUE_STANDINGS_2026,
+  F1_CIRCUITS_2014_2026,
+  F1_CONSTRUCTORS_2026,
+  F1_DRIVERS_2026,
+  F1_GRID_WINS_2014_2025,
+  F1_WINNERS_2026,
   GOLF_LEADERS_2026,
   GOLF_LEAD_HELD_2015_2025,
   GOLF_WINNERS_2026,
   HOME_GROUND_WORTH_2015_2026,
+  JUNIOR_LAST_NIGHT_2022_2026,
   KC_PHI_GAMES_2024,
   MAGNUS_STANDINGS_2026,
   NASCAR_CUP_TOP_TEN_2026,
@@ -23,6 +32,7 @@ import {
   NBA_SHOTS,
   NBA_STANDINGS,
   NFL_AIRPORTS,
+  NFL_LEAD_CURVE_2015_2025,
   NFL_STADIUMS_2024,
   NFL_TEAM_EPA_2024,
   NHL_SHOTS,
@@ -761,4 +771,66 @@ test("the home-ground recipe counts 1,488 AFL and 1,739 NRL games", () => {
     expect(rows.map((r) => r.kind)).toEqual(["ground is shared", "visitors are local", "visitors traveled"]);
     expect(rows.reduce((t, r) => t + r.games, 0)).toBe(games);
   }
+});
+
+test("the 2026 Formula 1 rows describe the same 23 races", () => {
+  const sum = (xs: readonly number[]) => xs.reduce((t, x) => t + x, 0);
+  const last = F1_CONSTRUCTORS_2026.filter((r) => r.round === 23);
+  expect(last).toHaveLength(11);
+  expect(sum(last.map((r) => r.total))).toBe(sum(F1_DRIVERS_2026.map((d) => d.points)));
+  expect(F1_WINNERS_2026.map((w) => w.round)).toEqual(Array.from({ length: 23 }, (_, i) => i + 1));
+  expect(F1_WINNERS_2026.filter((w) => w.grid === 1)).toHaveLength(15);
+  expect(Math.max(...F1_WINNERS_2026.map((w) => w.grid))).toBe(19);
+  for (const d of F1_DRIVERS_2026) {
+    const won = F1_WINNERS_2026.filter((w) => w.driver === d.driver);
+    expect(won, d.driver).toHaveLength(d.wins);
+    expect(d.finished + d.not_classified, d.driver).toBeLessThanOrEqual(23);
+  }
+});
+
+test("the Formula 1 recipe counts 251 races on 18 circuits", () => {
+  // 252 races from 2014 to 2025, without Spa in 2021
+  expect(F1_GRID_WINS_2014_2025.map((g) => g.grid)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+  expect(F1_GRID_WINS_2014_2025.reduce((t, g) => t + g.wins, 0)).toBe(251);
+  for (const g of F1_GRID_WINS_2014_2025) expect(g.wins, String(g.grid)).toBeLessThanOrEqual(g.starts);
+  expect(F1_CIRCUITS_2014_2026).toHaveLength(18);
+  expect(F1_CIRCUITS_2014_2026.reduce((t, c) => t + c.races_after, 0)).toBeLessThanOrEqual(88);
+  for (const c of F1_CIRCUITS_2014_2026) expect(Math.min(c.races_before, c.races_after)).toBeGreaterThan(2);
+});
+
+test("the CFL seasons add up and the leads match the page", () => {
+  const sum = (xs: readonly number[]) => xs.reduce((t, x) => t + x, 0);
+  for (const [season, games] of [
+    [2021, 14],
+    [2022, 18],
+  ] as const) {
+    const rows = CFL_STANDINGS_2021_2022.filter((r) => r.season === season);
+    expect(rows).toHaveLength(9);
+    expect(sum(rows.map((r) => r.points_for - r.points_against))).toBe(0);
+    expect(sum(rows.map((r) => r.wins - r.losses))).toBe(0);
+    for (const r of rows) expect(r.wins + r.losses + r.ties, r.team).toBe(games);
+  }
+  // level on 24 points in 2022, and BC won two of the three games between them
+  const west = CFL_STANDINGS_2021_2022.filter((r) => r.season === 2022 && r.division === "West");
+  expect(west.map((r) => r.team).slice(1, 3)).toEqual(["BC Lions", "Calgary Stampeders"]);
+  for (const [league, games, held] of [
+    ["CFL", 146, 112],
+    ["NFL", 2724, 2270],
+  ] as const) {
+    const rows = CFL_NFL_LEADS_2015_2025.filter((r) => r.league === league);
+    expect(sum(rows.map((r) => r.games))).toBe(games);
+    expect(sum(rows.map((r) => r.held))).toBe(held);
+  }
+  // a bigger lead is always safer on the curve
+  const curve = NFL_LEAD_CURVE_2015_2025.map((r) => r.share);
+  expect(curve).toEqual([...curve].sort((a, b) => a - b));
+});
+
+test("the CHL rows add up and the junior recipe counts 34,988 games", () => {
+  const count = (league: string) => CHL_TEAMS_2026.filter((t) => t.league === league).length;
+  expect([count("ohl"), count("whl"), count("qmjhl")]).toEqual([20, 23, 18]);
+  // the OHL and QMJHL play each other a few times, so goals cancel over the three leagues and not within each
+  expect(CHL_TEAMS_2026.reduce((t, r) => t + r.goals_for - r.goals_against, 0)).toBe(0);
+  expect(CHL_TEAMS_2026.reduce((t, r) => t + 2 * r.wins - r.games, 0)).toBe(0);
+  expect(JUNIOR_LAST_NIGHT_2022_2026.reduce((t, r) => t + r.games, 0)).toBe(34_988);
 });

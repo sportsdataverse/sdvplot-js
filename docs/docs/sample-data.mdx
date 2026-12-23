@@ -185,15 +185,48 @@ Every id is an ESPN team id, so pass `idSystem: "team_id"`.
 
 <Live id="sdvtables/recipes/nll-standings" />
 
+## F1_CONSTRUCTORS_2026 and the 2026 Formula 1 season
+
+Three sets of rows from [Jolpica](https://github.com/jolpica/jolpica-f1), captured on December 23, 2026. All count Grands
+Prix only, because sprints are a separate feed:
+
+- `F1_CONSTRUCTORS_2026`: each constructor's running points total after each of the 23 rounds.
+- `F1_DRIVERS_2026`: every driver who finished a race, with points, wins, podiums and average places gained.
+- `F1_WINNERS_2026`: the winner of each race, and the place they started from.
+
+Every `team_id` is Jolpica's, such as `red_bull`, so pass `idSystem: "team_id"`.
+
+<Live id="sdvtables/recipes/f1-drivers" />
+
+## CFL_STANDINGS_2021_2022 and the CFL
+
+`CFL_STANDINGS_2021_2022` is the nine teams' 2021 and 2022 regular seasons, added up from the games on ESPN's scoreboards
+on December 23, 2026. ESPN has no other CFL seasons. The ids are ESPN's, so pass `idSystem: "team_id"`.
+
+<Live id="sdvtables/recipes/cfl-standings" />
+
+## CHL_TEAMS_2026 and junior hockey
+
+`CHL_TEAMS_2026` is the 61 teams of the OHL, WHL and QMJHL in the 2025-26 regular season, captured from HockeyTech on
+December 23, 2026: games, wins (overtime and shootout wins included), goals, and `second_nights`, the games that came the
+night after another one. The ids are each league's own, so pass `idSystem: "team_id"` with the row's `league`.
+
+<Live id="sdvtables/recipes/ohl-standings" />
+
 ## Recipe summaries
 
-`EUROLEAGUE_FIRST_HALF_2017_2026`, `SHL_HALFWAY_2019_2025`, `GOLF_LEAD_HELD_2015_2025` and `HOME_GROUND_WORTH_2015_2026`
-are not captures. They are the numbers sdvplot's
+`EUROLEAGUE_FIRST_HALF_2017_2026`, `SHL_HALFWAY_2019_2025`, `GOLF_LEAD_HELD_2015_2025`, `HOME_GROUND_WORTH_2015_2026`,
+`F1_CIRCUITS_2014_2026`, `F1_GRID_WINS_2014_2025`, `CFL_NFL_LEADS_2015_2025`, `NFL_LEAD_CURVE_2015_2025` and
+`JUNIOR_LAST_NIGHT_2022_2026` are not captures. They are the numbers sdvplot's
 [international basketball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/international-basketball),
 [European hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey),
-[golf, tennis, UFC and NASCAR](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports) and
-[lacrosse, footy, rugby and volleyball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/new-team-sports)
+[golf, tennis, UFC and NASCAR](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports),
+[lacrosse, footy, rugby and volleyball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/new-team-sports),
+[Formula 1](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/formula-1),
+[CFL](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/cfl) and
+[junior hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/junior-hockey)
 tutorials make from several past seasons, and those pages show every step. The test here checks that they add up: 155
-club-seasons, six top-six teams in each of seven seasons, 351 golf leaders, and 1,488 AFL and 1,739 NRL games.
+club-seasons, six top-six teams in each of seven seasons, 351 golf leaders, 1,488 AFL and 1,739 NRL games, 146 CFL and 2,724 NFL leads,
+and 34,988 junior hockey games.
 
 <Live id="sdvplot/plot/shl-halfway" />

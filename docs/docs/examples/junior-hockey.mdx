@@ -1,0 +1,66 @@
+---
+title: Junior hockey
+---
+
+Fifteen junior hockey leagues are in the team index, from the three that make up the CHL to the ones that feed them:
+
+- **CHL:** `ohl`, `whl`, `qmjhl`
+- **United States:** `ushl`
+- **Canadian Junior A and B:** `bchl`, `ajhl`, `sjhl`, `mjhl`, `ojhl`, `cchl`, `nojhl`, `mhl`, `gojhl`, `vijhl`, `kijhl`
+
+Team ids are each league's own, from its HockeyTech pages, so pass `idSystem: "team_id"`. See the
+[identity guide](../guides/identity.mdx), and [Sample data](/sample-data#chl_teams_2026-and-junior-hockey) for where the
+rows below come from.
+
+## Fifteen leagues at a glance
+
+Up to ten teams from each, in alphabetical order.
+
+<Live id="sdvplot/plot/junior-logo-wall" />
+
+## A standings table
+
+From the results alone. The league gives a point for an overtime loss, which a final score doesn't show, so this one
+sorts by the share of games won.
+
+<Live id="sdvtables/recipes/ohl-standings" />
+
+## Home ice
+
+`surface()` has a rink for each of the CHL's three leagues and for the USHL. `centerLogo: true` puts the team's logo at
+center ice. These are the three with the best win share.
+
+<Live id="sdvplot/plot/junior-rinks" />
+
+## Who plays on back-to-back nights?
+
+The share of each WHL team's games that came the night after another one. That sets up the recipe.
+
+<Live id="sdvplot/plot/junior-back-to-back" />
+
+## Recipe: what does a second game in two nights cost?
+
+**The brief:** it's Saturday, and you're writing the preview. The visitors played last night, two hours down the road, and
+the home team didn't. Everyone in the building will say tired legs. You'd like to give your readers a number: how many
+goals is a night off worth, and how much does it move the odds?
+
+**The data:** 34,988 games from all fifteen leagues since 2021-22, sorted by who had played the night before.
+
+<Live id="sdvplot/plot/junior-last-night" />
+
+**The test:** schedules aren't dealt at random. If weak teams played more back-to-backs, that alone would draw this
+picture. So rate every team before each game and take the ratings out. From 2021-22 to 2024-25 a second night cost 0.28
+goals against a rested team of the same rating, give or take 0.07, and home ice was worth 0.36. In 2025-26 on its own, a
+season those numbers hadn't seen, the cost was 0.27, give or take 0.15.
+
+**The answer:** about a quarter of a goal. Tired visitors add about three points to the home team's chances (57.7% against
+54.6%), and a tired home team loses its home edge (50.0%).
+
+**Before you rely on it:** this is a nudge to a forecast and never a reason on its own to pick a side. One junior game
+lands almost three goals from any forecast, and adding rest to the 2025-26 forecasts barely moved that. The schedule
+doesn't say who slept at home, so a second night on the road mixes tired legs with a bus trip, and it doesn't say who was
+in goal, so a rested backup's bad night counts too. All fifteen leagues share one number here, and yours may differ.
+Margins include overtime winners and empty-net goals.
+
+The numbers come from the Python version of this recipe, which downloads the seasons and shows every step:
+[Junior hockey in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/junior-hockey).
