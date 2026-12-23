@@ -5,9 +5,10 @@ sidebar_position: 5
 
 The examples on this site draw real data, never invented rows. The datasets below are shared between them, all
 exported by the examples workspace as `@sportsdataverse/examples/data`. For every one, a test
-(`examples/test/sample-data.test.ts`) re-derives every value from captures committed in `fixtures/examples` (`fixtures/shots` for the shot-chart data), so
-a hand-typed number fails the examples gate; the two [recipe summaries](#recipe-summaries), counted elsewhere, say so. A second test fails when an example types its own table of rows instead of
-importing one of these.
+(`examples/test/sample-data.test.ts`) re-derives every value from captures committed in `fixtures/examples`
+(`fixtures/shots` for the shot-chart data), so a hand-typed number fails the examples gate; the two [recipe
+summaries](#recipe-summaries), counted elsewhere, say so. A second test fails when an example types its own
+table of rows instead of importing one of these.
 
 ## STANDINGS: eight AFC teams, 2024
 
@@ -142,8 +143,10 @@ rows carries both, as below. The logo is StatsBomb's own, from `img/` in the ope
 
 The final 2025-26 regular-season tables of the EuroLeague (20 clubs), Spain's Liga ACB (18), Japan's B.League
 (`BLEAGUE_STANDINGS_2026`, 26) and France's Ligue Magnus (`MAGNUS_STANDINGS_2026`, 12), from the leagues' own sites:
-every row and column of the captures behind [sdvplotR](https://sdvplotR.sportsdataverse.org)'s articles. The team column
-is the league's own id, which is the index's `team_id`. The B.League's feed names its clubs in Japanese.
+every row and column of the captures behind [sdvplotR](https://sdvplotR.sportsdataverse.org)'s articles. The team's id
+is `club_code` in the EuroLeague table, `club_id` in the ACB one and `team_id` in the other two. Each is the league's
+own id, which the index calls `team_id`; the ACB and Ligue Magnus ids are numbers, so turn them into text first.
+`team` and `club_name` are display names. The B.League's feed names its clubs in Japanese.
 
 <Live id="sdvplot/plot/acb-offense-defense" />
 
