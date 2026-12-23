@@ -262,3 +262,26 @@ Written by `Rscript tools/sample-data/new_team_sports.R <sdvplotR checkout>` fro
 `home_ground_worth_2015_2026.json` (`HOME_GROUND_WORTH_2015_2026`) is a summary, not a capture: the "what the ground
 itself was worth" table of sdvplot's lacrosse, footy, rugby and volleyball tutorial, whose page shows the code. AFL
 2017 to 2026 and NRL 2015 to 2026, without 2020 and 2021, from ESPN's scoreboards; `give_or_take` is two standard errors.
+
+## Formula 1, the CFL and junior hockey
+
+Written by `Rscript tools/sample-data/racing_cfl_junior.R <sdvplotR checkout>` from sdvplotR's article fixtures
+(`vignettes/fixtures/{formula-1-viz/jolpica,cfl-viz/espn,junior-hockey-viz/hockeytech}.rds`), captured on 2026-12-23 from
+Jolpica's API, ESPN's site API and HockeyTech (through fastRhockey). `examples/src/f1cfljunior.ts` imports the files as
+they are. They are small summaries; the races and games themselves are not here.
+
+- `f1_constructors_2026.json` (`F1_CONSTRUCTORS_2026`), `f1_drivers_2026.json` (`F1_DRIVERS_2026`) and
+  `f1_winners_2026.json` (`F1_WINNERS_2026`): the 2026 season's 23 Grands Prix, sprints not included.
+- `f1_circuits_2014_2026.json` (`F1_CIRCUITS_2014_2026`): the rank correlation of grid and result, averaged by circuit
+  before and from 2023, for the 18 circuits with three or more races on both sides.
+- `f1_grid_wins_2014_2025.json` (`F1_GRID_WINS_2014_2025`): starts and wins from each of the first 20 grid places.
+- `cfl_standings_2021_2022.json` (`CFL_STANDINGS_2021_2022`): both regular seasons, by division and points;
+  teams level on points are ranked by the games between them.
+- `cfl_nfl_leads_2015_2025.json` (`CFL_NFL_LEADS_2015_2025`) and `nfl_lead_curve_2015_2025.json`
+  (`NFL_LEAD_CURVE_2015_2025`): leads after three quarters and how many held, CFL 2021 and 2022 with playoffs, NFL regular
+  seasons 2015 to 2025; the curve is a logistic fit to the NFL's.
+- `chl_teams_2025_26.json` (`CHL_TEAMS_2026`): the OHL, WHL and QMJHL regular seasons, best win share first.
+
+`junior_last_night_2022_2026.json` (`JUNIOR_LAST_NIGHT_2022_2026`) is a summary, not a capture: the "who played last
+night" table of sdvplot's junior hockey tutorial, whose page shows the code. 34,988 games of 15 leagues, 2021-22 to
+2025-26, from HockeyTech.

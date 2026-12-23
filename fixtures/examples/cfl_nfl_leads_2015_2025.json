@@ -1,0 +1,10 @@
+[
+  {"league":"CFL","size":"1 to 4","games":37,"held":20,"average_lead":2.35},
+  {"league":"CFL","size":"5 to 8","games":31,"held":19,"average_lead":6.55},
+  {"league":"CFL","size":"9 to 16","games":54,"held":49,"average_lead":12.26},
+  {"league":"CFL","size":"17 or more","games":24,"held":24,"average_lead":23.62},
+  {"league":"NFL","size":"1 to 4","games":683,"held":432,"average_lead":2.81},
+  {"league":"NFL","size":"5 to 8","games":601,"held":480,"average_lead":6.74},
+  {"league":"NFL","size":"9 to 16","games":818,"held":745,"average_lead":12.22},
+  {"league":"NFL","size":"17 or more","games":622,"held":613,"average_lead":22.99}
+]

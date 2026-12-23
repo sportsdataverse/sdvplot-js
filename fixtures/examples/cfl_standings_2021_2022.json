@@ -1,0 +1,20 @@
+[
+  {"season":2021,"division":"West","team_id":"86","team":"Winnipeg Blue Bombers","wins":11,"losses":3,"ties":0,"points_for":340,"points_against":178},
+  {"season":2021,"division":"West","team_id":"84","team":"Saskatchewan Roughriders","wins":9,"losses":5,"ties":0,"points_for":290,"points_against":284},
+  {"season":2021,"division":"West","team_id":"80","team":"Calgary Stampeders","wins":8,"losses":6,"ties":0,"points_for":315,"points_against":263},
+  {"season":2021,"division":"West","team_id":"79","team":"BC Lions","wins":5,"losses":9,"ties":0,"points_for":312,"points_against":351},
+  {"season":2021,"division":"West","team_id":"81","team":"Edmonton Elks","wins":3,"losses":11,"ties":0,"points_for":236,"points_against":357},
+  {"season":2021,"division":"East","team_id":"85","team":"Toronto Argonauts","wins":9,"losses":5,"ties":0,"points_for":309,"points_against":318},
+  {"season":2021,"division":"East","team_id":"82","team":"Hamilton Tiger-Cats","wins":8,"losses":6,"ties":0,"points_for":312,"points_against":244},
+  {"season":2021,"division":"East","team_id":"83","team":"Montreal Alouettes","wins":7,"losses":7,"ties":0,"points_for":346,"points_against":305},
+  {"season":2021,"division":"East","team_id":"87","team":"Ottawa Red Blacks","wins":3,"losses":11,"ties":0,"points_for":224,"points_against":384},
+  {"season":2022,"division":"West","team_id":"86","team":"Winnipeg Blue Bombers","wins":15,"losses":3,"ties":0,"points_for":538,"points_against":370},
+  {"season":2022,"division":"West","team_id":"79","team":"BC Lions","wins":12,"losses":6,"ties":0,"points_for":525,"points_against":405},
+  {"season":2022,"division":"West","team_id":"80","team":"Calgary Stampeders","wins":12,"losses":6,"ties":0,"points_for":562,"points_against":397},
+  {"season":2022,"division":"West","team_id":"84","team":"Saskatchewan Roughriders","wins":6,"losses":12,"ties":0,"points_for":387,"points_against":476},
+  {"season":2022,"division":"West","team_id":"81","team":"Edmonton Elks","wins":4,"losses":14,"ties":0,"points_for":354,"points_against":599},
+  {"season":2022,"division":"East","team_id":"85","team":"Toronto Argonauts","wins":11,"losses":7,"ties":0,"points_for":443,"points_against":425},
+  {"season":2022,"division":"East","team_id":"83","team":"Montreal Alouettes","wins":9,"losses":9,"ties":0,"points_for":476,"points_against":466},
+  {"season":2022,"division":"East","team_id":"82","team":"Hamilton Tiger-Cats","wins":8,"losses":10,"ties":0,"points_for":421,"points_against":473},
+  {"season":2022,"division":"East","team_id":"87","team":"Ottawa Red Blacks","wins":4,"losses":14,"ties":0,"points_for":380,"points_against":475}
+]

@@ -1,0 +1,20 @@
+[
+  {"circuit":"Shanghai","before":0.731,"races_before":6,"after":0.67,"races_after":3},
+  {"circuit":"Mexico City","before":0.724,"races_before":7,"after":0.657,"races_after":4},
+  {"circuit":"Monaco","before":0.691,"races_before":8,"after":0.723,"races_after":4},
+  {"circuit":"Abu Dhabi","before":0.685,"races_before":9,"after":0.728,"races_after":4},
+  {"circuit":"Suzuka","before":0.68,"races_before":7,"after":0.874,"races_after":4},
+  {"circuit":"Silverstone","before":0.679,"races_before":10,"after":0.592,"races_after":4},
+  {"circuit":"Montreal","before":0.674,"races_before":7,"after":0.587,"races_after":4},
+  {"circuit":"Barcelona","before":0.652,"races_before":9,"after":0.725,"races_after":4},
+  {"circuit":"Melbourne","before":0.593,"races_before":7,"after":0.426,"races_after":4},
+  {"circuit":"Austria","before":0.587,"races_before":11,"after":0.717,"races_after":4},
+  {"circuit":"Hungaroring","before":0.583,"races_before":9,"after":0.767,"races_after":4},
+  {"circuit":"Bahrain","before":0.577,"races_before":10,"after":0.704,"races_after":3},
+  {"circuit":"Interlagos","before":0.575,"races_before":8,"after":0.536,"races_after":4},
+  {"circuit":"Monza","before":0.565,"races_before":9,"after":0.759,"races_after":4},
+  {"circuit":"Spa","before":0.533,"races_before":8,"after":0.661,"races_after":4},
+  {"circuit":"Singapore","before":0.526,"races_before":7,"after":0.699,"races_after":4},
+  {"circuit":"Austin","before":0.466,"races_before":8,"after":0.594,"races_after":4},
+  {"circuit":"Baku","before":0.454,"races_before":6,"after":0.642,"races_after":4}
+]

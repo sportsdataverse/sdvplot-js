@@ -1,0 +1,64 @@
+---
+title: Formula 1
+---
+
+The `f1` league has 31 constructors, with logos and team colors, by the ids that
+[Jolpica](https://github.com/jolpica/jolpica-f1), the open results database, uses. Pass them with `idSystem: "team_id"`.
+This page draws the 2026 season, all 23 races. [Sample data](/sample-data#f1_constructors_2026-and-the-2026-formula-1-season)
+says where the rows come from. Sprint races are a separate feed, so the points here run a little under the official ones.
+
+## The race for the constructors' title
+
+One line per team in the color Formula 1 gives it on screen, with the logo where the line ends.
+
+<Live id="sdvplot/plot/f1-title-race" />
+
+## The top ten drivers
+
+A driver who wasn't classified retired, didn't start or was disqualified.
+
+<Live id="sdvtables/recipes/f1-drivers" />
+
+## Who gains places on Sunday?
+
+The average gap between where a driver started and finished, counting only the races they finished. A driver who
+stops in the last few laps still gets a position, but isn't counted here. Drivers near the front have little to gain, so
+the label shows each one's average start.
+
+<Live id="sdvplot/plot/f1-places-gained" />
+
+## Recipe: does the circuit decide how much qualifying matters?
+
+**The brief:** you write the Friday preview. Everyone says qualifying is everything in Monaco and nothing much at Spa, so
+you'd like a number for each circuit: how closely does the finish follow the grid here? Then you'd lean on qualifying
+where the number is high. Is that number real?
+
+**The data:** every race since 2014, when the hybrid engines arrived. Rank the starters by grid and by result, and
+correlate the two ranks. A race that finishes in grid order scores 1, and one where the grid told you nothing scores 0.
+Spa in 2021 is left out, because it counted after a few laps behind the safety car.
+
+**The test:** if the numbers belong to the circuits, they should come back. Forecast each race from 2023 on with its
+circuit's own average from 2014 to 2022, and again with one number for every race. The circuit's own average missed by
+0.215 on a typical race, and one number for everywhere missed by 0.198. That gap is within luck, but it's no help either.
+
+Each dot is a circuit. If circuits had a lasting number, the dots would climb along the dashed line. They make a cloud.
+
+<Live id="sdvplot/plot/f1-circuits" />
+
+Drop the circuits, and the grid is steady enough to use. The bars are how often each place won from 2014 to 2025, and
+each logo is one of this season's winners, stacked on the place they started from.
+
+<Live id="sdvplot/plot/f1-winners-grid" />
+
+**The answer:** not in a way you can use. How closely races followed the grid at a circuit from 2014 to 2022 says little
+about the seasons since. Monaco was above the middle both times, but so were Barcelona and Abu Dhabi. So write the same
+thing for every track: pole has won a little over half the time and the front row about four times in five. In 2026 pole
+won 15 of the 23. It's never certain, though: Andrea Kimi Antonelli won at Monza from 19th.
+
+**Before you rely on it:** each circuit has one race a year, so this test could miss a small real difference. It measures
+how the finish follows the grid, which isn't the same as how hard it is to overtake: at a track with no passing, a safety
+car or a wall still shuffles the order. The front row's record also belongs partly to the cars, since the fastest car
+tends to start first.
+
+The numbers come from the Python version of this recipe, which downloads the seasons and shows every step:
+[Formula 1 in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/formula-1).

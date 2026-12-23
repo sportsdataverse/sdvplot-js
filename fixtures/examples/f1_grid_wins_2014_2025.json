@@ -1,0 +1,22 @@
+[
+  {"grid":1,"starts":250,"wins":134},
+  {"grid":2,"starts":249,"wins":59},
+  {"grid":3,"starts":250,"wins":27},
+  {"grid":4,"starts":251,"wins":10},
+  {"grid":5,"starts":251,"wins":4},
+  {"grid":6,"starts":251,"wins":7},
+  {"grid":7,"starts":248,"wins":1},
+  {"grid":8,"starts":249,"wins":1},
+  {"grid":9,"starts":251,"wins":1},
+  {"grid":10,"starts":248,"wins":4},
+  {"grid":11,"starts":247,"wins":0},
+  {"grid":12,"starts":248,"wins":0},
+  {"grid":13,"starts":248,"wins":0},
+  {"grid":14,"starts":249,"wins":2},
+  {"grid":15,"starts":247,"wins":0},
+  {"grid":16,"starts":248,"wins":0},
+  {"grid":17,"starts":252,"wins":1},
+  {"grid":18,"starts":246,"wins":0},
+  {"grid":19,"starts":243,"wins":0},
+  {"grid":20,"starts":211,"wins":0}
+]

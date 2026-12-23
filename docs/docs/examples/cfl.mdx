@@ -1,0 +1,65 @@
+---
+title: Canadian football (CFL)
+---
+
+Canada's nine teams, drawn from the two seasons ESPN has: 2021 and 2022. ESPN's CFL pages stop there, so treat this as a
+way to work with the league's logos, colors and field, and not as this season's table. The ids are ESPN's, so pass
+`idSystem: "team_id"`, and [Sample data](/sample-data#cfl_standings_2021_2022-and-the-cfl) says where the rows come from.
+
+## Nine teams on their own field
+
+A CFL field is 110 yards by 65, with end zones 20 yards deep. `surface("cfl")` draws it, and the logos go on like points,
+in the field's own yards with midfield at zero.
+
+<Live id="sdvplot/plot/cfl-divisions" />
+
+## The 2022 standings
+
+A win is worth two points and a tie one. BC and Calgary finished level, and BC is second because it won two of their
+three games.
+
+<Live id="sdvtables/recipes/cfl-standings" />
+
+## How each team changed in a year
+
+Points scored and allowed a game, with a line from 2021 (faded) to 2022. Up and to the right is better.
+
+<Live id="sdvplot/plot/cfl-year-change" />
+
+## A CFL field next to an NFL one
+
+Give `surface()` a team and the end zones take its color. `centerLogo: true` puts the logo at midfield. The Canadian field
+is 30 yards longer from back line to back line and nearly 12 yards wider. Both are drawn at one scale here, and
+[Surfaces](../guides/surfaces.mdx) has the rest of the options.
+
+<Live id="sdvplot/plot/cfl-nfl-fields" />
+
+## Recipe: is a CFL lead less safe than an NFL lead?
+
+**The brief:** your team is up six after three quarters. In the CFL, that's when someone at the bar says "no lead is
+safe". The league has three downs instead of four, a clock that lets the trailing team get more plays in the last three
+minutes, and a single point for kicks that aren't returned. Is a lead there really worth less than the same lead in the
+NFL?
+
+**The data:** the two CFL seasons, playoffs included, and eleven NFL regular seasons to measure them against. CFL leaders
+won 112 of 146 and NFL leaders 2,270 of 2,724, leaving out ten NFL games that ended tied. A league with smaller leads
+would lose more of them, so compare leads of the same size.
+
+**The test:** fit one curve to the NFL games, the chance that a lead of any size holds. Then hand each CFL lead to that
+curve. If the leagues were alike, about 120 of the CFL leaders should have won. That's eight wins short, where luck alone
+moves the count by about four either way. It's a hint and not proof: two leagues with the same odds would show a gap this
+wide, in one direction or the other, about one time in sixteen.
+
+<Live id="sdvplot/plot/cfl-leads" />
+
+**The answer:** a big one isn't, and a small one might be. CFL teams nine or more points ahead after three quarters won 73
+of 78, which is what NFL teams would have done. Up by eight or less they won 39 of 68, or 57%, where the NFL's number is
+71%. So the bar has half a point, about one-score leads. For a forecast, though, the NFL's curve did as well in 2022 as
+one learned from the CFL's 2021 games.
+
+**Before you rely on it:** the one-score gap was found by looking at four groups and picking out two, which makes gaps look
+bigger than they are. It rests on 68 games from two seasons, and ESPN has no more CFL seasons to check it on. And the
+count can't say why: three downs, the last three minutes and home crowds are all in there together.
+
+The numbers come from the Python version of this recipe, which downloads the seasons and shows every step:
+[The CFL in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/cfl).
