@@ -244,3 +244,21 @@ Written by `Rscript tools/sample-data/individual_sports.R <sdvplotR checkout>` f
 `golf_lead_held_2015_2025.json` (`GOLF_LEAD_HELD_2015_2025`) is a summary, not a capture: the "how often the lead held"
 table of sdvplot's golf, tennis, UFC and NASCAR tutorial, whose page shows the code. 351 sole 54-hole leaders of PGA Tour
 stroke-play events, 2015 to 2025, from ESPN's scoreboards.
+
+## Lacrosse, Australian football and volleyball, 2026
+
+Written by `Rscript tools/sample-data/new_team_sports.R <sdvplotR checkout>` from sdvplotR's article fixture
+(`vignettes/fixtures/new-team-sports-viz/espn.rds`), which was captured from ESPN's site and core APIs on 2026-12-23.
+`examples/src/teamsports.ts` imports the files as they are. They are small summaries; the games themselves are not here.
+
+- `nll_standings_2025_26.json` (`NLL_STANDINGS_2026`): the National Lacrosse League's 14 teams, by winning percentage
+  and then goal difference.
+- `afl_ladder_2026.json` (`AFL_LADDER_2026`): the 18 clubs in ladder order, percentage to one decimal.
+- `afl_home_games_2026.json` (`AFL_HOME_GAMES_2026`): each club's home games on a ground where it hosted three or more
+  that season, split by whether the visitors did too.
+- `volleyball_best_records_2026.json` (`VOLLEYBALL_BEST_RECORDS_2026`): the 12 best Division I women's records going into
+  the NCAA tournament, with the wins by place.
+
+`home_ground_worth_2015_2026.json` (`HOME_GROUND_WORTH_2015_2026`) is a summary, not a capture: the "what the ground
+itself was worth" table of sdvplot's lacrosse, footy, rugby and volleyball tutorial, whose page shows the code. AFL
+2017 to 2026 and NRL 2015 to 2026, without 2020 and 2021, from ESPN's scoreboards; `give_or_take` is two standard errors.

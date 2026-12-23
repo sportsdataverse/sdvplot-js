@@ -4,6 +4,8 @@ import { abs } from "../sources.js";
 import {
   ACB_STANDINGS_2026,
   AFC_WEEKS_2024,
+  AFL_HOME_GAMES_2026,
+  AFL_LADDER_2026,
   ATP_TOP_TEN_2026,
   BKN_SHOTS_2026,
   BLEAGUE_STANDINGS_2026,
@@ -12,6 +14,7 @@ import {
   GOLF_LEADERS_2026,
   GOLF_LEAD_HELD_2015_2025,
   GOLF_WINNERS_2026,
+  HOME_GROUND_WORTH_2015_2026,
   KC_PHI_GAMES_2024,
   MAGNUS_STANDINGS_2026,
   NASCAR_CUP_TOP_TEN_2026,
@@ -24,6 +27,7 @@ import {
   NFL_TEAM_EPA_2024,
   NHL_SHOTS,
   NHL_STANDINGS,
+  NLL_STANDINGS_2026,
   PWHL_GOALS,
   SHL_HALFWAY_2019_2025,
   STANDINGS,
@@ -34,6 +38,7 @@ import {
   SUPER_BOWL_LIX_TDS,
   SUPER_BOWL_LIX_WP,
   UFC_335_MAIN_CARD,
+  VOLLEYBALL_BEST_RECORDS_2026,
   WC2018_FINAL_FRANCE_PASSES,
   WC2018_FINAL_FRANCE_RECIPIENTS,
   nflPlays2024,
@@ -728,4 +733,32 @@ test("the golf recipe's past seasons count 351 leaders", () => {
   expect(GOLF_LEAD_HELD_2015_2025.map((r) => r.shots)).toEqual([1, 2, 3, 4, 5]);
   expect(GOLF_LEAD_HELD_2015_2025.reduce((t, r) => t + r.leaders, 0)).toBe(351);
   for (const r of GOLF_LEAD_HELD_2015_2025) expect(r.won).toBeLessThan(r.leaders);
+});
+
+test("the 2026 lacrosse, AFL and volleyball rows agree with each other", () => {
+  const sum = (xs: readonly number[]) => xs.reduce((t, x) => t + x, 0);
+  // every NLL win is somebody's loss and every goal somebody's goal against
+  expect(NLL_STANDINGS_2026).toHaveLength(14);
+  expect(sum(NLL_STANDINGS_2026.map((t) => t.wins - t.losses))).toBe(0);
+  expect(sum(NLL_STANDINGS_2026.map((t) => t.goals_for - t.goals_against))).toBe(0);
+  for (const t of NLL_STANDINGS_2026) expect(t.wins + t.losses, t.team).toBe(18);
+  expect(AFL_LADDER_2026.map((c) => c.rank)).toEqual(Array.from({ length: 18 }, (_, i) => i + 1));
+  // the same 18 clubs, with at most 12 home games each
+  expect(new Set(AFL_HOME_GAMES_2026.map((c) => c.team_id))).toEqual(
+    new Set(AFL_LADDER_2026.map((c) => c.team_id)),
+  );
+  for (const c of AFL_HOME_GAMES_2026) expect(c.own + c.shared, c.team).toBeLessThanOrEqual(12);
+  expect(VOLLEYBALL_BEST_RECORDS_2026).toHaveLength(12);
+  for (const t of VOLLEYBALL_BEST_RECORDS_2026) expect(t.home + t.away + t.neutral, t.team).toBe(t.wins);
+});
+
+test("the home-ground recipe counts 1,488 AFL and 1,739 NRL games", () => {
+  for (const [league, games] of [
+    ["AFL", 1488],
+    ["NRL", 1739],
+  ] as const) {
+    const rows = HOME_GROUND_WORTH_2015_2026.filter((r) => r.league === league);
+    expect(rows.map((r) => r.kind)).toEqual(["ground is shared", "visitors are local", "visitors traveled"]);
+    expect(rows.reduce((t, r) => t + r.games, 0)).toBe(games);
+  }
 });

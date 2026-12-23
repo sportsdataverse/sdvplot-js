@@ -974,6 +974,25 @@ export {
   NASCAR_CUP_TOP_TEN_2026,
   UFC_335_MAIN_CARD,
 } from "./players.js";
+export type {
+  AflHomeGames,
+  AflLadderPlace,
+  HomeGroundWorth,
+  NllStanding,
+  VolleyballRecord,
+} from "./teamsports.js";
+/**
+ * Three team sports in 2026, from ESPN (captured 2026-12-23 as sdvplotR's article fixture): the National Lacrosse League
+ * table, the AFL ladder and each club's home games, and the 12 best records in women's college volleyball.
+ * `HOME_GROUND_WORTH_2015_2026` is a summary: what the recipe in sdvplot's tutorial works out from past seasons.
+ */
+export {
+  AFL_HOME_GAMES_2026,
+  AFL_LADDER_2026,
+  HOME_GROUND_WORTH_2015_2026,
+  NLL_STANDINGS_2026,
+  VOLLEYBALL_BEST_RECORDS_2026,
+} from "./teamsports.js";
 export type { ShlGame } from "./shl.js";
 /** The 364 games of the SHL's 2025-26 regular season, from shl.se (same capture). Loaded on demand. */
 export const shlGames2026 = async (): Promise<readonly import("./shl.js").ShlGame[]> =>

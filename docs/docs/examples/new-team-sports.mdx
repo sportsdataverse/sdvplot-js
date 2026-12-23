@@ -1,0 +1,75 @@
+---
+title: Lacrosse, Australian football and volleyball
+---
+
+Fourteen leagues joined the team index in December 2026:
+
+- **Lacrosse:** `pll`, `nll`, `ncaa_mlacrosse`, `ncaa_wlacrosse`
+- **Australian football and rugby:** `afl`, `nrl` (rugby league), `rugby` (rugby union)
+- **College volleyball, field hockey and water polo:** `ncaa_mvolleyball`, `ncaa_wvolleyball`, `ncaa_fieldhockey`,
+  `ncaa_mwaterpolo`, `ncaa_wwaterpolo`
+- **Indoor golf:** `tgl`, `wtgl`
+
+They all use ESPN's team ids, so an id from any ESPN page works with `idSystem: "team_id"`. See the
+[identity guide](../guides/identity.mdx), and [Sample data](/sample-data#nll_standings_2026-and-other-new-team-sports) for
+where the rows below come from.
+
+## NLL: the final table
+
+<Live id="sdvtables/recipes/nll-standings" />
+
+## AFL: the ladder's tiebreak
+
+Teams level on points are split by percentage: points scored for every 100 allowed. The bars start at 100, where a team
+scores as much as it concedes.
+
+<Live id="sdvplot/plot/afl-ladder" />
+
+## College volleyball: where the best teams won
+
+The 12 best records in Division I women's volleyball going into the NCAA tournament.
+
+<Live id="sdvplot/plot/volleyball-wins" />
+
+## A team's logo on a lacrosse field
+
+The four lacrosse leagues are also [surfaces](../guides/surfaces.mdx), so `surface()` takes one of their teams.
+`centerLogo: true` puts its logo at midfield.
+
+<Live id="sdvplot/plot/lacrosse-field-team" />
+
+## Recipe: what is home ground worth?
+
+**The brief:** you run the office tipping competition. Everyone gives the home team a few points, every week, in every
+game. But Melbourne's clubs share two grounds, so in nearly a third of the Victorian clubs' home games the "visitors" are
+at home too. When should you count home ground, and for how much?
+
+**The data:** every regular-season game ESPN has from 2015 on, for the AFL (from 2017) and rugby league's NRL. 2020 and
+2021 are left out, because the pandemic moved clubs away from home for weeks at a time.
+
+**The test:** call a ground a club's own if it hosted three or more games there that season. Then the visitors either
+share the ground, come from the same city or state, or traveled. Give each club a strength for each season, and see what
+is left over for playing at home against each kind of visitor.
+
+<Live id="sdvplot/plot/home-ground-worth" />
+
+**The answer:** in the AFL, home ground is worth about 8 points, and about nothing when the visitors share the ground. How
+far the visitors came makes no difference you can see. In the NRL a home game is worth 2 to 4 points, and distance
+doesn't add to it there either.
+
+So which home games should you hold the points back in? The grey ones:
+
+<Live id="sdvplot/plot/afl-home-games" />
+
+Fremantle and Brisbane nearly always host real visitors. About half of Carlton's and Collingwood's home games were
+against a club that shares the ground. Games moved to a ground that isn't the club's own aren't drawn.
+
+**Before you rely on it:** don't expect it to win the competition. On 372 AFL games from 2025 and 2026 that it hadn't
+seen, counting home ground at all was worth 15 more correct tips. Knowing which grounds are shared added two more, which
+is luck-sized. The ranges are wide, so read the travel result as "no sign of an effect", not "travel costs nothing", and
+the NRL has only 70 shared-ground games in ten seasons. Nearly nine in ten of the AFL's were at the MCG or Marvel
+Stadium, so this is mostly a finding about Melbourne. And a shared ground also means a split crowd: these numbers can't
+tell knowing the ground from having the fans.
+
+The numbers come from the Python version of this recipe, which downloads the seasons and shows every step:
+[Lacrosse, footy, rugby and volleyball in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/new-team-sports).
