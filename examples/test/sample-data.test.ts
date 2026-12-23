@@ -4,12 +4,17 @@ import { abs } from "../sources.js";
 import {
   ACB_STANDINGS_2026,
   AFC_WEEKS_2024,
+  ATP_TOP_TEN_2026,
   BKN_SHOTS_2026,
   BLEAGUE_STANDINGS_2026,
   EUROLEAGUE_FIRST_HALF_2017_2026,
   EUROLEAGUE_STANDINGS_2026,
+  GOLF_LEADERS_2026,
+  GOLF_LEAD_HELD_2015_2025,
+  GOLF_WINNERS_2026,
   KC_PHI_GAMES_2024,
   MAGNUS_STANDINGS_2026,
+  NASCAR_CUP_TOP_TEN_2026,
   NBA_LEAGUE_2026,
   NBA_LEAGUE_SQUARE_2026,
   NBA_SHOTS,
@@ -28,6 +33,7 @@ import {
   SUPER_BOWL_LIX_KC_TARGETS,
   SUPER_BOWL_LIX_TDS,
   SUPER_BOWL_LIX_WP,
+  UFC_335_MAIN_CARD,
   WC2018_FINAL_FRANCE_PASSES,
   WC2018_FINAL_FRANCE_RECIPIENTS,
   nflPlays2024,
@@ -695,4 +701,31 @@ test("the recipe summaries add up to the seasons they count", () => {
     const won = EUROLEAGUE_FIRST_HALF_2017_2026.reduce((t, r) => t + r.clubs * r[k], 0) / 155;
     expect(Math.abs(won - 50), k).toBeLessThan(0.5);
   }
+});
+
+test("the 2026 golf, tennis, UFC and NASCAR rows agree with each other", () => {
+  // a leader who won is that event's winner, and one who did not is not
+  const winner = new Map(GOLF_WINNERS_2026.map((w) => [w.event, w.player_id]));
+  expect(GOLF_LEADERS_2026).toHaveLength(35);
+  for (const l of GOLF_LEADERS_2026) {
+    expect(l.lead, l.event).toBeGreaterThan(0);
+    expect(winner.get(l.event) === l.player_id, l.event).toBe(l.won);
+  }
+  expect(ATP_TOP_TEN_2026).toHaveLength(10);
+  expect(ATP_TOP_TEN_2026.map((p) => p.points)).toEqual(
+    ATP_TOP_TEN_2026.map((p) => p.points).sort((a, b) => b - a),
+  );
+  expect(UFC_335_MAIN_CARD).toHaveLength(5);
+  for (const b of UFC_335_MAIN_CARD) expect(b.winner_id).not.toBe(b.loser_id);
+  expect(NASCAR_CUP_TOP_TEN_2026.map((d) => d.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  for (const d of NASCAR_CUP_TOP_TEN_2026) {
+    expect(d.wins, d.driver).toBeLessThanOrEqual(d.top5);
+    expect(d.top5, d.driver).toBeLessThanOrEqual(d.top10);
+  }
+});
+
+test("the golf recipe's past seasons count 351 leaders", () => {
+  expect(GOLF_LEAD_HELD_2015_2025.map((r) => r.shots)).toEqual([1, 2, 3, 4, 5]);
+  expect(GOLF_LEAD_HELD_2015_2025.reduce((t, r) => t + r.leaders, 0)).toBe(351);
+  for (const r of GOLF_LEAD_HELD_2015_2025) expect(r.won).toBeLessThan(r.leaders);
 });
