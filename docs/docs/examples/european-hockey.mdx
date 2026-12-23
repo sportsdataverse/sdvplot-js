@@ -1,0 +1,51 @@
+---
+title: European hockey (SHL, Ligue Magnus)
+---
+
+Eleven European hockey leagues are in the team index, Sweden's SHL and France's Ligue Magnus among them. A team is named
+by its league's own id: shl.se's codes (`FHC` for Frölunda) or the French federation's numbers (`253` for Rouen, with
+`idSystem: "team_id"`). See the [identity guide](../guides/identity.mdx).
+
+The charts use every game of the SHL's 2025-26 regular season and Ligue Magnus's final table (see
+[Sample data](/sample-data#shlgames2026-a-season-of-swedish-hockey)).
+
+## SHL: the points race
+
+A win in regulation is worth three points, a win in overtime or a shootout two, and losing there one. The logos take
+turns in four columns, because 14 teams finish within 49 points of each other.
+
+<Live id="sdvplot/plot/shl-points-race" />
+
+## SHL: the final table, with its lines
+
+The same 364 games as a table. The top six go to the quarterfinals, and places seven to ten play in.
+
+<Live id="sdvtables/recipes/shl-table" />
+
+## Ligue Magnus: points
+
+<Live id="sdvplot/plot/ligue-magnus-points" />
+
+## Recipe: when is a top-six place safe?
+
+**The brief:** your SHL team is fourth at the halfway point. Sixth or better means a week off and a place in the
+quarterfinals. You'd like to book the trip now, while it's cheap. How often does a team in fourth hold on?
+
+**The data:** the seven seasons from 2018-19 to 2024-25, with 2025-26 kept out to check the answer on.
+
+**The test:** rank the teams after 26 of their 52 games, on points and then goal difference, and count how many in each
+place finished in the top six.
+
+<Live id="sdvplot/plot/shl-halfway" />
+
+**The answer:** not often enough to book. Fourth place at halfway finished in the top six in four seasons of seven, no
+better than fifth, sixth or seventh. The points between you and seventh place tell you more. In games 20 to 28, top-six
+teams within three points of seventh stayed up 55% of the time, and teams further clear did so 78% to 90% of the time.
+In 2025-26 the four teams at least eight points clear at halfway all made it. The two within three points of seventh,
+Djurgården and Malmö, did not.
+
+**Before you rely on it:** this is seven seasons, one team per place in each. Even a cushion of ten points or more was
+lost about one time in ten at that stage.
+
+The counts come from the Python version of this recipe, which downloads the seasons and shows every step:
+[European hockey in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey).

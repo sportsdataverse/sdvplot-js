@@ -1,0 +1,51 @@
+---
+title: International basketball (EuroLeague, ACB, B.League)
+---
+
+The team index covers the EuroLeague and national leagues in Europe and Asia, with logos and colours for each. These
+leagues have no shared abbreviations yet, so a team is named by its league's own id: a club code in the EuroLeague
+(`OLY`), a number in Liga ACB (`9`) and the B.League (`"703"`). Pass `idSystem: "team_id"` when the ids are numbers; the
+[identity guide](../guides/identity.mdx) covers the rest.
+
+The tables here are the final 2025-26 regular seasons, from each league's own site (see
+[Sample data](/sample-data#euroleague_standings_2026-and-three-more-league-tables)).
+
+## EuroLeague: point differential in club colours
+
+`teamColor` gives each bar its club's colour and `logos` puts the crest at its end.
+
+<Live id="sdvplot/plot/euroleague-point-differential" />
+
+## Liga ACB: offence against defence
+
+Good offences are to the right and good defences at the top. The dashed lines are the league's averages.
+
+<Live id="sdvplot/plot/acb-offense-defense" />
+
+## B.League: a table of two conferences
+
+<Live id="sdvtables/recipes/bleague-standings" />
+
+## Recipe: is a good start real?
+
+**The brief:** it's January, and your EuroLeague club is halfway through its season near the top of the table. But you
+keep winning by three and losing by twenty. Should the owner trust the record?
+
+**The data:** nine EuroLeague regular seasons, 2016-17 to 2025-26 without 2019-20 (which stopped in March 2020). Cut
+each club's season in half and it makes 155 club-seasons.
+
+**The test:** a straight line from a club's average margin to its share of games won says how many it would normally
+have won. Call a record lucky when it is at least one win better than that, unlucky when it is at least one win worse,
+and look at what came next.
+
+<Live id="sdvplot/plot/euroleague-first-half" />
+
+**The answer:** trust the margin. The 35 lucky clubs won 58% of their first half and 49% of their second, almost exactly
+what their margin had said. The 35 unlucky ones went the other way, from 38% to 48%.
+
+**Before you rely on it:** as a forecast for one club the margin is only a little better than the record. Fitted on the
+older seasons and tried on the last three, it missed by 2.16 games in 19 on average, and the record by 2.26. Neither
+knows about injuries, transfers or who is left to play.
+
+The counts come from the Python version of this recipe, which downloads the seasons and shows every step:
+[international basketball in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/international-basketball).

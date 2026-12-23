@@ -2,9 +2,14 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { abs } from "../sources.js";
 import {
+  ACB_STANDINGS_2026,
   AFC_WEEKS_2024,
   BKN_SHOTS_2026,
+  BLEAGUE_STANDINGS_2026,
+  EUROLEAGUE_FIRST_HALF_2017_2026,
+  EUROLEAGUE_STANDINGS_2026,
   KC_PHI_GAMES_2024,
+  MAGNUS_STANDINGS_2026,
   NBA_LEAGUE_2026,
   NBA_LEAGUE_SQUARE_2026,
   NBA_SHOTS,
@@ -15,6 +20,7 @@ import {
   NHL_SHOTS,
   NHL_STANDINGS,
   PWHL_GOALS,
+  SHL_HALFWAY_2019_2025,
   STANDINGS,
   STATCAST_PITCHES_2024_06_15,
   SUPER_BOWL_LIX_DRIVES,
@@ -25,6 +31,7 @@ import {
   WC2018_FINAL_FRANCE_PASSES,
   WC2018_FINAL_FRANCE_RECIPIENTS,
   nflPlays2024,
+  shlGames2026,
 } from "../src/data.js";
 import { EXAMPLES } from "../src/registry.gen.js";
 
@@ -604,4 +611,88 @@ test("STATCAST_PITCHES_2024_06_15 are the captured Savant pitches, every value a
     ),
   );
   expect(STATCAST_PITCHES_2024_06_15.filter((p) => p.player_name === "Suárez, Eugenio")).toHaveLength(6);
+});
+
+test("the 2025-26 tables of the EuroLeague, ACB, B.League and Ligue Magnus are whole and add up", () => {
+  const sum = <T>(rows: readonly T[], f: (r: T) => number) => rows.reduce((t, r) => t + f(r), 0);
+  // Every game has one winner and one loser, and one side's points (or goals) are the other's.
+  const leagues: [string, number, number, { won: number; lost: number; margin: number }[]][] = [
+    [
+      "euroleague",
+      20,
+      38,
+      EUROLEAGUE_STANDINGS_2026.map((r) => ({
+        won: r.games_won,
+        lost: r.games_lost,
+        margin: r.points_for - r.points_against,
+      })),
+    ],
+    [
+      "acb",
+      18,
+      34,
+      ACB_STANDINGS_2026.map((r) => ({
+        won: r.wins,
+        lost: r.losses,
+        margin: r.points_for - r.points_against,
+      })),
+    ],
+    [
+      "bleague",
+      26,
+      60,
+      BLEAGUE_STANDINGS_2026.map((r) => ({ won: r.wins, lost: r.losses, margin: r.point_diff })),
+    ],
+    [
+      "magnus",
+      12,
+      44,
+      MAGNUS_STANDINGS_2026.map((r) => ({
+        won: r.wins + r.ot_wins,
+        lost: r.losses + r.ot_losses,
+        margin: r.goals_for - r.goals_against,
+      })),
+    ],
+  ];
+  for (const [league, teams, games, rows] of leagues) {
+    expect(rows, league).toHaveLength(teams);
+    for (const r of rows) expect(r.won + r.lost, league).toBe(games);
+    expect(
+      sum(rows, (r) => r.won - r.lost),
+      league,
+    ).toBe(0);
+    expect(
+      sum(rows, (r) => r.margin),
+      league,
+    ).toBe(0);
+  }
+  for (const r of EUROLEAGUE_STANDINGS_2026)
+    expect(Number(r.points_difference), r.club_code).toBe(r.points_for - r.points_against);
+});
+
+test("shlGames2026 is a whole regular season: 14 teams, 52 games each, no ties", async () => {
+  const games = await shlGames2026();
+  expect(games).toHaveLength(364);
+  const played = new Map<string, number>();
+  for (const g of games) {
+    for (const t of [g.home, g.away]) played.set(t, (played.get(t) ?? 0) + 1);
+    expect(g.home_score, `${g.date} ${g.home}-${g.away}`).not.toBe(g.away_score);
+    // a game past regulation is always settled by one goal
+    if (g.overtime || g.shootout) expect(Math.abs(g.home_score - g.away_score)).toBe(1);
+  }
+  expect(played.size).toBe(14);
+  expect(new Set(played.values())).toEqual(new Set([52]));
+});
+
+test("the recipe summaries add up to the seasons they count", () => {
+  expect(SHL_HALFWAY_2019_2025.map((r) => r.place)).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
+  for (const r of SHL_HALFWAY_2019_2025) expect(r.teams).toBe(7);
+  expect(SHL_HALFWAY_2019_2025.reduce((t, r) => t + r.top_six, 0)).toBe(6 * 7);
+  // nine seasons of 16 to 20 clubs, without three clubs in 2021-22
+  expect(EUROLEAGUE_FIRST_HALF_2017_2026.reduce((t, r) => t + r.clubs, 0)).toBe(155);
+  // half of all games are won, whichever half of the season they are in
+  for (const k of ["first_half", "margin_said", "second_half"] as const) {
+    const won = EUROLEAGUE_FIRST_HALF_2017_2026.reduce((t, r) => t + r.clubs * r[k], 0) / 155;
+    expect(Math.abs(won - 50), k).toBeLessThan(0.5);
+  }
 });

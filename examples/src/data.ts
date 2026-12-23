@@ -937,6 +937,33 @@ export type { NflPlay2024 } from "./plays.js";
  */
 export const nflPlays2024 = async (): Promise<readonly import("./plays.js").NflPlay2024[]> =>
   (await import("./plays.js")).NFL_PLAYS_2024;
+
+export type {
+  AcbStanding,
+  BleagueStanding,
+  EuroleagueFirstHalf,
+  EuroleagueStanding,
+  MagnusStanding,
+  ShlHalfwayPlace,
+} from "./world.js";
+/**
+ * The final 2025-26 regular-season tables of the EuroLeague, Spain's Liga ACB, Japan's B.League and France's Ligue
+ * Magnus, each from the league's own site (captured 2026-11-26 with hoopR 3.2.0 and fastRhockey 1.1.0 as sdvplotR's
+ * article fixtures). `SHL_HALFWAY_2019_2025` and `EUROLEAGUE_FIRST_HALF_2017_2026` are summaries: what the recipes in
+ * sdvplot's two league tutorials count from past seasons.
+ */
+export {
+  ACB_STANDINGS_2026,
+  BLEAGUE_STANDINGS_2026,
+  EUROLEAGUE_FIRST_HALF_2017_2026,
+  EUROLEAGUE_STANDINGS_2026,
+  MAGNUS_STANDINGS_2026,
+  SHL_HALFWAY_2019_2025,
+} from "./world.js";
+export type { ShlGame } from "./shl.js";
+/** The 364 games of the SHL's 2025-26 regular season, from shl.se (same capture). Loaded on demand. */
+export const shlGames2026 = async (): Promise<readonly import("./shl.js").ShlGame[]> =>
+  (await import("./shl.js")).SHL_GAMES_2026;
 /**
  * Each team's 2024 home stadium (fixtures/examples/nfl_stadiums_2024.csv): the `stadium_id` of most of its 2024
  * regular-season home games in nflverse `games.csv`, and that stadium's name and coordinates from nfl-data's
