@@ -1,0 +1,7 @@
+---
+"@sportsdataverse/sdvplot": minor
+---
+
+The bundled team index follows sdvplot's `f49a40aaaac6` and covers 94 leagues (was 80). Fourteen are new from ESPN, with 933 teams, their logos and colours: `"pll"` and `"nll"` (lacrosse), `"afl"` (Australian football), `"nrl"` (rugby league), `"rugby"` (rugby union, clubs and countries in one league), `"tgl"` and `"wtgl"` (indoor golf), and the college leagues `"ncaa_mlacrosse"`, `"ncaa_wlacrosse"`, `"ncaa_mvolleyball"`, `"ncaa_wvolleyball"`, `"ncaa_fieldhockey"`, `"ncaa_mwaterpolo"` and `"ncaa_wwaterpolo"`. Their ids are ESPN's.
+
+`surfaceScene()` and `surface()` take a `team` for `"pll"`, `"nll"`, `"ncaa_mlacrosse"` and `"ncaa_wlacrosse"`, and `centerLogo` draws its logo at midfield. They threw `InputError` before.

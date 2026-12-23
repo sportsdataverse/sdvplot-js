@@ -2,8 +2,15 @@ import { SportyError } from "@sportsdataverse/sporty";
 import { surfaceMark } from "@sportsdataverse/sporty/plot";
 import { beforeAll, expect, test } from "vitest";
 import { teamColorPairSync } from "../src/colors.js";
-import { InputError, loadLeague, resetWarnings, setWarningHandler, teamColorsSync } from "../src/index.js";
-import { SURFACES, surfaceScene } from "../src/surfaces.js";
+import {
+  InputError,
+  LEAGUES,
+  loadLeague,
+  resetWarnings,
+  setWarningHandler,
+  teamColorsSync,
+} from "../src/index.js";
+import { SURFACES, SURFACE_BASE, surfaceScene } from "../src/surfaces.js";
 
 beforeAll(async () => {
   await Promise.all(["nhl", "ohl", "nba"].map((l) => loadLeague(l as never)));
@@ -120,6 +127,21 @@ test("a team on ncaa_softball resolves and leaves the surface plain", async () =
   expect(scene.sport).toBe("softball");
   expect(scene).toEqual(surfaceScene("ncaa_softball"));
 });
+test.each(["pll", "nll", "ncaa_mlacrosse", "ncaa_wlacrosse"] as const)(
+  "a team on %s resolves and leaves the field plain",
+  async (league) => {
+    const { teams } = await loadLeague(league);
+    const team = teams[0]?.team_id as string;
+    expect(teamColorPairSync(league, team).primary).toMatch(/^#[0-9a-f]{6}$/i);
+    const scene = surfaceScene(league, { team });
+    expect(scene.sport).toBe("lacrosse");
+    expect(scene).toEqual(surfaceScene(league));
+  },
+);
+test("every sport with a team league has a ground colour, so a centre logo gets the right variant", () => {
+  for (const [key, [sport]] of Object.entries(SURFACES))
+    if ((LEAGUES as readonly string[]).includes(key)) expect(SURFACE_BASE, key).toHaveProperty(sport);
+});
 // The 22 keys on origin/main before the resync: existing keys keep their mapping (global constraint).
 const PRE_EXISTING: Record<string, readonly [string, string]> = {
   nfl: ["football", "nfl"],
@@ -161,7 +183,7 @@ test("an unknown key, including an inherited Object property name, is an InputEr
 });
 test("a team on a surface without team identities is an InputError naming the league", () => {
   // fiba is a team surface since the 2026-11 index (its national teams), as in Python
-  for (const key of ["atp", "wcf", "nll"]) {
+  for (const key of ["atp", "wcf", "world_lacrosse"]) {
     expect(() => surfaceScene(key as never, { team: "X" }), key).toThrow(InputError);
     expect(() => surfaceScene(key as never, { team: "X" }), key).toThrow(
       new RegExp(`no team identities for '${key}'`),

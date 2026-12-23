@@ -16,7 +16,7 @@ export interface SurfaceOpts extends SurfaceSceneOptions {
    * field's origin is home plate, so there the logo goes in shallow centre field, as in sdvplotR and sdvplot: at x = 0,
    * midway between second base (`baseline_distance * sqrt(2)`) and the centre-field fence, and with `true` 0.15 x
    * `center_field_distance` across (60 ft on an MLB field, at 263.6 ft from home plate). On grass (football, soccer,
-   * baseball, softball) it is the team's dark-background logo. Ignored without a `team` (sdvplotR errors instead). A
+   * baseball, softball, lacrosse) it is the team's dark-background logo. Ignored without a `team` (sdvplotR errors instead). A
    * half-surface displayRange can leave the logo off-frame.
    */
   centerLogo?: boolean | number;
