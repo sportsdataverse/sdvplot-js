@@ -13,7 +13,7 @@ import "./_fixtures.js"; // preloads every league
 const PATH = new URL("../../../fixtures/deckgl/shared.json", import.meta.url);
 const BYTES = readFileSync(PATH);
 /** The same digest is pinned in sdvplot's tests/test_pydeck_shared.py: the two copies are one file. */
-const SHA256 = "a87524edf14d5764240aa72bdd5f1e26bbda4ae73303a386259929a710b034fe";
+const SHA256 = "51d35c10f10f0c78a6538afd0fc30a2cb332b457723a6d693edcdb4dbd9b1b2a";
 
 type Props = Record<string, unknown> & { data: Record<string, unknown>[] };
 interface LayerCase {

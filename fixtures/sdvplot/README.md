@@ -3,7 +3,7 @@
 Python `sdvplot` answers for real inputs sampled from its own index; the TS port must match them exactly
 (`packages/sdvplot/test/parity.test.ts`). Never hand-edit; a parity failure is a port bug.
 
-- sdvplot commit: 2ed2f60, version 0.3.0
+- sdvplot commit: a452dd52 (sdvplot#219), version 0.3.0
 - INDEX_VERSION: 634fffa93de4
 - manifest rows: 56584
 - inputs: 19651 (resolve / team_colors / logo_url cases each; 341 expected `InputError` rows) + 7 headshot_url cases
