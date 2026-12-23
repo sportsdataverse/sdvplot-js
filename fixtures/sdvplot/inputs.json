@@ -100288,5 +100288,53 @@
 "value": "1",
 "season": null,
 "id_system": "nhl_id"
+},
+{
+"league": "mbb",
+"value": "513",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mbb",
+"value": "513",
+"season": null,
+"id_system": "ncaa"
+},
+{
+"league": "mbb",
+"value": 513,
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mbb",
+"value": 513,
+"season": null,
+"id_system": "ncaa"
+},
+{
+"league": "wbb",
+"value": "513",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wbb",
+"value": "513",
+"season": null,
+"id_system": "ncaa"
+},
+{
+"league": "wbb",
+"value": 513,
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wbb",
+"value": 513,
+"season": null,
+"id_system": "ncaa"
 }
 ]

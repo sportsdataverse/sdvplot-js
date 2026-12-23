@@ -162,6 +162,10 @@ export function report(unresolved: Map<string, string>, league: League, strict: 
   let msg = `${unresolved.size} value(s) did not resolve to a ${league} team: ${shown}`;
   if ([...unresolved.values()].some((w) => w.startsWith("ambiguous")))
     msg += "; pass season for a code reused across eras, or idSystem for the id system of the values";
+  // "auto" leaves NCAA ids alone, so say how to read a value that is one
+  const ncaa = lookup(getLeagueSync(league)).get("ncaa");
+  if ([...unresolved].some(([v, why]) => why === "unknown" && ncaa?.has(normValue(v) ?? "")))
+    msg += '; if they are NCAA ids, pass idSystem: "ncaa"';
   if (strict) throw new UnresolvedTeamError(msg);
   warn(
     `${league}:${[...unresolved.keys()].join(",")}`,

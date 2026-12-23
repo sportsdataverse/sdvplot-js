@@ -1,7 +1,9 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { InputError, UnresolvedTeamError, resetWarnings, setWarningHandler } from "../src/errors.js";
 import { preloadAll } from "../src/index-data.js";
+import { cleanNames } from "../src/names.js";
 import { resolve, resolveSync, suggest } from "../src/resolve.js";
+import { EXPLICIT_ONLY, PRIORITY } from "../src/types.js";
 
 beforeEach(() => {
   resetWarnings();
@@ -25,6 +27,29 @@ test("unknown → undefined + one warning; strict throws", async () => {
   expect(await resolve(["KC", "ZZZ", "ZZZ"], "nfl")).toEqual([expect.any(String), undefined, undefined]);
   expect(spy).toHaveBeenCalledTimes(1);
   await expect(resolve("ZZZ", "nfl", { strict: true })).rejects.toThrow(UnresolvedTeamError);
+});
+
+test("auto never reads an NCAA id, and the warning names the id system", async () => {
+  // 513 is Notre Dame at the NCAA and Dakota Wesleyan at ESPN, which the index does not hold
+  const spy = vi.fn();
+  setWarningHandler(spy);
+  const hint = 'if they are NCAA ids, pass idSystem: "ncaa"';
+  for (const league of ["mbb", "wbb"] as const) {
+    expect(await resolve(["513", 513, "513.0"], league)).toEqual([undefined, undefined, undefined]);
+    expect(spy.mock.lastCall?.[0]).toContain(hint);
+    expect(await resolve(["513", 513], league, { idSystem: "ncaa" })).toEqual(["87", "87"]);
+    expect(await resolve("87", league)).toBe("87");
+    await expect(resolve("513", league, { strict: true })).rejects.toThrow(hint);
+    await expect(cleanNames("513", league, { strict: true })).rejects.toThrow(hint);
+  }
+  expect(spy).toHaveBeenCalledTimes(2);
+  await resolve("nobody", "mbb");
+  expect(spy.mock.lastCall?.[0]).not.toContain("NCAA");
+});
+
+test("auto and the systems it never tries do not overlap", () => {
+  expect([...EXPLICIT_ONLY].sort()).toEqual(["cbs", "fox", "ncaa", "nhl_id", "on3", "sports247"]);
+  expect(PRIORITY.filter((s) => (EXPLICIT_ONLY as readonly string[]).includes(s))).toEqual([]);
 });
 
 test("unknown league / id system / season out of bounds are InputError", async () => {

@@ -14,7 +14,6 @@ export const PRIORITY = [
   "mlbstats",
   "nba_api",
   "hockeytech",
-  "ncaa",
   "pff",
   "cricinfo",
   "cfbd",
@@ -29,9 +28,10 @@ export const PRIORITY = [
 ] as const;
 /**
  * Systems "auto" never tries, only an explicit `idSystem`: their numbers are other teams' ESPN ids. NHL stats API
- * ids 1-28; Fox, CBS, 247Sports (team and institution ids) and On3 (org ids): Fox 25 is Ohio State, ESPN 25 California.
+ * ids 1-28; stats.ncaa.org ids: 513 is Notre Dame at the NCAA, Dakota Wesleyan at ESPN (which the index does not hold);
+ * Fox, CBS, 247Sports (team and institution ids) and On3 (org ids): Fox 25 is Ohio State, ESPN 25 California.
  */
-export const EXPLICIT_ONLY = ["nhl_id", "fox", "cbs", "sports247", "on3"] as const;
+export const EXPLICIT_ONLY = ["nhl_id", "ncaa", "fox", "cbs", "sports247", "on3"] as const;
 export type IdSystem = "auto" | (typeof PRIORITY)[number] | (typeof EXPLICIT_ONLY)[number];
 export type MarkType = "logo" | "wordmark";
 export type Which = "primary" | "secondary";
