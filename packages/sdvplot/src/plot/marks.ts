@@ -185,7 +185,7 @@ export function sameRows<F extends (...args: never[]) => unknown>(f: F): F {
 function imageMark<R>(
   input: Data<R>,
   o: ImageMarkOptions & {
-    league: League;
+    league: League | EspnHeadshotLeague;
     season?: unknown;
     variant?: Variant;
     idSystem?: IdSystem | HeadshotIdSystem;

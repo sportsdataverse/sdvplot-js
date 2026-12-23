@@ -20,7 +20,8 @@ export interface Placement {
   mark: MarkRow | null;
 }
 export interface PlaceOptions {
-  league: League;
+  /** A team league; for headshots, one of `ESPN_HEADSHOT_LEAGUES`. */
+  league: League | EspnHeadshotLeague;
   season?: SeasonInput | readonly SeasonInput[];
   kind?: Kind;
   variant?: Variant;
@@ -38,9 +39,10 @@ export { HEADSHOT_ASPECT };
  * Every renderer that names images goes through this one rule.
  * @internal
  */
-export function placedName(p: Placement, league: League, raw: unknown): string {
+export function placedName(p: Placement, league: League | EspnHeadshotLeague, raw: unknown): string {
   // ponytail: a linear scan of the league's teams per image (2,631 for soccer at most); index by team_id if it shows
-  const team = p.mark === null ? undefined : getLeagueSync(league).teams.find((t) => t.team_id === p.id);
+  const team =
+    p.mark === null ? undefined : getLeagueSync(league as League).teams.find((t) => t.team_id === p.id);
   return team?.abbr || team?.name || String(raw);
 }
 
@@ -65,7 +67,7 @@ function skipped(league: string, reason: string, values: Value[], on: boolean): 
   warn(`place:${league}:${reason}:${shown}`, `skipped ${values.length} point(s) ${reason}: ${shown}`);
 }
 
-/** Port of `_placement.place` (post-preload): pairs each (x, y) with its team's mark or player's headshot, dropping and warning (once per reason) on rows that cannot be drawn. Needs `loadLeague(league)` (or `preloadAll()`) first; gsis headshots also need `loadGsis()`. */
+/** Port of `_placement.place` (post-preload): pairs each (x, y) with its team's mark or player's headshot, dropping and warning (once per reason) on rows that cannot be drawn. Logos and wordmarks need `loadLeague(league)` (or `preloadAll()`) first; gsis headshots need `loadGsis()`. */
 export function placeSync(
   xs: readonly Value[],
   ys: readonly Value[],
@@ -103,12 +105,13 @@ export function placeSync(
     });
     skipped(league, "with no headshot", noImage, on);
   } else {
+    const teamLeague = league as League; // a league the index does not hold throws from resolveSync
     const seasons: readonly SeasonInput[] = Array.isArray(o.season)
       ? (o.season as readonly SeasonInput[])
       : teams.map(() => o.season as SeasonInput);
     const ropts: ResolveOptions = { season: seasons, strict };
     if (o.idSystem !== undefined) ropts.idSystem = o.idSystem as IdSystem;
-    const ids = resolveSync(teams, league, ropts);
+    const ids = resolveSync(teams, teamLeague, ropts);
     const cache = new Map<string, MarkRow | undefined>();
     const noMark: Value[] = [];
     teams.forEach((raw, i) => {
@@ -120,7 +123,7 @@ export function placeSync(
       }
       const k = `${id}|${String(seasons[i])}`;
       if (!cache.has(k))
-        cache.set(k, selectMarkSync(id, league, { season: seasons[i], variant, markType: kind }));
+        cache.set(k, selectMarkSync(id, teamLeague, { season: seasons[i], variant, markType: kind }));
       const row = cache.get(k);
       if (!row) {
         noMark.push(raw);
@@ -140,7 +143,8 @@ export async function place(
   teams: readonly Value[],
   o: PlaceOptions,
 ): Promise<Placement[]> {
-  await loadLeague(o.league);
+  // headshots read no team data, and golf, tennis, mma and racing have none
+  if (o.kind !== "headshot") await loadLeague(o.league as League);
   if (o.kind === "headshot" && o.idSystem === "gsis") await loadGsis();
   return placeSync(xs, ys, teams, o);
 }

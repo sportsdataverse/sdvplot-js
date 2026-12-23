@@ -2,7 +2,7 @@
 import { teamColorsSync } from "./colors.js";
 import { hex6 } from "./contrast.js";
 import { DownloadError, InputError } from "./errors.js";
-import { HEADSHOT_ASPECT } from "./headshots.js";
+import { type EspnHeadshotLeague, HEADSHOT_ASPECT } from "./headshots.js";
 import { type Kind, type PlaceOptions, type Placement, placeSync as place } from "./placement.js";
 import { type Value, resolveSync } from "./resolve.js";
 import { teamPalette } from "./team-palette.js";
@@ -47,8 +47,8 @@ export interface HeadshotOptions {
   y: string;
   /** Name of the row column holding the player id. */
   player: string;
-  /** The league the teams (or players) belong to, e.g. "nfl". */
-  league: League;
+  /** The league the players belong to, e.g. "nfl": one of `ESPN_HEADSHOT_LEAGUES`. */
+  league: League | EspnHeadshotLeague;
   /** Headshot height as a fraction of the plot area's height, in (0, 1]. Default 0.1. */
   height?: number;
   /** Opacity in [0, 1]. Default 1. */

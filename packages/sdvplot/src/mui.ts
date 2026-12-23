@@ -323,7 +323,7 @@ function marker(
   values: MuiPointValues,
   o: Shared,
   placed: (x: number, y: number, raw: Value) => Placement | undefined,
-  league: League,
+  league: League | EspnHeadshotLeague,
 ): MuiMarkerSlot {
   const alpha = checkAlpha(o.alpha ?? 1);
   return (props) => {
