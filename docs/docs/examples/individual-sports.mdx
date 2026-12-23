@@ -3,7 +3,8 @@ title: Golf, tennis, UFC and NASCAR
 ---
 
 These sports have players and no teams, so their pictures are headshots, found by ESPN athlete id. The leagues are
-`golf`, `tennis`, `mma` and `racing`; `f1` works the same way. They have no logos or team colors.
+`golf`, `tennis`, `mma` and `racing`, and they have no logos or team colors. Formula 1 drivers' photos work the same way
+with `f1`, which has constructor logos and colors too.
 
 ESPN doesn't have a photo of everyone, and a browser draws nothing where a photo is missing. The rows below therefore
 say who had one when they were captured. See [Sample data](/sample-data#golf_leaders_2026-and-other-sports-without-teams).
@@ -49,7 +50,9 @@ by five or more won, and only five of the 24 who led by one or two did.
 **Before you rely on it:** four shots or more came up 64 times in eleven years, so "about four in five" could easily be
 seven in ten or nine in ten, and the true step from three shots to four is probably gentler than these bars. The size of
 the lead is all this looks at: it doesn't know how good the leader is, who is chasing, or how many are close. Shared
-leads (110 of 461 past events) are left out. And big leads do go: Dustin Johnson led by six in Shanghai in 2017 and lost.
+leads (110 of 461 past events) are left out. One of them wasn't shared: Jon Rahm led the 2021 Memorial by six but
+withdrew before the last round, and only players with four rounds count here. And big leads do go: Dustin Johnson led by
+six in Shanghai in 2017 and lost.
 
 The counts come from the Python version of this recipe, which downloads the seasons and shows every step:
 [Golf, tennis, UFC and NASCAR in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports).
