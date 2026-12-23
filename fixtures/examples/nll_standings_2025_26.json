@@ -1,0 +1,16 @@
+[
+  {"team_id":"125432","team":"Vancouver Warriors","wins":13,"losses":5,"goals_for":200,"goals_against":170},
+  {"team_id":"125425","team":"Georgia Swarm","wins":12,"losses":6,"goals_for":193,"goals_against":156},
+  {"team_id":"125431","team":"Saskatchewan Rush","wins":12,"losses":6,"goals_for":206,"goals_against":176},
+  {"team_id":"125422","team":"Colorado Mammoth","wins":12,"losses":6,"goals_for":206,"goals_against":179},
+  {"team_id":"125429","team":"Buffalo Bandits","wins":11,"losses":7,"goals_for":199,"goals_against":183},
+  {"team_id":"125433","team":"Toronto Rock","wins":11,"losses":7,"goals_for":195,"goals_against":186},
+  {"team_id":"125426","team":"Halifax Thunderbirds","wins":8,"losses":10,"goals_for":187,"goals_against":182},
+  {"team_id":"125435","team":"San Diego Seals","wins":8,"losses":10,"goals_for":185,"goals_against":191},
+  {"team_id":"127110","team":"Las Vegas Desert Dogs","wins":8,"losses":10,"goals_for":219,"goals_against":229},
+  {"team_id":"130222","team":"Ottawa Black Bears","wins":8,"losses":10,"goals_for":185,"goals_against":203},
+  {"team_id":"125423","team":"Calgary Roughnecks","wins":6,"losses":12,"goals_for":187,"goals_against":205},
+  {"team_id":"125424","team":"Oshawa FireWolves","wins":6,"losses":12,"goals_for":179,"goals_against":212},
+  {"team_id":"125428","team":"Rochester Knighthawks","wins":6,"losses":12,"goals_for":205,"goals_against":239},
+  {"team_id":"125430","team":"Philadelphia Wings","wins":5,"losses":13,"goals_for":165,"goals_against":200}
+]

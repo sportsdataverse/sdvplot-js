@@ -172,14 +172,28 @@ Every id is an ESPN athlete id. `photo` says whether ESPN had a headshot of the 
 
 <Live id="sdvtables/recipes/ufc-card" />
 
+## NLL_STANDINGS_2026 and other new team sports
+
+Four sets of rows from ESPN, captured on December 23, 2026:
+
+- `NLL_STANDINGS_2026`: the 14 teams of the National Lacrosse League's 2025-26 season, best record first.
+- `AFL_LADDER_2026`: the 18 clubs of the Australian Football League in ladder order, with their percentage.
+- `AFL_HOME_GAMES_2026`: each club's home games on a ground of its own, against visitors who do and don't share it.
+- `VOLLEYBALL_BEST_RECORDS_2026`: the 12 best records in Division I women's volleyball going into the NCAA tournament.
+
+Every id is an ESPN team id, so pass `idSystem: "team_id"`.
+
+<Live id="sdvtables/recipes/nll-standings" />
+
 ## Recipe summaries
 
-`EUROLEAGUE_FIRST_HALF_2017_2026`, `SHL_HALFWAY_2019_2025` and `GOLF_LEAD_HELD_2015_2025` are not captures. They are the
-counts sdvplot's
+`EUROLEAGUE_FIRST_HALF_2017_2026`, `SHL_HALFWAY_2019_2025`, `GOLF_LEAD_HELD_2015_2025` and `HOME_GROUND_WORTH_2015_2026`
+are not captures. They are the numbers sdvplot's
 [international basketball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/international-basketball),
-[European hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey) and
-[golf, tennis, UFC and NASCAR](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports) tutorials
-make from several past seasons, and those pages show every step. The test here checks that they add up: 155
-club-seasons, six top-six teams in each of seven seasons, and 351 golf leaders.
+[European hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey),
+[golf, tennis, UFC and NASCAR](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports) and
+[lacrosse, footy, rugby and volleyball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/new-team-sports)
+tutorials make from several past seasons, and those pages show every step. The test here checks that they add up: 155
+club-seasons, six top-six teams in each of seven seasons, 351 golf leaders, and 1,488 AFL and 1,739 NRL games.
 
 <Live id="sdvplot/plot/shl-halfway" />

@@ -8,8 +8,8 @@ export const meta = {
   tags: ["plot", "surface", "displayRange", "lacrosse", "ncaa_mlacrosse", "nll"],
 } satisfies ExampleMeta;
 
-// Lacrosse keys have no team identities, so they draw the plain surface (a team throws InputError). Native units
-// differ by league: NCAA men's fields are in yards, NLL boxes in feet.
+// Drawn plain here; lacrosse-field-team.ts puts a team's logo on one. Native units differ by league: NCAA men's fields
+// are in yards, NLL boxes in feet.
 const views = [
   { key: "ncaa_mlacrosse", displayRange: "offense", width: 360 },
   { key: "nll", displayRange: "full", width: 560 },

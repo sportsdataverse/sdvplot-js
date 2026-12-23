@@ -1,0 +1,20 @@
+[
+  {"rank":1,"team_id":"1","team":"Fremantle","percentage":137.2},
+  {"rank":2,"team_id":"4","team":"Sydney Swans","percentage":136.1},
+  {"rank":3,"team_id":"11","team":"Brisbane Lions","percentage":121.7},
+  {"rank":4,"team_id":"13","team":"Hawthorn","percentage":120.1},
+  {"rank":5,"team_id":"14","team":"Geelong Cats","percentage":122.3},
+  {"rank":6,"team_id":"15","team":"Adelaide Crows","percentage":117.3},
+  {"rank":7,"team_id":"2","team":"Melbourne","percentage":109.6},
+  {"rank":8,"team_id":"6","team":"Western Bulldogs","percentage":95.4},
+  {"rank":9,"team_id":"17","team":"Collingwood","percentage":102.4},
+  {"rank":10,"team_id":"9","team":"Carlton","percentage":101.5},
+  {"rank":11,"team_id":"18","team":"St Kilda","percentage":102.8},
+  {"rank":12,"team_id":"8","team":"GWS GIANTS","percentage":98.9},
+  {"rank":13,"team_id":"10","team":"Gold Coast SUNS","percentage":94.5},
+  {"rank":14,"team_id":"5","team":"North Melbourne","percentage":88.8},
+  {"rank":15,"team_id":"7","team":"Port Adelaide","percentage":88.1},
+  {"rank":16,"team_id":"3","team":"West Coast Eagles","percentage":69.2},
+  {"rank":17,"team_id":"12","team":"Richmond","percentage":62.5},
+  {"rank":18,"team_id":"16","team":"Essendon","percentage":64.6}
+]

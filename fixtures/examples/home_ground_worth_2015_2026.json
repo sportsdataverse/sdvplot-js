@@ -1,0 +1,8 @@
+[
+  {"league":"AFL","kind":"ground is shared","games":273,"points":-1.3,"give_or_take":3.9},
+  {"league":"AFL","kind":"visitors are local","games":231,"points":7.4,"give_or_take":4.3},
+  {"league":"AFL","kind":"visitors traveled","games":984,"points":8.1,"give_or_take":2.0},
+  {"league":"NRL","kind":"ground is shared","games":70,"points":1.0,"give_or_take":4.0},
+  {"league":"NRL","kind":"visitors are local","games":451,"points":4.0,"give_or_take":1.6},
+  {"league":"NRL","kind":"visitors traveled","games":1218,"points":2.5,"give_or_take":1.0}
+]

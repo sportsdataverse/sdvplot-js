@@ -102,13 +102,14 @@ export function generate(): readonly ExampleEntry[] {
     writeFileSync(join(EX, f.path), f.text);
   }
   // draw/ is the docs' browser renderer for BrowserSpec, vendor/ third-party code examples import, and players.ts,
-  // plays.ts, shl.ts and world.ts rows data.ts hands out: not examples
+  // plays.ts, shl.ts, teamsports.ts and world.ts rows data.ts hands out: not examples
   const skip = (rel: string): boolean =>
     rel === "contract.ts" ||
     rel === "data.ts" ||
     rel === "players.ts" ||
     rel === "plays.ts" ||
     rel === "shl.ts" ||
+    rel === "teamsports.ts" ||
     rel === "world.ts" ||
     rel === "draw" ||
     rel === "vendor" ||

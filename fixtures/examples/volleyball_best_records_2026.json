@@ -1,0 +1,14 @@
+[
+  {"team_id":"158","team":"Nebraska Cornhuskers","wins":31,"losses":0,"home":16,"away":10,"neutral":5},
+  {"team_id":"221","team":"Pittsburgh Panthers","wins":29,"losses":1,"home":14,"away":12,"neutral":3},
+  {"team_id":"2198","team":"Eastern Kentucky Colonels","wins":28,"losses":2,"home":12,"away":9,"neutral":7},
+  {"team_id":"252","team":"BYU Cougars","wins":25,"losses":2,"home":13,"away":10,"neutral":2},
+  {"team_id":"2351","team":"Loyola Marymount Lions","wins":26,"losses":3,"home":9,"away":12,"neutral":5},
+  {"team_id":"36","team":"Colorado State Rams","wins":25,"losses":3,"home":15,"away":9,"neutral":1},
+  {"team_id":"57","team":"Florida Gators","wins":23,"losses":3,"home":12,"away":10,"neutral":1},
+  {"team_id":"97","team":"Louisville Cardinals","wins":28,"losses":4,"home":14,"away":10,"neutral":4},
+  {"team_id":"62","team":"Hawai'i Rainbow Warriors","wins":27,"losses":4,"home":16,"away":7,"neutral":4},
+  {"team_id":"3101","team":"Utah Tech Trailblazers","wins":27,"losses":4,"home":11,"away":10,"neutral":6},
+  {"team_id":"2815","team":"Lindenwood Lions","wins":26,"losses":4,"home":9,"away":11,"neutral":6},
+  {"team_id":"9","team":"Arizona State Sun Devils","wins":25,"losses":4,"home":12,"away":8,"neutral":5}
+]
