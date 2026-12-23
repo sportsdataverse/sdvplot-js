@@ -20,7 +20,7 @@ test("colorPills: fixed domain → exact fill, ink by contrast, width = widest l
     { css: "none" },
   );
   expect(cellOf(html, "wins")).toBe(
-    `<span style="display:inline-block;width:2ch;padding-left:3px;padding-right:3px;height:25px;line-height:25px;background-color:#6a9769;color:#000000;border-radius:10px;text-align:center">15</span>`,
+    `<span style="display:inline-block;box-sizing:content-box;width:2ch;padding-left:3px;padding-right:3px;height:25px;line-height:25px;background-color:#6a9769;color:#000000;border-radius:10px;text-align:center">15</span>`,
   );
   const nul = renderHTML(
     defineTable<Standing>()
