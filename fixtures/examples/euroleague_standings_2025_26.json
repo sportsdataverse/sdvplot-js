@@ -1,0 +1,22 @@
+[
+  {"position":1,"club_code":"OLY","club_name":"Olympiacos Piraeus","games_won":26,"games_lost":12,"points_for":3406,"points_against":3144,"points_difference":"+262"},
+  {"position":2,"club_code":"PAM","club_name":"Valencia Basket","games_won":25,"games_lost":13,"points_for":3418,"points_against":3243,"points_difference":"+175"},
+  {"position":3,"club_code":"MAD","club_name":"Real Madrid","games_won":24,"games_lost":14,"points_for":3342,"points_against":3156,"points_difference":"+186"},
+  {"position":4,"club_code":"ULK","club_name":"Fenerbahce Beko Istanbul","games_won":24,"games_lost":14,"points_for":3114,"points_against":3061,"points_difference":"+53"},
+  {"position":5,"club_code":"ZAL","club_name":"Zalgiris Kaunas","games_won":23,"games_lost":15,"points_for":3304,"points_against":3125,"points_difference":"+179"},
+  {"position":6,"club_code":"HTA","club_name":"Hapoel IBI Tel Aviv","games_won":23,"games_lost":15,"points_for":3329,"points_against":3211,"points_difference":"+118"},
+  {"position":7,"club_code":"PAN","club_name":"Panathinaikos AKTOR Athens","games_won":22,"games_lost":16,"points_for":3314,"points_against":3228,"points_difference":"+86"},
+  {"position":8,"club_code":"MCO","club_name":"AS Monaco","games_won":22,"games_lost":16,"points_for":3417,"points_against":3282,"points_difference":"+135"},
+  {"position":9,"club_code":"BAR","club_name":"FC Barcelona","games_won":21,"games_lost":17,"points_for":3167,"points_against":3147,"points_difference":"+20"},
+  {"position":10,"club_code":"RED","club_name":"Crvena Zvezda Meridianbet Belgrade","games_won":21,"games_lost":17,"points_for":3287,"points_against":3245,"points_difference":"+42"},
+  {"position":11,"club_code":"DUB","club_name":"Dubai Basketball","games_won":19,"games_lost":19,"points_for":3324,"points_against":3325,"points_difference":"-1"},
+  {"position":12,"club_code":"TEL","club_name":"Maccabi Rapyd Tel Aviv","games_won":18,"games_lost":20,"points_for":3386,"points_against":3486,"points_difference":"-100"},
+  {"position":13,"club_code":"MUN","club_name":"FC Bayern Munich","games_won":17,"games_lost":21,"points_for":3063,"points_against":3168,"points_difference":"-105"},
+  {"position":14,"club_code":"MIL","club_name":"EA7 Emporio Armani Milan","games_won":17,"games_lost":21,"points_for":3246,"points_against":3294,"points_difference":"-48"},
+  {"position":15,"club_code":"PAR","club_name":"Partizan Mozzart Bet Belgrade","games_won":16,"games_lost":22,"points_for":3052,"points_against":3242,"points_difference":"-190"},
+  {"position":16,"club_code":"PRS","club_name":"Paris Basketball","games_won":15,"games_lost":23,"points_for":3422,"points_against":3456,"points_difference":"-34"},
+  {"position":17,"club_code":"VIR","club_name":"Virtus Bologna","games_won":14,"games_lost":24,"points_for":3110,"points_against":3285,"points_difference":"-175"},
+  {"position":18,"club_code":"BAS","club_name":"Kosner Baskonia Vitoria-Gasteiz","games_won":13,"games_lost":25,"points_for":3321,"points_against":3483,"points_difference":"-162"},
+  {"position":19,"club_code":"IST","club_name":"Anadolu Efes Istanbul","games_won":12,"games_lost":26,"points_for":2991,"points_against":3151,"points_difference":"-160"},
+  {"position":20,"club_code":"ASV","club_name":"LDLC ASVEL Villeurbanne","games_won":8,"games_lost":30,"points_for":2989,"points_against":3270,"points_difference":"-281"}
+]

@@ -202,3 +202,27 @@ credit, as the terms ask.
 
 Statcast data is MLB Advanced Media's, published on Baseball Savant; the 3D example names Baseball Savant as its source.
 Data © MLB Advanced Media, L.P. Use is subject to MLB's terms of use: <https://www.mlb.com/official-information/terms-of-use>.
+
+## Leagues outside North America, 2025-26
+
+Written by `Rscript tools/sample-data/world_standings.R` from sdvplotR's article fixtures
+(`vignettes/fixtures/{intl-basketball-viz,euro-hockey-viz}/standings.rds`, read at sdvplotR 3758a9c), which were captured
+from the leagues' own sites on 2026-11-26 with hoopR 3.2.0 and fastRhockey 1.1.0. Every row and column is kept.
+`examples/src/world.ts` and `examples/src/shl.ts` import the files as they are.
+
+- `euroleague_standings_2025_26.json` (`EUROLEAGUE_STANDINGS_2026`): `hoopR::euroleague_standings("E", "E2025", round = 38)`,
+  20 clubs.
+- `acb_standings_2025_26.json` (`ACB_STANDINGS_2026`): `hoopR::acb_standings(season = 2026)`, 18 clubs, put in table order.
+- `bleague_standings_2025_26.json` (`BLEAGUE_STANDINGS_2026`): `hoopR::bleague_standings(season = 2026)`, 26 clubs.
+- `magnus_standings_2025_26.json` (`MAGNUS_STANDINGS_2026`): `fastRhockey::magnus_standings(phase_id = 560)`, 12 teams.
+- `shl_games_2025_26.json` (`shlGames2026()`): `fastRhockey::shl_schedule(season = 2026)`, the 364 regular-season games.
+
+Two files are summaries, not captures: the counts printed by sdvplot's league tutorials
+(`examples/notebooks/leagues/`, rendered 2026-12-23), whose pages show the code and the seasons behind them.
+
+- `euroleague_first_half_2017_2026.json` (`EUROLEAGUE_FIRST_HALF_2017_2026`): the "What happens to the lucky ones?" table
+  of the international basketball tutorial. 2,534 regular-season games from the EuroLeague API, 2016-17 to 2025-26
+  without 2019-20, and without the three Russian clubs in 2021-22.
+- `shl_halfway_2019_2025.json` (`SHL_HALFWAY_2019_2025`): the halfway table of the European hockey tutorial, for the SHL's
+  seasons 2018-19 to 2024-25 (364 games each, from shl.se). The tutorial prints places 1 to 10; places 11 to 14 are
+  none of seven, which follows because the ten printed counts already sum to the 42 top-six finishes.

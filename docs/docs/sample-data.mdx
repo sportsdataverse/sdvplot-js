@@ -5,9 +5,10 @@ sidebar_position: 5
 
 The examples on this site draw real data, never invented rows. The datasets below are shared between them, all
 exported by the examples workspace as `@sportsdataverse/examples/data`. For every one, a test
-(`examples/test/sample-data.test.ts`) re-derives every value from captures committed in `fixtures/examples` (`fixtures/shots` for the shot-chart data), so
-a hand-typed number fails the examples gate. A second test fails when an example types its own table of rows instead of
-importing one of these.
+(`examples/test/sample-data.test.ts`) re-derives every value from captures committed in `fixtures/examples`
+(`fixtures/shots` for the shot-chart data), so a hand-typed number fails the examples gate; the two [recipe
+summaries](#recipe-summaries), counted elsewhere, say so. A second test fails when an example types its own
+table of rows instead of importing one of these.
 
 ## STANDINGS: eight AFC teams, 2024
 
@@ -137,3 +138,31 @@ state StatsBomb as the source and show the StatsBomb logo (clause 1.4 of the
 rows carries both, as below. The logo is StatsBomb's own, from `img/` in the open-data repository.
 
 <Live id="sporty/plot/pass-map" />
+
+## EUROLEAGUE_STANDINGS_2026 and three more league tables
+
+The final 2025-26 regular-season tables of the EuroLeague (20 clubs), Spain's Liga ACB (18), Japan's B.League
+(`BLEAGUE_STANDINGS_2026`, 26) and France's Ligue Magnus (`MAGNUS_STANDINGS_2026`, 12), from the leagues' own sites:
+every row and column of the captures behind [sdvplotR](https://sdvplotR.sportsdataverse.org)'s articles. The team's id
+is `club_code` in the EuroLeague table, `club_id` in the ACB one and `team_id` in the other two. Each is the league's
+own id, which the index calls `team_id`; the ACB and Ligue Magnus ids are numbers, so turn them into text first.
+`team` and `club_name` are display names. The B.League's feed names its clubs in Japanese.
+
+<Live id="sdvplot/plot/acb-offense-defense" />
+
+## shlGames2026: a season of Swedish hockey
+
+All 364 games of the SHL's 2025-26 regular season, from shl.se: the Stockholm date, both teams, the score and whether
+the game went to overtime or a shootout. The function loads the rows on demand, because they are 60 KB.
+
+<Live id="sdvtables/recipes/shl-table" />
+
+## Recipe summaries
+
+`EUROLEAGUE_FIRST_HALF_2017_2026` and `SHL_HALFWAY_2019_2025` are not captures. They are the counts sdvplot's
+[international basketball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/international-basketball) and
+[European hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey) tutorials make from
+several past seasons, and those pages show every step. The test here checks that they add up: 155 club-seasons, and
+six top-six teams in each of seven seasons.
+
+<Live id="sdvplot/plot/shl-halfway" />

@@ -1,0 +1,20 @@
+[
+  {"position":1,"club_id":9,"team":"Real Madrid","wins":26,"losses":8,"points_for":3160,"points_against":2906},
+  {"position":2,"club_id":13,"team":"Valencia Basket","wins":25,"losses":9,"points_for":3218,"points_against":2829},
+  {"position":3,"club_id":3,"team":"Kosner Baskonia","wins":25,"losses":9,"points_for":3177,"points_against":2950},
+  {"position":4,"club_id":12,"team":"UCAM Murcia","wins":25,"losses":9,"points_for":3113,"points_against":2876},
+  {"position":5,"club_id":2,"team":"Barça","wins":24,"losses":10,"points_for":3046,"points_against":2815},
+  {"position":6,"club_id":8,"team":"Asisa Joventut","wins":22,"losses":12,"points_for":2906,"points_against":2766},
+  {"position":7,"club_id":4,"team":"Surne Bilbao","wins":19,"losses":15,"points_for":2884,"points_against":2924},
+  {"position":8,"club_id":28,"team":"La Laguna Tenerife","wins":18,"losses":16,"points_for":3040,"points_against":2940},
+  {"position":9,"club_id":14,"team":"Unicaja","wins":17,"losses":17,"points_for":2978,"points_against":2956},
+  {"position":10,"club_id":10,"team":"BAXI Manresa","wins":16,"losses":18,"points_for":2932,"points_against":3080},
+  {"position":11,"club_id":25,"team":"Río Breogán","wins":15,"losses":19,"points_for":3094,"points_against":3171},
+  {"position":12,"club_id":591,"team":"Bàsquet Girona","wins":14,"losses":20,"points_for":2913,"points_against":3024},
+  {"position":13,"club_id":549,"team":"Recoletas Salud San Pablo Burgos","wins":12,"losses":22,"points_for":3049,"points_against":3152},
+  {"position":14,"club_id":658,"team":"Hiopos Lleida","wins":12,"losses":22,"points_for":2856,"points_against":3097},
+  {"position":15,"club_id":16,"team":"Casademont Zaragoza","wins":10,"losses":24,"points_for":2962,"points_against":3176},
+  {"position":16,"club_id":22,"team":"MoraBanc Andorra","wins":10,"losses":24,"points_for":2976,"points_against":3169},
+  {"position":17,"club_id":5,"team":"Dreamland Gran Canaria","wins":10,"losses":24,"points_for":2764,"points_against":2932},
+  {"position":18,"club_id":592,"team":"Coviran Granada","wins":6,"losses":28,"points_for":2848,"points_against":3153}
+]

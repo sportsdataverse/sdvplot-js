@@ -1,0 +1,16 @@
+[
+  { "place": 1, "teams": 7, "top_six": 7 },
+  { "place": 2, "teams": 7, "top_six": 7 },
+  { "place": 3, "teams": 7, "top_six": 6 },
+  { "place": 4, "teams": 7, "top_six": 4 },
+  { "place": 5, "teams": 7, "top_six": 4 },
+  { "place": 6, "teams": 7, "top_six": 4 },
+  { "place": 7, "teams": 7, "top_six": 4 },
+  { "place": 8, "teams": 7, "top_six": 3 },
+  { "place": 9, "teams": 7, "top_six": 3 },
+  { "place": 10, "teams": 7, "top_six": 0 },
+  { "place": 11, "teams": 7, "top_six": 0 },
+  { "place": 12, "teams": 7, "top_six": 0 },
+  { "place": 13, "teams": 7, "top_six": 0 },
+  { "place": 14, "teams": 7, "top_six": 0 }
+]

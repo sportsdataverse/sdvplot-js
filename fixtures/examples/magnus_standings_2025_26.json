@@ -1,0 +1,14 @@
+[
+  {"rank":1,"team_id":253,"team":"ROUEN","games_played":44,"wins":32,"ot_wins":2,"ot_losses":5,"losses":5,"points":105,"goals_for":184,"goals_against":90},
+  {"rank":2,"team_id":327,"team":"GRENOBLE","games_played":44,"wins":29,"ot_wins":3,"ot_losses":3,"losses":9,"points":96,"goals_for":196,"goals_against":101},
+  {"rank":3,"team_id":553,"team":"ANGERS","games_played":44,"wins":26,"ot_wins":7,"ot_losses":1,"losses":10,"points":93,"goals_for":159,"goals_against":101},
+  {"rank":4,"team_id":1512,"team":"BORDEAUX","games_played":44,"wins":22,"ot_wins":3,"ot_losses":3,"losses":16,"points":75,"goals_for":136,"goals_against":120},
+  {"rank":5,"team_id":3095,"team":"MARSEILLE","games_played":44,"wins":18,"ot_wins":4,"ot_losses":6,"losses":16,"points":68,"goals_for":132,"goals_against":135},
+  {"rank":6,"team_id":472,"team":"NICE","games_played":44,"wins":15,"ot_wins":7,"ot_losses":5,"losses":17,"points":64,"goals_for":130,"goals_against":143},
+  {"rank":7,"team_id":894,"team":"BRIANÇON","games_played":44,"wins":13,"ot_wins":9,"ot_losses":5,"losses":17,"points":62,"goals_for":120,"goals_against":144},
+  {"rank":8,"team_id":103,"team":"AMIENS","games_played":44,"wins":15,"ot_wins":2,"ot_losses":7,"losses":20,"points":56,"goals_for":112,"goals_against":150},
+  {"rank":9,"team_id":345,"team":"CERGY-PONTOISE","games_played":44,"wins":11,"ot_wins":4,"ot_losses":5,"losses":24,"points":46,"goals_for":134,"goals_against":146},
+  {"rank":10,"team_id":2285,"team":"ANGLET","games_played":44,"wins":11,"ot_wins":4,"ot_losses":4,"losses":25,"points":45,"goals_for":112,"goals_against":166},
+  {"rank":11,"team_id":611,"team":"CHAMONIX","games_played":44,"wins":11,"ot_wins":3,"ot_losses":2,"losses":28,"points":41,"goals_for":102,"goals_against":166},
+  {"rank":12,"team_id":366,"team":"GAP","games_played":44,"wins":9,"ot_wins":4,"ot_losses":6,"losses":25,"points":41,"goals_for":112,"goals_against":167}
+]
