@@ -32,6 +32,10 @@ for league, value in [("nfl", "OAK"), ("nfl", "SD"), ("nfl", "STL"), ("nba", "SE
 for league, value in [("nfl", "12.0"), ("nfl", " kc "), ("nfl", "Kansas City Chiefs"), ("nba", 1610612747), ("nba", "1610612747.0"), ("mbb", "San José State"), ("cfb", "Texas A&M"), ("nhl", 1), ("nhl", "1")]:
     inputs.append({"league": league, "value": value, "season": None, "id_system": "auto"})
     if league == "nhl": inputs.append({"league": league, "value": value, "season": None, "id_system": "nhl_id"})
+# 513 is Notre Dame at the NCAA and Dakota Wesleyan at ESPN (not in the index): only id_system="ncaa" may read it
+for league in ("mbb", "wbb"):
+    for value in ("513", 513):
+        for system in ("auto", "ncaa"): inputs.append({"league": league, "value": value, "season": None, "id_system": system})
 
 def run(fn, rows=inputs):
     out = []

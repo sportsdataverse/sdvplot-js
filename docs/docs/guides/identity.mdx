@@ -20,6 +20,8 @@ themselves.
 
 `resolve` reads each value through the id systems in `PRIORITY` order and returns one `team_id` per value. Name the
 system with `idSystem` when you know it; the systems in `EXPLICIT_ONLY` are never tried unless you name them.
+Their numbers are also other teams' ESPN ids: 513 is Notre Dame to the NCAA and Dakota Wesleyan to ESPN, so a
+stats.ncaa.org id needs `idSystem: "ncaa"`.
 
 <Live id="api/sdvplot/resolve" />
 

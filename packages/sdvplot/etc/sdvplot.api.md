@@ -110,7 +110,7 @@ export const ESPN_HEADSHOT_LEAGUES: {
 export type EspnHeadshotLeague = keyof typeof ESPN_HEADSHOT_LEAGUES;
 
 // @public
-export const EXPLICIT_ONLY: readonly ["nhl_id", "fox", "cbs", "sports247", "on3"];
+export const EXPLICIT_ONLY: readonly ["nhl_id", "ncaa", "fox", "cbs", "sports247", "on3"];
 
 // @public
 export function fetchManifest(o?: {
@@ -382,7 +382,7 @@ export function preloadAll(): Promise<void>;
 export function prepareTiers(rows: readonly TierRow[], league: League, o?: TiersOptions): Tiers;
 
 // @public (undocumented)
-export const PRIORITY: readonly ["team_id", "espn", "espn_abbr", "nhl", "nflverse", "mlbstats", "nba_api", "hockeytech", "ncaa", "pff", "cricinfo", "cfbd", "bref", "sportsipy", "fangraphs", "yahoo", "kenpom", "torvik", "sdvplotr", "name"];
+export const PRIORITY: readonly ["team_id", "espn", "espn_abbr", "nhl", "nflverse", "mlbstats", "nba_api", "hockeytech", "pff", "cricinfo", "cfbd", "bref", "sportsipy", "fangraphs", "yahoo", "kenpom", "torvik", "sdvplotr", "name"];
 
 // @public (undocumented)
 export interface Rankable {
