@@ -19,7 +19,7 @@ Python `sdvplot`'s answers for its cfbplotR-era functions (`teams(division=)`, `
 from sdvplotR c3ffbc8, sdvplotR#125), so the TS port matches Python and, through it, R
 (`packages/sdvplot/test/cfbplotr-parity.test.ts`). Never hand-edit.
 
-- sdvplot commit: 6d0e9f36 (sdvplot#221), index 634fffa93de4
+- sdvplot commit: f827d051 (sdvplot#221), index 634fffa93de4
 - contents: 40 division cases (7 college leagues), the md5 of every league's sorted aliases (94), 21 `clean_names`
   cases (4 leagues x 5 columns, and numbers in), 4 `team_factor` vectors, 6 `alt_colors` cases, and `add_athlete_id`
   on 14 real players with the cfbfastR-data roster rows sdvplotR read (2026-12-23), on 6 with seasons as text,

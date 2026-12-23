@@ -180,7 +180,7 @@ export interface LeagueData {
 }
 
 // @public (undocumented)
-export const LEAGUES: readonly ["aaf", "aba", "acb", "ahl", "ajhl", "bbl", "bchl", "bleague", "bnxt", "cba", "cchl", "cebl", "cfb", "cfl", "chl", "cricket", "dbbl", "dbl", "del", "easl", "echl", "eihl", "elh", "euroleague", "f1", "feb", "fiba", "gojhl", "ha", "ibba", "icehl", "iihf", "kbl", "kijhl", "kzs", "lba", "liiga", "lkl", "magnus", "mbb", "metal", "mhl", "milb", "mjhl", "mlb", "nba", "nbagl", "nbl", "nbl_au", "ncaa_baseball", "ncaa_mhockey", "ncaa_softball", "ncaa_whockey", "nfl", "nhl", "nl", "nojhl", "ohl", "ojhl", "phf", "plg", "pwhl", "qmjhl", "shl", "sihf", "sjhl", "soccer", "sphl", "tpbl", "ufl", "usfl", "ushl", "vijhl", "vtb", "wbb", "whl", "wjbl", "wnba", "wnbl", "xfl"];
+export const LEAGUES: readonly ["aaf", "aba", "acb", "afl", "ahl", "ajhl", "bbl", "bchl", "bleague", "bnxt", "cba", "cchl", "cebl", "cfb", "cfl", "chl", "cricket", "dbbl", "dbl", "del", "easl", "echl", "eihl", "elh", "euroleague", "f1", "feb", "fiba", "gojhl", "ha", "ibba", "icehl", "iihf", "kbl", "kijhl", "kzs", "lba", "liiga", "lkl", "magnus", "mbb", "metal", "mhl", "milb", "mjhl", "mlb", "nba", "nbagl", "nbl", "nbl_au", "ncaa_baseball", "ncaa_fieldhockey", "ncaa_mhockey", "ncaa_mlacrosse", "ncaa_mvolleyball", "ncaa_mwaterpolo", "ncaa_softball", "ncaa_whockey", "ncaa_wlacrosse", "ncaa_wvolleyball", "ncaa_wwaterpolo", "nfl", "nhl", "nl", "nll", "nojhl", "nrl", "ohl", "ojhl", "phf", "plg", "pll", "pwhl", "qmjhl", "rugby", "shl", "sihf", "sjhl", "soccer", "sphl", "tgl", "tpbl", "ufl", "usfl", "ushl", "vijhl", "vtb", "wbb", "whl", "wjbl", "wnba", "wnbl", "wtgl", "xfl"];
 
 // @public
 export function loadGsis(): Promise<void>;
