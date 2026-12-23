@@ -4,11 +4,11 @@ Python `sdvplot` answers for real inputs sampled from its own index; the TS port
 (`packages/sdvplot/test/parity.test.ts`). Never hand-edit; a parity failure is a port bug.
 
 - sdvplot commit: 2ed2f60, version 0.3.0
-- INDEX_VERSION: c2040e5f2334
-- manifest rows: 49031
-- inputs: 16723 (resolve / team_colors / logo_url cases each; 336 expected `InputError` rows) + 7 headshot_url cases
-- palette: `palette_whole.json` = `palette(league)` for all 80 leagues; `palette_keyed.json` = `palette(league, [value], season=, id_system=)`
-  for the first 25 `inputs` rows of each league (2,000 cases, 78 expected errors); keys are the caller values as strings
+- INDEX_VERSION: 634fffa93de4
+- manifest rows: 56584
+- inputs: 19651 (resolve / team_colors / logo_url cases each; 341 expected `InputError` rows) + 7 headshot_url cases
+- palette: `palette_whole.json` = `palette(league)` for all 94 leagues; `palette_keyed.json` = `palette(league, [value], season=, id_system=)`
+  for the first 25 `inputs` rows of each league (2,350 cases, 83 expected errors); keys are the caller values as strings
 - run date: 2026-12-23
 - command: `SDVPLOT_PY_REPO=/mnt/sdv_repos/sdvplot pnpm oracle:sdvplot`
 
