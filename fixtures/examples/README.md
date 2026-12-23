@@ -274,7 +274,8 @@ they are. They are small summaries; the races and games themselves are not here.
   `f1_winners_2026.json` (`F1_WINNERS_2026`): the 2026 season's 23 Grands Prix, sprints not included.
 - `f1_circuits_2014_2026.json` (`F1_CIRCUITS_2014_2026`): the rank correlation of grid and result, averaged by circuit
   before and from 2023, for the 18 circuits with three or more races on both sides.
-- `f1_grid_wins_2014_2025.json` (`F1_GRID_WINS_2014_2025`): starts and wins from each of the first 20 grid places.
+- `f1_grid_wins_2014_2025.json` (`F1_GRID_WINS_2014_2025`): starts and wins from each of the first 20 grid places
+  in 251 races. Place 17 has 252 starts, because Jolpica puts two cars there in rounds 12 and 15 of 2015.
 - `cfl_standings_2021_2022.json` (`CFL_STANDINGS_2021_2022`): both regular seasons, by division and points;
   teams level on points are ranked by the games between them.
 - `cfl_nfl_leads_2015_2025.json` (`CFL_NFL_LEADS_2015_2025`) and `nfl_lead_curve_2015_2025.json`
