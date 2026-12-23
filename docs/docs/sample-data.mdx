@@ -157,12 +157,29 @@ the game went to overtime or a shootout. The function loads the rows on demand, 
 
 <Live id="sdvtables/recipes/shl-table" />
 
+## GOLF_LEADERS_2026 and other sports without teams
+
+Five sets of rows from ESPN, captured on December 23, 2026:
+
+- `GOLF_WINNERS_2026`: the winner of each of 44 PGA Tour events.
+- `GOLF_LEADERS_2026`: the 35 golfers who led one of those events alone after three rounds, by how much, and whether
+  they won.
+- `ATP_TOP_TEN_2026`: the top ten of the rankings dated December 17, with their points and flag.
+- `UFC_335_MAIN_CARD`: the five bouts of December 12.
+- `NASCAR_CUP_TOP_TEN_2026`: the final top ten of the Cup Series, with wins, top-fives and top-tens.
+
+Every id is an ESPN athlete id. `photo` says whether ESPN had a headshot of the player on that day.
+
+<Live id="sdvtables/recipes/ufc-card" />
+
 ## Recipe summaries
 
-`EUROLEAGUE_FIRST_HALF_2017_2026` and `SHL_HALFWAY_2019_2025` are not captures. They are the counts sdvplot's
-[international basketball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/international-basketball) and
-[European hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey) tutorials make from
-several past seasons, and those pages show every step. The test here checks that they add up: 155 club-seasons, and
-six top-six teams in each of seven seasons.
+`EUROLEAGUE_FIRST_HALF_2017_2026`, `SHL_HALFWAY_2019_2025` and `GOLF_LEAD_HELD_2015_2025` are not captures. They are the
+counts sdvplot's
+[international basketball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/international-basketball),
+[European hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey) and
+[golf, tennis, UFC and NASCAR](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports) tutorials
+make from several past seasons, and those pages show every step. The test here checks that they add up: 155
+club-seasons, six top-six teams in each of seven seasons, and 351 golf leaders.
 
 <Live id="sdvplot/plot/shl-halfway" />

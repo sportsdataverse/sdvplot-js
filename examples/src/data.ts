@@ -960,6 +960,20 @@ export {
   MAGNUS_STANDINGS_2026,
   SHL_HALFWAY_2019_2025,
 } from "./world.js";
+export type { AtpPlayer, CupDriver, GolfLeader, GolfLeadHeld, GolfWinner, UfcBout } from "./players.js";
+/**
+ * Sports with players and no teams, 2026, from ESPN (captured 2026-12-23 as sdvplotR's article fixture): each PGA Tour
+ * event's winner and its leader with one round left, the ATP top ten, the UFC 335 main card and the NASCAR Cup Series
+ * top ten. `GOLF_LEAD_HELD_2015_2025` is a summary: what the recipe in sdvplot's tutorial counts from past seasons.
+ */
+export {
+  ATP_TOP_TEN_2026,
+  GOLF_LEADERS_2026,
+  GOLF_LEAD_HELD_2015_2025,
+  GOLF_WINNERS_2026,
+  NASCAR_CUP_TOP_TEN_2026,
+  UFC_335_MAIN_CARD,
+} from "./players.js";
 export type { ShlGame } from "./shl.js";
 /** The 364 games of the SHL's 2025-26 regular season, from shl.se (same capture). Loaded on demand. */
 export const shlGames2026 = async (): Promise<readonly import("./shl.js").ShlGame[]> =>

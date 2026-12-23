@@ -101,11 +101,12 @@ export function generate(): readonly ExampleEntry[] {
     mkdirSync(dirname(join(EX, f.path)), { recursive: true });
     writeFileSync(join(EX, f.path), f.text);
   }
-  // draw/ is the docs' browser renderer for BrowserSpec, vendor/ third-party code examples import, and plays.ts,
-  // shl.ts and world.ts rows data.ts hands out: not examples
+  // draw/ is the docs' browser renderer for BrowserSpec, vendor/ third-party code examples import, and players.ts,
+  // plays.ts, shl.ts and world.ts rows data.ts hands out: not examples
   const skip = (rel: string): boolean =>
     rel === "contract.ts" ||
     rel === "data.ts" ||
+    rel === "players.ts" ||
     rel === "plays.ts" ||
     rel === "shl.ts" ||
     rel === "world.ts" ||

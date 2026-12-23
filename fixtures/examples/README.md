@@ -226,3 +226,21 @@ Two files are summaries, not captures: the counts printed by sdvplot's league tu
 - `shl_halfway_2019_2025.json` (`SHL_HALFWAY_2019_2025`): the halfway table of the European hockey tutorial, for the SHL's
   seasons 2018-19 to 2024-25 (364 games each, from shl.se). The tutorial prints places 1 to 10; places 11 to 14 are
   none of seven, which follows because the ten printed counts already sum to the 42 top-six finishes.
+
+## Golf, tennis, UFC and NASCAR, 2026
+
+Written by `Rscript tools/sample-data/individual_sports.R <sdvplotR checkout>` from sdvplotR's article fixture
+(`vignettes/fixtures/individual-sports-viz/espn.rds`), which was captured from ESPN's site and core APIs on 2026-12-23.
+`examples/src/players.ts` imports the files as they are. `photo` is whether ESPN's headshot URL answered that day.
+
+- `golf_winners_2026.json` (`GOLF_WINNERS_2026`): the winner of each 2026 PGA Tour event, without team events, the
+  qualifying school and the Hero World Challenge.
+- `golf_leaders_2026.json` (`GOLF_LEADERS_2026`): the 35 sole leaders after 54 holes, under the rules of the recipe in
+  sdvplot's tutorial (at least 25 players with four rounds; no points events and no TOUR Championship).
+- `atp_top_ten_2026.json` (`ATP_TOP_TEN_2026`): the top ten of the ATP rankings dated 2026-12-17.
+- `ufc_335_main_card.json` (`UFC_335_MAIN_CARD`): the main card of UFC 335, 2026-12-12.
+- `nascar_cup_top_ten_2026.json` (`NASCAR_CUP_TOP_TEN_2026`): the final 2026 Cup Series top ten.
+
+`golf_lead_held_2015_2025.json` (`GOLF_LEAD_HELD_2015_2025`) is a summary, not a capture: the "how often the lead held"
+table of sdvplot's golf, tennis, UFC and NASCAR tutorial, whose page shows the code. 351 sole 54-hole leaders of PGA Tour
+stroke-play events, 2015 to 2025, from ESPN's scoreboards.
