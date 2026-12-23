@@ -41,7 +41,8 @@ export interface HeadshotOptions {
     embed?: ReadonlyMap<string, string>;
     height?: number;
     idSystem?: "espn" | "gsis";
-    league: League;
+    // Warning: (ae-forgotten-export) The symbol "EspnHeadshotLeague" needs to be exported by the entry point plotly.d.ts
+    league: League | EspnHeadshotLeague;
     player: string;
     x: string;
     y: string;

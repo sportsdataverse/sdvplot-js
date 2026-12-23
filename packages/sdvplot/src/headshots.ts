@@ -3,7 +3,10 @@ import { normValue } from "./normalize.js";
 import type { Value } from "./resolve.js";
 import type { HeadshotIdSystem } from "./types.js";
 
-/** Port of `_headshots.ESPN_HEADSHOT_LEAGUES`. */
+/**
+ * Port of `_headshots.ESPN_HEADSHOT_LEAGUES`, less `soccer`: `passNetwork` (`/cytoscape`) reads any id as an ESPN athlete
+ * id where the league has headshots, and soccer pass data (StatsBomb, Opta) carries its provider's own ids.
+ */
 export const ESPN_HEADSHOT_LEAGUES = {
   nfl: "nfl",
   nba: "nba",
@@ -13,6 +16,15 @@ export const ESPN_HEADSHOT_LEAGUES = {
   cfb: "college-football",
   mbb: "mens-college-basketball",
   wbb: "womens-college-basketball",
+  // ESPN files G League photos under nba/ (nba-development/ 404s): the two share one ESPN id space
+  nbagl: "nba",
+  // individual sports: athletes at ESPN but no teams, so the index has none of them but f1. ESPN files every racing
+  // series (F1, NASCAR, IndyCar) under rpm/, in one id space
+  golf: "golf",
+  tennis: "tennis",
+  mma: "mma",
+  racing: "rpm",
+  f1: "rpm",
 } as const;
 /** Leagues with ESPN headshots (gsis ids are nfl-only, and nfl is one of these). */
 export type EspnHeadshotLeague = keyof typeof ESPN_HEADSHOT_LEAGUES;
