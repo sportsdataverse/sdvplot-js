@@ -1,0 +1,58 @@
+---
+title: Golf, tennis, UFC and NASCAR
+---
+
+These sports have players and no teams, so their pictures are headshots, found by ESPN athlete id. The leagues are
+`golf`, `tennis`, `mma` and `racing`, and they have no logos or team colors. Formula 1 drivers' photos work the same way
+with `f1`, which has constructor logos and colors too.
+
+ESPN doesn't have a photo of everyone, and a browser draws nothing where a photo is missing. The rows below therefore
+say who had one when they were captured. See [Sample data](/sample-data#golf_leaders_2026-and-other-sports-without-teams).
+
+## PGA Tour: who won more than once in 2026?
+
+<Live id="sdvplot/plot/golf-multiple-winners" />
+
+## ATP: the top ten
+
+ESPN had no photo of four of these ten. `Plot.image` puts their flag in the same place.
+
+<Live id="sdvplot/plot/atp-top-ten" />
+
+## UFC 335: the main card
+
+`c.headshot("winner_id", { league: "mma" })` turns a column of ids into photos.
+
+<Live id="sdvtables/recipes/ufc-card" />
+
+## NASCAR Cup Series: the final top ten
+
+A win is also a top-five, and a top-five is also a top-ten, so the bars stack what is left after subtracting.
+
+<Live id="sdvplot/plot/nascar-finishes" />
+
+## Recipe: how safe is a 54-hole lead?
+
+**The brief:** it's Saturday night and your golfer leads by three with one round to play. Do you clear Sunday afternoon
+for a win, or for a collapse? How big does the lead have to be?
+
+**The data:** the PGA Tour's stroke-play events of 2015 to 2025. In 351 of them one player led alone after three rounds.
+
+**The test:** count how often that player won, by the size of the lead. Then look at 2026, which is not in those counts.
+
+<Live id="sdvplot/plot/golf-54-hole-lead" />
+
+**The answer:** three shots has been a coin flip. At four the odds turn clearly your way. From 2015 to 2025 a leader by
+three won 25 times in 50. A leader by four won 30 times in 37, and by five or more 23 in 27. One shot is worse than it
+feels: 49 wins in 161, so the field beats the leader about seven times in ten. 2026 went the same way. All six leaders
+by five or more won, and only five of the 24 who led by one or two did.
+
+**Before you rely on it:** four shots or more came up 64 times in eleven years, so "about four in five" could easily be
+seven in ten or nine in ten, and the true step from three shots to four is probably gentler than these bars. The size of
+the lead is all this looks at: it doesn't know how good the leader is, who is chasing, or how many are close. Shared
+leads (110 of 461 past events) are left out. One of them wasn't shared: Jon Rahm led the 2021 Memorial by six but
+withdrew before the last round, and only players with four rounds count here. And big leads do go: Dustin Johnson led by
+six in Shanghai in 2017 and lost.
+
+The counts come from the Python version of this recipe, which downloads the seasons and shows every step:
+[Golf, tennis, UFC and NASCAR in sdvplot](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports).

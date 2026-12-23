@@ -1,0 +1,12 @@
+[
+  {"driver_id":"4539","driver":"Kyle Larson","rank":1,"wins":3,"top5":15,"top10":21},
+  {"driver_id":"4700","driver":"Christopher Bell","rank":2,"wins":1,"top5":16,"top10":20},
+  {"driver_id":"747","driver":"Denny Hamlin","rank":3,"wins":4,"top5":16,"top10":24},
+  {"driver_id":"4531","driver":"Ryan Blaney","rank":4,"wins":4,"top5":12,"top10":23},
+  {"driver_id":"4577","driver":"Tyler Reddick","rank":5,"wins":6,"top5":15,"top10":21},
+  {"driver_id":"4773","driver":"Chase Briscoe","rank":6,"wins":3,"top5":13,"top10":18},
+  {"driver_id":"4319","driver":"Joey Logano","rank":7,"wins":3,"top5":7,"top10":15},
+  {"driver_id":"4721","driver":"William Byron","rank":8,"wins":1,"top5":8,"top10":18},
+  {"driver_id":"5651","driver":"Ty Gibbs","rank":9,"wins":2,"top5":13,"top10":20},
+  {"driver_id":"4718","driver":"Austin Cindric","rank":10,"wins":0,"top5":4,"top10":10}
+]
