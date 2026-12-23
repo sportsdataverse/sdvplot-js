@@ -60,7 +60,7 @@ test("accessors are keyof Row and numeric kinds accept only numeric keys", () =>
     // @ts-expect-error — a gauge reads a number, not a series
     c.gauge("margins"),
   ]);
-  // headshots take only the eight ESPN headshot leagues (sdvplot EspnHeadshotLeague)
+  // headshots take only the ESPN headshot leagues (sdvplot EspnHeadshotLeague)
   // @ts-expect-error — no ESPN headshots for the PWHL
   defineTable<Standing>().columns((c) => [c.headshot("qb_espn_id", { league: "pwhl" })]);
 });

@@ -21,6 +21,18 @@ test("checkAlpha accepts [0, 1]", () => {
   expect(() => checkAlpha(1.5)).toThrow(InputError);
 });
 
+test("golf, tennis, mma and racing headshots place without team data: those leagues have none to load", async () => {
+  const slugs = { golf: "golf", tennis: "tennis", mma: "mma", racing: "rpm" } as const;
+  for (const league of ["golf", "tennis", "mma", "racing"] as const) {
+    const o = { league, kind: "headshot" } as const;
+    const url = `https://a.espncdn.com/combiner/i?img=/i/headshots/${slugs[league]}/players/full/4665.png`;
+    expect((await place([1], [2], [4665], o)).map((m) => [m.id, m.url])).toEqual([["4665", url]]);
+    expect(placeSync([1], [2], [4665], o).map((m) => m.url)).toEqual([url]);
+    // a team there is still an error, not an empty chart
+    await expect(place([1], [2], ["KC"], { league } as never)).rejects.toThrow(InputError);
+  }
+});
+
 test("known teams place at their own x/y with the team's logo url and aspect, no warning", () => {
   const p = placeSync([10, 20], [-3, -7], ["LV", "LAR"], { league: "nfl" });
   expect(p.map((m) => [m.id, m.x, m.y])).toEqual([

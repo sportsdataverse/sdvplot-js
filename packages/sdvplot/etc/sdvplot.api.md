@@ -104,6 +104,12 @@ export const ESPN_HEADSHOT_LEAGUES: {
     readonly cfb: "college-football";
     readonly mbb: "mens-college-basketball";
     readonly wbb: "womens-college-basketball";
+    readonly nbagl: "nba";
+    readonly golf: "golf";
+    readonly tennis: "tennis";
+    readonly mma: "mma";
+    readonly racing: "rpm";
+    readonly f1: "rpm";
 };
 
 // @public
@@ -360,8 +366,7 @@ export interface PlaceOptions {
     idSystem?: IdSystem | HeadshotIdSystem;
     // (undocumented)
     kind?: Kind;
-    // (undocumented)
-    league: League;
+    league: League | EspnHeadshotLeague;
     // (undocumented)
     season?: SeasonInput | readonly SeasonInput[];
     // (undocumented)

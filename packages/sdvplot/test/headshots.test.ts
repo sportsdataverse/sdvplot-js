@@ -20,6 +20,18 @@ test("espn ids per league slug; malformed id → undefined", () => {
   expect(() => headshotUrl("1", "ohl" as never)).toThrow(InputError);
   expect(() => headshotUrl("1", "nba", { idSystem: "gsis" })).toThrow(InputError);
 });
+test("G League ids go to nba/, the individual sports to their own folder, every racing series to rpm/", () => {
+  const url = (slug: string, id: number) =>
+    `https://a.espncdn.com/combiner/i?img=/i/headshots/${slug}/players/full/${id}.png`;
+  expect(headshotUrl(5105337, "nbagl")).toBe(url("nba", 5105337));
+  // real ids: Scottie Scheffler, Carlos Alcaraz, Conor McGregor, Max Verstappen
+  expect(headshotUrl(9478, "golf")).toBe(url("golf", 9478));
+  expect(headshotUrl(3782, "tennis")).toBe(url("tennis", 3782));
+  expect(headshotUrl(3022677, "mma")).toBe(url("mma", 3022677));
+  expect(headshotUrl(4665, "racing")).toBe(url("rpm", 4665));
+  expect(headshotUrl(4665, "f1")).toBe(url("rpm", 4665));
+  expect(() => headshotUrl(45843, "soccer" as never)).toThrow(InputError);
+});
 test("argument checks run before the null-id short circuit", () => {
   expect(() => headshotUrl(null, "ohl" as never)).toThrow(InputError);
 });

@@ -167,7 +167,7 @@ const n = (v: number): string => String(Math.round(v * 1e4) / 1e4);
 
 function icons<T>(
   kind: Kind,
-  league: League,
+  league: League | EspnHeadshotLeague,
   values: readonly T[],
   o: { season?: SeasonInput; variant?: Variant; idSystem?: IdSystem | HeadshotIdSystem },
 ): UnovisIcons<T> {
@@ -186,7 +186,7 @@ function icons<T>(
       ? o.idSystem === "gsis"
         ? String(v).trim()
         : (normValue(v) ?? undefined)
-      : resolveSync(v as Value, league, {
+      : resolveSync(v as Value, league as League, {
           ...(o.season === undefined ? {} : { season: o.season }),
           ...(o.idSystem === undefined ? {} : { idSystem: o.idSystem as IdSystem }),
         });
