@@ -122,7 +122,7 @@ describe("perspectiveLogoColumn equals Python's perspective_logo_column", () => 
     expect(
       INDEX_VERSION,
       "the bundled index changed: re-run tools/oracle/perspective.py, then update this pin",
-    ).toBe("c2040e5f2334");
+    ).toBe("634fffa93de4");
     const cases = oracle.logo_columns;
     const has = (f: (c: LogoCase) => boolean) => cases.some(f);
     expect(has((c) => typeof c.rows[0]?.[c.team_col] === "number")).toBe(true);
