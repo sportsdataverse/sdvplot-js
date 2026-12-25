@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import warnings
@@ -207,9 +208,14 @@ for p in paths.values():
 # real CSV lines (the file addAthleteId downloads) and what Python reads from the same rows of the parquet file: the
 # rows with an empty name part, and the first few
 # one commit for both files, so the CSV and the parquet rows are the same revision
-sha = requests.get("https://api.github.com/repos/sportsdataverse/cfbfastR-data/commits/main", timeout=60)
-sha.raise_for_status()
-base = f"https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/{sha.json()['sha']}/rosters"
+# read with git, not the GitHub API, which some environments refuse
+head = subprocess.run(
+    ["git", "ls-remote", "https://github.com/sportsdataverse/cfbfastR-data", "refs/heads/main"],
+    check=True,
+    capture_output=True,
+    text=True,
+).stdout.split()[0]
+base = f"https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/{head}/rosters"
 
 
 def get(url: str) -> requests.Response:

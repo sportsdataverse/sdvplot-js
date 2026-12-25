@@ -61651,13 +61651,13 @@
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Rutgers",
+"value": "Rider Broncs",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Rutgers",
+"value": "Rider Broncs",
 "season": null,
 "id_system": "name"
 },
@@ -61675,13 +61675,13 @@
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "American University",
+"value": "Rutgers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "American University",
+"value": "Rutgers",
 "season": null,
 "id_system": "name"
 },
@@ -61723,13 +61723,13 @@
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Michigan Wolverines",
+"value": "Michigan State Spartans",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Michigan Wolverines",
+"value": "Michigan State Spartans",
 "season": null,
 "id_system": "name"
 },
@@ -61771,13 +61771,13 @@
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Lehigh Mountain Hawks",
+"value": "Liberty",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Lehigh Mountain Hawks",
+"value": "Liberty",
 "season": null,
 "id_system": "name"
 },
@@ -61819,37 +61819,37 @@
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Duke Blue Devils",
+"value": "Fairfield",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Duke Blue Devils",
+"value": "Fairfield",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "BALL STATE",
+"value": "North Carolina Tar Heels",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "BALL STATE",
+"value": "North Carolina Tar Heels",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Michigan",
+"value": "Miami (Oh)",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Michigan",
+"value": "Miami (Oh)",
 "season": null,
 "id_system": "name"
 },
@@ -61915,13 +61915,13 @@
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Mercyhurst Lakers",
+"value": "Mercyhurst",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Mercyhurst Lakers",
+"value": "Mercyhurst",
 "season": null,
 "id_system": "name"
 },
@@ -61975,13 +61975,13 @@
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Pennsylvania Quakers",
+"value": "Pennsylvania",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Pennsylvania Quakers",
+"value": "Pennsylvania",
 "season": null,
 "id_system": "name"
 },
@@ -62059,25 +62059,25 @@
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Maine Black Bears",
+"value": "Maryland",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "Maine Black Bears",
+"value": "Maryland",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "IU Pennsylvania",
+"value": "IU Pennsylvania Crimson Hawks",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_fieldhockey",
-"value": "IU Pennsylvania",
+"value": "IU Pennsylvania Crimson Hawks",
 "season": null,
 "id_system": "name"
 },
@@ -65707,13 +65707,13 @@
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Denver",
+"value": "Denver Pioneers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Denver",
+"value": "Denver Pioneers",
 "season": null,
 "id_system": "name"
 },
@@ -65755,13 +65755,13 @@
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Manhattan",
+"value": "Manhattan Jaspers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Manhattan",
+"value": "Manhattan Jaspers",
 "season": null,
 "id_system": "name"
 },
@@ -65803,13 +65803,13 @@
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Merrimack",
+"value": "Mercyhurst Lakers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Merrimack",
+"value": "Mercyhurst Lakers",
 "season": null,
 "id_system": "name"
 },
@@ -65959,13 +65959,13 @@
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Pennsylvania Quakers",
+"value": "Dartmouth Big Green",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Pennsylvania Quakers",
+"value": "Dartmouth Big Green",
 "season": null,
 "id_system": "name"
 },
@@ -65983,13 +65983,13 @@
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Navy Midshipmen",
+"value": "Canisius",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Navy Midshipmen",
+"value": "Canisius",
 "season": null,
 "id_system": "name"
 },
@@ -66043,13 +66043,13 @@
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Siena Saints",
+"value": "Siena",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_mlacrosse",
-"value": "Siena Saints",
+"value": "Siena",
 "season": null,
 "id_system": "name"
 },
@@ -74803,13 +74803,13 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Stanford",
+"value": "Stanford Cardinal",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Stanford",
+"value": "Stanford Cardinal",
 "season": null,
 "id_system": "name"
 },
@@ -74851,13 +74851,13 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Davidson",
+"value": "Davidson Wildcats",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Davidson",
+"value": "Davidson Wildcats",
 "season": null,
 "id_system": "name"
 },
@@ -74887,13 +74887,13 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Massachusetts MInutewomen",
+"value": "Massachusetts Minutewomen",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Massachusetts MInutewomen",
+"value": "Massachusetts Minutewomen",
 "season": null,
 "id_system": "name"
 },
@@ -74935,37 +74935,37 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Holy Cross",
+"value": "Holy Cross Crusaders",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Holy Cross",
+"value": "Holy Cross Crusaders",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Canisius Griffins",
+"value": "Central Connecticut",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Canisius Griffins",
+"value": "Central Connecticut",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Kent State Golden Flashes",
+"value": "La Salle",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Kent State Golden Flashes",
+"value": "La Salle",
 "season": null,
 "id_system": "name"
 },
@@ -75007,25 +75007,25 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Manhattan Jaspers",
+"value": "Marist",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Manhattan Jaspers",
+"value": "Marist",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "William & Mary Tribe",
+"value": "Winthrop",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "William & Mary Tribe",
+"value": "Winthrop",
 "season": null,
 "id_system": "name"
 },
@@ -75043,49 +75043,49 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Gardner-Webb",
+"value": "Gardner-Webb Runnin' Bulldogs",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Gardner-Webb",
+"value": "Gardner-Webb Runnin' Bulldogs",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Akron",
+"value": "Stanford",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Akron",
+"value": "Stanford",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Detroit Mercy",
+"value": "Detroit Mercy Titans",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Detroit Mercy",
+"value": "Detroit Mercy Titans",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Lindenwood",
+"value": "Lindenwood Lions",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Lindenwood",
+"value": "Lindenwood Lions",
 "season": null,
 "id_system": "name"
 },
@@ -75127,13 +75127,13 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Xavier Muskateers",
+"value": "Xavier Musketeers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Xavier Muskateers",
+"value": "Xavier Musketeers",
 "season": null,
 "id_system": "name"
 },
@@ -75199,49 +75199,49 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Penn State Nittany Lions",
+"value": "Bryant",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Penn State Nittany Lions",
+"value": "Bryant",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Brown Bears",
+"value": "William & Mary Tribe",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Brown Bears",
+"value": "William & Mary Tribe",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Johns Hopkins Blue Jays",
+"value": "Kennesaw State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Johns Hopkins Blue Jays",
+"value": "Kennesaw State",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Bucknell Bison",
+"value": "Detroit Mercy",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Bucknell Bison",
+"value": "Detroit Mercy",
 "season": null,
 "id_system": "name"
 },
@@ -75271,13 +75271,13 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Rider",
+"value": "Rider Broncs",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ncaa_wlacrosse",
-"value": "Rider",
+"value": "Rider Broncs",
 "season": null,
 "id_system": "name"
 },
@@ -100771,25 +100771,25 @@
 },
 {
 "league": "soccer",
-"value": "South Africa U20",
+"value": "South Alabama Jaguars",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "South Africa U20",
+"value": "South Alabama Jaguars",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Ross County",
+"value": "Rostov",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Ross County",
+"value": "Rostov",
 "season": null,
 "id_system": "name"
 },
@@ -100807,61 +100807,61 @@
 },
 {
 "league": "soccer",
-"value": "Rosario Central",
+"value": "Rosenborg",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Rosario Central",
+"value": "Rosenborg",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Charlotte Independence",
+"value": "Charlton Athletic",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Charlotte Independence",
+"value": "Charlton Athletic",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Mount St. Joseph",
+"value": "Mount St. Mary's Mountaineers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Mount St. Joseph",
+"value": "Mount St. Mary's Mountaineers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Wuhan Three Towns",
+"value": "Wydad AC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Wuhan Three Towns",
+"value": "Wydad AC",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Lorient",
+"value": "Los Andes",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Lorient",
+"value": "Los Andes",
 "season": null,
 "id_system": "name"
 },
@@ -100891,25 +100891,25 @@
 },
 {
 "league": "soccer",
-"value": "United States",
+"value": "United States U17",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "United States",
+"value": "United States U17",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Flandria",
+"value": "Fleetwood Town",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Flandria",
+"value": "Fleetwood Town",
 "season": null,
 "id_system": "name"
 },
@@ -100927,13 +100927,13 @@
 },
 {
 "league": "soccer",
-"value": "Guiseley",
+"value": "Guyana",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Guiseley",
+"value": "Guyana",
 "season": null,
 "id_system": "name"
 },
@@ -100963,49 +100963,49 @@
 },
 {
 "league": "soccer",
-"value": "Memphis Tigers",
+"value": "Mercer Bears",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Memphis Tigers",
+"value": "Mercer Bears",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Kawasaki Frontale",
+"value": "Kazakhstan",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Kawasaki Frontale",
+"value": "Kazakhstan",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Vizela",
+"value": "Vojvodina",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Vizela",
+"value": "Vojvodina",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "OL Lyonnes",
+"value": "Oakland Golden Grizzlies",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "OL Lyonnes",
+"value": "Oakland Golden Grizzlies",
 "season": null,
 "id_system": "name"
 },
@@ -101023,37 +101023,37 @@
 },
 {
 "league": "soccer",
-"value": "Shamrock Rovers",
+"value": "Shanghai Port FC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Shamrock Rovers",
+"value": "Shanghai Port FC",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Canada U17",
+"value": "Canberra United ",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Canada U17",
+"value": "Canberra United ",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Honduras",
+"value": "Honduras U17",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Honduras",
+"value": "Honduras U17",
 "season": null,
 "id_system": "name"
 },
@@ -101095,49 +101095,49 @@
 },
 {
 "league": "soccer",
-"value": "Winthrop Eagles",
+"value": "Wisconsin Badgers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Winthrop Eagles",
+"value": "Wisconsin Badgers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "New Zealand U20",
+"value": "New Zealand U23",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "New Zealand U20",
+"value": "New Zealand U23",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Red Star Belgrade",
+"value": "Red Star FC 93",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Red Star Belgrade",
+"value": "Red Star FC 93",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "NJIT Highlanders",
+"value": "NK Celje",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "NJIT Highlanders",
+"value": "NK Celje",
 "season": null,
 "id_system": "name"
 },
@@ -101155,49 +101155,49 @@
 },
 {
 "league": "soccer",
-"value": "Lincoln Red Imps",
+"value": "Lindenwood Lions",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Lincoln Red Imps",
+"value": "Lindenwood Lions",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "North Carolina Tar Heels",
+"value": "North Dakota Fighting Hawks",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "North Carolina Tar Heels",
+"value": "North Dakota Fighting Hawks",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Virginia State",
+"value": "Virginia Tech Hokies",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Virginia State",
+"value": "Virginia Tech Hokies",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "FK Kukesi",
+"value": "FK Liepaja",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "FK Kukesi",
+"value": "FK Liepaja",
 "season": null,
 "id_system": "name"
 },
@@ -101215,37 +101215,37 @@
 },
 {
 "league": "soccer",
-"value": "Richmond Kickers",
+"value": "Richmond Spiders",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Richmond Kickers",
+"value": "Richmond Spiders",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "UD Ibiza",
+"value": "UIC Flames",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "UD Ibiza",
+"value": "UIC Flames",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Portsmouth",
+"value": "Portugal",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Portsmouth",
+"value": "Portugal",
 "season": null,
 "id_system": "name"
 },

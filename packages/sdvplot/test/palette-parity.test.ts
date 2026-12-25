@@ -24,11 +24,11 @@ const { meta, cases } = JSON.parse(BYTES.toString("utf8")) as {
   cases: Case[];
 };
 
-test("the fixture is the one sdvplot 0.3.0 (a452dd52) wrote", () => {
+test("the fixture is the one sdvplot 0.3.0 (1b39a7d2) wrote", () => {
   expect(createHash("sha256").update(BYTES).digest("hex")).toBe(
-    "b754cb9a74219e6fe49f6a0b05696514b3f62260ee2309de24d9c3f6139bab87",
+    "8940956bed59259d511286dc3d9f764954c6677da94491e015b16736a3882e6f",
   );
-  expect([meta.sdvplot_version, meta.sdvplot_commit]).toEqual(["0.3.0", "a452dd52"]);
+  expect([meta.sdvplot_version, meta.sdvplot_commit]).toEqual(["0.3.0", "1b39a7d2"]);
   // what the cases exercise: aliases sharing a colour, unresolved values in grey, both colours, no background
   const flat = (c: Case) => c.values.map(String);
   expect(cases.some((c) => new Set(c.colors).size < new Set(flat(c)).size && c.background !== null)).toBe(
