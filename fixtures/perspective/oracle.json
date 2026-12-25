@@ -1,14 +1,14 @@
 {
  "meta": {
-  "sdvplot_commit": "a452dd52268e254eccfccd7c5e7304f8ad88b523",
+  "sdvplot_commit": "1b39a7d2d00f87813871c027e90dc337c79b0b02",
   "perspective_py_commit": "519695e2ee4b968b76bd7f2e167116e8ab81ec8a",
   "sdvplot_version": "0.3.0",
   "table_themes_py_commit": "6c5d2050c071549df5937aefde868917dd2e6a4a",
   "table_themes_json_commit": "6c5d2050c071549df5937aefde868917dd2e6a4a",
   "perspective_python": "5.5.1",
-  "index_version": "634fffa93de4",
-  "manifest_etag": null,
-  "manifest_last_modified": null,
+  "index_version": "39584485cb03",
+  "manifest_etag": "\"dd16e3de5b05d126f69154ec2a191f47\"",
+  "manifest_last_modified": "Wed, 23 Dec 2026 06:44:18 GMT",
   "manifest_sha256": "bc021c3ad34b46bce98c99072f230f12103c9e6542ef8b0d33adb7566d60dd9d"
  },
  "cases": [

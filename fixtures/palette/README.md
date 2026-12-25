@@ -14,8 +14,8 @@ languages.
   `99999`) before and after every NFL team; relocated codes (`OAK`, `SD`, `STL`) in 2015 and 2024; ESPN ids under
   `idSystem: "espn"`; NBA ids, abbreviations and names mixed; the first 60 college football teams; Towson and Ithaca
   (no secondary colour) with `which: "secondary"`.
-- **Provenance:** sdvplot 0.3.0, commit a452dd52, index `634fffa93de4` (the one this repo bundles).
-  sha256 `b754cb9a…`, pinned in the test.
+- **Provenance:** sdvplot 0.3.0, commit 1b39a7d2, index `39584485cb03` (the one this repo bundles).
+  sha256 `8940956b…`, pinned in the test.
 - **Command** (run 2026-10-27, offline: uv's cache only, and the script makes any socket raise; the sdvplot checkout
   is only read):
 

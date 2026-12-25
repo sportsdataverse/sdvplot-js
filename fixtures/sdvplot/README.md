@@ -3,29 +3,29 @@
 Python `sdvplot` answers for real inputs sampled from its own index; the TS port must match them exactly
 (`packages/sdvplot/test/parity.test.ts`). Never hand-edit; a parity failure is a port bug.
 
-- sdvplot commit: a452dd52 (sdvplot#219), version 0.3.0
-- INDEX_VERSION: 634fffa93de4
+- sdvplot commit: 1b39a7d2 (sdvplot#225), version 0.3.0
+- INDEX_VERSION: 39584485cb03
 - manifest rows: 56584
 - inputs: 19651 (resolve / team_colors / logo_url cases each; 341 expected `InputError` rows) + 7 headshot_url cases
 - palette: `palette_whole.json` = `palette(league)` for all 94 leagues; `palette_keyed.json` = `palette(league, [value], season=, id_system=)`
   for the first 25 `inputs` rows of each league (2,350 cases, 83 expected errors); keys are the caller values as strings
-- run date: 2026-12-23
+- run date: 2026-12-25
 - command: `SDVPLOT_PY_REPO=/mnt/sdv_repos/sdvplot pnpm oracle:sdvplot`
 
 ## cfbplotr.json
 
 Python `sdvplot`'s answers for its cfbplotR-era functions (`teams(division=)`, `aliases`, `clean_names`, `team_factor`,
 `alt_colors`, `add_athlete_id`) on the inputs its own tests hold to sdvplotR (sdvplot's `tests/fixtures/sdvplotr_*.csv`,
-from sdvplotR c3ffbc8, sdvplotR#125), so the TS port matches Python and, through it, R
+from sdvplotR 6f33f73, sdvplotR#129), so the TS port matches Python and, through it, R
 (`packages/sdvplot/test/cfbplotr-parity.test.ts`). Never hand-edit.
 
-- sdvplot commit: f827d051 (sdvplot#221), index 634fffa93de4
+- sdvplot's fixtures of sdvplot#226, index 39584485cb03
 - contents: 40 division cases (7 college leagues), the md5 of every league's sorted aliases (94), 21 `clean_names`
   cases (4 leagues x 5 columns, and numbers in), 4 `team_factor` vectors, 6 `alt_colors` cases, and `add_athlete_id`
-  on 14 real players with the cfbfastR-data roster rows sdvplotR read (2026-12-23), on 6 with seasons as text,
+  on 14 real players with the cfbfastR-data roster rows sdvplotR read (2026-12-25), on 6 with seasons as text,
   fractions, missing and out of range and teams as ESPN ids, and real 2009 CSV lines (an empty name part included)
   with what Python reads from the same parquet rows
-- run date: 2026-12-23
+- run date: 2026-12-25
 - command: `SDVPLOT_PY_REPO=../sdvplot pnpm oracle:cfbplotr`
 
 ## manifest_sample.csv

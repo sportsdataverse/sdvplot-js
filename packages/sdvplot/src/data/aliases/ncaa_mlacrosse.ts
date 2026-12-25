@@ -311,6 +311,7 @@ export const aliases: readonly Alias[] = [
   {"id_system":"name","value":"Maryland Terrapins","team_id":"120","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Massachusetts","team_id":"113","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Massachusetts MInutewomen","team_id":"113","valid_from":null,"valid_to":null},
+  {"id_system":"name","value":"Massachusetts Minutemen","team_id":"113","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Mercer","team_id":"2382","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Mercer Bears","team_id":"2382","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Mercyhurst","team_id":"2385","valid_from":null,"valid_to":null},

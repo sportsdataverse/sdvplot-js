@@ -1,8 +1,8 @@
 {
 "meta": {
 "sdvplot_version": "0.3.0",
-"index_version": "634fffa93de4",
-"sdvplotr_commit": "c3ffbc8f1991f0250ab9cbb22f4183d65f8134c9"
+"index_version": "39584485cb03",
+"sdvplotr_commit": "6f33f7325917a5f67c045a6926e35250fea62b9a"
 },
 "divisions": [
 {
@@ -5094,8 +5094,8 @@
 },
 {
 "league": "ncaa_fieldhockey",
-"rows": 510,
-"md5": "db5b52edc09edd1188188ea406559ca8"
+"rows": 511,
+"md5": "c76f517d4bff9dc5713eec6851005f24"
 },
 {
 "league": "ncaa_mhockey",
@@ -5104,8 +5104,8 @@
 },
 {
 "league": "ncaa_mlacrosse",
-"rows": 465,
-"md5": "87df21f86bdc941d9180d09d704e9b51"
+"rows": 466,
+"md5": "7ded27838c783a92c8014c0b19619431"
 },
 {
 "league": "ncaa_mvolleyball",
@@ -5129,8 +5129,8 @@
 },
 {
 "league": "ncaa_wlacrosse",
-"rows": 809,
-"md5": "5178715df7ebde1ec416e9f7e0e64574"
+"rows": 811,
+"md5": "8a3b18c600b8a0003c0e9cf6bfeeced0"
 },
 {
 "league": "ncaa_wvolleyball",
@@ -5229,8 +5229,8 @@
 },
 {
 "league": "soccer",
-"rows": 13437,
-"md5": "4f77ed00cf18da22826fa4b478eb6478"
+"rows": 13440,
+"md5": "aa9dc7fc9524c8213ac65e590f6e81dd"
 },
 {
 "league": "sphl",

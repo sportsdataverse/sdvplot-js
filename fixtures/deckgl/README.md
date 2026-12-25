@@ -25,4 +25,4 @@ languages. After regenerating, copy the file into sdvplot and update the digest 
   NBA, NFL, MLB and NHL team, in each league's standard order, on `#181a1b`, `#000000` and `#ffffff`: the inputs and
   the colours it returns.
 
-Generated 2026-12-23 from sdvplot index `634fffa93de4`, with no warning.
+Generated 2026-12-25 from sdvplot index `39584485cb03`, with no warning.
