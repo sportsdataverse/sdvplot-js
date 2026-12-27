@@ -3,6 +3,7 @@ export { SPORTS, surface, leagues, features, displayRanges, colorKeys } from "./
 export type { LeagueOf, OptionsOf } from "./api.js";
 export { basketballCourt } from "./basketball/court.js";
 export { hockeyRink } from "./hockey/rink.js";
+export { flagFootballField } from "./flag_football/field.js";
 export { footballField } from "./football/field.js";
 export { soccerPitch } from "./soccer/pitch.js";
 export { baseballField } from "./baseball/field.js";
@@ -55,7 +56,17 @@ export {
 export type { BasketballZone, BasketballZoneArea, ZoneOptions } from "./basketball/zones.js";
 export { HOCKEY_COLOR_KEYS, HOCKEY_DISPLAY_RANGES, HOCKEY_FEATURES } from "./hockey/types.js";
 export type { HockeyColorKey, HockeyDisplayRange, HockeyFeature } from "./hockey/types.js";
+export {
+  FLAG_FOOTBALL_COLOR_KEYS,
+  FLAG_FOOTBALL_DISPLAY_RANGES,
+  FLAG_FOOTBALL_FEATURES,
+} from "./flag_football/types.js";
 export { FOOTBALL_COLOR_KEYS, FOOTBALL_DISPLAY_RANGES, FOOTBALL_FEATURES } from "./football/types.js";
+export type {
+  FlagFootballColorKey,
+  FlagFootballDisplayRange,
+  FlagFootballFeature,
+} from "./flag_football/types.js";
 export type { FootballColorKey, FootballDisplayRange, FootballFeature } from "./football/types.js";
 export { BASKETBALL_LEAGUES, BASKETBALL_SPECS } from "./specs/basketball.js";
 export type {
@@ -66,7 +77,14 @@ export type {
 } from "./specs/basketball.js";
 export { HOCKEY_LEAGUES, HOCKEY_SPECS } from "./specs/hockey.js";
 export type { HockeyLeague, HockeyLoosen, HockeyParams, HockeyParamUpdates } from "./specs/hockey.js";
+export { FLAG_FOOTBALL_LEAGUES, FLAG_FOOTBALL_SPECS } from "./specs/flag_football.js";
 export { FOOTBALL_LEAGUES, FOOTBALL_SPECS } from "./specs/football.js";
+export type {
+  FlagFootballLeague,
+  FlagFootballLoosen,
+  FlagFootballParams,
+  FlagFootballParamUpdates,
+} from "./specs/flag_football.js";
 export type {
   FootballLeague,
   FootballLoosen,

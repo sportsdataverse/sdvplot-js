@@ -1,6 +1,7 @@
 export * from "./baseball.js";
 export * from "./basketball.js";
 export * from "./curling.js";
+export * from "./flag_football.js";
 export * from "./football.js";
 export * from "./hockey.js";
 export * from "./lacrosse.js";

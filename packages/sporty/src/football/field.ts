@@ -19,6 +19,7 @@ import {
   frame,
   mergeColors,
   mergeParams,
+  seq,
 } from "../surface.js";
 import { rotateCoords } from "../transform.js";
 import { convertPoints, normalizeUnit } from "../units.js";
@@ -39,10 +40,6 @@ const ARRAY_FIELDS: readonly (keyof FootballParams)[] = [
 
 const isOneOf = <T extends string>(list: readonly T[], v: string): v is T =>
   (list as readonly string[]).includes(v);
-
-/** R `seq(from, to, by)` (and `from:to`) for by > 0; R errors when to < from (custom's zeros), we return []. */
-const seq = (from: number, to: number, by = 1): number[] =>
-  Array.from({ length: Math.max(0, Math.floor((to - from) / by + 1e-10) + 1) }, (_, i) => from + i * by);
 
 /** `display_range` keys with spaces/underscores removed, then R's synonyms folded together. */
 type RangeGroup = "full" | "inboundsonly" | "offense" | "defense" | "redzone" | "dredzone";

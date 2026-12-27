@@ -17,7 +17,7 @@
 
 <!-- badges: end -->
 
-Sport surfaces (courts, rinks, fields) as plain geometry for SportsDataverse plots. TypeScript port of the R package [sportyR](https://github.com/sportsdataverse/sportyR) 2.4.5: every surface is a `Scene` of polygons and text, rendered by the `svg`, `canvas`, `plot` and `d3` subpaths.
+Sport surfaces (courts, rinks, fields) as plain geometry for SportsDataverse plots. TypeScript port of the R package [sportyR](https://github.com/sportsdataverse/sportyR) 2.4.6: every surface is a `Scene` of polygons and text, rendered by the `svg`, `canvas`, `plot` and `d3` subpaths.
 
 Part of [sdvplot-js](https://github.com/sportsdataverse/sdvplot-js#readme) · [Documentation](https://plot.sportsdataverse.org) · [API reference](https://plot.sportsdataverse.org/api/sporty/) ·
 [Gallery](https://plot.sportsdataverse.org/gallery/sporty/) · [Notebooks](https://plot.sportsdataverse.org/notebooks/) · [Source](https://github.com/sportsdataverse/sdvplot-js/tree/main/packages/sporty)
@@ -86,7 +86,7 @@ const { width, height } = drawScene(ctx, basketballCourt("nba"), { width: 800 })
 
 | Import | Contents |
 | --- | --- |
-| `@sportsdataverse/sporty` | `surface`, `SPORTS`, `basketballCourt`, `hockeyRink`, `footballField`, `soccerPitch`, `baseballField`, `tennisCourt`, `volleyballCourt`, `curlingSheet`, `lacrosseField`, `softballField`, `Scene`, `toSurfaceFrame`, `FRAMES`, `basketballZoneOf`, `basketballZones`, `BASKETBALL_ZONES`, `BASKETBALL_ZONE_LABELS`, errors |
+| `@sportsdataverse/sporty` | `surface`, `SPORTS`, `basketballCourt`, `hockeyRink`, `footballField`, `flagFootballField`, `soccerPitch`, `baseballField`, `tennisCourt`, `volleyballCourt`, `curlingSheet`, `lacrosseField`, `softballField`, `Scene`, `toSurfaceFrame`, `FRAMES`, `basketballZoneOf`, `basketballZones`, `BASKETBALL_ZONES`, `BASKETBALL_ZONE_LABELS`, errors |
 | `@sportsdataverse/sporty/svg` | `toSVG` (`width`, `height`, `background`, `precision`, `id`, `arcs: "sampled" \| "svg"`) |
 | `@sportsdataverse/sporty/specs` | generated parameter specs for all sports |
 | `@sportsdataverse/sporty/plot` | `surfaceMark`, `surfaceScales`, `sceneToGeoJSON` (optional peer `@observablehq/plot`) |
@@ -100,6 +100,7 @@ const { width, height } = drawScene(ctx, basketballCourt("nba"), { width: 800 })
 | basketball | `basketballCourt` | `custom`, `fiba`, `nba`, `nba g league`, `ncaa`, `nfhs`, `wnba` | |
 | hockey | `hockeyRink` | `ahl`, `custom`, `echl`, `iihf`, `ncaa`, `nhl`, `nwhl`, `ohl`, `phf`, `pwhl`, `qmjhl`, `ushl` | |
 | football | `footballField` | `cfl`, `custom`, `ncaa`, `nfhs11`, `nfhs6`, `nfhs8`, `nfhs9`, `nfl` | |
+| flag_football | `flagFootballField` | `custom`, `ifaf`, `ifaf7`, `nfhs_a`, `nfhs_b`, `nfhs_c`, `nfhs_d`, `nfl_flag` | NFL FLAG and IFAF 5v5, IFAF 7v7, and the NFHS field sizes A to D; `yd`. The NFL's own field is `football` |
 | soccer | `soccerPitch` | `custom`, `epl`, `fifa`, `mls`, `ncaa`, `nwsl` | Native units `m` (epl, fifa) or `yd` (mls, ncaa, nwsl) |
 | baseball | `baseballField` | `custom`, `little league`, `milb`, `mlb`, `ncaa`, `nfhs`, `pony` | `origin: "home_plate"`: the back tip of home plate, +y toward centre field, +x toward first base; `ft` |
 | tennis | `tennisCourt` | `atp`, `custom`, `ita`, `itf`, `ncaa`, `usta`, `wta` | Chair-umpire view: the net runs along y at x = 0; `ft` |
@@ -123,7 +124,7 @@ Basketball shot zones: `basketballZoneOf(x, y, shotValue, { league, scale })` na
 
 ## **Provenance and parity**
 
-Ported from sportyR 2.4.5 (vendored from sportyR main at e021040, the 2.4.5 CRAN release) - see [NOTICE.md](https://github.com/sportsdataverse/sdvplot-js/blob/main/packages/sporty/NOTICE.md). The R package is the oracle: the test suite compares every feature of all 54 non-`custom` league surfaces point for point to 1e-9 against R output stored under `fixtures/sporty`, and a league without fixtures fails. Regenerate the fixtures with `pnpm oracle:sporty basketball hockey football soccer baseball tennis volleyball curling lacrosse softball` (needs R and sportyR; set `R_LIBS` to a private library holding the vendored sportyR, and `SPORTYR_REPO` to its checkout so `VERSION` records the sha); the oracle refuses to run unless the installed sportyR's `surface_dimensions` equals the vendored `data/surface-dimensions.json`, and records that file's sha256 in `fixtures/sporty/VERSION`. Parameter specs in `src/specs` are generated from the vendored JSON (`pnpm codegen`).
+Ported from sportyR 2.4.6 (vendored from sportyR main at 0299133) - see [NOTICE.md](https://github.com/sportsdataverse/sdvplot-js/blob/main/packages/sporty/NOTICE.md). The R package is the oracle: the test suite compares every feature of all 61 non-`custom` league surfaces point for point to 1e-9 against R output stored under `fixtures/sporty`, and a league without fixtures fails. Regenerate the fixtures with `pnpm oracle:sporty basketball hockey football soccer baseball tennis volleyball curling lacrosse softball flag_football` (needs R and sportyR; set `R_LIBS` to a private library holding the vendored sportyR, and `SPORTYR_REPO` to its checkout so `VERSION` records the sha); the oracle refuses to run unless the installed sportyR's `surface_dimensions` equals the vendored `data/surface-dimensions.json`, and records that file's sha256 in `fixtures/sporty/VERSION`. Parameter specs in `src/specs` are generated from the vendored JSON (`pnpm codegen`).
 
 Drift gates in CI: `pnpm codegen --check` (specs match the vendored JSON) and `test/fixtures-version.test.ts` (the vendored JSON's sha256 and sportyR version/checkout match the ones the fixtures were generated from). `pnpm vendor --check` compares the vendored JSON with a sportyR checkout, so it only runs where one exists (`SPORTYR_REPO`); elsewhere it skips.
 
@@ -134,7 +135,7 @@ Drift gates in CI: `pnpm codegen --check` (specs match the vendored JSON) and `t
 - A lane space mark takes its own set's colour; R reads row `i` (the lane index) of the set instead, which is `NA` once a court has more lanes than marks per set. Default leagues are unaffected.
 - An `undefined`/`null` entry in `updates` or `colorUpdates` keeps the default.
 - The `custom` league builds a surface from its all-zero defaults in every sport; as in sportyR 2.4.5, a feature with no area and no stroke is left out, so the baseball, hockey and softball `custom` surfaces have no features. sportyR builds it for every sport but football, which errors in `seq()`.
-- A `custom` league with empty native units (every sport except volleyball, whose `custom` is in metres) reads them as feet, so `units` converts it. sportyR 2.4.5 stops instead and asks for the units to be set first (e.g. `geom_curling("custom", sheet_units = "m")`).
+- A `custom` league with empty native units (every sport except volleyball, whose `custom` is in metres) reads them as feet, or as yards in flag football, so `units` converts it. sportyR 2.4.5 stops instead and asks for the units to be set first (e.g. `geom_curling("custom", sheet_units = "m")`).
 - Tennis accepts R's misspelt receiving-half keys (`receivicehalf`, `receivice_half`, `receivice half`) and the correct spellings (`receivehalf`, `receive_half`, `receive half`); R has only the misspelling and draws the full court for the correct one.
 - Lacrosse: the three parameters R reads but no league defines (`center_face_off_marker_radius`, `corner_face_off_marker_bar_width`, `corner_face_off_marker_bar_length`) are fixed at 0 as R draws them, and `updates` cannot set them.
 - Text features carry a `fitBox` (the ggfittext box) that the SVG renderer fits by height only.
@@ -182,7 +183,7 @@ The [repository README](https://github.com/sportsdataverse/sdvplot-js#readme) co
 ## **Logos, trademarks and data**
 
 The surface geometry and the surface-dimensions data are ported from
-[sportyR](https://github.com/sportsdataverse/sportyR) 2.4.5 (Ross Drucker) and
+[sportyR](https://github.com/sportsdataverse/sportyR) 2.4.6 (Ross Drucker) and
 [sportypy](https://sportypy.sportsdataverse.org/); by agreement between the SportsDataverse maintainers the ported
 material is distributed here under MIT. League names identify the rule sets the dimensions follow; sporty draws no
 league or team marks.

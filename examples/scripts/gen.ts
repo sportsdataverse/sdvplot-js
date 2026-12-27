@@ -22,7 +22,7 @@ function sportySurfaces(): Record<string, string[]> {
   const specs: Record<string, string> = {};
   for (const f of readdirSync(dir)) {
     const sport = f.replace(/\.ts$/, "");
-    if (/^[a-z]+\.ts$/.test(f) && sport !== "index") specs[sport] = readFileSync(join(dir, f), "utf8");
+    if (/^[a-z][a-z_]*\.ts$/.test(f) && sport !== "index") specs[sport] = readFileSync(join(dir, f), "utf8");
   }
   const { all, dispatched } = discoverSporty(specs, readFileSync(abs("packages/sporty/src/api.ts"), "utf8"));
   for (const [sport, leagues] of Object.entries(all)) {

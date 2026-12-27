@@ -21,7 +21,7 @@ Team identity, colors, logos, wordmarks, headshots, playing surfaces and publica
 <!-- badges: end -->
 
 sdvplot-js resolves team abbreviations, names and provider ids across 28
-leagues and picks the right era's mark for a season; draws courts, rinks and fields for ten sports; and renders
+leagues and picks the right era's mark for a season; draws courts, rinks and fields for eleven sports; and renders
 themed tables with team logos. The marks work with Observable Plot, d3 and React, plus adapters for 20+ chart, map,
 grid and 3D libraries: Chart.js, Plotly, Vega-Lite, ECharts, Recharts, MUI X, nivo, Victory, uPlot, Svelte and
 LayerChart, deck.gl, MapLibre, Three.js and more. These are the TypeScript ports of [sdvplot](https://sdvplot.sportsdataverse.org/) (Python),

@@ -117,6 +117,10 @@ export function frame<T extends Record<string, readonly unknown[]>>(
   );
 }
 
+/** R `seq(from, to, by)` (and `from:to`) for by > 0; R errors when to < from (custom's zeros), we return []. */
+export const seq = (from: number, to: number, by = 1): number[] =>
+  Array.from({ length: Math.max(0, Math.floor((to - from) / by + 1e-10) + 1) }, (_, i) => from + i * by);
+
 /** A ggfittext label, already placed (R positions it directly, not via `add_feature`); zIndex = position in `features`. */
 export function addText(
   features: Feature[],

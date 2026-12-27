@@ -14,6 +14,7 @@ const SPORTS = [
   "BASEBALL",
   "BASKETBALL",
   "CURLING",
+  "FLAG_FOOTBALL",
   "FOOTBALL",
   "HOCKEY",
   "LACROSSE",

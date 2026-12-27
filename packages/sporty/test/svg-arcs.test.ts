@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { baseballField } from "../src/baseball/field.js";
 import { basketballCourt } from "../src/basketball/court.js";
 import { curlingSheet } from "../src/curling/sheet.js";
+import { flagFootballField } from "../src/flag_football/field.js";
 import { footballField } from "../src/football/field.js";
 import { hockeyRink } from "../src/hockey/rink.js";
 import { lacrosseField } from "../src/lacrosse/field.js";
@@ -12,6 +13,7 @@ import { softballField } from "../src/softball/field.js";
 import { BASEBALL_LEAGUES } from "../src/specs/baseball.js";
 import { BASKETBALL_LEAGUES } from "../src/specs/basketball.js";
 import { CURLING_LEAGUES } from "../src/specs/curling.js";
+import { FLAG_FOOTBALL_LEAGUES } from "../src/specs/flag_football.js";
 import { FOOTBALL_LEAGUES } from "../src/specs/football.js";
 import { HOCKEY_LEAGUES } from "../src/specs/hockey.js";
 import { LACROSSE_LEAGUES } from "../src/specs/lacrosse.js";
@@ -24,11 +26,12 @@ import { toSVG } from "../src/svg.js";
 import { tennisCourt } from "../src/tennis/court.js";
 import { volleyballCourt } from "../src/volleyball/court.js";
 
-// Same enumeration as parity.test.ts: 64 sport/league surfaces (the 10 `custom` leagues included; their bbox is degenerate but their paths are not).
+// Same enumeration as parity.test.ts: 72 sport/league surfaces (the 11 `custom` leagues included; their bbox is degenerate but their paths are not).
 const SURFACES: [sport: string, leagues: readonly string[], build: (league: string) => Scene][] = [
   ["basketball", BASKETBALL_LEAGUES, basketballCourt as (l: string) => Scene],
   ["hockey", HOCKEY_LEAGUES, hockeyRink as (l: string) => Scene],
   ["football", FOOTBALL_LEAGUES, footballField as (l: string) => Scene],
+  ["flag_football", FLAG_FOOTBALL_LEAGUES, flagFootballField as (l: string) => Scene],
   ["soccer", SOCCER_LEAGUES, soccerPitch as (l: string) => Scene],
   ["tennis", TENNIS_LEAGUES, tennisCourt as (l: string) => Scene],
   ["baseball", BASEBALL_LEAGUES, baseballField as (l: string) => Scene],
@@ -187,7 +190,7 @@ test("every surface: arcs='svg' never emits an A whose endpoint is the current p
         expect(countA(pathData(f.points, "svg", 4)), `${league} ${f.name}`).toBe(expected);
       }
     }
-  expect(surfaces).toBe(64);
+  expect(surfaces).toBe(72);
   expect(fullCircles).toBeGreaterThan(10);
 });
 

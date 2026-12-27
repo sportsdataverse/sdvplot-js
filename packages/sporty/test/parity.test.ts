@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { baseballField } from "../src/baseball/field.js";
 import { basketballCourt } from "../src/basketball/court.js";
 import { curlingSheet } from "../src/curling/sheet.js";
+import { flagFootballField } from "../src/flag_football/field.js";
 import { footballField } from "../src/football/field.js";
 import { hockeyRink } from "../src/hockey/rink.js";
 import { lacrosseField } from "../src/lacrosse/field.js";
@@ -12,6 +13,7 @@ import { softballField } from "../src/softball/field.js";
 import { BASEBALL_LEAGUES } from "../src/specs/baseball.js";
 import { BASKETBALL_LEAGUES } from "../src/specs/basketball.js";
 import { CURLING_LEAGUES } from "../src/specs/curling.js";
+import { FLAG_FOOTBALL_LEAGUES } from "../src/specs/flag_football.js";
 import { FOOTBALL_LEAGUES } from "../src/specs/football.js";
 import { HOCKEY_LEAGUES } from "../src/specs/hockey.js";
 import { LACROSSE_LEAGUES } from "../src/specs/lacrosse.js";
@@ -35,6 +37,7 @@ const SURFACES: [sport: string, leagues: readonly string[], build: Build][] = [
   ["basketball", BASKETBALL_LEAGUES, basketballCourt as Build],
   ["hockey", HOCKEY_LEAGUES, hockeyRink as Build],
   ["football", FOOTBALL_LEAGUES, footballField as Build],
+  ["flag_football", FLAG_FOOTBALL_LEAGUES, flagFootballField as Build],
   ["soccer", SOCCER_LEAGUES, soccerPitch as Build],
   ["tennis", TENNIS_LEAGUES, tennisCourt as Build],
   ["baseball", BASEBALL_LEAGUES, baseballField as Build],
@@ -126,6 +129,7 @@ const UNIT_LEAGUE: Readonly<Record<string, string>> = {
   basketball: "nba",
   hockey: "nhl",
   football: "ncaa",
+  flag_football: "ifaf",
   soccer: "epl",
   baseball: "mlb",
   tennis: "atp",
@@ -174,10 +178,17 @@ for (const [sport, , build] of SURFACES) {
       const rows = files("text_").flatMap((file) => csv(new URL(file, dir)));
       expect(texts.length).toBe(rows.length);
       let delta = 0;
-      rows.forEach(([x, y], k) => {
-        delta = Math.max(delta, Math.abs(texts[k]!.x - Number(x)), Math.abs(texts[k]!.y - Number(y)));
+      rows.forEach(([x, y, , angle], k) => {
+        const t = texts[k]!;
+        delta = Math.max(
+          delta,
+          Math.abs(t.x - Number(x)),
+          Math.abs(t.y - Number(y)),
+          Math.abs(t.rotation - Number(angle)),
+        );
       });
-      expect(delta, "label max |Δ|").toBeLessThan(TOL);
+      expect(delta, "label max |Δ| over x, y, angle").toBeLessThan(TOL);
+      expect(texts.map((t) => t.text)).toEqual(rows.map((r) => r[2]));
       const [x0, y0, x1, y1] = csv(new URL("bbox_full.csv", dir))[0]!.map(Number);
       expect(scene.bbox).toEqual([x0, y0, x1, y1].map((v) => expect.closeTo(v!, 9)));
     });

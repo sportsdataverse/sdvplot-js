@@ -4,7 +4,7 @@ sidebar_position: 8
 ---
 
 `@sportsdataverse/sporty` is a port of [sportyR](https://sportyr.sportsdataverse.org): the courts, rinks, fields,
-pitches and sheets of ten sports, built to each league's published dimensions. A surface is a scene of polygons in
+pitches and sheets of eleven sports, built to each league's published dimensions. A surface is a scene of polygons in
 the league's units, centred on the middle of the playing area, so tracking or event data in those units lands where
 it happened. Build the scene once, then draw it with whichever renderer you use, and move your data onto it with a
 coordinate frame.
@@ -18,8 +18,8 @@ sport, so a display range such as `"offense"` is checked against basketball's li
 
 <Live id="sporty/core/surface-generic" />
 
-Each sport also has its own entry point (`basketballCourt`, `hockeyRink`, `footballField`, `soccerPitch`,
-`baseballField`, `softballField`, `tennisCourt`, `volleyballCourt`, `curlingSheet`, `lacrosseField`), typed to that
+Each sport also has its own entry point (`basketballCourt`, `hockeyRink`, `footballField`, `flagFootballField`,
+`soccerPitch`, `baseballField`, `softballField`, `tennisCourt`, `volleyballCourt`, `curlingSheet`, `lacrosseField`), typed to that
 sport's leagues.
 
 <Live id="sporty/core/typed-entries" />
@@ -193,7 +193,8 @@ rink, 18.3 m on a pitch, 10 yd on a lacrosse field and 22 ft on the NLL's floor)
 
 ## Every sport through sdvplot
 
-`SURFACES` is the surface-key table sdvplot (Python) and sdvplotR share: 59 keys over all ten sports. Keys that are also
+`SURFACES` is the surface-key table sdvplot (Python) and sdvplotR share: 59 keys over ten sports (not flag football,
+which `surface("flag_football", league)` draws). Keys that are also
 sdv team leagues take a `team`:
 
 | Sport | Keys | `team` |
@@ -235,6 +236,11 @@ The gallery draws every league of every sport, for example the
 [NCAA softball field](/gallery/sporty/surfaces/softball-ncaa); see [every surface](/gallery/sporty/#every-surface).
 
 <Live id="sporty/surfaces/lacrosse-pll" />
+
+Flag football has seven fields: NFL FLAG and IFAF 5v5 (`nfl_flag`, `ifaf`), IFAF 7v7 (`ifaf7`) and the four sizes in the
+NFHS rules (`nfhs_a` to `nfhs_d`).
+
+<Live id="sporty/surfaces/flag_football-ifaf" />
 
 In the gallery: [Surfaces, options, units, shapes](/gallery/sporty/#surfaces-options-units-shapes), the
 [SVG](/gallery/sporty/#svg-renderer) and [canvas](/gallery/sporty/#canvas-renderer) renderers, [Coordinate
