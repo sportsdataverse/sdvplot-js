@@ -3,8 +3,14 @@ import { readFile, writeFile } from "node:fs/promises";
 import { type Image, createCanvas, loadImage } from "@napi-rs/canvas";
 import { Chart, type ChartConfiguration, registerables } from "chart.js";
 import { beforeAll, describe, expect, test } from "vitest";
-import { axisLogos, logoPoints, logoWatermarks, pointImages } from "../../src/chartjs.js";
-import { UnsupportedTargetError, loadLeague, resetWarnings, setWarningHandler } from "../../src/index.js";
+import { axisLogos, headshotPoints, logoPoints, logoWatermarks, pointImages } from "../../src/chartjs.js";
+import {
+  InputError,
+  UnsupportedTargetError,
+  loadLeague,
+  resetWarnings,
+  setWarningHandler,
+} from "../../src/index.js";
 
 Chart.register(...registerables);
 beforeAll(async () => {
@@ -233,5 +239,63 @@ describe("loadImage: the image plugins in Node", () => {
   test("without loadImage there is still no DOM to build them on: UnsupportedTargetError", () => {
     expect(() => logoPoints(["LAD"], { league: "mlb" })).toThrow(UnsupportedTargetError);
     expect(() => logoWatermarks(["LAD", "LAD"], { league: "mlb" })).toThrow(UnsupportedTargetError);
+  });
+});
+
+describe('headshotPoints clip: "circle"', () => {
+  // Patrick Mahomes' headshot as ESPN serves it at 96 x 70, for whatever size is asked
+  const photo = async (): Promise<Image> =>
+    loadImage(
+      await readFile(
+        new URL("../../../../fixtures/examples/espn-headshot-nfl-3139477-96x70.png", import.meta.url),
+      ),
+    );
+  const face = {
+    league: "nfl",
+    radius: 40,
+    clip: "circle",
+    ring: "#e31837",
+    placeholder: "#0000ff",
+  } as const;
+
+  test("draws the photo inside its circle, over the tint and under the ring, once the caller's own load is done", async () => {
+    const { load, loads } = recording(photo);
+    const styles = headshotPoints(["3139477"], { ...face, loadImage: load, createCanvas });
+    const { canvas, chart } = render(
+      {
+        type: "scatter",
+        data: { datasets: [{ data: [{ x: 5, y: 5 }], ...styles }] },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: { x: { min: 0, max: 10, display: false }, y: { min: 0, max: 10, display: false } },
+        },
+        plugins: [pointImages],
+      },
+      200,
+      200,
+    );
+    await Promise.all(loads);
+    const g = canvas.getContext("2d");
+    const at = (x: number, y: number) => Array.from(g.getImageData(x, y, 1, 1).data);
+    expect(at(60, 100)).toEqual([0xe3, 0x18, 0x37, 255]); // the ring, just inside the left edge
+    expect(at(65, 65)[3]).toBe(0); // the corner of the photo's box, outside the circle
+    const [r, gr, b, a] = at(66, 90) as [number, number, number, number]; // beside the head: the tint alone
+    expect([r, gr, b]).toEqual([0, 0, 255]);
+    expect(a / 255).toBeCloseTo(0.35, 1);
+    expect(at(100, 95)[3]).toBe(255); // the face
+    chart.destroy();
+  });
+  test("one player with two rings is two pictures, and without createCanvas Node is told to pass it", async () => {
+    const { load, loads } = recording(photo);
+    const o = { ...face, loadImage: load, createCanvas };
+    const a = headshotPoints(["3139477"], o);
+    const b = headshotPoints(["3139477"], { ...o, ring: "blue" });
+    const c = headshotPoints(["3139477"], o);
+    await Promise.all(loads);
+    expect(loads).toHaveLength(2);
+    expect(b.pointStyle[0]).not.toBe(a.pointStyle[0]);
+    expect(c.pointStyle[0]).toBe(a.pointStyle[0]);
+    expect(a.pointStyle[0]).toMatchObject({ width: 80, height: 80 });
+    expect(() => headshotPoints(["3139477"], { ...face, loadImage: load })).toThrow(InputError);
   });
 });

@@ -240,26 +240,6 @@ describe("libraries that take an image by URL get one round picture", () => {
     const [m] = g2Marks(g2Shot(rows.slice(0, 1), { ...at, embed, clip: "circle", ring: '"/><script>' }));
     expect(decodeURIComponent(String(m?.[4]))).not.toContain("<script>");
   });
-  test("Chart.js fetches each photo once and hands loadImage the round picture", async () => {
-    const fetched = vi.fn(
-      async () => new Response(new Uint8Array([1, 2]), { headers: { "content-type": "image/png" } }),
-    );
-    vi.stubGlobal("fetch", fetched);
-    const asked: string[] = [];
-    const loadImage = async (url: string) => {
-      asked.push(url);
-      return { width: 1, height: 1 };
-    };
-    const o = { league: "nfl", radius: 10, loadImage, clip: "circle" } as const;
-    const a = headshotPoints([MAHOMES], { ...o, ring: "red" });
-    const b = headshotPoints([MAHOMES], { ...o, ring: "blue" });
-    await vi.waitFor(() => expect(asked).toHaveLength(2));
-    vi.unstubAllGlobals();
-    expect(fetched).toHaveBeenCalledTimes(1);
-    expect(asked.map((u) => /stroke="(\w+)"/.exec(decodeURIComponent(u))?.[1])).toEqual(["red", "blue"]);
-    await vi.waitFor(() => expect(a.pointStyle[0]).toMatchObject({ width: 20, height: 20 }));
-    expect(b.pointStyle[0]).not.toBe(a.pointStyle[0]);
-  });
 });
 
 test("<Headshot clip>: a square box cropped to a circle, the ring outside it, the initials box round too", () => {

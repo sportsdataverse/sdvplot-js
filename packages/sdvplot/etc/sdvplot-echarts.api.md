@@ -191,9 +191,6 @@ export interface RenderedImage {
 }
 
 // @public
-export function renderFace(params: RenderParams, api: RenderApi): RenderedFace;
-
-// @public
 export function renderLogo(params: RenderParams, api: RenderApi): RenderedImage;
 
 // @public

@@ -8,8 +8,8 @@
  * given `loadImage`, which in Node is `@napi-rs/canvas`'s.
  */
 import type { Chart, Plugin, PointStyle, Scale, Tick } from "chart.js";
-import { type FaceOptions, faceUri, isFace, pickColor } from "./_face.js";
-import { colorPalette, embedSources } from "./_web.js";
+import { type FaceOptions, PLACEHOLDER_OPACITY, RING_PX, faceShape, isFace, pickColor } from "./_face.js";
+import { colorPalette } from "./_web.js";
 import { teamColorsSync } from "./colors.js";
 import { contrast, hex6, onColor } from "./contrast.js";
 import { InputError, UnsupportedTargetError, warn } from "./errors.js";
@@ -47,6 +47,11 @@ export interface HeadshotPointOptions extends FaceOptions {
    * See {@link ImageLike}.
    */
   loadImage?: (url: string) => Promise<ImageLike>;
+  /**
+   * Makes the canvas each `clip: "circle"` headshot is drawn on, for Node: pass `@napi-rs/canvas`'s `createCanvas`.
+   * Default: a DOM canvas element.
+   */
+  createCanvas?: (width: number, height: number) => ImageLike & { getContext(kind: "2d"): unknown };
 }
 /** Spread into a scatter / bubble / line dataset: one style per data point, in data order. */
 export interface PointStyles {
@@ -140,7 +145,7 @@ function loading(
   url: string,
   h: number,
   aspect: number,
-  open: () => Promise<ImageLike> = () => load(url),
+  finish: (img: ImageLike) => ImageLike = (img) => img,
   variant = "",
 ): Loading {
   const w = Math.round(h * aspect);
@@ -159,13 +164,19 @@ function loading(
       it.on.clear();
       for (const f of redraws) f();
     };
-    void open().then(
-      (img) => land(sized(img, w, h)),
-      (e: unknown) => {
-        warn(`chartjs:loadImage:${url}`, `loadImage failed for ${url} (${String(e)}), so it is not drawn`);
-        land(null);
-      },
-    );
+    const failed = (e: unknown): void => {
+      warn(`chartjs:loadImage:${url}`, `loadImage failed for ${url} (${String(e)}), so it is not drawn`);
+      land(null);
+    };
+    void load(url).then((img) => {
+      let done: ImageLike;
+      try {
+        done = finish(img);
+      } catch (e) {
+        return failed(e);
+      }
+      land(sized(done, w, h));
+    }, failed);
     m = it;
     byKey.set(key, m);
   }
@@ -192,24 +203,58 @@ function textStyle(label: string, h: number, ink: string): HTMLCanvasElement | "
   g.fillText(label, c.width / 2, h / 2);
   return c;
 }
-/** A round headshot's own loader in the browser: Chart.js draws the loaded SVG picture sharp at any pixel ratio. */
 const domLoad: LoadImage = (url) =>
   new Promise((resolve, reject) => {
     const img = needDom("an image point style").createElement("img");
+    img.crossOrigin = "anonymous"; // the photo is drawn on a canvas, which must stay readable
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("the picture did not load"));
+    img.onerror = () => reject(new Error("the image did not load"));
     img.src = url;
   });
-/** Each photo as a data URI, fetched once: a round headshot is one SVG picture around it, and an SVG loads no URL. */
-const photos = new Map<string, Promise<string>>();
-function photo(url: string): Promise<string> {
-  let p = photos.get(url);
-  if (p === undefined) {
-    p = embedSources([url]).then((m) => m.get(url) as string);
-    photos.set(url, p);
-    p.catch(() => photos.delete(url)); // a failed download is tried again next time
+/** Drawn this many times larger than shown, so a round headshot stays sharp on a high-density screen. */
+const DENSITY = 3;
+/** The photo on a canvas of its own, clipped to a circle `d` px across, over its tint and under its ring. */
+function roundCanvas(
+  photo: ImageLike,
+  id: string,
+  d: number,
+  aspect: number,
+  o: HeadshotPointOptions,
+): ImageLike {
+  const make =
+    o.createCanvas ??
+    ((w: number, h: number) =>
+      Object.assign(needDom('clip: "circle"').createElement("canvas"), { width: w, height: h }));
+  const px = d * DENSITY;
+  const canvas = make(px, px);
+  const g = canvas.getContext("2d") as CanvasRenderingContext2D | null;
+  if (g === null) throw new Error("the canvas has no 2D context");
+  const s = faceShape(px / 2, px / 2, px, aspect);
+  const tint = pickColor(o.placeholder, id);
+  const ring = pickColor(o.ring, id);
+  const circle = (r: number): void => {
+    g.beginPath();
+    g.arc(s.cx, s.cy, r, 0, 2 * Math.PI);
+  };
+  if (tint !== undefined) {
+    circle(s.r);
+    g.globalAlpha = PLACEHOLDER_OPACITY;
+    g.fillStyle = tint;
+    g.fill();
+    g.globalAlpha = 1;
   }
-  return p;
+  g.save();
+  circle(s.r);
+  g.clip();
+  g.drawImage(photo as CanvasImageSource, s.x, s.y, s.width, s.height);
+  g.restore();
+  if (ring !== undefined) {
+    g.lineWidth = RING_PX * DENSITY;
+    circle(s.r - g.lineWidth / 2);
+    g.strokeStyle = ring;
+    g.stroke();
+  }
+  return canvas;
 }
 /** One image per resolvable value at `h` px tall, indexed like `values` (gaps where nothing can be drawn); warns once per call. */
 function imagesFor(
@@ -217,17 +262,19 @@ function imagesFor(
   h: number,
   place: PlaceOptions,
   load: LoadImage | undefined,
-  face: FaceOptions = {},
+  face?: HeadshotPointOptions,
 ): (Mark | undefined)[] {
   const out = new Array<Mark | undefined>(values.length);
   // The row index as x keeps data order; placeSync drops what it cannot draw and warns once per call.
   const idx = values.map((_, i) => i);
+  const round = face !== undefined && isFace(face);
+  if (round && face.createCanvas === undefined && typeof document === "undefined")
+    throw new InputError('clip: "circle" without a DOM needs createCanvas: pass @napi-rs/canvas\'s');
   for (const p of placeSync(idx, idx, values, place)) {
-    if (isFace(face)) {
-      const open = async (): Promise<ImageLike> =>
-        (load ?? domLoad)(faceUri(await photo(p.url), p.id, p.aspect ?? 1, face));
+    if (round) {
+      const finish = (img: ImageLike): ImageLike => roundCanvas(img, p.id, h, p.aspect ?? 1, face);
       const look = ` circle|${pickColor(face.placeholder, p.id)}|${pickColor(face.ring, p.id)}`;
-      out[p.index] = loading(load ?? domLoad, p.url, h, 1, open, look);
+      out[p.index] = loading(load ?? domLoad, p.url, h, 1, finish, look);
       continue;
     }
     out[p.index] =
@@ -245,7 +292,7 @@ function points(
   background: string | undefined,
   place: PlaceOptions,
   load: LoadImage | undefined,
-  face: FaceOptions = {},
+  face?: HeadshotPointOptions,
 ): PointStyles {
   if (load === undefined) needDom("point styles"); // before resolving, so SSR fails without a resolve warning
   const r = radius ?? 12;
@@ -288,8 +335,8 @@ export function wordmarkPoints(teams: readonly Value[], o: PointOptions): PointS
 }
 /**
  * ESPN player headshots as point styles; `idSystem: "gsis"` needs `loadGsis()` first. With `clip: "circle"` each is a
- * round picture made here: its photo is fetched, and `pointImages` redraws the chart when it is ready. A `loadImage`
- * is then handed an SVG data URI in place of the photo's URL.
+ * round picture drawn here once its photo loads, when `pointImages` redraws the chart; in Node give `createCanvas` with
+ * `loadImage`.
  */
 export function headshotPoints(players: readonly Value[], o: HeadshotPointOptions): PointStyles {
   return points(

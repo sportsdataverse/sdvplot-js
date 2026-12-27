@@ -157,7 +157,7 @@ export function renderLogo(params: RenderParams, api: RenderApi): RenderedImage 
 }
 
 /** The renderItem of round headshots: `renderLogo`'s place and height, the photo clipped to the circle there. */
-export function renderFace(params: RenderParams, api: RenderApi): RenderedFace {
+function renderFace(params: RenderParams, api: RenderApi): RenderedFace {
   const { style } = renderLogo(params, api);
   const s = faceShape(
     style.x + style.width / 2,

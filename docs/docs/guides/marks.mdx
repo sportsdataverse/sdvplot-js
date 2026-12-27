@@ -65,7 +65,7 @@ The same three options work on every headshot mark:
 | React, visx, Recharts, MUI X Charts | `<Headshot>`, `headshotMark`, `headshotDot`, `headshotMarker` | |
 | Svelte (LayerChart) | `<HeadshotMark>` | |
 | ECharts, TanStack Charts, Unovis | `withHeadshots`, `headshotDots`, `headshotIcons` | |
-| Chart.js | `headshotPoints` | the `pointImages` plugin, which redraws when the pictures are ready |
+| Chart.js | `headshotPoints` | the `pointImages` plugin, which redraws when the pictures are ready; in Node, `createCanvas` with `loadImage` |
 | Plotly, Vega-Lite, G2 | `withHeadshots`, `withHeadshots`, `headshotMark` | `embed: await embedSources(urls)` |
 
 Plotly, Vega-Lite and G2 draw an image from its URL alone, so sdvplot hands them one round picture per player, made

@@ -59,6 +59,9 @@ export type ColorsFor<T> = T extends readonly Value[] ? string[] : string;
 // @public (undocumented)
 export interface HeadshotPointOptions extends FaceOptions {
     background?: string;
+    createCanvas?: (width: number, height: number) => ImageLike & {
+        getContext(kind: "2d"): unknown;
+    };
     // (undocumented)
     fallback?: PointStyle | "text";
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point chartjs.d.ts
