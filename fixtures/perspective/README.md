@@ -23,11 +23,11 @@ the same warnings by reason, count and teams named (the same parity test). Pytho
   so a manifest refresh would fail the run rather than download. The sdvplot checkout is only read and run.
 - **Logo manifest (Python side):** the CDN's `marks.csv` (56,584 rows, sha256 `bc021c3a…6d60dd9d`, last modified Wed,
   23 Dec 2026 06:44:18 GMT; all but the row count recorded in `meta`).
-  JavaScript's side is this repo's bundled index `39584485cb03`, built from the same manifest.
-- **sdvplot:** commit `1b39a7d2d00f87813871c027e90dc337c79b0b02` (0.3.0); `src/sdvplot/perspective.py` last changed
+  JavaScript's side is this repo's bundled index `0d431e68f6f8`, built from the same manifest.
+- **sdvplot:** commit `1ef8f0af89c6b4a9f1fbf48a4dcf71d70d0927ca` (0.3.0); `src/sdvplot/perspective.py` last changed
   in `519695e2ee4b968b76bd7f2e167116e8ab81ec8a`, `src/sdvplot/_table_themes.py` and its
   `data/table_themes.json` in `6c5d2050c071549df5937aefde868917dd2e6a4a` (the JSON's sha256 is sdvtables'
-  `data/table_themes.json`'s, `041e0790…`); perspective-python 5.5.1; sdvplot index `39584485cb03`,
+  `data/table_themes.json`'s, `041e0790…`); perspective-python 5.5.1; sdvplot index `0d431e68f6f8`,
   the one this repo bundles. All recorded in `meta`.
 - **Inputs (real frames):**
   - the 2024 NFL regular season by offence, from `fixtures/examples/nfl_epa_2024_reg.csv` (nflverse play-by-play):

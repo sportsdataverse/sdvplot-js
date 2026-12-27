@@ -14145,184 +14145,10 @@
 "team_id": "25"
 },
 {
-"team_id": "AIK"
+"team_id": "VHC"
 },
 {
-"team_id": "AIK"
-},
-{
-"team_id": "AIS"
-},
-{
-"team_id": "AIS"
-},
-{
-"team_id": "AHC"
-},
-{
-"team_id": "AHC"
-},
-{
-"team_id": "BIK"
-},
-{
-"team_id": "BIK"
-},
-{
-"team_id": "BOR"
-},
-{
-"team_id": "BOR"
-},
-{
-"team_id": "BIF"
-},
-{
-"team_id": "BIF"
-},
-{
-"team_id": "DIF"
-},
-{
-"team_id": "DIF"
-},
-{
-"team_id": "VIT"
-},
-{
-"team_id": "VIT"
-},
-{
-"team_id": "HV71"
-},
-{
-"team_id": "HV71"
-},
-{
-"team_id": "HIF"
-},
-{
-"team_id": "HIF"
-},
-{
-"team_id": "HUD"
-},
-{
-"team_id": "HUD"
-},
-{
-"team_id": "IFB"
-},
-{
-"team_id": "IFB"
-},
-{
-"team_id": "MIF"
-},
-{
-"team_id": "MIF"
-},
-{
-"team_id": "IFSH"
-},
-{
-"team_id": "IFSH"
-},
-{
-"team_id": "TRO"
-},
-{
-"team_id": "TRO"
-},
-{
-"team_id": "ARB"
-},
-{
-"team_id": "ARB"
-},
-{
-"team_id": "IKO"
-},
-{
-"team_id": "IKO"
-},
-{
-"team_id": "IKP"
-},
-{
-"team_id": "IKP"
-},
-{
-"team_id": "KHC"
-},
-{
-"team_id": "KHC"
-},
-{
-"team_id": "KHK"
-},
-{
-"team_id": "KHK"
-},
-{
-"team_id": "KRI"
-},
-{
-"team_id": "KRI"
-},
-{
-"team_id": "LIF"
-},
-{
-"team_id": "LIF"
-},
-{
-"team_id": "MAR"
-},
-{
-"team_id": "MAR"
-},
-{
-"team_id": "MODO"
-},
-{
-"team_id": "MODO"
-},
-{
-"team_id": "MIK"
-},
-{
-"team_id": "MIK"
-},
-{
-"team_id": "NYB"
-},
-{
-"team_id": "NYB"
-},
-{
-"team_id": "NHK"
-},
-{
-"team_id": "NHK"
-},
-{
-"team_id": "RBK"
-},
-{
-"team_id": "RBK"
-},
-{
-"team_id": "SAIK"
-},
-{
-"team_id": "SAIK"
-},
-{
-"team_id": "SSK"
-},
-{
-"team_id": "SSK"
+"team_id": "VHC"
 },
 {
 "team_id": "TIK"
@@ -14331,46 +14157,100 @@
 "team_id": "TIK"
 },
 {
-"team_id": "TAIF"
+"team_id": "DIF"
 },
 {
-"team_id": "TAIF"
+"team_id": "DIF"
 },
 {
-"team_id": "VHC"
+"team_id": "AIS"
 },
 {
-"team_id": "VHC"
+"team_id": "AIS"
 },
 {
-"team_id": "VIS"
+"team_id": "IFB"
 },
 {
-"team_id": "VIS"
+"team_id": "IFB"
 },
 {
-"team_id": "VSB"
+"team_id": "NYB"
 },
 {
-"team_id": "VSB"
+"team_id": "NYB"
 },
 {
-"team_id": "VVIK"
+"team_id": "OSIK"
 },
 {
-"team_id": "VVIK"
+"team_id": "OSIK"
 },
 {
-"team_id": "VIK"
+"team_id": "MIK"
 },
 {
-"team_id": "VIK"
+"team_id": "MIK"
 },
 {
-"team_id": "VLH"
+"team_id": "BOR"
 },
 {
-"team_id": "VLH"
+"team_id": "BOR"
+},
+{
+"team_id": "IFSH"
+},
+{
+"team_id": "IFSH"
+},
+{
+"team_id": "OSIK"
+},
+{
+"team_id": "OSIK"
+},
+{
+"team_id": "LIF"
+},
+{
+"team_id": "LIF"
+},
+{
+"team_id": "TRO"
+},
+{
+"team_id": "TRO"
+},
+{
+"team_id": "MODO"
+},
+{
+"team_id": "MODO"
+},
+{
+"team_id": "IKO"
+},
+{
+"team_id": "IKO"
+},
+{
+"team_id": "KHK"
+},
+{
+"team_id": "KHK"
+},
+{
+"team_id": "SSK"
+},
+{
+"team_id": "SSK"
+},
+{
+"team_id": "RBK"
+},
+{
+"team_id": "RBK"
 },
 {
 "team_id": "OHK"
@@ -14379,10 +14259,130 @@
 "team_id": "OHK"
 },
 {
-"team_id": "OSIK"
+"team_id": "AIK"
 },
 {
-"team_id": "OSIK"
+"team_id": "AIK"
+},
+{
+"team_id": "NYB"
+},
+{
+"team_id": "NYB"
+},
+{
+"team_id": "VIK"
+},
+{
+"team_id": "VIK"
+},
+{
+"team_id": "VIT"
+},
+{
+"team_id": "VIT"
+},
+{
+"team_id": "MIF"
+},
+{
+"team_id": "MIF"
+},
+{
+"team_id": "NHK"
+},
+{
+"team_id": "NHK"
+},
+{
+"team_id": "VIS"
+},
+{
+"team_id": "VIS"
+},
+{
+"team_id": "IKP"
+},
+{
+"team_id": "IKP"
+},
+{
+"team_id": "AHC"
+},
+{
+"team_id": "AHC"
+},
+{
+"team_id": "VVIK"
+},
+{
+"team_id": "VVIK"
+},
+{
+"team_id": "VLH"
+},
+{
+"team_id": "VLH"
+},
+{
+"team_id": "HIF"
+},
+{
+"team_id": "HIF"
+},
+{
+"team_id": "HV71"
+},
+{
+"team_id": "HV71"
+},
+{
+"team_id": "SAIK"
+},
+{
+"team_id": "SAIK"
+},
+{
+"team_id": "KRI"
+},
+{
+"team_id": "KRI"
+},
+{
+"team_id": "BIF"
+},
+{
+"team_id": "BIF"
+},
+{
+"team_id": "BIK"
+},
+{
+"team_id": "BIK"
+},
+{
+"team_id": "VSB"
+},
+{
+"team_id": "VSB"
+},
+{
+"team_id": "KHC"
+},
+{
+"team_id": "KHC"
+},
+{
+"team_id": "ARB"
+},
+{
+"team_id": "ARB"
+},
+{
+"team_id": "MIK"
+},
+{
+"team_id": "MIK"
 },
 {
 "team_id": "AHC"
@@ -16591,6 +16591,12 @@
 },
 {
 "team_id": "60"
+},
+{
+"team_id": "41"
+},
+{
+"team_id": "41"
 },
 {
 "team_id": "41"
@@ -23463,154 +23469,10 @@
 "team_id": "2"
 },
 {
-"team_id": "26"
+"team_id": "25"
 },
 {
-"team_id": "26"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "2"
-},
-{
-"team_id": "2"
-},
-{
-"team_id": "27"
-},
-{
-"team_id": "27"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "4"
-},
-{
-"team_id": "4"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": null
-},
-{
-"team_id": null
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "14"
-},
-{
-"team_id": "14"
-},
-{
-"team_id": null
-},
-{
-"team_id": null
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "21"
-},
-{
-"team_id": "21"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "22"
-},
-{
-"team_id": "22"
-},
-{
-"team_id": null
-},
-{
-"team_id": null
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "30"
-},
-{
-"team_id": "30"
-},
-{
-"team_id": "2"
-},
-{
-"team_id": "2"
-},
-{
-"team_id": "24"
-},
-{
-"team_id": "24"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "19"
-},
-{
-"team_id": "19"
+"team_id": "25"
 },
 {
 "team_id": "13"
@@ -23619,52 +23481,28 @@
 "team_id": "13"
 },
 {
-"team_id": "24"
-},
-{
-"team_id": "24"
-},
-{
-"team_id": "15"
-},
-{
-"team_id": "15"
-},
-{
 "team_id": "2"
 },
 {
 "team_id": "2"
 },
 {
-"team_id": "12"
+"team_id": "3"
 },
 {
-"team_id": "12"
+"team_id": "3"
 },
 {
-"team_id": "29"
+"team_id": "17"
 },
 {
-"team_id": "29"
+"team_id": "17"
 },
 {
-"team_id": "25"
+"team_id": "20"
 },
 {
-"team_id": "25"
-},
-{
-"team_id": "23"
-},
-{
-"team_id": "23"
-},
-{
-"team_id": "7"
-},
-{
-"team_id": "7"
+"team_id": "20"
 },
 {
 "team_id": "4"
@@ -23673,22 +23511,70 @@
 "team_id": "4"
 },
 {
-"team_id": "21"
+"team_id": "9"
 },
 {
-"team_id": "21"
+"team_id": "9"
 },
 {
-"team_id": "28"
+"team_id": "24"
 },
 {
-"team_id": "28"
+"team_id": "24"
 },
 {
-"team_id": "5"
+"team_id": "17"
 },
 {
-"team_id": "5"
+"team_id": "17"
+},
+{
+"team_id": "13"
+},
+{
+"team_id": "13"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": null
+},
+{
+"team_id": null
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "1"
+},
+{
+"team_id": "1"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": null
+},
+{
+"team_id": null
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "15"
 },
 {
 "team_id": "9"
@@ -23697,10 +23583,130 @@
 "team_id": "9"
 },
 {
-"team_id": "19"
+"team_id": "11"
 },
 {
-"team_id": "19"
+"team_id": "11"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "26"
+},
+{
+"team_id": "26"
+},
+{
+"team_id": "26"
+},
+{
+"team_id": "26"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": null
+},
+{
+"team_id": null
+},
+{
+"team_id": "22"
+},
+{
+"team_id": "22"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "22"
+},
+{
+"team_id": "22"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "10"
+},
+{
+"team_id": "10"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "20"
+},
+{
+"team_id": "20"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "26"
+},
+{
+"team_id": "26"
+},
+{
+"team_id": "6"
+},
+{
+"team_id": "6"
+},
+{
+"team_id": "27"
+},
+{
+"team_id": "27"
 },
 {
 "team_id": "26"
@@ -25947,202 +25953,10 @@
 "team_id": "3"
 },
 {
-"team_id": "23"
-},
-{
-"team_id": "23"
-},
-{
-"team_id": "21"
-},
-{
-"team_id": "21"
-},
-{
-"team_id": "2"
-},
-{
-"team_id": "2"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "27"
-},
-{
-"team_id": "27"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "5"
-},
-{
-"team_id": "5"
-},
-{
-"team_id": "2"
-},
-{
-"team_id": "2"
-},
-{
-"team_id": "22"
-},
-{
-"team_id": "22"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "7"
-},
-{
-"team_id": "7"
-},
-{
-"team_id": "29"
-},
-{
-"team_id": "29"
-},
-{
-"team_id": "7"
-},
-{
-"team_id": "7"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "9"
-},
-{
-"team_id": "9"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "30"
-},
-{
-"team_id": "30"
-},
-{
 "team_id": "24"
 },
 {
 "team_id": "24"
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "15"
-},
-{
-"team_id": "15"
-},
-{
-"team_id": "13"
-},
-{
-"team_id": "13"
-},
-{
-"team_id": "5"
-},
-{
-"team_id": "5"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "14"
-},
-{
-"team_id": "14"
-},
-{
-"team_id": "22"
-},
-{
-"team_id": "22"
-},
-{
-"team_id": "19"
-},
-{
-"team_id": "19"
 },
 {
 "team_id": "8"
@@ -26151,22 +25965,16 @@
 "team_id": "8"
 },
 {
-"team_id": "27"
+"team_id": "30"
 },
 {
-"team_id": "27"
+"team_id": "30"
 },
 {
-"team_id": "17"
+"team_id": "22"
 },
 {
-"team_id": "17"
-},
-{
-"team_id": "13"
-},
-{
-"team_id": "13"
+"team_id": "22"
 },
 {
 "team_id": "7"
@@ -26175,16 +25983,214 @@
 "team_id": "7"
 },
 {
-"team_id": "26"
+"team_id": "3"
 },
 {
-"team_id": "26"
+"team_id": "3"
+},
+{
+"team_id": "27"
+},
+{
+"team_id": "27"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "3"
 },
 {
 "team_id": "23"
 },
 {
 "team_id": "23"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "22"
+},
+{
+"team_id": "22"
+},
+{
+"team_id": "13"
+},
+{
+"team_id": "13"
+},
+{
+"team_id": "5"
+},
+{
+"team_id": "5"
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "6"
+},
+{
+"team_id": "6"
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "9"
+},
+{
+"team_id": "9"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "12"
+},
+{
+"team_id": "12"
+},
+{
+"team_id": "12"
+},
+{
+"team_id": "12"
+},
+{
+"team_id": "11"
+},
+{
+"team_id": "11"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "12"
+},
+{
+"team_id": "12"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "18"
+},
+{
+"team_id": "18"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "2"
+},
+{
+"team_id": "2"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "21"
+},
+{
+"team_id": "21"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "9"
+},
+{
+"team_id": "9"
+},
+{
+"team_id": "27"
+},
+{
+"team_id": "27"
+},
+{
+"team_id": "13"
+},
+{
+"team_id": "13"
+},
+{
+"team_id": "13"
+},
+{
+"team_id": "13"
+},
+{
+"team_id": "20"
+},
+{
+"team_id": "20"
+},
+{
+"team_id": "27"
+},
+{
+"team_id": "27"
+},
+{
+"team_id": "10"
+},
+{
+"team_id": "10"
 },
 {
 "team_id": "3"
@@ -40293,190 +40299,10 @@
 "team_id": "23"
 },
 {
-"team_id": "13"
-},
-{
-"team_id": "13"
-},
-{
-"team_id": "29"
-},
-{
-"team_id": "29"
-},
-{
-"team_id": "5"
-},
-{
-"team_id": "5"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "3"
-},
-{
-"team_id": "3"
-},
-{
-"team_id": "15"
-},
-{
-"team_id": "15"
-},
-{
-"team_id": "28"
-},
-{
-"team_id": "28"
-},
-{
-"team_id": "8"
-},
-{
-"team_id": "8"
-},
-{
-"team_id": "29"
-},
-{
-"team_id": "29"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "10"
-},
-{
-"team_id": "10"
-},
-{
-"team_id": "9"
-},
-{
-"team_id": "9"
-},
-{
-"team_id": "24"
-},
-{
-"team_id": "24"
-},
-{
-"team_id": "30"
-},
-{
-"team_id": "30"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "28"
-},
-{
-"team_id": "28"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": null
-},
-{
-"team_id": null
-},
-{
-"team_id": "10"
-},
-{
-"team_id": "10"
-},
-{
-"team_id": "19"
-},
-{
-"team_id": "19"
-},
-{
-"team_id": "22"
-},
-{
-"team_id": "22"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "8"
-},
-{
-"team_id": "8"
-},
-{
-"team_id": "3"
-},
-{
-"team_id": "3"
-},
-{
-"team_id": "34"
-},
-{
-"team_id": "34"
-},
-{
-"team_id": null
-},
-{
-"team_id": null
-},
-{
-"team_id": "19"
-},
-{
-"team_id": "19"
-},
-{
 "team_id": "33"
 },
 {
 "team_id": "33"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "25"
-},
-{
-"team_id": "25"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "6"
 },
 {
 "team_id": "21"
@@ -40485,22 +40311,40 @@
 "team_id": "21"
 },
 {
-"team_id": "18"
+"team_id": "5"
 },
 {
-"team_id": "18"
+"team_id": "5"
 },
 {
-"team_id": "1"
+"team_id": "21"
 },
 {
-"team_id": "1"
+"team_id": "21"
 },
 {
-"team_id": "16"
+"team_id": "12"
 },
 {
-"team_id": "16"
+"team_id": "12"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "28"
+},
+{
+"team_id": "28"
+},
+{
+"team_id": "24"
+},
+{
+"team_id": "24"
 },
 {
 "team_id": "29"
@@ -40509,16 +40353,10 @@
 "team_id": "29"
 },
 {
-"team_id": "34"
+"team_id": "22"
 },
 {
-"team_id": "34"
-},
-{
-"team_id": "2"
-},
-{
-"team_id": "2"
+"team_id": "22"
 },
 {
 "team_id": "10"
@@ -40527,10 +40365,178 @@
 "team_id": "10"
 },
 {
+"team_id": "11"
+},
+{
+"team_id": "11"
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "12"
+},
+{
+"team_id": "12"
+},
+{
+"team_id": "4"
+},
+{
+"team_id": "4"
+},
+{
+"team_id": "28"
+},
+{
+"team_id": "28"
+},
+{
+"team_id": "20"
+},
+{
+"team_id": "20"
+},
+{
+"team_id": "33"
+},
+{
+"team_id": "33"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "10"
+},
+{
+"team_id": "10"
+},
+{
+"team_id": "25"
+},
+{
+"team_id": "25"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "34"
+},
+{
+"team_id": "34"
+},
+{
+"team_id": null
+},
+{
+"team_id": null
+},
+{
+"team_id": "9"
+},
+{
+"team_id": "9"
+},
+{
+"team_id": "11"
+},
+{
+"team_id": "11"
+},
+{
+"team_id": "20"
+},
+{
+"team_id": "20"
+},
+{
 "team_id": "14"
 },
 {
 "team_id": "14"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "28"
+},
+{
+"team_id": "28"
+},
+{
+"team_id": "27"
+},
+{
+"team_id": "27"
+},
+{
+"team_id": "34"
+},
+{
+"team_id": "34"
+},
+{
+"team_id": "18"
+},
+{
+"team_id": "18"
+},
+{
+"team_id": "10"
+},
+{
+"team_id": "10"
+},
+{
+"team_id": "13"
+},
+{
+"team_id": "13"
 },
 {
 "team_id": "22"
@@ -42651,10 +42657,16 @@
 "team_id": "13"
 },
 {
-"team_id": "18"
+"team_id": "124292"
 },
 {
-"team_id": "18"
+"team_id": "124292"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "17"
 },
 {
 "team_id": "2"
@@ -42663,16 +42675,10 @@
 "team_id": "2"
 },
 {
-"team_id": "3"
+"team_id": "13"
 },
 {
-"team_id": "3"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "18"
+"team_id": "13"
 },
 {
 "team_id": "17"
@@ -42681,10 +42687,10 @@
 "team_id": "17"
 },
 {
-"team_id": "13"
+"team_id": "11"
 },
 {
-"team_id": "13"
+"team_id": "11"
 },
 {
 "team_id": "28"
@@ -42693,70 +42699,10 @@
 "team_id": "28"
 },
 {
-"team_id": "11"
+"team_id": "13"
 },
 {
-"team_id": "11"
-},
-{
-"team_id": "7"
-},
-{
-"team_id": "7"
-},
-{
-"team_id": "29"
-},
-{
-"team_id": "29"
-},
-{
-"team_id": "37"
-},
-{
-"team_id": "37"
-},
-{
-"team_id": "8"
-},
-{
-"team_id": "8"
-},
-{
-"team_id": "4"
-},
-{
-"team_id": "4"
-},
-{
-"team_id": "129764"
-},
-{
-"team_id": "129764"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "5"
-},
-{
-"team_id": "5"
-},
-{
-"team_id": "14"
-},
-{
-"team_id": "14"
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "11"
+"team_id": "13"
 },
 {
 "team_id": "23"
@@ -42765,112 +42711,10 @@
 "team_id": "23"
 },
 {
-"team_id": "27"
-},
-{
-"team_id": "27"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "17"
-},
-{
-"team_id": "9"
-},
-{
-"team_id": "9"
-},
-{
-"team_id": "26"
-},
-{
-"team_id": "26"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "124292"
-},
-{
-"team_id": "124292"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "12"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "1"
-},
-{
-"team_id": "13"
-},
-{
-"team_id": "13"
-},
-{
-"team_id": "25"
-},
-{
-"team_id": "25"
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "15"
-},
-{
-"team_id": "15"
-},
-{
 "team_id": "4"
 },
 {
 "team_id": "4"
-},
-{
-"team_id": "30"
-},
-{
-"team_id": "30"
-},
-{
-"team_id": "7"
-},
-{
-"team_id": "7"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
 },
 {
 "team_id": "22"
@@ -42879,16 +42723,178 @@
 "team_id": "22"
 },
 {
-"team_id": "37"
+"team_id": "8"
 },
 {
-"team_id": "37"
+"team_id": "8"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "1"
+},
+{
+"team_id": "1"
+},
+{
+"team_id": "5"
+},
+{
+"team_id": "5"
+},
+{
+"team_id": null
+},
+{
+"team_id": null
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "29"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "28"
+},
+{
+"team_id": "28"
 },
 {
 "team_id": "19"
 },
 {
 "team_id": "19"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "10"
+},
+{
+"team_id": "10"
+},
+{
+"team_id": "11"
+},
+{
+"team_id": "11"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "15"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "4"
+},
+{
+"team_id": "4"
+},
+{
+"team_id": "2"
+},
+{
+"team_id": "2"
+},
+{
+"team_id": "124292"
+},
+{
+"team_id": "124292"
+},
+{
+"team_id": "9"
+},
+{
+"team_id": "9"
+},
+{
+"team_id": "25"
+},
+{
+"team_id": "25"
+},
+{
+"team_id": "6"
+},
+{
+"team_id": "6"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "23"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "7"
+},
+{
+"team_id": "14"
+},
+{
+"team_id": "14"
+},
+{
+"team_id": "22"
+},
+{
+"team_id": "22"
+},
+{
+"team_id": "9"
+},
+{
+"team_id": "9"
 },
 {
 "team_id": "21"
@@ -49299,10 +49305,22 @@
 "team_id": "MIK"
 },
 {
+"team_id": "ÖRE"
+},
+{
+"team_id": "ÖRE"
+},
+{
 "team_id": "RBK"
 },
 {
 "team_id": "RBK"
+},
+{
+"team_id": "SKE"
+},
+{
+"team_id": "SKE"
 },
 {
 "team_id": "SKE"
@@ -50385,28 +50403,28 @@
 "team_id": null
 },
 {
-"team_id": "20630"
+"team_id": "8451"
 },
 {
-"team_id": "20630"
-},
-{
-"team_id": "3852"
-},
-{
-"team_id": "3852"
-},
-{
-"team_id": "17373"
-},
-{
-"team_id": "17373"
+"team_id": "8451"
 },
 {
 "team_id": "438"
 },
 {
 "team_id": "438"
+},
+{
+"team_id": "642"
+},
+{
+"team_id": "642"
+},
+{
+"team_id": "19349"
+},
+{
+"team_id": "19349"
 },
 {
 "team_id": null
@@ -50427,52 +50445,22 @@
 "team_id": "8625"
 },
 {
-"team_id": "13"
+"team_id": "187"
 },
 {
-"team_id": "13"
+"team_id": "187"
 },
 {
-"team_id": "2686"
+"team_id": "280"
 },
 {
-"team_id": "2686"
+"team_id": "280"
 },
 {
-"team_id": null
+"team_id": "308"
 },
 {
-"team_id": null
-},
-{
-"team_id": null
-},
-{
-"team_id": null
-},
-{
-"team_id": "3891"
-},
-{
-"team_id": "3891"
-},
-{
-"team_id": "7369"
-},
-{
-"team_id": "7369"
-},
-{
-"team_id": "2653"
-},
-{
-"team_id": "2653"
-},
-{
-"team_id": "2640"
-},
-{
-"team_id": "2640"
+"team_id": "308"
 },
 {
 "team_id": null
@@ -50487,10 +50475,40 @@
 "team_id": null
 },
 {
+"team_id": "9747"
+},
+{
+"team_id": "9747"
+},
+{
+"team_id": "18284"
+},
+{
+"team_id": "18284"
+},
+{
+"team_id": "9967"
+},
+{
+"team_id": "9967"
+},
+{
+"team_id": "5518"
+},
+{
+"team_id": "5518"
+},
+{
 "team_id": null
 },
 {
 "team_id": null
+},
+{
+"team_id": "20555"
+},
+{
+"team_id": "20555"
 },
 {
 "team_id": "7825"
@@ -50505,28 +50523,16 @@
 "team_id": null
 },
 {
-"team_id": null
+"team_id": "20651"
 },
 {
-"team_id": null
+"team_id": "20651"
 },
 {
-"team_id": "15515"
+"team_id": "2564"
 },
 {
-"team_id": "15515"
-},
-{
-"team_id": "20288"
-},
-{
-"team_id": "20288"
-},
-{
-"team_id": "8419"
-},
-{
-"team_id": "8419"
+"team_id": "2564"
 },
 {
 "team_id": null
@@ -50541,34 +50547,16 @@
 "team_id": null
 },
 {
-"team_id": null
+"team_id": "1007"
 },
 {
-"team_id": null
+"team_id": "1007"
 },
 {
-"team_id": null
+"team_id": "130899"
 },
 {
-"team_id": null
-},
-{
-"team_id": "18224"
-},
-{
-"team_id": "18224"
-},
-{
-"team_id": "11884"
-},
-{
-"team_id": "11884"
-},
-{
-"team_id": "3362"
-},
-{
-"team_id": "3362"
+"team_id": "130899"
 },
 {
 "team_id": null
@@ -50583,10 +50571,16 @@
 "team_id": null
 },
 {
-"team_id": "20620"
+"team_id": null
 },
 {
-"team_id": "20620"
+"team_id": null
+},
+{
+"team_id": "190"
+},
+{
+"team_id": "190"
 },
 {
 "team_id": null
@@ -50595,25 +50589,22 @@
 "team_id": null
 },
 {
-"team_id": "18283"
+"team_id": "22411"
 },
 {
-"team_id": "18283"
+"team_id": "22411"
 },
 {
-"team_id": null
+"team_id": "2555"
 },
 {
-"team_id": null
+"team_id": "2555"
 },
 {
-"team_id": "20345"
+"team_id": "15366"
 },
 {
-"team_id": "20345"
-},
-{
-"team_id": null
+"team_id": "15366"
 },
 {
 "team_id": null
@@ -50622,7 +50613,34 @@
 "team_id": null
 },
 {
-"team_id": null
+"team_id": "551"
+},
+{
+"team_id": "551"
+},
+{
+"team_id": "107"
+},
+{
+"team_id": "107"
+},
+{
+"team_id": "18825"
+},
+{
+"team_id": "18825"
+},
+{
+"team_id": "7206"
+},
+{
+"team_id": "7206"
+},
+{
+"team_id": "15362"
+},
+{
+"team_id": "15362"
 },
 {
 "team_id": "5684"
@@ -56886,22 +56904,22 @@
 "team_id": "14"
 },
 {
-"team_id": "18"
+"team_id": "3"
 },
 {
-"team_id": "18"
+"team_id": "3"
 },
 {
-"team_id": "19"
+"team_id": "20"
 },
 {
-"team_id": "19"
+"team_id": "20"
 },
 {
-"team_id": "132052"
+"team_id": "129689"
 },
 {
-"team_id": "132052"
+"team_id": "129689"
 },
 {
 "team_id": "11"
@@ -56922,28 +56940,10 @@
 "team_id": "9"
 },
 {
-"team_id": "19"
+"team_id": "132052"
 },
 {
-"team_id": "19"
-},
-{
-"team_id": "129689"
-},
-{
-"team_id": "129689"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "11"
+"team_id": "132052"
 },
 {
 "team_id": "5"
@@ -56952,46 +56952,16 @@
 "team_id": "5"
 },
 {
-"team_id": "16"
+"team_id": "129689"
 },
 {
-"team_id": "16"
+"team_id": "129689"
 },
 {
-"team_id": "17"
+"team_id": "8"
 },
 {
-"team_id": "17"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "14"
-},
-{
-"team_id": "14"
-},
-{
-"team_id": "132052"
-},
-{
-"team_id": "132052"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "16"
-},
-{
-"team_id": "6"
-},
-{
-"team_id": "6"
+"team_id": "8"
 },
 {
 "team_id": "3"
@@ -57000,64 +56970,10 @@
 "team_id": "3"
 },
 {
-"team_id": "131935"
+"team_id": "9"
 },
 {
-"team_id": "131935"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "129689"
-},
-{
-"team_id": "129689"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "18"
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "11"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "20"
-},
-{
-"team_id": "131935"
-},
-{
-"team_id": "131935"
-},
-{
-"team_id": "8"
-},
-{
-"team_id": "8"
-},
-{
-"team_id": "8"
-},
-{
-"team_id": "8"
+"team_id": "9"
 },
 {
 "team_id": "6"
@@ -57066,10 +56982,52 @@
 "team_id": "6"
 },
 {
-"team_id": "17"
+"team_id": "9"
 },
 {
-"team_id": "17"
+"team_id": "9"
+},
+{
+"team_id": "132052"
+},
+{
+"team_id": "132052"
+},
+{
+"team_id": "18"
+},
+{
+"team_id": "18"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "19"
+},
+{
+"team_id": "131935"
+},
+{
+"team_id": "131935"
+},
+{
+"team_id": "8"
+},
+{
+"team_id": "8"
 },
 {
 "team_id": "132052"
@@ -57084,10 +57042,22 @@
 "team_id": "9"
 },
 {
+"team_id": "6"
+},
+{
+"team_id": "6"
+},
+{
 "team_id": "8"
 },
 {
 "team_id": "8"
+},
+{
+"team_id": "18"
+},
+{
+"team_id": "18"
 },
 {
 "team_id": "17"
@@ -57096,10 +57066,40 @@
 "team_id": "17"
 },
 {
+"team_id": "3"
+},
+{
+"team_id": "3"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "16"
+},
+{
+"team_id": "131935"
+},
+{
+"team_id": "131935"
+},
+{
+"team_id": "11"
+},
+{
+"team_id": "11"
+},
+{
 "team_id": "5"
 },
 {
 "team_id": "5"
+},
+{
+"team_id": "6"
+},
+{
+"team_id": "6"
 },
 {
 "team_id": "19"
@@ -57108,10 +57108,28 @@
 "team_id": "19"
 },
 {
-"team_id": "9"
+"team_id": "17"
 },
 {
-"team_id": "9"
+"team_id": "17"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "17"
+},
+{
+"team_id": "6"
+},
+{
+"team_id": "6"
+},
+{
+"team_id": "5"
+},
+{
+"team_id": "5"
 },
 {
 "team_id": "9"

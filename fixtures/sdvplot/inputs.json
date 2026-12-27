@@ -28291,361 +28291,13 @@
 },
 {
 "league": "ha",
-"value": "AIK",
+"value": "Vimmerby Hockey",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ha",
-"value": "AIK",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Almtuna IS",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Almtuna IS",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Asplöven HC",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Asplöven HC",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "BIK Karlskoga",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "BIK Karlskoga",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Borås HC",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Borås HC",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Brynäs IF",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Brynäs IF",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Djurgården Hockey",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Djurgården Hockey",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "HC Vita Hästen",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "HC Vita Hästen",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "HV71",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "HV71",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Hammarby IF",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Hammarby IF",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Huddinge IK",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Huddinge IK",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "IF Björklöven",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "IF Björklöven",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "IF Malmö Redhawks",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "IF Malmö Redhawks",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "IF Sundsvall Hockey",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "IF Sundsvall Hockey",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "IF Troja-Ljungby",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "IF Troja-Ljungby",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "IFK Arboga",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "IFK Arboga",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "IK Oskarshamn",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "IK Oskarshamn",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "IK Pantern",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "IK Pantern",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Kalmar HC",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Kalmar HC",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Karlskrona HK",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Karlskrona HK",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Kristianstads IK",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Kristianstads IK",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Leksands IF",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Leksands IF",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Mariestad BoIS",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Mariestad BoIS",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "MoDo Hockey",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "MoDo Hockey",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Mora IK",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Mora IK",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Nybro Vikings",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Nybro Vikings",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Nyköpings HK",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Nyköpings HK",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Rögle BK",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Rögle BK",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Skellefteå AIK",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Skellefteå AIK",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "ha",
-"value": "Södertälje SK",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "ha",
-"value": "Södertälje SK",
+"value": "Vimmerby Hockey",
 "season": null,
 "id_system": "name"
 },
@@ -28663,85 +28315,193 @@
 },
 {
 "league": "ha",
-"value": "Tingsryds AIF",
+"value": "Djurgården Hockey",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ha",
-"value": "Tingsryds AIF",
+"value": "Djurgården Hockey",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ha",
-"value": "Vimmerby Hockey",
+"value": "Almtuna IS",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ha",
-"value": "Vimmerby Hockey",
+"value": "Almtuna IS",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ha",
-"value": "Visby Roma HK",
+"value": "IF Björklöven",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ha",
-"value": "Visby Roma HK",
+"value": "IF Björklöven",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ha",
-"value": "Väsby IK HK",
+"value": "Nybro Vikings",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ha",
-"value": "Väsby IK HK",
+"value": "Nybro Vikings",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ha",
-"value": "Västerviks IK",
+"value": "Östersund IK",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ha",
-"value": "Västerviks IK",
+"value": "Östersund IK",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ha",
-"value": "Västerås IK",
+"value": "Mora IK",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ha",
-"value": "Västerås IK",
+"value": "Mora IK",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "ha",
-"value": "Växjö Lakers",
+"value": "Borås HC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ha",
-"value": "Växjö Lakers",
+"value": "Borås HC",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "IF Sundsvall Hockey",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "IF Sundsvall Hockey",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "ÖIK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "ÖIK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Leksands IF",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Leksands IF",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "IF Troja-Ljungby",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "IF Troja-Ljungby",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "MoDo Hockey",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "MoDo Hockey",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "IK Oskarshamn",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "IK Oskarshamn",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Karlskrona HK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Karlskrona HK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Södertälje SK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Södertälje SK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Rögle BK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Rögle BK",
 "season": null,
 "id_system": "name"
 },
@@ -28759,13 +28519,253 @@
 },
 {
 "league": "ha",
-"value": "Östersund IK",
+"value": "AIK",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "ha",
-"value": "Östersund IK",
+"value": "AIK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "NVIF",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "NVIF",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Västerås IK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Västerås IK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "HC Vita Hästen",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "HC Vita Hästen",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "IF Malmö Redhawks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "IF Malmö Redhawks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Nyköpings HK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Nyköpings HK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Visby Roma HK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Visby Roma HK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "IK Pantern",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "IK Pantern",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Asplöven HC",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Asplöven HC",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Västerviks IK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Västerviks IK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Växjö Lakers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Växjö Lakers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Hammarby IF",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Hammarby IF",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "HV71",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "HV71",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Skellefteå AIK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Skellefteå AIK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Kristianstads IK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Kristianstads IK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Brynäs IF",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Brynäs IF",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "BIK Karlskoga",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "BIK Karlskoga",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Väsby IK HK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Väsby IK HK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "Kalmar HC",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "Kalmar HC",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "IFK Arboga",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "IFK Arboga",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "ha",
+"value": "MORA",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "ha",
+"value": "MORA",
 "season": null,
 "id_system": "name"
 },
@@ -33194,6 +33194,18 @@
 {
 "league": "lkl",
 "value": "Hipocredit",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "lkl",
+"value": "Jonavos Hipocredit",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "lkl",
+"value": "Jonavos Hipocredit",
 "season": null,
 "id_system": "name"
 },
@@ -46927,301 +46939,13 @@
 },
 {
 "league": "mlb",
-"value": "San Francisco Giants",
+"value": "San Diego Padres",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "San Francisco Giants",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Reds",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Reds",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Boston",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Boston",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Rockies",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Rockies",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Cincinnati",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Cincinnati",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Orioles",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Orioles",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "White Sox",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "White Sox",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Nationals",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Nationals",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Chicago",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Chicago",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Athletics",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Athletics",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Toronto",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Toronto",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Los Angeles",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Los Angeles",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Chicago Cubs",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Chicago Cubs",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Mets",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Mets",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Cincinnati Reds",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Cincinnati Reds",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Detroit",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Detroit",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Philadelphia",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Philadelphia",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "New York",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "New York",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Washington Nationals",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Washington Nationals",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Rays",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Rays",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Boston Red Sox",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Boston Red Sox",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "St. Louis",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "St. Louis",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Houston",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Houston",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Baltimore",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Baltimore",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "mlb",
-"value": "Los Angeles Dodgers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "mlb",
-"value": "Los Angeles Dodgers",
+"value": "San Diego Padres",
 "season": null,
 "id_system": "name"
 },
@@ -47239,6 +46963,78 @@
 },
 {
 "league": "mlb",
+"value": "Boston Red Sox",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Boston Red Sox",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Angels",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Angels",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Cincinnati Reds",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Cincinnati Reds",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Nationals",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Nationals",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "White Sox",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "White Sox",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Minnesota Twins",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Minnesota Twins",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
 "value": "Cardinals",
 "season": null,
 "id_system": "auto"
@@ -47246,6 +47042,102 @@
 {
 "league": "mlb",
 "value": "Cardinals",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Cincinnati",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Cincinnati",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Texas Rangers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Texas Rangers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "L.A. Dodgers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "L.A. Dodgers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Chicago",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Chicago",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Los Angeles Dodgers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Los Angeles Dodgers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Baltimore Orioles",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Baltimore Orioles",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Cubs",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Cubs",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "New York",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "New York",
 "season": null,
 "id_system": "name"
 },
@@ -47263,61 +47155,133 @@
 },
 {
 "league": "mlb",
-"value": "Red Sox",
+"value": "Twins",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "Red Sox",
+"value": "Twins",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mlb",
-"value": "Seattle",
+"value": "Philadelphia Athletics",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "Seattle",
+"value": "Philadelphia Athletics",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mlb",
-"value": "Diamondbacks",
+"value": "L.A. Angels",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "Diamondbacks",
+"value": "L.A. Angels",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mlb",
-"value": "San Diego",
+"value": "San Francisco Giants",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "San Diego",
+"value": "San Francisco Giants",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mlb",
-"value": "Pittsburgh",
+"value": "Giants",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "Pittsburgh",
+"value": "Giants",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Milwaukee Brewers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Milwaukee Brewers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Chicago",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Chicago",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Philadelphia",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Philadelphia",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Kansas City",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Kansas City",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Atlanta",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Atlanta",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Philadelphia Phillies",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Philadelphia Phillies",
 "season": null,
 "id_system": "name"
 },
@@ -47335,73 +47299,121 @@
 },
 {
 "league": "mlb",
-"value": "Chicago White Sox",
+"value": "Boston Braves",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "Chicago White Sox",
+"value": "Boston Braves",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mlb",
-"value": "New York Mets",
+"value": "Pittsburgh Pirates",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "New York Mets",
+"value": "Pittsburgh Pirates",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mlb",
-"value": "Marlins",
+"value": "New York Yankees",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "Marlins",
+"value": "New York Yankees",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mlb",
-"value": "Cleveland",
+"value": "Pirates",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "Cleveland",
+"value": "Pirates",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mlb",
-"value": "Twins",
+"value": "Washington",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "Twins",
+"value": "Washington",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "mlb",
-"value": "Dodgers",
+"value": "Milwaukee Braves",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "mlb",
-"value": "Dodgers",
+"value": "Milwaukee Braves",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Kansas City Royals",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Kansas City Royals",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "San Francisco",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "San Francisco",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Tigers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Tigers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "mlb",
+"value": "Colorado Rockies",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "mlb",
+"value": "Colorado Rockies",
 "season": null,
 "id_system": "name"
 },
@@ -51895,258 +51907,6 @@
 },
 {
 "league": "nba",
-"value": "Sacramento",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Sacramento",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Phoenix Suns",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Phoenix Suns",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Celtics",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Celtics",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Atlanta",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Atlanta",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Dallas Mavericks",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Dallas Mavericks",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "New York",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "New York",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Washington Wizards",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Washington Wizards",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Minnesota",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Minnesota",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Cleveland",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Cleveland",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Boston Celtics",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Boston Celtics",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Trail Blazers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Trail Blazers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "LA Clippers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "LA Clippers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Clippers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Clippers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Mavericks",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Mavericks",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Denver",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Denver",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Grizzlies",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Grizzlies",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Nuggets",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Nuggets",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Minnesota Timberwolves",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Minnesota Timberwolves",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Warriors",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Warriors",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Philadelphia",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Philadelphia",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Charlotte",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Charlotte",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
 "value": "San Antonio",
 "season": null,
 "id_system": "auto"
@@ -52154,138 +51914,6 @@
 {
 "league": "nba",
 "value": "San Antonio",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Indiana",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Indiana",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Bucks",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Bucks",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Lakers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Lakers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Cavaliers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Cavaliers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "LA",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "LA",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Brooklyn Nets",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Brooklyn Nets",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Philadelphia 76ers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Philadelphia 76ers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "76ers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "76ers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Heat",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Heat",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Portland",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Portland",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Orlando Magic",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Orlando Magic",
 "season": null,
 "id_system": "name"
 },
@@ -52303,37 +51931,25 @@
 },
 {
 "league": "nba",
-"value": "Washington",
+"value": "Charlotte",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nba",
-"value": "Washington",
+"value": "Charlotte",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nba",
-"value": "Nets",
+"value": "Portland",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nba",
-"value": "Nets",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nba",
-"value": "Los Angeles Lakers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nba",
-"value": "Los Angeles Lakers",
+"value": "Portland",
 "season": null,
 "id_system": "name"
 },
@@ -52351,25 +51967,421 @@
 },
 {
 "league": "nba",
-"value": "Utah",
+"value": "New Orleans Pelicans",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nba",
-"value": "Utah",
+"value": "New Orleans Pelicans",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nba",
-"value": "Sacramento Kings",
+"value": "Washington Wizards",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nba",
-"value": "Sacramento Kings",
+"value": "Washington Wizards",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "NO/Oklahoma City Hornets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "NO/Oklahoma City Hornets",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Cincinnati Royals",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Cincinnati Royals",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Denver",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Denver",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Trail Blazers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Trail Blazers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "LA Lakers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "LA Lakers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Cleveland",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Cleveland",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Memphis",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Memphis",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Dallas Mavericks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Dallas Mavericks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Grizzlies",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Grizzlies",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "New Orleans/Oklahoma City Hornets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "New Orleans/Oklahoma City Hornets",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Bucks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Bucks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Warriors",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Warriors",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Pelicans",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Pelicans",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "LA",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "LA",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "San Diego Clippers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "San Diego Clippers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Indiana",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Indiana",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Minnesota",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Minnesota",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "LA Clippers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "LA Clippers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Orlando Magic",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Orlando Magic",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Knicks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Knicks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Brooklyn Nets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Brooklyn Nets",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Celtics",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Celtics",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Sacramento",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Sacramento",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Fort Wayne Pistons",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Fort Wayne Pistons",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Phoenix Suns",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Phoenix Suns",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "New York Nets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "New York Nets",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Philadelphia Warriors",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Philadelphia Warriors",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Washington",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Washington",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Minneapolis Lakers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Minneapolis Lakers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "L.A. Lakers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "L.A. Lakers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "76ers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "76ers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Capital Bullets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Capital Bullets",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nba",
+"value": "Rockets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nba",
+"value": "Rockets",
 "season": null,
 "id_system": "name"
 },
@@ -80587,373 +80599,13 @@
 },
 {
 "league": "nfl",
-"value": "Raiders",
+"value": "Ravens",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nfl",
-"value": "Raiders",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Panthers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Panthers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Browns",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Browns",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Patriots",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Patriots",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Chicago Bears",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Chicago Bears",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Miami",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Miami",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Washington",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Washington",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Lions",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Lions",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Carolina",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Carolina",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Atlanta Falcons",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Atlanta Falcons",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Tennessee",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Tennessee",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Green Bay Packers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Green Bay Packers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Chargers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Chargers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Jacksonville",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Jacksonville",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Chiefs",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Chiefs",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Commanders",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Commanders",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Minnesota",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Minnesota",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Los Angeles",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Los Angeles",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Titans",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Titans",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "New York Giants",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "New York Giants",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Arizona Cardinals",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Arizona Cardinals",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Saints",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Saints",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Detroit",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Detroit",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Bears",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Bears",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Houston",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Houston",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "New York",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "New York",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Giants",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Giants",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Baltimore Ravens",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Baltimore Ravens",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "New York Jets",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "New York Jets",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "49ers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "49ers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nfl",
-"value": "Cowboys",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nfl",
-"value": "Cowboys",
+"value": "Ravens",
 "season": null,
 "id_system": "name"
 },
@@ -80971,37 +80623,121 @@
 },
 {
 "league": "nfl",
-"value": "New Orleans",
+"value": "Browns",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nfl",
-"value": "New Orleans",
+"value": "Browns",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nfl",
-"value": "Atlanta",
+"value": "Philadelphia Eagles",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nfl",
-"value": "Atlanta",
+"value": "Philadelphia Eagles",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nfl",
-"value": "Vikings",
+"value": "Chiefs",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nfl",
-"value": "Vikings",
+"value": "Chiefs",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "N.Y. Giants",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "N.Y. Giants",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Washington Football Team",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Washington Football Team",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Los Angeles Chargers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Los Angeles Chargers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Carolina",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Carolina",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Chicago Cardinals",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Chicago Cardinals",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Tennessee Oilers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Tennessee Oilers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Indianapolis",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Indianapolis",
 "season": null,
 "id_system": "name"
 },
@@ -81019,6 +80755,138 @@
 },
 {
 "league": "nfl",
+"value": "Kansas City Chiefs",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Kansas City Chiefs",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Bengals",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Bengals",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Commanders",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Commanders",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "N.Y. Jets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "N.Y. Jets",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Baltimore Ravens",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Baltimore Ravens",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Vikings",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Vikings",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "New York Giants",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "New York Giants",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Houston Oilers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Houston Oilers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "San Francisco",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "San Francisco",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Detroit Lions",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Detroit Lions",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Lions",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Lions",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
 "value": "Houston Texans",
 "season": null,
 "id_system": "auto"
@@ -81031,13 +80899,157 @@
 },
 {
 "league": "nfl",
-"value": "Buffalo Bills",
+"value": "New York",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nfl",
-"value": "Buffalo Bills",
+"value": "New York",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Green Bay",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Green Bay",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Baltimore Colts",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Baltimore Colts",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "New York Jets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "New York Jets",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Rams",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Rams",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Broncos",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Broncos",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Patriots",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Patriots",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "New England",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "New England",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Panthers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Panthers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Washington",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Washington",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Buccaneers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Buccaneers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Houston",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Houston",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nfl",
+"value": "Saints",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nfl",
+"value": "Saints",
 "season": null,
 "id_system": "name"
 },
@@ -81055,13 +81067,13 @@
 },
 {
 "league": "nfl",
-"value": "Rams",
+"value": "Raiders",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nfl",
-"value": "Rams",
+"value": "Raiders",
 "season": null,
 "id_system": "name"
 },
@@ -85303,337 +85315,37 @@
 },
 {
 "league": "nhl",
-"value": "Sharks",
+"value": "Seattle Kraken",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "Sharks",
+"value": "Seattle Kraken",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nhl",
-"value": "Sabres",
+"value": "Quebec Nordiques",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "Sabres",
+"value": "Quebec Nordiques",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nhl",
-"value": "Calgary",
+"value": "Buffalo Sabres",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "Calgary",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "San Jose",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "San Jose",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Colorado",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Colorado",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "New York Rangers",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "New York Rangers",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Winnipeg",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Winnipeg",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "New Jersey",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "New Jersey",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Carolina",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Carolina",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Blue Jackets",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Blue Jackets",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Vegas",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Vegas",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Kings",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Kings",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Chicago",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Chicago",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Mammoth",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Mammoth",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Colorado Avalanche",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Colorado Avalanche",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Detroit Red Wings",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Detroit Red Wings",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Ottawa",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Ottawa",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "New Jersey Devils",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "New Jersey Devils",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Washington Capitals",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Washington Capitals",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Predators",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Predators",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Avalanche",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Avalanche",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Stars",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Stars",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Florida",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Florida",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Boston Bruins",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Boston Bruins",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Kraken",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Kraken",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Pittsburgh Penguins",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Pittsburgh Penguins",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Islanders",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Islanders",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "Boston",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "Boston",
+"value": "Buffalo Sabres",
 "season": null,
 "id_system": "name"
 },
@@ -85651,37 +85363,253 @@
 },
 {
 "league": "nhl",
-"value": "Anaheim",
+"value": "Colorado Avalanche",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "Anaheim",
+"value": "Colorado Avalanche",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nhl",
-"value": "Devils",
+"value": "New Jersey Devils",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "Devils",
+"value": "New Jersey Devils",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nhl",
-"value": "San Jose Sharks",
+"value": "Winnipeg",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "San Jose Sharks",
+"value": "Winnipeg",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "N.Y. Rangers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "N.Y. Rangers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Capitals",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Capitals",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Chicago Blackhawks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Chicago Blackhawks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Vancouver",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Vancouver",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Kings",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Kings",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Carolina",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Carolina",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Los Angeles Kings",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Los Angeles Kings",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Boston",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Boston",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Detroit",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Detroit",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "New York",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "New York",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Blue Jackets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Blue Jackets",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Washington",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Washington",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Philadelphia Flyers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Philadelphia Flyers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Jets",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Jets",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "St. Louis",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "St. Louis",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Flames",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Flames",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Montreal Canadiens",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Montreal Canadiens",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Kansas City Scouts",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Kansas City Scouts",
 "season": null,
 "id_system": "name"
 },
@@ -85699,6 +85627,18 @@
 },
 {
 "league": "nhl",
+"value": "Hurricanes",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Hurricanes",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
 "value": "Blackhawks",
 "season": null,
 "id_system": "auto"
@@ -85711,13 +85651,97 @@
 },
 {
 "league": "nhl",
-"value": "Wild",
+"value": "Buffalo",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "Wild",
+"value": "Buffalo",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Seattle",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Seattle",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Dallas",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Dallas",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Anaheim Ducks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Anaheim Ducks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Oilers",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Oilers",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Pittsburgh Penguins",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Pittsburgh Penguins",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Washington Capitals",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Washington Capitals",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "nhl",
+"value": "Colorado",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "nhl",
+"value": "Colorado",
 "season": null,
 "id_system": "name"
 },
@@ -85735,49 +85759,37 @@
 },
 {
 "league": "nhl",
-"value": "Lightning",
+"value": "Senators",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "Lightning",
+"value": "Senators",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nhl",
-"value": "Canucks",
+"value": "Vancouver Canucks",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "Canucks",
+"value": "Vancouver Canucks",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "nhl",
-"value": "Vegas Golden Knights",
+"value": "Dallas Stars",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "nhl",
-"value": "Vegas Golden Knights",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "nhl",
-"value": "St. Louis",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "nhl",
-"value": "St. Louis",
+"value": "Dallas Stars",
 "season": null,
 "id_system": "name"
 },
@@ -98599,6 +98611,18 @@
 },
 {
 "league": "shl",
+"value": "OHK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "shl",
+"value": "OHK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "shl",
 "value": "Rögle BK",
 "season": null,
 "id_system": "auto"
@@ -98606,6 +98630,18 @@
 {
 "league": "shl",
 "value": "Rögle BK",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "shl",
+"value": "SAIK",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "shl",
+"value": "SAIK",
 "season": null,
 "id_system": "name"
 },
@@ -100771,37 +100807,13 @@
 },
 {
 "league": "soccer",
-"value": "South Alabama Jaguars",
+"value": "South Africa U20",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "South Alabama Jaguars",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "soccer",
-"value": "Rostov",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "soccer",
-"value": "Rostov",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "soccer",
-"value": "Barranquilla FC",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "soccer",
-"value": "Barranquilla FC",
+"value": "South Africa U20",
 "season": null,
 "id_system": "name"
 },
@@ -100814,6 +100826,30 @@
 {
 "league": "soccer",
 "value": "Rosenborg",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "soccer",
+"value": "Barrow",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "soccer",
+"value": "Barrow",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "soccer",
+"value": "Romania U21",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "soccer",
+"value": "Romania U21",
 "season": null,
 "id_system": "name"
 },
@@ -100855,37 +100891,37 @@
 },
 {
 "league": "soccer",
-"value": "Los Andes",
+"value": "Los Angeles Galaxy",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Los Andes",
+"value": "Los Angeles Galaxy",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Barcelona SC",
+"value": "Barnet",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Barcelona SC",
+"value": "Barnet",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Bristol City",
+"value": "Bristol Rovers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Bristol City",
+"value": "Bristol Rovers",
 "season": null,
 "id_system": "name"
 },
@@ -100903,85 +100939,85 @@
 },
 {
 "league": "soccer",
-"value": "Fleetwood Town",
+"value": "Florida Atlantic Owls",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Fleetwood Town",
+"value": "Florida Atlantic Owls",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Atletico Balboa",
+"value": "Atletico Rafaela",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Atletico Balboa",
+"value": "Atletico Rafaela",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Guyana",
+"value": "Güemes",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Guyana",
+"value": "Güemes",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Bahamas",
+"value": "Bahia",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Bahamas",
+"value": "Bahia",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "California Golden Bears",
+"value": "Cambodia",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "California Golden Bears",
+"value": "Cambodia",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Mercer Bears",
+"value": "Memphis Tigers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Mercer Bears",
+"value": "Memphis Tigers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Kazakhstan",
+"value": "Kennesaw State Owls",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Kazakhstan",
+"value": "Kennesaw State Owls",
 "season": null,
 "id_system": "name"
 },
@@ -100999,97 +101035,97 @@
 },
 {
 "league": "soccer",
-"value": "Oakland Golden Grizzlies",
+"value": "OH Leuven",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Oakland Golden Grizzlies",
+"value": "OH Leuven",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Dominican Republic",
+"value": "Dominican Republic U23",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Dominican Republic",
+"value": "Dominican Republic U23",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Shanghai Port FC",
+"value": "Shamrock Rovers",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Shanghai Port FC",
+"value": "Shamrock Rovers",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Canberra United ",
+"value": "Canisius Griffins",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Canberra United ",
+"value": "Canisius Griffins",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Honduras U17",
+"value": "Houston Christian Huskies",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Honduras U17",
+"value": "Houston Christian Huskies",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "DePaul Blue Demons",
+"value": "Defensor Sporting",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "DePaul Blue Demons",
+"value": "Defensor Sporting",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Netherlands",
+"value": "Neom SC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Netherlands",
+"value": "Neom SC",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Chicago State Cougars",
+"value": "Chile",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Chicago State Cougars",
+"value": "Chile",
 "season": null,
 "id_system": "name"
 },
@@ -101107,73 +101143,73 @@
 },
 {
 "league": "soccer",
-"value": "New Zealand U23",
+"value": "New Zealand U17",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "New Zealand U23",
+"value": "New Zealand U17",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Red Star FC 93",
+"value": "Red Bull New York",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Red Star FC 93",
+"value": "Red Bull New York",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "NK Celje",
+"value": "NJIT Highlanders",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "NK Celje",
+"value": "NJIT Highlanders",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Omaha Mavericks",
+"value": "Olivet",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Omaha Mavericks",
+"value": "Olivet",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Lindenwood Lions",
+"value": "Linfield",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Lindenwood Lions",
+"value": "Linfield",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "North Dakota Fighting Hawks",
+"value": "North Carolina Courage",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "North Dakota Fighting Hawks",
+"value": "North Carolina Courage",
 "season": null,
 "id_system": "name"
 },
@@ -101191,61 +101227,61 @@
 },
 {
 "league": "soccer",
-"value": "FK Liepaja",
+"value": "FK Sarajevo",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "FK Liepaja",
+"value": "FK Sarajevo",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Bolivia",
+"value": "Bologna",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Bolivia",
+"value": "Bologna",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Richmond Spiders",
+"value": "Richards Bay FC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Richmond Spiders",
+"value": "Richards Bay FC",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "UIC Flames",
+"value": "UD Logroñés",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "UIC Flames",
+"value": "UD Logroñés",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "soccer",
-"value": "Portugal",
+"value": "Portland Thorns FC",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "soccer",
-"value": "Portugal",
+"value": "Portland Thorns FC",
 "season": null,
 "id_system": "name"
 },
@@ -113773,37 +113809,37 @@
 },
 {
 "league": "wnba",
-"value": "Connecticut Sun",
+"value": "Dallas",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wnba",
-"value": "Connecticut Sun",
+"value": "Dallas",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "wnba",
-"value": "Sky",
+"value": "Atlanta",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wnba",
-"value": "Sky",
+"value": "Atlanta",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "wnba",
-"value": "Fire",
+"value": "Golden State",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wnba",
-"value": "Fire",
+"value": "Golden State",
 "season": null,
 "id_system": "name"
 },
@@ -113833,61 +113869,25 @@
 },
 {
 "league": "wnba",
-"value": "New York",
+"value": "New York Liberty",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wnba",
-"value": "New York",
+"value": "New York Liberty",
 "season": null,
 "id_system": "name"
 },
 {
 "league": "wnba",
-"value": "Chicago Sky",
+"value": "Fire",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wnba",
-"value": "Chicago Sky",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Golden State Valkyries",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Golden State Valkyries",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Washington",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Washington",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Mercury",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Mercury",
+"value": "Fire",
 "season": null,
 "id_system": "name"
 },
@@ -113905,265 +113905,13 @@
 },
 {
 "league": "wnba",
-"value": "Mystics",
+"value": "Valkyries",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wnba",
-"value": "Mystics",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Las Vegas",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Las Vegas",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Los Angeles",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Los Angeles",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Seattle",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Seattle",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Portland",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Portland",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Washington Mystics",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Washington Mystics",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Sparks",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Sparks",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Dallas",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Dallas",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Toronto Tempo",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Toronto Tempo",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Dream",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Dream",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Golden State",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Golden State",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Connecticut",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Connecticut",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Sun",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Sun",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Phoenix Mercury",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Phoenix Mercury",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Atlanta Dream",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Atlanta Dream",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Tempo",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Tempo",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Lynx",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Lynx",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Minnesota Lynx",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Minnesota Lynx",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Los Angeles Sparks",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Los Angeles Sparks",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Las Vegas Aces",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Las Vegas Aces",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "Portland Fire",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "Portland Fire",
-"season": null,
-"id_system": "name"
-},
-{
-"league": "wnba",
-"value": "New York Liberty",
-"season": null,
-"id_system": "auto"
-},
-{
-"league": "wnba",
-"value": "New York Liberty",
+"value": "Valkyries",
 "season": null,
 "id_system": "name"
 },
@@ -114181,6 +113929,198 @@
 },
 {
 "league": "wnba",
+"value": "Detroit Shock",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Detroit Shock",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "N.Y. Liberty",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "N.Y. Liberty",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "L.A. Sparks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "L.A. Sparks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Liberty",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Liberty",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Portland Fire",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Portland Fire",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Connecticut",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Connecticut",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Washington Mystics",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Washington Mystics",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Sky",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Sky",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Chicago Sky",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Chicago Sky",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Toronto",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Toronto",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Minnesota Lynx",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Minnesota Lynx",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Portland",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Portland",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "New York",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "New York",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Sparks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Sparks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Lynx",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Lynx",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Connecticut Sun",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Connecticut Sun",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
 "value": "Aces",
 "season": null,
 "id_system": "auto"
@@ -114188,6 +114128,54 @@
 {
 "league": "wnba",
 "value": "Aces",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Dallas Wings",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Dallas Wings",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Mystics",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Mystics",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Tempo",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Tempo",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Mercury",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Mercury",
 "season": null,
 "id_system": "name"
 },
@@ -114205,6 +114193,18 @@
 },
 {
 "league": "wnba",
+"value": "Los Angeles",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Los Angeles",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
 "value": "Chicago",
 "season": null,
 "id_system": "auto"
@@ -114217,13 +114217,49 @@
 },
 {
 "league": "wnba",
-"value": "Liberty",
+"value": "San Antonio Silver Stars",
 "season": null,
 "id_system": "auto"
 },
 {
 "league": "wnba",
-"value": "Liberty",
+"value": "San Antonio Silver Stars",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Utah Starzz",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Utah Starzz",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "LA Sparks",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "LA Sparks",
+"season": null,
+"id_system": "name"
+},
+{
+"league": "wnba",
+"value": "Indiana Fever",
+"season": null,
+"id_system": "auto"
+},
+{
+"league": "wnba",
+"value": "Indiana Fever",
 "season": null,
 "id_system": "name"
 },

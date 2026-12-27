@@ -13,6 +13,7 @@ export const aliases: readonly Alias[] = [
   {"id_system":"mark","value":"lkl:61","team_id":"61","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Gargždai","team_id":"60","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Hipocredit","team_id":"41","valid_from":null,"valid_to":null},
+  {"id_system":"name","value":"Jonavos Hipocredit","team_id":"41","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Juventus","team_id":"4","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Lietkabelis","team_id":"10","valid_from":null,"valid_to":null},
   {"id_system":"name","value":"Neptūnas","team_id":"5","valid_from":null,"valid_to":null},
