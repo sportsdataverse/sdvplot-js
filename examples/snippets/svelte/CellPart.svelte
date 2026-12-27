@@ -14,5 +14,6 @@
       height={part.height}
       data-sdv-id={part.id}
       data-sdv-kind={part.kind}
+      style={part.clip && `width:${part.height}px;border-radius:50%;object-fit:cover;object-position:top`}
     />{part.text ?? ""}</span
   >{/if}

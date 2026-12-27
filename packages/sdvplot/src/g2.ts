@@ -6,6 +6,7 @@
  * `annotations`, a scale in `scale.color`, the axis labels in `axis.x`. Pure: @antv/g2 is never imported (the types
  * are structural, checked against G2 5.4's own). Call after `loadLeague(league)` / `preloadAll()`.
  */
+import { type FaceOptions, facePlacements } from "./_face.js";
 import {
   type DrawnMark,
   type Row,
@@ -125,7 +126,7 @@ export interface G2MarkOptions extends Shared {
   idSystem?: IdSystem;
 }
 /** `headshotMark` options. */
-export interface G2HeadshotOptions extends Shared {
+export interface G2HeadshotOptions extends Shared, FaceOptions {
   /** Name of the row field holding each headshot's x position. */
   x: string;
   /** Name of the row field holding each headshot's y position. */
@@ -185,7 +186,7 @@ function imageMark(
   const h = checkSize(o.size ?? 24);
   const opacity = checkAlpha(o.alpha ?? 1);
   // markPlacements reads the x/y fields only to drop rows with a missing one; G2 reads them itself, by field name
-  const ps: Placement[] = markPlacements(rows, kind, o);
+  const ps: Placement[] = facePlacements(markPlacements(rows, kind, o), o);
   return {
     type: "image",
     // the whole row, not only x and y: a view's encode (say color: "team") reaches this mark too, and a caller's own

@@ -67,7 +67,8 @@ The grid below is the sample AFC standings on the `sdv` theme, sorted by wins.
 
 `headshot` columns draw ESPN player headshots from the cell's ESPN athlete id, or from an nflverse gsis id with
 `idSystem: "gsis"` (`prepare` loads the gsis map). An id with no headshot keeps the id as text and warns once. A
-headshot has an empty `alt`: it is decorative, as the player's name belongs in a column of its own beside it. This
+headshot has an empty `alt`: it is decorative, as the player's name belongs in a column of its own beside it.
+`clip: "circle"` makes the photos round. This
 leaderboard is on the `booktabs` theme, with each quarterback's team as a `teamColorBar` cell, sorted by net EPA per
 play; New England's value is blank in the sample data, so it sorts last.
 

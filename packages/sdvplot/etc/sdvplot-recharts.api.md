@@ -50,9 +50,10 @@ export interface RechartsDotProps {
 }
 
 // Warning: (ae-forgotten-export) The symbol "Shared" needs to be exported by the entry point recharts.d.ts
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point recharts.d.ts
 //
 // @public
-export interface RechartsHeadshotOptions extends Shared {
+export interface RechartsHeadshotOptions extends Shared, FaceOptions {
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point recharts.d.ts
     idSystem?: HeadshotIdSystem;
     // Warning: (ae-forgotten-export) The symbol "EspnHeadshotLeague" needs to be exported by the entry point recharts.d.ts

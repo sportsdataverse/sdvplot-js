@@ -24,6 +24,7 @@ import {
 import { NUMERIC_KINDS, isMissing } from "./engine.js";
 import { isBlank, toNumber } from "./format.js";
 import { alignOf, labelOf } from "./html/parts.js";
+import { checkClip } from "./round.js";
 import type { ColumnSpec, TableSpec } from "./spec.js";
 import { teamNameSync } from "./team-name.js";
 
@@ -38,6 +39,8 @@ export type CellPart =
       readonly alt: string;
       /** px */
       readonly height: number;
+      /** "circle": draw the headshot round, `height` px across (`object-fit: cover; object-position: top`). */
+      readonly clip?: "circle";
       /** The resolved team id or the player id, as the HTML table's `data-sdv-id`. */
       readonly id: string;
       /** A logo column with `includeName`: the cell's text, drawn after the image. */
@@ -209,13 +212,22 @@ export function tanstackTable<TFeatures extends TableFeatures, TData extends Row
       }
       case "headshot": {
         const h = checkHeight(col.height, "headshot");
+        const clip = checkClip(col.clip, "headshot clip");
         const urls = headshotUrls(col, rows, TS);
         return (ctx) => {
           const raw = text(ctx.getValue());
           const src = urls.get(raw.trim());
           return src === undefined || !render
             ? raw
-            : render({ type: "image", kind: "headshot", src, alt: "", height: h, id: raw.trim() });
+            : render({
+                type: "image",
+                kind: "headshot",
+                src,
+                alt: "",
+                height: h,
+                id: raw.trim(),
+                ...(clip === undefined ? {} : { clip }),
+              });
         };
       }
       default:

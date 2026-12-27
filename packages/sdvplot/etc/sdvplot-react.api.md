@@ -15,6 +15,7 @@ export function Headshot(input: HeadshotProps): ReactElement | null;
 // @public (undocumented)
 export interface HeadshotProps extends ImgProps {
     alt?: string;
+    clip?: "circle";
     fallback?: "none" | "initials";
     height?: number;
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point react.d.ts
@@ -26,10 +27,12 @@ export interface HeadshotProps extends ImgProps {
     // (undocumented)
     league: EspnHeadshotLeague;
     name?: string;
+    placeholder?: string;
     // Warning: (ae-forgotten-export) The symbol "Value" needs to be exported by the entry point react.d.ts
     //
     // (undocumented)
     playerId: Value;
+    ring?: string;
 }
 
 // @public
@@ -200,7 +203,7 @@ export function Wordmark(props: Omit<TeamLogoProps, "markType">): ReactElement |
 
 // Warnings were encountered during analysis:
 //
-// dist/react.d.ts:341:5 - (ae-forgotten-export) The symbol "ColorOptions" needs to be exported by the entry point react.d.ts
+// dist/react.d.ts:350:5 - (ae-forgotten-export) The symbol "ColorOptions" needs to be exported by the entry point react.d.ts
 
 // (No @packageDocumentation comment for this package)
 

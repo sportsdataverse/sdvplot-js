@@ -8,6 +8,7 @@
  * given `loadImage`, which in Node is `@napi-rs/canvas`'s.
  */
 import type { Chart, Plugin, PointStyle, Scale, Tick } from "chart.js";
+import { type FaceOptions, PLACEHOLDER_OPACITY, RING_PX, faceShape, isFace, pickColor } from "./_face.js";
 import { colorPalette } from "./_web.js";
 import { teamColorsSync } from "./colors.js";
 import { contrast, hex6, onColor } from "./contrast.js";
@@ -34,7 +35,7 @@ export interface PointOptions {
    */
   loadImage?: (url: string) => Promise<ImageLike>;
 }
-export interface HeadshotPointOptions {
+export interface HeadshotPointOptions extends FaceOptions {
   league: EspnHeadshotLeague;
   radius?: number;
   idSystem?: HeadshotIdSystem;
@@ -46,6 +47,11 @@ export interface HeadshotPointOptions {
    * See {@link ImageLike}.
    */
   loadImage?: (url: string) => Promise<ImageLike>;
+  /**
+   * Makes the canvas each `clip: "circle"` headshot is drawn on, for Node: pass `@napi-rs/canvas`'s `createCanvas`.
+   * Default: a DOM canvas element.
+   */
+  createCanvas?: (width: number, height: number) => ImageLike & { getContext(kind: "2d"): unknown };
 }
 /** Spread into a scatter / bubble / line dataset: one style per data point, in data order. */
 export interface PointStyles {
@@ -134,9 +140,16 @@ function sized(img: ImageLike, w: number, h: number): ImageLike | null {
 }
 // ponytail: unbounded like `images`; per loader, so two loaders never share an image.
 const loads = new WeakMap<LoadImage, Map<string, Loading>>();
-function loading(load: LoadImage, url: string, h: number, aspect: number): Loading {
+function loading(
+  load: LoadImage,
+  url: string,
+  h: number,
+  aspect: number,
+  finish: (img: ImageLike) => ImageLike = (img) => img,
+  variant = "",
+): Loading {
   const w = Math.round(h * aspect);
-  const key = `${w}x${h} ${url}`;
+  const key = `${w}x${h}${variant} ${url}`;
   const byKey = loads.get(load) ?? new Map<string, Loading>();
   loads.set(load, byKey);
   let m = byKey.get(key);
@@ -151,13 +164,22 @@ function loading(load: LoadImage, url: string, h: number, aspect: number): Loadi
       it.on.clear();
       for (const f of redraws) f();
     };
-    void load(url).then(
-      (img) => land(sized(img, w, h)),
-      (e: unknown) => {
-        warn(`chartjs:loadImage:${url}`, `loadImage failed for ${url} (${String(e)}), so it is not drawn`);
-        land(null);
-      },
-    );
+    const failed = (e: unknown): void => {
+      warn(
+        `chartjs:loadImage:${url}`,
+        `${load === domLoad ? "the image" : "loadImage"} failed for ${url} (${String(e)}), so it is not drawn`,
+      );
+      land(null);
+    };
+    void load(url).then((img) => {
+      let done: ImageLike;
+      try {
+        done = finish(img);
+      } catch (e) {
+        return failed(e);
+      }
+      land(sized(done, w, h));
+    }, failed);
     m = it;
     byKey.set(key, m);
   }
@@ -184,19 +206,96 @@ function textStyle(label: string, h: number, ink: string): HTMLCanvasElement | "
   g.fillText(label, c.width / 2, h / 2);
   return c;
 }
+const domLoad: LoadImage = (url) =>
+  new Promise((resolve, reject) => {
+    const img = needDom("an image point style").createElement("img");
+    img.crossOrigin = "anonymous"; // the photo is drawn on a canvas, which must stay readable
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("the image did not load"));
+    img.src = url;
+  });
+/** Drawn this many times larger than shown, so a round headshot stays sharp on a high-density screen. */
+const DENSITY = 3;
+/** A round headshot's colours as they were when it was asked for, and what makes its canvas. */
+interface Face {
+  tint: string | undefined;
+  ring: string | undefined;
+  createCanvas: HeadshotPointOptions["createCanvas"];
+}
+/** A number for each `createCanvas` given, so a picture one factory could not draw is not another's. */
+const factories = new WeakMap<object, number>();
+let factoryCount = 0;
+function factoryId(make: object | undefined): number {
+  if (make === undefined) return 0;
+  const id = factories.get(make) ?? ++factoryCount;
+  factories.set(make, id);
+  return id;
+}
+/** The photo on a canvas of its own, clipped to a circle `d` px across, over its tint and under its ring. */
+function roundCanvas(photo: ImageLike, d: number, aspect: number, o: Face): ImageLike {
+  const make =
+    o.createCanvas ??
+    ((w: number, h: number) =>
+      Object.assign(needDom('clip: "circle"').createElement("canvas"), { width: w, height: h }));
+  const px = d * DENSITY;
+  const canvas = make(px, px);
+  const g = canvas.getContext("2d") as CanvasRenderingContext2D | null;
+  if (g === null) throw new Error("the canvas has no 2D context");
+  const s = faceShape(px / 2, px / 2, px, aspect);
+  const { tint, ring } = o;
+  const circle = (r: number): void => {
+    g.beginPath();
+    g.arc(s.cx, s.cy, r, 0, 2 * Math.PI);
+  };
+  if (tint !== undefined) {
+    circle(s.r);
+    g.globalAlpha = PLACEHOLDER_OPACITY;
+    g.fillStyle = tint;
+    g.fill();
+    g.globalAlpha = 1;
+  }
+  g.save();
+  circle(s.r);
+  g.clip();
+  g.drawImage(photo as CanvasImageSource, s.x, s.y, s.width, s.height);
+  g.restore();
+  if (ring !== undefined) {
+    g.lineWidth = Math.min(RING_PX * DENSITY, s.r); // a tiny circle has no room for the whole ring
+    circle(s.r - g.lineWidth / 2);
+    g.strokeStyle = ring;
+    g.stroke();
+  }
+  return canvas;
+}
 /** One image per resolvable value at `h` px tall, indexed like `values` (gaps where nothing can be drawn); warns once per call. */
 function imagesFor(
   values: readonly Value[],
   h: number,
   place: PlaceOptions,
   load: LoadImage | undefined,
+  face?: HeadshotPointOptions,
 ): (Mark | undefined)[] {
   const out = new Array<Mark | undefined>(values.length);
   // The row index as x keeps data order; placeSync drops what it cannot draw and warns once per call.
   const idx = values.map((_, i) => i);
-  for (const p of placeSync(idx, idx, values, place))
+  const round = face !== undefined && isFace(face);
+  if (round && face.createCanvas === undefined && typeof document === "undefined")
+    throw new InputError('clip: "circle" without a DOM needs createCanvas: pass @napi-rs/canvas\'s');
+  for (const p of placeSync(idx, idx, values, place)) {
+    if (round) {
+      const f: Face = {
+        tint: pickColor(face.placeholder, p.id),
+        ring: pickColor(face.ring, p.id),
+        createCanvas: face.createCanvas,
+      };
+      const finish = (img: ImageLike): ImageLike => roundCanvas(img, h, p.aspect ?? 1, f);
+      const look = ` circle|${f.tint}|${f.ring}|${factoryId(f.createCanvas)}`;
+      out[p.index] = loading(load ?? domLoad, p.url, h, 1, finish, look);
+      continue;
+    }
     out[p.index] =
       load === undefined ? image(p.url, h, p.aspect ?? 1) : loading(load, p.url, h, p.aspect ?? 1);
+  }
   return out;
 }
 /** The point-style arrays still waiting on a `loadImage` image, for `pointImages` to refresh. */
@@ -209,6 +308,7 @@ function points(
   background: string | undefined,
   place: PlaceOptions,
   load: LoadImage | undefined,
+  face?: HeadshotPointOptions,
 ): PointStyles {
   if (load === undefined) needDom("point styles"); // before resolving, so SSR fails without a resolve warning
   const r = radius ?? 12;
@@ -217,7 +317,7 @@ function points(
   const ink = textInk(background ?? (place.variant === "dark" ? "#000000" : "#ffffff")); // a bad colour throws here
   const styles = new Array<PointStyle>(values.length);
   const waiting: Loading[] = [];
-  imagesFor(values, 2 * r, { ...place, kind }, load).forEach((m, i) => {
+  imagesFor(values, 2 * r, { ...place, kind }, load, face).forEach((m, i) => {
     if (m === undefined) return;
     if (!(m instanceof Loading)) {
       styles[i] = m;
@@ -249,7 +349,11 @@ export function logoPoints(teams: readonly Value[], o: PointOptions): PointStyle
 export function wordmarkPoints(teams: readonly Value[], o: PointOptions): PointStyles {
   return teamPoints(teams, "wordmark", o);
 }
-/** ESPN player headshots as point styles; `idSystem: "gsis"` needs `loadGsis()` first. */
+/**
+ * ESPN player headshots as point styles; `idSystem: "gsis"` needs `loadGsis()` first. With `clip: "circle"` each is a
+ * round picture drawn here once its photo loads, when `pointImages` redraws the chart; in Node give `createCanvas` with
+ * `loadImage`.
+ */
 export function headshotPoints(players: readonly Value[], o: HeadshotPointOptions): PointStyles {
   return points(
     players,
@@ -259,6 +363,7 @@ export function headshotPoints(players: readonly Value[], o: HeadshotPointOption
     o.background,
     { league: o.league, idSystem: o.idSystem ?? "espn" },
     o.loadImage,
+    o,
   );
 }
 

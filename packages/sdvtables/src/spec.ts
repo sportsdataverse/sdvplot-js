@@ -110,6 +110,8 @@ export interface MarkOpts<Row> {
   readonly mark?: "logo" | "wordmark" | "headshot";
   readonly markKey?: keyof Row & string;
   readonly markHeight?: number;
+  /** `"circle"`: a round `headshot` mark, `markHeight` px across. Default: the whole photo. */
+  readonly markClip?: "circle";
 }
 /** The inline-SVG icons iconSet and iconAssign draw (no icon font). */
 export type IconName =
@@ -240,6 +242,8 @@ export type ColumnSpec<Row> =
       readonly league: EspnHeadshotLeague;
       readonly idSystem: HeadshotIdSystem;
       readonly height: number;
+      /** `"circle"`: round headshots, `height` px across. Default: the whole photo. */
+      readonly clip?: "circle";
     })
   | (ColumnBase<Row, NumericKey<Row>> &
       ColorRefOpts<Row> & {

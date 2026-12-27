@@ -66,9 +66,10 @@ export interface G2ColorScale<T = unknown> {
 }
 
 // Warning: (ae-forgotten-export) The symbol "Shared" needs to be exported by the entry point g2.d.ts
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point g2.d.ts
 //
 // @public
-export interface G2HeadshotOptions extends Shared {
+export interface G2HeadshotOptions extends Shared, FaceOptions {
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point g2.d.ts
     idSystem?: HeadshotIdSystem;
     // Warning: (ae-forgotten-export) The symbol "EspnHeadshotLeague" needs to be exported by the entry point g2.d.ts

@@ -1,4 +1,5 @@
 import * as Plot from "@observablehq/plot";
+import { type FaceOptions, roundImage } from "../_face.js";
 import { InputError } from "../errors.js";
 import type { EspnHeadshotLeague } from "../headshots.js";
 import { type Kind, type Placement, checkAlpha, checkHeight, placeSync, placedName } from "../placement.js";
@@ -32,13 +33,11 @@ export interface ImageMarkOptions extends ImagePassThrough {
    * `opacity` also takes a per-row channel. Passing both throws `InputError`.
    */
   alpha?: number;
-  // ponytail: no circular crop on the Plot image marks; add an explicit `clip: "circle"` option, as the d3 faces have
-  // (appendHeadshots), if Plot users need round headshots.
   /**
    * Read by `Plot.dodgeX` / `Plot.dodgeY` as the collision radius in pixels (dodge's own option); the image is never
    * clipped or sized by it. Half the drawn height (`height` × frame height / 2) makes neighbours just touch; a smaller
    * `r` lets them overlap (by design: the images keep their size). Plot's own image mark uses `r` to clip the image to
-   * a circle, while sdvplot uses `r` only for dodge spacing and never clips.
+   * a circle, while sdvplot uses `r` only for dodge spacing (round headshots are `headshots`' `clip: "circle"`).
    */
   r?: Plot.ChannelValue;
 }
@@ -58,7 +57,12 @@ export interface MarkOptions<R> extends ImageMarkOptions {
    */
   id?: Channel<R>;
 }
-export interface HeadshotOptions<R> extends ImageMarkOptions {
+export interface HeadshotOptions<R> extends Omit<ImageMarkOptions, "clip">, Omit<FaceOptions, "clip"> {
+  /**
+   * `"circle"`: round headshots. Each photo is clipped to a circle as tall as the headshot would be (`height`), drawn
+   * 1.15 circles tall so the head fills it. Any other value is Plot's own `clip` (`"frame"`, `true`, ...).
+   */
+  clip?: "circle" | ImageMarkOptions["clip"];
   league: EspnHeadshotLeague;
   player: Channel<R>;
   /** "espn" (default) or "gsis". "gsis" is sync and needs `loadGsis()` to have run first, else this throws InputError. */
@@ -105,6 +109,7 @@ export function sizeRender(
   placed: readonly Placement[],
   kind: Kind,
   ids?: readonly string[],
+  face?: FaceOptions,
 ): Plot.RenderFunction {
   const byRow = new Map(placed.map((p) => [p.index, p]));
   return (index, scales, vals, dimensions, context, next) => {
@@ -128,6 +133,7 @@ export function sizeRender(
       const dy = dataValue(vals, "y", i);
       if (dx !== null) img.setAttribute("data-sdv-x", dx);
       if (dy !== null) img.setAttribute("data-sdv-y", dy);
+      if (face !== undefined) roundImage(img, face, p.id);
     });
     return g;
   };
@@ -184,7 +190,8 @@ export function sameRows<F extends (...args: never[]) => unknown>(f: F): F {
 // check applies; `src` is row-aligned, null where a row is skipped (Plot then drops the row).
 function imageMark<R>(
   input: Data<R>,
-  o: ImageMarkOptions & {
+  o: Omit<ImageMarkOptions, "clip"> & {
+    clip?: "circle" | ImageMarkOptions["clip"];
     league: League | EspnHeadshotLeague;
     season?: unknown;
     variant?: Variant;
@@ -194,6 +201,7 @@ function imageMark<R>(
   kind: Kind,
   key: Channel<R>,
 ): Plot.Markish {
+  const face = kind === "headshot" && o.clip === "circle" ? (o as FaceOptions) : undefined;
   const data = once(input);
   const height = checkHeight(o.height ?? 0.1);
   if (o.alpha !== undefined && o.opacity !== undefined)
@@ -241,15 +249,21 @@ function imageMark<R>(
     variant: _v,
     idSystem: _i,
     id: _id, // sdvplot's link id, stamped by sizeRender: never Plot's
+    clip,
+    ring: _ring,
+    placeholder: _placeholder,
     render,
     transform,
     initializer,
     channels,
     ...rest
-  } = o as typeof o & { team?: unknown; player?: unknown };
+  } = o as typeof o & FaceOptions & { team?: unknown; player?: unknown };
   const { team: _t, player: _p, ...pass } = rest as typeof rest & { team?: unknown; player?: unknown };
   return Plot.image(data as Plot.Data, {
     ...pass,
+    ...(face !== undefined || clip === undefined
+      ? {}
+      : { clip: clip as Exclude<ImageMarkOptions["clip"], undefined> }),
     src: src as Plot.ChannelValue,
     ...(o.opacity === undefined ? { opacity: alpha } : {}),
     // an accessible name per image, as the Vega adapter's (PR #28): "KC logo", "3139477 headshot"
@@ -258,7 +272,7 @@ function imageMark<R>(
     channels: { [name]: { value: kind === "headshot" ? keys : names, label: name }, ...channels },
     ...(transform === undefined ? {} : { transform: sameRows(transform) }),
     ...(initializer === undefined ? {} : { initializer: sameRows(initializer) }),
-    render: compose(render, sizeRender(height, placed, kind, ids)),
+    render: compose(render, sizeRender(height, placed, kind, ids, face)),
   });
 }
 

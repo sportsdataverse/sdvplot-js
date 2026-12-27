@@ -1,5 +1,6 @@
 import { appendSurface as sportyAppendSurface } from "@sportsdataverse/sporty/d3";
 import { type BaseType, type ScaleOrdinal, type Selection, scaleOrdinal } from "d3";
+import { isFace } from "../_face.js";
 import { InputError } from "../errors.js";
 import type { EspnHeadshotLeague } from "../headshots.js";
 import { type Kind, checkAlpha, checkHeight, placeSync, placedName } from "../placement.js";
@@ -145,6 +146,7 @@ export function appendHeadshots<G extends SVGElement, D>(
   players: readonly Value[],
   o: D3HeadshotOptions,
 ): Sel<SVGGElement, D> {
+  isFace(o); // a bad clip throws before anything is drawn
   const g = draw(sel, xs, ys, players, o, "headshot", {
     league: o.league,
     kind: "headshot",

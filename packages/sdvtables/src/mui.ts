@@ -40,6 +40,7 @@ import {
 import { NUMERIC_KINDS } from "./engine.js";
 import { toNumber } from "./format.js";
 import { alignOf, labelOf } from "./html/parts.js";
+import { checkClip } from "./round.js";
 import type { Align, ColumnSpec, TableSpec } from "./spec.js";
 import { teamNameSync } from "./team-name.js";
 import { resolveTheme } from "./themes/index.js";
@@ -141,12 +142,25 @@ const MUI: GridName = {
 };
 const fillClass = (fill: string): string => `sdvt-fill-${fill.slice(1)}`;
 
-function image(src: string, alt: string, height: number, id: string, kind: string): ReactElement {
+function image(
+  src: string,
+  alt: string,
+  height: number,
+  id: string,
+  kind: string,
+  clip?: "circle",
+): ReactElement {
   return createElement("img", {
     src,
     alt,
     height,
-    style: { height: `${height}px`, width: "auto" },
+    style: {
+      height: `${height}px`,
+      width: "auto",
+      ...(clip === undefined
+        ? {}
+        : { width: `${height}px`, borderRadius: "50%", objectFit: "cover", objectPosition: "top" }),
+    },
     "data-sdv-id": id,
     "data-sdv-kind": kind,
   });
@@ -271,6 +285,7 @@ export function dataGridProps<Row>(
       case "headshot": {
         const h = checkHeight(col.height, "headshot");
         tallest = Math.max(tallest, h);
+        const clip = checkClip(col.clip, "headshot clip");
         const urls = headshotUrls(col, rows, MUI);
         return {
           display: "flex",
@@ -278,7 +293,7 @@ export function dataGridProps<Row>(
             const text = cell(raw);
             const url = urls.get(text);
             // decorative: the spec gives a headshot no name, and the player's name sits in its row
-            return url === undefined ? text : image(url, "", h, text, "headshot");
+            return url === undefined ? text : image(url, "", h, text, "headshot", clip);
           },
         };
       }

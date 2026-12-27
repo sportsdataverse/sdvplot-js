@@ -1,5 +1,6 @@
 /** The ECharts adapter: logos, wordmarks and headshots as a `custom` series whose renderItem draws image elements in
  *  data coordinates; axis logos as rich-text axis labels. Pure: echarts is never imported at runtime. */
+import { PLACEHOLDER_OPACITY, RING_PX, faceShape, isFace, pickColor } from "./_face.js";
 import {
   type AxisOptions,
   type HeadshotOptions,
@@ -31,7 +32,7 @@ export interface EChartsAxis {
 export interface EChartsOption {
   xAxis?: EChartsAxis | readonly EChartsAxis[];
   yAxis?: EChartsAxis | readonly EChartsAxis[];
-  series?: readonly (Record<string, unknown> | LogoSeries)[];
+  series?: readonly (Record<string, unknown> | LogoSeries | FaceSeries)[];
   color?: readonly string[];
   grid?: Record<string, unknown>;
 }
@@ -52,6 +53,10 @@ export interface LogoSeries {
   tooltip: { show: false };
   renderItem: (params: RenderParams, api: RenderApi) => RenderedImage;
 }
+/** The series of round headshots (`withHeadshots` with `clip: "circle"`). */
+export interface FaceSeries extends Omit<LogoSeries, "renderItem"> {
+  renderItem: (params: RenderParams, api: RenderApi) => RenderedFace;
+}
 /** echarts types `coordSys` as `{ type: string }`; a cartesian2d series gets x, y, width and height at run time. */
 export interface RenderParams {
   coordSys: { type?: string; x?: number; y?: number; width?: number; height?: number };
@@ -63,6 +68,23 @@ export interface RenderApi {
 export interface RenderedImage {
   type: "image";
   style: { image: string; x: number; y: number; width: number; height: number; opacity?: number };
+}
+interface Circle {
+  cx: number;
+  cy: number;
+  r: number;
+}
+/** A round headshot (`clip: "circle"`): the tint, the photo clipped to its circle and the ring. */
+export interface RenderedFace {
+  type: "group";
+  children: (
+    | (RenderedImage & { clipPath: { type: "circle"; shape: Circle } })
+    | {
+        type: "circle";
+        shape: Circle;
+        style: { fill: string; stroke?: string; lineWidth?: number; opacity: number };
+      }
+  )[];
 }
 
 /** `withLogos` / `withWordmarks` options: the shared ones plus the axes (grid) the series draws on. */
@@ -84,8 +106,19 @@ export interface EChartsHeadshotOptions extends HeadshotOptions {
   z?: number;
 }
 
-// the data row layout; Frame is the axis bookkeeping's grid height in px, the frame its rich labels are sized against
-const Dim = { X: 0, Y: 1, Url: 2, Team: 3, Aspect: 4, Height: 5, Alpha: 6, Frame: 7 } as const;
+// the data row layout; a round headshot's row holds Tint and Ring ("" for none), an axis' row Frame, which is the axis bookkeeping's grid height in px, the frame its rich labels are sized against
+const Dim = {
+  X: 0,
+  Y: 1,
+  Url: 2,
+  Team: 3,
+  Aspect: 4,
+  Height: 5,
+  Alpha: 6,
+  Frame: 7,
+  Tint: 7,
+  Ring: 8,
+} as const;
 
 /** Deep copy of plain objects and arrays. Functions (renderItem, formatters) and class instances are kept by reference:
  *  structuredClone throws a DataCloneError on a function, and ECharts options routinely hold them. */
@@ -123,6 +156,49 @@ export function renderLogo(params: RenderParams, api: RenderApi): RenderedImage 
   };
 }
 
+/** The renderItem of round headshots: `renderLogo`'s place and height, the photo clipped to the circle there. */
+function renderFace(params: RenderParams, api: RenderApi): RenderedFace {
+  const { style } = renderLogo(params, api);
+  const s = faceShape(
+    style.x + style.width / 2,
+    style.y + style.height / 2,
+    style.height,
+    Number(api.value(Dim.Aspect)),
+  );
+  const shape = { cx: s.cx, cy: s.cy, r: s.r };
+  const opacity = style.opacity ?? 1;
+  const tint = String(api.value(Dim.Tint));
+  const ring = String(api.value(Dim.Ring));
+  return {
+    type: "group",
+    children: [
+      ...(tint === ""
+        ? []
+        : [
+            {
+              type: "circle" as const,
+              shape,
+              style: { fill: tint, opacity: opacity * PLACEHOLDER_OPACITY },
+            },
+          ]),
+      {
+        type: "image" as const,
+        style: { ...style, x: s.x, y: s.y, width: s.width, height: s.height },
+        clipPath: { type: "circle" as const, shape },
+      },
+      ...(ring === ""
+        ? []
+        : [
+            {
+              type: "circle" as const,
+              shape,
+              style: { fill: "none", stroke: ring, lineWidth: RING_PX, opacity },
+            },
+          ]),
+    ],
+  };
+}
+
 function add(
   target: unknown,
   rows: readonly Row[],
@@ -132,25 +208,41 @@ function add(
   const h = checkHeight(o.height ?? 0.1);
   const a = checkAlpha(o.alpha ?? 1);
   const option = optionOf(target);
+  const f = o as EChartsHeadshotOptions;
+  const round = kind === "headshot" && isFace(f);
   const ps: Placement[] = markPlacements(rows, kind, o);
   if (ps.length === 0) return option;
   const sources = imageSources(ps, o.embed);
   const [xi, yi, z] = [o.xAxisIndex ?? 0, o.yAxisIndex ?? 0, o.z ?? 100];
-  const series: LogoSeries = {
+  const base: Omit<LogoSeries, "renderItem"> = {
     // the axes and z are in the id: a call on other axes gets its own series, a repeat call on the same ones joins it
-    id: `sdvplot:${kind}${xi === 0 && yi === 0 && z === 100 ? "" : `:${xi}:${yi}:${z}`}`,
+    id: `sdvplot:${kind}${round ? ":circle" : ""}${xi === 0 && yi === 0 && z === 100 ? "" : `:${xi}:${yi}:${z}`}`,
     type: "custom",
     coordinateSystem: "cartesian2d",
     ...(o.xAxisIndex !== undefined ? { xAxisIndex: o.xAxisIndex } : {}),
     ...(o.yAxisIndex !== undefined ? { yAxisIndex: o.yAxisIndex } : {}),
-    data: ps.map((p, i) => [datum(p.x), datum(p.y), sources[i]!, p.id, aspect(p), h, a]),
+    data: ps.map((p, i) => [
+      datum(p.x),
+      datum(p.y),
+      sources[i]!,
+      p.id,
+      aspect(p),
+      h,
+      a,
+      ...(round ? [pickColor(f.placeholder, p.id) ?? "", pickColor(f.ring, p.id) ?? ""] : []),
+    ]),
     encode: { x: Dim.X, y: Dim.Y },
     z,
     silent: true,
     tooltip: { show: false },
-    renderItem: renderLogo,
   };
-  const existing = (option.series ?? []).find((s) => s.id === series.id) as LogoSeries | undefined;
+  const series: LogoSeries | FaceSeries = round
+    ? { ...base, renderItem: renderFace }
+    : { ...base, renderItem: renderLogo };
+  const existing = (option.series ?? []).find((s) => s.id === series.id) as
+    | LogoSeries
+    | FaceSeries
+    | undefined;
   if (existing !== undefined) {
     existing.data = [...existing.data, ...series.data];
     return option;
@@ -193,7 +285,7 @@ export function drawnMarks(option: EChartsOption): DrawnMark[] {
   const opt = optionOf(option);
   return (opt.series ?? [])
     .filter(
-      (s): s is LogoSeries =>
+      (s): s is LogoSeries | FaceSeries =>
         typeof s.id === "string" && s.id.startsWith("sdvplot:") && !s.id.startsWith("sdvplot:axis:"),
     )
     .flatMap((s) =>
@@ -209,7 +301,11 @@ export function drawnMarks(option: EChartsOption): DrawnMark[] {
             },
           },
         );
-        return [String(d[Dim.Team]), at[0], at[1], el.style.height / REF, el.style.image];
+        // a round headshot's height is its circle's
+        const img = el.type === "group" ? el.children.find((c) => c.type === "image") : el;
+        const { image, height } = (img as RenderedImage).style;
+        const h = el.type === "group" ? height / 1.15 : height;
+        return [String(d[Dim.Team]), at[0], at[1], h / REF, image];
       }),
     );
 }

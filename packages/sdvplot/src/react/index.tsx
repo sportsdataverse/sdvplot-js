@@ -7,6 +7,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { PLACEHOLDER_OPACITY, RING_PX, isFace } from "../_face.js";
 import { type ColorOptions, palette } from "../colors.js";
 import { type EspnHeadshotLeague, HEADSHOT_ASPECT, headshotUrl, loadGsis } from "../headshots.js";
 import { getLeagueSync, loadLeague } from "../index-data.js";
@@ -102,6 +103,12 @@ export interface HeadshotProps extends ImgProps {
   fallback?: "none" | "initials";
   /** The player's name, for the initials and the default alt text. */
   name?: string;
+  /** `"circle"`: a round headshot, `height` px across (the initials box too). Default: the whole photo. */
+  clip?: "circle";
+  /** With `clip`: the colour of a 1.5 px ring outside the circle, e.g. the team colour. Default none. */
+  ring?: string;
+  /** With `clip`: the colour of a disc behind the photo, at 0.35 opacity. Default none. */
+  placeholder?: string;
 }
 
 /**
@@ -129,6 +136,8 @@ const useClientLayoutEffect = typeof document === "undefined" ? useEffect : useL
  * import { Headshot } from "@sportsdataverse/sdvplot/react";
  *
  * <Headshot playerId="3918298" league="nfl" height={80} alt="Josh Allen" />;
+ * // round, with a ring in the team colour
+ * <Headshot playerId="3918298" league="nfl" height={80} alt="Josh Allen" clip="circle" ring="#00338d" />;
  * ```
  */
 export function Headshot({
@@ -139,6 +148,9 @@ export function Headshot({
   alt,
   fallback = "none",
   name,
+  clip,
+  ring,
+  placeholder,
   ...imgProps
 }: HeadshotProps): ReactElement | null {
   const [, setGsisReady] = useState(false); // re-render once loadGsis resolves
@@ -164,7 +176,9 @@ export function Headshot({
     src = undefined;
   }
   const label = alt ?? (name || undefined) ?? "Player headshot";
-  const width = Math.round(height * HEADSHOT_ASPECT);
+  const round = isFace({ clip });
+  const width = round ? height : Math.round(height * HEADSHOT_ASPECT);
+  const ringed = ring === undefined ? {} : { boxShadow: `0 0 0 ${RING_PX}px ${ring}` };
   // React replays no error that fired before hydration (or before mount): read the settled image instead. A
   // loading image is not complete yet, and a loaded one has a natural width.
   useClientLayoutEffect(() => {
@@ -184,6 +198,7 @@ export function Headshot({
           height,
           background: "var(--sdv-line, #e2e2e2)",
           color: "var(--sdv-muted, #525252)",
+          ...(round ? { borderRadius: "50%", ...ringed } : {}),
           ...imgProps.style,
         }}
       >
@@ -201,6 +216,24 @@ export function Headshot({
       height={height}
       width={width}
       {...imgProps}
+      {...(round
+        ? {
+            style: {
+              width: height,
+              height,
+              borderRadius: "50%",
+              objectFit: "cover",
+              objectPosition: "top",
+              ...ringed,
+              ...(placeholder === undefined
+                ? {}
+                : {
+                    backgroundColor: `color-mix(in srgb, ${placeholder} ${100 * PLACEHOLDER_OPACITY}%, transparent)`,
+                  }),
+              ...imgProps.style,
+            },
+          }
+        : {})}
       onError={(e) => {
         setFailed(shown);
         imgProps.onError?.(e);

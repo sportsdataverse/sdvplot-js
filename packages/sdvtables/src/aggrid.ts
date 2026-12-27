@@ -53,6 +53,7 @@ import {
 import { NUMERIC_KINDS } from "./engine.js";
 import { toNumber } from "./format.js";
 import { alignOf, labelOf } from "./html/parts.js";
+import { checkClip, roundCss } from "./round.js";
 import type { ColumnSpec, TableSpec } from "./spec.js";
 import { teamNameSync } from "./team-name.js";
 import { resolveTheme } from "./themes/index.js";
@@ -148,6 +149,7 @@ function image(
   height: number,
   id: string,
   kind: string,
+  clip?: "circle",
 ): HTMLImageElement {
   const img = doc.createElement("img");
   img.src = src;
@@ -155,6 +157,7 @@ function image(
   img.height = height;
   img.style.height = `${height}px`;
   img.style.width = "auto";
+  if (clip !== undefined) for (const [k, v] of Object.entries(roundCss(height))) img.style.setProperty(k, v);
   img.dataset.sdvId = id;
   img.dataset.sdvKind = kind;
   return img;
@@ -304,13 +307,14 @@ export function gridOptions<Row>(
       case "headshot": {
         const h = checkHeight(col.height, "headshot");
         tallest = Math.max(tallest, h);
+        const clip = checkClip(col.clip, "headshot clip");
         const urls = headshotUrls(col, rows, AG);
         return {
           cellRenderer: rendererOf(({ value: raw }, doc) => {
             const text = cell(raw);
             const url = urls.get(text);
             // decorative: the spec gives a headshot no name, and the player's name sits in its row
-            return url === undefined ? text : image(doc, url, "", h, text, "headshot");
+            return url === undefined ? text : image(doc, url, "", h, text, "headshot", clip);
           }),
         };
       }

@@ -151,6 +151,28 @@ The backgrounds default to `#ffffff` (light) and `#181a1b` (dark); pass `theme: 
 | `@sportsdataverse/sdvplot/perspective` | Perspective viewer data, the same as sdvplot (Python)'s `sdvplot.perspective` builds: `perspectiveConfig` (a config for `viewer.restore()`: team colours on the Datagrid's team cells and on split charts' series, number formats, a logo column as links; with `mode: "dark"`, Pro Dark and 3:1 contrast; with `theme`, a registry table theme's fonts and sign colours on the Datagrid, from sdvtables' `tableThemeSpec`), `perspectiveLogoColumn` (rows with a logo URL column after the team) (no runtime dependency, and its type declarations name no Perspective type; draw with `@perspective-dev/viewer` >= 5.5.1, an optional peer, with `-datagrid`, `-charts`, `@perspective-dev/client` and `@perspective-dev/server` at the same version; guide: [Perspective](https://plot.sportsdataverse.org/guides/perspective)) |
 | `@sportsdataverse/sdvplot/lightweight-charts` | `withAttribution` (TradingView's attribution logo on by default), `attributionNotice` (puts TradingView's notice, `TRADINGVIEW_NOTICE`, on the page under the chart), `teamSeriesOptions` (a line in team colours; prices read as probabilities or American odds), `logoMarkers` (a series primitive painting team logos at points) (no runtime dependency; draw with `lightweight-charts` >= 5.2.1, an optional peer, Apache-2.0 with an attribution notice) |
 
+## **Round headshots**
+
+Every headshot mark takes `clip: "circle"`, with `ring` (an edge) and `placeholder` (a tint behind the photo): a colour
+or a function of the player id. Plotly, Vega-Lite and G2 draw images by URL alone, so they also need the photos' data:
+`embed: await embedSources(urls)`.
+
+```ts
+import * as Plot from "@observablehq/plot";
+import { headshots } from "@sportsdataverse/sdvplot/plot";
+
+const qbs = [
+  { id: "3139477", yards: 3928, tds: 26, color: "#e31837" }, // Patrick Mahomes, 2024
+  { id: "3918298", yards: 3731, tds: 28, color: "#00338d" }, // Josh Allen, 2024
+];
+const color = (id: string) => qbs.find((q) => q.id === id)?.color ?? "grey";
+Plot.plot({
+  marks: [
+    headshots(qbs, { league: "nfl", x: "yards", y: "tds", player: "id", height: 0.2, clip: "circle", ring: color }),
+  ],
+});
+```
+
 ## **Observable Plot: Plot's own options, transforms and tips**
 
 The `sdvplot/plot` marks compute only what Plot cannot: each row's image URL, its aspect, its size as a fraction of
@@ -170,7 +192,7 @@ and `fy`, `sort`, `filter` and `reverse`, `dx` and `dy`, `className`, `clip`, `o
   `x: { label: null }` to `Plot.plot` to hide one.
 - Under a dodge, `r` is the collision radius in pixels. Half the drawn height makes neighbours just touch; a smaller
   `r` lets them overlap. It never clips or sizes an image. Plot's own image mark uses `r` to clip the image to a
-  circle, while sdvplot uses `r` only for dodge spacing and never clips.
+  circle, while sdvplot uses `r` only for dodge spacing: round headshots are `headshots`' `clip: "circle"`.
 - `alpha` is the Python sdvplot name for a constant `opacity`, kept for parity; Plot's `opacity` also takes a per-row
   channel. Passing both throws `InputError`.
 - A `render`, `transform` or `initializer` you pass is composed with sdvplot's, never replaced: your `render` sees the
