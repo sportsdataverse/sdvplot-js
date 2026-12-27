@@ -178,10 +178,17 @@ for (const [sport, , build] of SURFACES) {
       const rows = files("text_").flatMap((file) => csv(new URL(file, dir)));
       expect(texts.length).toBe(rows.length);
       let delta = 0;
-      rows.forEach(([x, y], k) => {
-        delta = Math.max(delta, Math.abs(texts[k]!.x - Number(x)), Math.abs(texts[k]!.y - Number(y)));
+      rows.forEach(([x, y, , angle], k) => {
+        const t = texts[k]!;
+        delta = Math.max(
+          delta,
+          Math.abs(t.x - Number(x)),
+          Math.abs(t.y - Number(y)),
+          Math.abs(t.rotation - Number(angle)),
+        );
       });
-      expect(delta, "label max |Δ|").toBeLessThan(TOL);
+      expect(delta, "label max |Δ| over x, y, angle").toBeLessThan(TOL);
+      expect(texts.map((t) => t.text)).toEqual(rows.map((r) => r[2]));
       const [x0, y0, x1, y1] = csv(new URL("bbox_full.csv", dir))[0]!.map(Number);
       expect(scene.bbox).toEqual([x0, y0, x1, y1].map((v) => expect.closeTo(v!, 9)));
     });
