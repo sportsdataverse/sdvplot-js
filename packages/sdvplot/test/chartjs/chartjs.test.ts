@@ -102,6 +102,51 @@ describe("point styles", () => {
     expect((h as HTMLImageElement).height).toBe(60);
     expect((h as HTMLImageElement).width).toBe(Math.round((60 * 600) / 436));
   });
+  test('clip: "circle" draws a loaded photo on a canvas of its own, clipped, over the tint and under the ring', async () => {
+    collect();
+    const made: HTMLImageElement[] = [];
+    const create = document.createElement.bind(document);
+    const spy = vi.spyOn(document, "createElement").mockImplementation(((tag: string) => {
+      const node = create(tag);
+      if (tag === "img") made.push(node as HTMLImageElement);
+      return node;
+    }) as never);
+    const o = { league: "nfl", radius: 20, clip: "circle" } as const;
+    const { pointStyle, pointRadius } = headshotPoints(["3139477", "4429160", "4374302"], {
+      ...o,
+      ring: "#e31837",
+      placeholder: (id) => (id === "3139477" ? "#d4d4d4" : "#eeeeee"),
+    });
+    const bare = headshotPoints(["3139477"], o);
+    spy.mockRestore();
+    expect(pointRadius).toBe(20);
+    expect(pointStyle[0]).toBe(false); // nothing is drawn until the photo loads
+    expect(made.map((i) => i.crossOrigin)).toEqual(Array(4).fill("anonymous")); // the canvas stays exportable
+    made[0]?.dispatchEvent(new Event("load"));
+    made[1]?.dispatchEvent(new Event("error"));
+    made[3]?.dispatchEvent(new Event("load"));
+    await vi.waitFor(() => expect(bare.pointStyle[0]).toBeInstanceOf(HTMLCanvasElement));
+    const canvas = pointStyle[0] as HTMLCanvasElement;
+    expect([canvas.width, canvas.height]).toEqual([40, 40]); // what Chart.js draws it at
+    const did = (c: unknown) => calls.get(c as HTMLCanvasElement)?.map(([n]) => n) ?? [];
+    expect(did(canvas)).toEqual([
+      "beginPath",
+      "arc",
+      "fill",
+      "save",
+      "beginPath",
+      "arc",
+      "clip",
+      "drawImage",
+      "restore",
+      "beginPath",
+      "arc",
+      "stroke",
+    ]);
+    expect(did(bare.pointStyle[0])).toEqual(["save", "beginPath", "arc", "clip", "drawImage", "restore"]);
+    expect(pointStyle[1]).toBe(false); // the photo that failed, with a warning
+    expect(warnings.join()).toMatch(/4429160.*so it is not drawn/);
+  });
   test("a real scatter Chart draws each image point style at its own size", () => {
     const pts = logoPoints(["KC", "BUF"], { league: "nfl", radius: 12 });
     const { log } = draw({

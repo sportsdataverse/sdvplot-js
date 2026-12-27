@@ -165,7 +165,10 @@ function loading(
       for (const f of redraws) f();
     };
     const failed = (e: unknown): void => {
-      warn(`chartjs:loadImage:${url}`, `loadImage failed for ${url} (${String(e)}), so it is not drawn`);
+      warn(
+        `chartjs:loadImage:${url}`,
+        `${load === domLoad ? "the image" : "loadImage"} failed for ${url} (${String(e)}), so it is not drawn`,
+      );
       land(null);
     };
     void load(url).then((img) => {

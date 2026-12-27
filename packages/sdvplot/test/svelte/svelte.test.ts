@@ -234,6 +234,21 @@ describe("HeadshotMark", () => {
       Array.from(container.querySelectorAll("circle[stroke]")).map((c) => c.getAttribute("stroke")),
     ).toEqual(["#e31837", "#0080c6"]);
     expect(container.querySelectorAll('circle[fill="#d4d4d4"]')).toHaveLength(2);
+    cleanup();
+    const bare = {
+      data: WEST.slice(0, 2),
+      x: "pf",
+      y: "wins",
+      player: "qb_espn_id",
+      league: "nfl",
+      alpha: 0.5,
+    };
+    const plain = render(Host, {
+      chart: AXES,
+      marks: [{ is: HeadshotMark, props: { ...bare, clip: "circle" } }],
+    });
+    await images(plain.container, 2);
+    expect(plain.container.querySelectorAll("circle")).toHaveLength(2); // the clips alone: no tint, no ring
   });
 });
 

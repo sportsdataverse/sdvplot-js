@@ -278,6 +278,35 @@ describe("libraries that take an image by URL get one round picture", () => {
   });
 });
 
+test("a ring and a tint are each optional, in every adapter", () => {
+  const only = { clip: "circle" } as const;
+  const circles = (root: Element) =>
+    Array.from(root.querySelectorAll("circle")).filter((c) => c.closest("clipPath") === null);
+  const plot = Plot.plot({ marks: [headshots(rows, { ...at, ...only })] }) as unknown as Element;
+  expect(circles(plot)).toHaveLength(0);
+  expect(plot.querySelectorAll("image[clip-path]")).toHaveLength(2);
+  const react = visxShot({ player: "id", league: "nfl", ...only })({ x: 5, y: 6, datum: rows[0] as object });
+  expect(circles(el(`<svg>${renderToStaticMarkup(react as ReactElement)}</svg>`))).toHaveLength(0);
+  expect(circles(el(`<svg>${headshotIcons("nfl", [MAHOMES], only).svgDefs}</svg>`))).toHaveLength(0);
+  const [dot] = headshotDots(rows, { ...at, ...only });
+  expect(
+    el(withPatterns(() => "<svg></svg>", dot ? [dot] : [])({}, {})).querySelector("pattern")?.children,
+  ).toHaveLength(1);
+  const [m] = g2Marks(g2Shot(rows, { ...at, embed, ...only }));
+  expect(decodeURIComponent(String(m?.[4]))).not.toMatch(/stroke|fill-opacity/);
+  const option = echartsShots({ series: [] }, rows, { ...at, ...only });
+  const series = option.series?.[0] as unknown as {
+    data: (string | number)[][];
+    renderItem(p: object, a: object): { children: unknown[] };
+  };
+  const row = series.data[0] as (string | number)[];
+  const drawn = series.renderItem(
+    { coordSys: { height: 100 } },
+    { value: (d: number) => row[d], coord: () => [5, 5] },
+  );
+  expect(drawn.children).toHaveLength(1);
+});
+
 test("<Headshot clip>: a square box cropped to a circle, the ring outside it, the initials box round too", () => {
   const img = el(
     renderToStaticMarkup(
@@ -294,6 +323,10 @@ test("<Headshot clip>: a square box cropped to a circle, the ring outside it, th
     ),
   ).querySelector("span") as HTMLElement;
   expect([box.style.width, box.style.borderRadius]).toEqual(["60px", "50%"]);
+  const tinted = renderToStaticMarkup(
+    <Headshot playerId={MAHOMES} league="nfl" clip="circle" placeholder="#d4d4d4" />,
+  );
+  expect(tinted).toContain("color-mix(in srgb, #d4d4d4 35%, transparent)");
   const whole = renderToStaticMarkup(<Headshot playerId={MAHOMES} league="nfl" ring="red" />);
   expect(whole).not.toContain("style"); // a ring without clip draws nothing
 });
