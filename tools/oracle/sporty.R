@@ -11,7 +11,7 @@ root <- file.path(dirname(dirname(dirname(normalizePath(sub("--file=", "", grep(
 geoms <- list(basketball = geom_basketball, hockey = geom_hockey, football = geom_football,
               soccer = geom_soccer, baseball = geom_baseball, tennis = geom_tennis,
               volleyball = geom_volleyball, curling = geom_curling, lacrosse = geom_lacrosse,
-              softball = geom_softball)
+              softball = geom_softball, flag_football = geom_flag_football)
 # sportyR's exported accessor (2.4.0, #73), not its internal table
 dims <- sapply(names(geoms), sportyR::get_surface_dimensions, simplify = FALSE)
 # Gate (spec §7): the installed sportyR's data must equal the vendored JSON the TS specs are generated from. Every
@@ -34,6 +34,7 @@ ranges$baseball <- c("full", "infield")
 ranges$curling <- c("full", "in bounds only", "house")
 ranges$lacrosse <- c("full", "in bounds only", "offense", "defense")
 ranges$softball <- c("full", "infield")
+ranges$flag_football <- c("full", "in bounds only", "offense", "defense")
 # Writes a built plot's polygon layers and ggfittext labels into dir; returns c(polygons, texts)
 dump <- function(g, dir) {
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
@@ -66,7 +67,7 @@ bbox <- function(g, file) {
 }
 # One league per sport for the unit and translation cases (sportyR #74 scales the whole plot once; #76 football numbers)
 unit_league <- c(basketball = "nba", hockey = "nhl", football = "ncaa", soccer = "epl", baseball = "mlb", tennis = "atp",
-                 volleyball = "fivb", curling = "wcf", lacrosse = "ncaaw", softball = "ncaa")
+                 volleyball = "fivb", curling = "wcf", lacrosse = "ncaaw", softball = "ncaa", flag_football = "ifaf")
 for (sport in sports) for (league in setdiff(names(dims[[sport]]), "custom")) {
   dir <- file.path(root, sport, gsub(" ", "_", league)); dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   n <- dump(geoms[[sport]](league = league), dir); k <- n[1]; tk <- n[2]

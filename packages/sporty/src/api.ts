@@ -23,6 +23,14 @@ import {
   type CurlingDisplayRange,
 } from "./curling/types.js";
 import { UnknownLeagueError } from "./errors.js";
+import { flagFootballField } from "./flag_football/field.js";
+import {
+  FLAG_FOOTBALL_COLOR_KEYS,
+  FLAG_FOOTBALL_DISPLAY_RANGES,
+  FLAG_FOOTBALL_FEATURES,
+  type FlagFootballColorKey,
+  type FlagFootballDisplayRange,
+} from "./flag_football/types.js";
 import { footballField } from "./football/field.js";
 import {
   FOOTBALL_COLOR_KEYS,
@@ -71,6 +79,11 @@ import {
   type BasketballParamUpdates,
 } from "./specs/basketball.js";
 import { CURLING_LEAGUES, type CurlingLeague, type CurlingParamUpdates } from "./specs/curling.js";
+import {
+  FLAG_FOOTBALL_LEAGUES,
+  type FlagFootballLeague,
+  type FlagFootballParamUpdates,
+} from "./specs/flag_football.js";
 import { FOOTBALL_LEAGUES, type FootballLeague, type FootballParamUpdates } from "./specs/football.js";
 import { HOCKEY_LEAGUES, type HockeyLeague, type HockeyParamUpdates } from "./specs/hockey.js";
 import { LACROSSE_LEAGUES, type LacrosseLeague, type LacrosseParamUpdates } from "./specs/lacrosse.js";
@@ -104,6 +117,7 @@ export const SPORTS = [
   "baseball",
   "basketball",
   "curling",
+  "flag_football",
   "football",
   "hockey",
   "lacrosse",
@@ -123,21 +137,23 @@ export type LeagueOf<S extends Sport> = S extends "baseball"
     ? BasketballLeague | (string & {})
     : S extends "curling"
       ? CurlingLeague | (string & {})
-      : S extends "football"
-        ? FootballLeague | (string & {})
-        : S extends "hockey"
-          ? HockeyLeague | (string & {})
-          : S extends "lacrosse"
-            ? LacrosseLeague | (string & {})
-            : S extends "soccer"
-              ? SoccerLeague | (string & {})
-              : S extends "softball"
-                ? SoftballLeague | (string & {})
-                : S extends "tennis"
-                  ? TennisLeague | (string & {})
-                  : S extends "volleyball"
-                    ? VolleyballLeague | (string & {})
-                    : never;
+      : S extends "flag_football"
+        ? FlagFootballLeague | (string & {})
+        : S extends "football"
+          ? FootballLeague | (string & {})
+          : S extends "hockey"
+            ? HockeyLeague | (string & {})
+            : S extends "lacrosse"
+              ? LacrosseLeague | (string & {})
+              : S extends "soccer"
+                ? SoccerLeague | (string & {})
+                : S extends "softball"
+                  ? SoftballLeague | (string & {})
+                  : S extends "tennis"
+                    ? TennisLeague | (string & {})
+                    : S extends "volleyball"
+                      ? VolleyballLeague | (string & {})
+                      : never;
 
 /** `surface()` options for sport `S`. */
 export type OptionsOf<S extends Sport> = S extends "baseball"
@@ -146,24 +162,26 @@ export type OptionsOf<S extends Sport> = S extends "baseball"
     ? SurfaceOptions<BasketballParamUpdates, BasketballColorKey, BasketballDisplayRange>
     : S extends "curling"
       ? SurfaceOptions<CurlingParamUpdates, CurlingColorKey, CurlingDisplayRange>
-      : S extends "football"
-        ? SurfaceOptions<FootballParamUpdates, FootballColorKey, FootballDisplayRange>
-        : S extends "hockey"
-          ? SurfaceOptions<HockeyParamUpdates, HockeyColorKey, HockeyDisplayRange>
-          : S extends "lacrosse"
-            ? SurfaceOptions<LacrosseParamUpdates, LacrosseColorKey, LacrosseDisplayRange>
-            : S extends "soccer"
-              ? SurfaceOptions<SoccerParamUpdates, SoccerColorKey, SoccerDisplayRange>
-              : S extends "softball"
-                ? SurfaceOptions<SoftballParamUpdates, SoftballColorKey, SoftballDisplayRange>
-                : S extends "tennis"
-                  ? SurfaceOptions<TennisParamUpdates, TennisColorKey, TennisDisplayRange>
-                  : S extends "volleyball"
-                    ? SurfaceOptions<VolleyballParamUpdates, VolleyballColorKey, VolleyballDisplayRange>
-                    : never;
+      : S extends "flag_football"
+        ? SurfaceOptions<FlagFootballParamUpdates, FlagFootballColorKey, FlagFootballDisplayRange>
+        : S extends "football"
+          ? SurfaceOptions<FootballParamUpdates, FootballColorKey, FootballDisplayRange>
+          : S extends "hockey"
+            ? SurfaceOptions<HockeyParamUpdates, HockeyColorKey, HockeyDisplayRange>
+            : S extends "lacrosse"
+              ? SurfaceOptions<LacrosseParamUpdates, LacrosseColorKey, LacrosseDisplayRange>
+              : S extends "soccer"
+                ? SurfaceOptions<SoccerParamUpdates, SoccerColorKey, SoccerDisplayRange>
+                : S extends "softball"
+                  ? SurfaceOptions<SoftballParamUpdates, SoftballColorKey, SoftballDisplayRange>
+                  : S extends "tennis"
+                    ? SurfaceOptions<TennisParamUpdates, TennisColorKey, TennisDisplayRange>
+                    : S extends "volleyball"
+                      ? SurfaceOptions<VolleyballParamUpdates, VolleyballColorKey, VolleyballDisplayRange>
+                      : never;
 
 /**
- * Build a surface scene for any of the ten sports. Options are typed per sport, so a misspelled option, colour key
+ * Build a surface scene for any of the eleven sports. Options are typed per sport, so a misspelled option, colour key
  * or display range compiles to an error. A runtime `Sport` (or a union) goes through the generic overload; an unknown
  * sport (untyped callers) or league throws `UnknownLeagueError`.
  *
@@ -190,6 +208,11 @@ export function surface(
   sport: "curling",
   league: CurlingLeague | (string & {}),
   opts?: SurfaceOptions<CurlingParamUpdates, CurlingColorKey, CurlingDisplayRange>,
+): Scene;
+export function surface(
+  sport: "flag_football",
+  league: FlagFootballLeague | (string & {}),
+  opts?: SurfaceOptions<FlagFootballParamUpdates, FlagFootballColorKey, FlagFootballDisplayRange>,
 ): Scene;
 export function surface(
   sport: "football",
@@ -235,6 +258,8 @@ export function surface(sport: Sport, league: string, opts: object = {}): Scene 
       return basketballCourt(league, opts);
     case "curling":
       return curlingSheet(league, opts);
+    case "flag_football":
+      return flagFootballField(league, opts);
     case "football":
       return footballField(league, opts);
     case "hockey":
@@ -280,6 +305,12 @@ const DISCOVERY: Readonly<Record<Sport, Discovery>> = {
     features: CURLING_FEATURES,
     displayRanges: CURLING_DISPLAY_RANGES,
     colorKeys: CURLING_COLOR_KEYS,
+  },
+  flag_football: {
+    leagues: FLAG_FOOTBALL_LEAGUES,
+    features: FLAG_FOOTBALL_FEATURES,
+    displayRanges: FLAG_FOOTBALL_DISPLAY_RANGES,
+    colorKeys: FLAG_FOOTBALL_COLOR_KEYS,
   },
   football: {
     leagues: FOOTBALL_LEAGUES,
@@ -335,6 +366,7 @@ function discovery(sport: string): Discovery {
 export function leagues(sport: "baseball"): typeof BASEBALL_LEAGUES;
 export function leagues(sport: "basketball"): typeof BASKETBALL_LEAGUES;
 export function leagues(sport: "curling"): typeof CURLING_LEAGUES;
+export function leagues(sport: "flag_football"): typeof FLAG_FOOTBALL_LEAGUES;
 export function leagues(sport: "football"): typeof FOOTBALL_LEAGUES;
 export function leagues(sport: "hockey"): typeof HOCKEY_LEAGUES;
 export function leagues(sport: "lacrosse"): typeof LACROSSE_LEAGUES;
@@ -351,6 +383,7 @@ export function leagues(sport: Sport): readonly string[] {
 export function features(sport: "baseball"): typeof BASEBALL_FEATURES;
 export function features(sport: "basketball"): typeof BASKETBALL_FEATURES;
 export function features(sport: "curling"): typeof CURLING_FEATURES;
+export function features(sport: "flag_football"): typeof FLAG_FOOTBALL_FEATURES;
 export function features(sport: "football"): typeof FOOTBALL_FEATURES;
 export function features(sport: "hockey"): typeof HOCKEY_FEATURES;
 export function features(sport: "lacrosse"): typeof LACROSSE_FEATURES;
@@ -367,6 +400,7 @@ export function features(sport: Sport): readonly string[] {
 export function displayRanges(sport: "baseball"): typeof BASEBALL_DISPLAY_RANGES;
 export function displayRanges(sport: "basketball"): typeof BASKETBALL_DISPLAY_RANGES;
 export function displayRanges(sport: "curling"): typeof CURLING_DISPLAY_RANGES;
+export function displayRanges(sport: "flag_football"): typeof FLAG_FOOTBALL_DISPLAY_RANGES;
 export function displayRanges(sport: "football"): typeof FOOTBALL_DISPLAY_RANGES;
 export function displayRanges(sport: "hockey"): typeof HOCKEY_DISPLAY_RANGES;
 export function displayRanges(sport: "lacrosse"): typeof LACROSSE_DISPLAY_RANGES;
@@ -383,6 +417,7 @@ export function displayRanges(sport: Sport): readonly string[] {
 export function colorKeys(sport: "baseball"): typeof BASEBALL_COLOR_KEYS;
 export function colorKeys(sport: "basketball"): typeof BASKETBALL_COLOR_KEYS;
 export function colorKeys(sport: "curling"): typeof CURLING_COLOR_KEYS;
+export function colorKeys(sport: "flag_football"): typeof FLAG_FOOTBALL_COLOR_KEYS;
 export function colorKeys(sport: "football"): typeof FOOTBALL_COLOR_KEYS;
 export function colorKeys(sport: "hockey"): typeof HOCKEY_COLOR_KEYS;
 export function colorKeys(sport: "lacrosse"): typeof LACROSSE_COLOR_KEYS;

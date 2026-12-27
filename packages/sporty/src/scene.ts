@@ -7,6 +7,7 @@ export type Sport =
   | "baseball"
   | "basketball"
   | "curling"
+  | "flag_football"
   | "football"
   | "hockey"
   | "lacrosse"

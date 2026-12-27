@@ -268,6 +268,65 @@ export type CurlingParamUpdates = {
 };
 
 // @public (undocumented)
+export const FLAG_FOOTBALL_LEAGUES: readonly ["custom", "ifaf", "ifaf7", "nfhs_a", "nfhs_b", "nfhs_c", "nfhs_d", "nfl_flag"];
+
+// @public (undocumented)
+export const FLAG_FOOTBALL_SPECS: Readonly<Record<FlagFootballLeague, Readonly<FlagFootballParams>>>;
+
+// @public (undocumented)
+export type FlagFootballLeague = (typeof FLAG_FOOTBALL_LEAGUES)[number];
+
+// @public (undocumented)
+export type FlagFootballLoosen<T> = T extends readonly (readonly number[])[] ? readonly number[] | readonly (readonly number[])[] : T extends readonly number[] ? number | readonly number[] : T extends readonly boolean[] ? boolean | readonly boolean[] : T extends readonly string[] ? string | readonly string[] : T;
+
+// @public (undocumented)
+export interface FlagFootballParams {
+    // (undocumented)
+    boundary_line_thickness: number;
+    // (undocumented)
+    endzone_length: number;
+    // (undocumented)
+    extra_apron_padding: number;
+    // (undocumented)
+    field_length: number;
+    // (undocumented)
+    field_units: "" | "yd";
+    // (undocumented)
+    field_width: number;
+    // (undocumented)
+    line_thickness: number;
+    // (undocumented)
+    no_run_dash_breaks: number;
+    // (undocumented)
+    no_run_dash_length: number;
+    // (undocumented)
+    no_run_zone_distances: readonly number[];
+    // (undocumented)
+    number_distances: readonly number[];
+    // (undocumented)
+    number_height: number;
+    // (undocumented)
+    number_to_sideline: number;
+    // (undocumented)
+    number_width: number;
+    // (undocumented)
+    try_mark_distances: readonly number[];
+    // (undocumented)
+    try_mark_width: number;
+    // (undocumented)
+    yard_line_distances: readonly number[];
+    // (undocumented)
+    yard_line_to_sideline: number;
+    // (undocumented)
+    yard_tick_length: number;
+}
+
+// @public (undocumented)
+export type FlagFootballParamUpdates = {
+    [K in keyof FlagFootballParams]?: FlagFootballLoosen<FlagFootballParams[K]>;
+};
+
+// @public (undocumented)
 export const FOOTBALL_LEAGUES: readonly ["cfl", "custom", "ncaa", "nfhs11", "nfhs6", "nfhs8", "nfhs9", "nfl"];
 
 // @public (undocumented)

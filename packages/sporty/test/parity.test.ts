@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { baseballField } from "../src/baseball/field.js";
 import { basketballCourt } from "../src/basketball/court.js";
 import { curlingSheet } from "../src/curling/sheet.js";
+import { flagFootballField } from "../src/flag_football/field.js";
 import { footballField } from "../src/football/field.js";
 import { hockeyRink } from "../src/hockey/rink.js";
 import { lacrosseField } from "../src/lacrosse/field.js";
@@ -12,6 +13,7 @@ import { softballField } from "../src/softball/field.js";
 import { BASEBALL_LEAGUES } from "../src/specs/baseball.js";
 import { BASKETBALL_LEAGUES } from "../src/specs/basketball.js";
 import { CURLING_LEAGUES } from "../src/specs/curling.js";
+import { FLAG_FOOTBALL_LEAGUES } from "../src/specs/flag_football.js";
 import { FOOTBALL_LEAGUES } from "../src/specs/football.js";
 import { HOCKEY_LEAGUES } from "../src/specs/hockey.js";
 import { LACROSSE_LEAGUES } from "../src/specs/lacrosse.js";
@@ -35,6 +37,7 @@ const SURFACES: [sport: string, leagues: readonly string[], build: Build][] = [
   ["basketball", BASKETBALL_LEAGUES, basketballCourt as Build],
   ["hockey", HOCKEY_LEAGUES, hockeyRink as Build],
   ["football", FOOTBALL_LEAGUES, footballField as Build],
+  ["flag_football", FLAG_FOOTBALL_LEAGUES, flagFootballField as Build],
   ["soccer", SOCCER_LEAGUES, soccerPitch as Build],
   ["tennis", TENNIS_LEAGUES, tennisCourt as Build],
   ["baseball", BASEBALL_LEAGUES, baseballField as Build],
@@ -126,6 +129,7 @@ const UNIT_LEAGUE: Readonly<Record<string, string>> = {
   basketball: "nba",
   hockey: "nhl",
   football: "ncaa",
+  flag_football: "ifaf",
   soccer: "epl",
   baseball: "mlb",
   tennis: "atp",
