@@ -363,7 +363,8 @@ The d3 twins are `appendLegend` (colour bar plus a cell size key) and `appendSig
 
 - Squares or hexagons: every lattice option takes `{ side }` (squares, the default), `{ shape: "hex", radius }`
   (hexagons, as both apps), or `{ shape: "square", radius }` (squares of that hexagon's area). `shotCells` draws the
-  shape its cells were binned in; pass `shape: "hex"` to `appendLegend`'s `size` key for hexagons. `binner` bins any
+  shape its cells were binned in, filtered or sorted ones too; for hexagon cells you copied into new objects
+  (`{ ...cell }`), pass it `shape: "hex"`. `appendLegend`'s `size` key needs `shape: "hex"` for hexagons as well. `binner` bins any
   x/y data, not only shots.
 - Hover: `tip: true` on `shotCells`, `shotZones` (given `stats: statsByZone(shots)`, each zone's makes/attempts) and
   `shootingSignature` ([tips](#tips-and-the-figures-value)). `shotCells` leaves out a cell centred outside the plot's

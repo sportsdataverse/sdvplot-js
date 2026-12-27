@@ -112,11 +112,14 @@ test("squares are the default: { side }, { radius } and a bare number, against h
   const hexes = binShots(BKN, HEX15);
   const busy = hexes.filter((h) => h.attempts > 1).sort((a, b) => b.attempts - a.attempts);
   expect(sizeCells(busy, { radius: 15 }).size(1000)).toBe(0.88 * 15);
+  // ... but options that name squares are squares', as in binner
+  expect(sizeCells(hexes, { side: 15 }).size(1000)).toBe(0.88 * 15);
+  expect(sizeCells(hexes, { radius: 15, equalArea: true }).size(1000)).toBeCloseTo(0.88 * 15 * 1.6119, 2);
   expect(sizeCells(binShots(BKN, 15), { radius: 15 }).size(1000)).toBeCloseTo(0.88 * 15 * 1.6119, 2);
 });
 test("an index saved by 0.3.0 names no shape: { radius, cells } is still read as hexagons", () => {
   const { cells: league, zones } = leagueIndex(BKN, HEX15);
-  const saved = JSON.parse(JSON.stringify({ radius: 15, cells: league, zones })) as LeagueIndex;
+  const saved: LeagueIndex = { radius: 15, cells: league, zones }; // no cast: the type still takes it
   const cells = cellsVsLeague(BKN, saved);
   expect(cells).toEqual(cellsVsLeague(BKN, leagueIndex(BKN, HEX15)));
   expect(cellShape(cells)).toBe("hex");

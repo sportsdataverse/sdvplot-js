@@ -178,9 +178,10 @@ export interface LeagueCell {
 /**
  * A season's league cells and zone rates on one lattice (`{ shape: "square", side }`, or `{ shape: "hex", radius }`):
  * plain JSON, computed once (aggregate.ts:125-146). blazing-the-nets names the cells `hexes`; here they are `cells`
- * for either shape, so map that key when loading its JSON.
+ * for either shape, so map that key when loading its JSON. An index saved by 0.3.0 has no `shape` when it holds
+ * hexagons (`{ radius, cells, zones }`), and still works; `leagueIndex` always names one now.
  */
-export type LeagueIndex = Lattice & {
+export type LeagueIndex = (Lattice | { readonly shape?: never; readonly radius: number }) & {
   readonly cells: readonly LeagueCell[];
   readonly zones: Readonly<Record<BasketballZone, Split>>;
 };
@@ -320,7 +321,12 @@ function quantile(values: readonly number[], p: number): number | undefined {
  */
 export function sizeCells(cells: readonly { readonly attempts: number }[], o: SizeCellsOptions): CellSizes {
   // cells binned as hexagons keep `{ radius }` a hexagon's
-  const hex = o.shape === undefined && "radius" in o && cellShape(cells) === "hex";
+  const hex =
+    o.shape === undefined &&
+    "radius" in o &&
+    !("side" in o) &&
+    o.equalArea !== true &&
+    cellShape(cells) === "hex";
   const R = (hex ? binner({ shape: "hex", radius: o.radius }) : latticeOf(o)).size; // throws InputError on a size that is not a finite number > 0
   const min = o.minAttempts ?? 2;
   const fill = o.fill ?? 0.88;

@@ -165,7 +165,10 @@ export interface LeagueCell {
 }
 
 // @public
-export type LeagueIndex = Lattice & {
+export type LeagueIndex = (Lattice | {
+    readonly shape?: never;
+    readonly radius: number;
+}) & {
     readonly cells: readonly LeagueCell[];
     readonly zones: Readonly<Record<BasketballZone, Split>>;
 };
