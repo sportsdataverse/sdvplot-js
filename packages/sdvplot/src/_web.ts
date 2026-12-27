@@ -1,4 +1,5 @@
 /** What the spec adapters (Plotly, Vega-Lite, ECharts) share: image sources, aspect ratios, row access, team colours. */
+import type { FaceOptions } from "./_face.js";
 import { teamColorsSync } from "./colors.js";
 import { hex6 } from "./contrast.js";
 import { DownloadError, InputError } from "./errors.js";
@@ -40,7 +41,7 @@ export interface MarkOptions {
   embed?: ReadonlyMap<string, string>;
 }
 /** Options of `withHeadshots`. */
-export interface HeadshotOptions {
+export interface HeadshotOptions extends FaceOptions {
   /** Name of the row column holding each headshot's x position. */
   x: string;
   /** Name of the row column holding each headshot's y position. */
@@ -90,6 +91,7 @@ export function axisLetter(axis: string): "x" | "y" {
 // unvalidated URL still cannot close an attribute the adapter writes it into. `%` is re-escaped only when it does not
 // already start a %XX escape.
 export function imageSource(p: Placement, embed?: ReadonlyMap<string, string>): string {
+  if (p.url.startsWith("data:")) return p.url; // a round headshot, already one picture
   return embed?.get(p.url) ?? encodeURI(p.url).replace(/%25([0-9A-Fa-f]{2})/g, "%$1");
 }
 export function imageSources(ps: readonly Placement[], embed?: ReadonlyMap<string, string>): string[] {

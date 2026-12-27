@@ -112,8 +112,11 @@ export type Data<R> = Iterable<R> | {
 // @public
 export type GeoPassThrough = Omit<Plot.GeoOptions, "geometry" | "fill" | "r" | "x" | "y">;
 
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point plot.d.ts
+//
 // @public (undocumented)
-export interface HeadshotOptions<R> extends ImageMarkOptions {
+export interface HeadshotOptions<R> extends Omit<ImageMarkOptions, "clip">, Omit<FaceOptions, "clip"> {
+    clip?: "circle" | ImageMarkOptions["clip"];
     id?: Channel<R>;
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point plot.d.ts
     idSystem?: HeadshotIdSystem;
@@ -230,7 +233,7 @@ export interface ShotZonesOptions extends GeoPassThrough {
 // Warning: (ae-forgotten-export) The symbol "Kind" needs to be exported by the entry point plot.d.ts
 //
 // @public
-export function sizeRender(height: number, placed: readonly Placement[], kind: Kind, ids?: readonly string[]): Plot.RenderFunction;
+export function sizeRender(height: number, placed: readonly Placement[], kind: Kind, ids?: readonly string[], face?: FaceOptions): Plot.RenderFunction;
 
 // @public
 export function surface(league: League | (string & {}), o?: SurfaceOpts): {

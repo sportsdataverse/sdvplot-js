@@ -8,7 +8,8 @@
  * given `loadImage`, which in Node is `@napi-rs/canvas`'s.
  */
 import type { Chart, Plugin, PointStyle, Scale, Tick } from "chart.js";
-import { colorPalette } from "./_web.js";
+import { type FaceOptions, faceUri, isFace, pickColor } from "./_face.js";
+import { colorPalette, embedSources } from "./_web.js";
 import { teamColorsSync } from "./colors.js";
 import { contrast, hex6, onColor } from "./contrast.js";
 import { InputError, UnsupportedTargetError, warn } from "./errors.js";
@@ -34,7 +35,7 @@ export interface PointOptions {
    */
   loadImage?: (url: string) => Promise<ImageLike>;
 }
-export interface HeadshotPointOptions {
+export interface HeadshotPointOptions extends FaceOptions {
   league: EspnHeadshotLeague;
   radius?: number;
   idSystem?: HeadshotIdSystem;
@@ -134,9 +135,16 @@ function sized(img: ImageLike, w: number, h: number): ImageLike | null {
 }
 // ponytail: unbounded like `images`; per loader, so two loaders never share an image.
 const loads = new WeakMap<LoadImage, Map<string, Loading>>();
-function loading(load: LoadImage, url: string, h: number, aspect: number): Loading {
+function loading(
+  load: LoadImage,
+  url: string,
+  h: number,
+  aspect: number,
+  open: () => Promise<ImageLike> = () => load(url),
+  variant = "",
+): Loading {
   const w = Math.round(h * aspect);
-  const key = `${w}x${h} ${url}`;
+  const key = `${w}x${h}${variant} ${url}`;
   const byKey = loads.get(load) ?? new Map<string, Loading>();
   loads.set(load, byKey);
   let m = byKey.get(key);
@@ -151,7 +159,7 @@ function loading(load: LoadImage, url: string, h: number, aspect: number): Loadi
       it.on.clear();
       for (const f of redraws) f();
     };
-    void load(url).then(
+    void open().then(
       (img) => land(sized(img, w, h)),
       (e: unknown) => {
         warn(`chartjs:loadImage:${url}`, `loadImage failed for ${url} (${String(e)}), so it is not drawn`);
@@ -184,19 +192,47 @@ function textStyle(label: string, h: number, ink: string): HTMLCanvasElement | "
   g.fillText(label, c.width / 2, h / 2);
   return c;
 }
+/** A round headshot's own loader in the browser: Chart.js draws the loaded SVG picture sharp at any pixel ratio. */
+const domLoad: LoadImage = (url) =>
+  new Promise((resolve, reject) => {
+    const img = needDom("an image point style").createElement("img");
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("the picture did not load"));
+    img.src = url;
+  });
+/** Each photo as a data URI, fetched once: a round headshot is one SVG picture around it, and an SVG loads no URL. */
+const photos = new Map<string, Promise<string>>();
+function photo(url: string): Promise<string> {
+  let p = photos.get(url);
+  if (p === undefined) {
+    p = embedSources([url]).then((m) => m.get(url) as string);
+    photos.set(url, p);
+    p.catch(() => photos.delete(url)); // a failed download is tried again next time
+  }
+  return p;
+}
 /** One image per resolvable value at `h` px tall, indexed like `values` (gaps where nothing can be drawn); warns once per call. */
 function imagesFor(
   values: readonly Value[],
   h: number,
   place: PlaceOptions,
   load: LoadImage | undefined,
+  face: FaceOptions = {},
 ): (Mark | undefined)[] {
   const out = new Array<Mark | undefined>(values.length);
   // The row index as x keeps data order; placeSync drops what it cannot draw and warns once per call.
   const idx = values.map((_, i) => i);
-  for (const p of placeSync(idx, idx, values, place))
+  for (const p of placeSync(idx, idx, values, place)) {
+    if (isFace(face)) {
+      const open = async (): Promise<ImageLike> =>
+        (load ?? domLoad)(faceUri(await photo(p.url), p.id, p.aspect ?? 1, face));
+      const look = ` circle|${pickColor(face.placeholder, p.id)}|${pickColor(face.ring, p.id)}`;
+      out[p.index] = loading(load ?? domLoad, p.url, h, 1, open, look);
+      continue;
+    }
     out[p.index] =
       load === undefined ? image(p.url, h, p.aspect ?? 1) : loading(load, p.url, h, p.aspect ?? 1);
+  }
   return out;
 }
 /** The point-style arrays still waiting on a `loadImage` image, for `pointImages` to refresh. */
@@ -209,6 +245,7 @@ function points(
   background: string | undefined,
   place: PlaceOptions,
   load: LoadImage | undefined,
+  face: FaceOptions = {},
 ): PointStyles {
   if (load === undefined) needDom("point styles"); // before resolving, so SSR fails without a resolve warning
   const r = radius ?? 12;
@@ -217,7 +254,7 @@ function points(
   const ink = textInk(background ?? (place.variant === "dark" ? "#000000" : "#ffffff")); // a bad colour throws here
   const styles = new Array<PointStyle>(values.length);
   const waiting: Loading[] = [];
-  imagesFor(values, 2 * r, { ...place, kind }, load).forEach((m, i) => {
+  imagesFor(values, 2 * r, { ...place, kind }, load, face).forEach((m, i) => {
     if (m === undefined) return;
     if (!(m instanceof Loading)) {
       styles[i] = m;
@@ -249,7 +286,11 @@ export function logoPoints(teams: readonly Value[], o: PointOptions): PointStyle
 export function wordmarkPoints(teams: readonly Value[], o: PointOptions): PointStyles {
   return teamPoints(teams, "wordmark", o);
 }
-/** ESPN player headshots as point styles; `idSystem: "gsis"` needs `loadGsis()` first. */
+/**
+ * ESPN player headshots as point styles; `idSystem: "gsis"` needs `loadGsis()` first. With `clip: "circle"` each is a
+ * round picture made here: its photo is fetched, and `pointImages` redraws the chart when it is ready. A `loadImage`
+ * is then handed an SVG data URI in place of the photo's URL.
+ */
 export function headshotPoints(players: readonly Value[], o: HeadshotPointOptions): PointStyles {
   return points(
     players,
@@ -259,6 +300,7 @@ export function headshotPoints(players: readonly Value[], o: HeadshotPointOption
     o.background,
     { league: o.league, idSystem: o.idSystem ?? "espn" },
     o.loadImage,
+    o,
   );
 }
 

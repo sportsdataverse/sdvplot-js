@@ -212,6 +212,7 @@ adapter takes (`withLogos`, `withWordmarks` and `withHeadshots` are the mark ver
 | `variant` | logos, wordmarks, `withAxisLogos` | Logo variant, e.g. `"dark"` |
 | `idSystem` | all | How the team values are read (default `"auto"`); for headshots `"espn"` (default) or `"gsis"` (needs `loadGsis()`) |
 | `markType` | `withAxisLogos` | `"logo"` (default) or `"wordmark"` |
+| `clip`, `ring`, `placeholder` | `withHeadshots` | `clip: "circle"` draws round headshots, with an edge and a tint ([Round headshots](marks.mdx#round-headshots)); Plotly and Vega-Lite need `embed` with it |
 | `embed` | all | `await embedSources(urls)` (each subpath exports it): inlines the images as data URIs (offline HTML, static export) |
 
 An unknown team or player is skipped with one warning per call. The colour helpers (`teamColorway`, `teamColorScale`,

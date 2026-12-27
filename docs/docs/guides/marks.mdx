@@ -49,6 +49,30 @@ nflverse gsis ids work too, after `loadGsis()` imports the id map that ships wit
 
 <Live id="sdvplot/core/headshot-gsis" />
 
+## Round headshots
+
+`clip: "circle"` draws a headshot inside a circle as tall as the headshot would be, with the head filling it. Add
+`ring` for a coloured edge and `placeholder` for a tint behind the photo; each is a colour, or a function of the
+player id, such as the player's team colour.
+
+<Live id="sdvplot/plot/headshots-qbs" />
+
+The same three options work on every headshot mark:
+
+| Library | Where | Needs |
+| --- | --- | --- |
+| Observable Plot, D3 | `headshots`, `appendHeadshots` | |
+| React, visx, Recharts, MUI X Charts | `<Headshot>`, `headshotMark`, `headshotDot`, `headshotMarker` | |
+| Svelte (LayerChart) | `<HeadshotMark>` | |
+| ECharts, TanStack Charts, Unovis | `withHeadshots`, `headshotDots`, `headshotIcons` | |
+| Chart.js | `headshotPoints` | the `pointImages` plugin, which redraws when the pictures are ready |
+| Plotly, Vega-Lite, G2 | `withHeadshots`, `withHeadshots`, `headshotMark` | `embed: await embedSources(urls)` |
+
+Plotly, Vega-Lite and G2 draw an image from its URL alone, so sdvplot hands them one round picture per player, made
+from the photo's own data: pass `embed`, with the URLs from `headshotUrl`. Without it they throw an error that says so.
+Cytoscape's `passNetwork` nodes are round already. In a table, `c.headshot(key, { clip: "circle" })` does the same with
+CSS ([Cell kinds](cell-kinds.mdx)).
+
 ## Placements: what every image mark draws
 
 `place(xs, ys, teams, { league, kind })` is the step every logo, wordmark and headshot mark is built on: one entry

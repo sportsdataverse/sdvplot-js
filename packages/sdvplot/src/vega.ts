@@ -1,5 +1,6 @@
 /** The Vega-Lite adapter: logos, wordmarks and headshots as a native `image` mark layer on a plain spec object.
  *  Pure: vega-lite is never imported at runtime; a NEW layered spec is returned. */
+import { facePlacements } from "./_face.js";
 import {
   type AxisOptions,
   type HeadshotOptions,
@@ -335,7 +336,7 @@ function add(
   const a = checkAlpha(o.alpha ?? 1);
   const spec = specOf(target);
   const enc = encodings(spec);
-  const ps = markPlacements(rows, kind, o);
+  const ps = facePlacements(markPlacements(rows, kind, o), o);
   const base = structuredClone(spec);
   for (const ch of ["x", "y"] as const)
     if (Array.isArray(enc[ch].sort)) targetChannel(base, ch).sort = enc[ch].sort; // a count sort's list (sortOf)

@@ -69,7 +69,7 @@ export interface EChartsOption {
     // (undocumented)
     grid?: Record<string, unknown>;
     // (undocumented)
-    series?: readonly (Record<string, unknown> | LogoSeries)[];
+    series?: readonly (Record<string, unknown> | LogoSeries | FaceSeries)[];
     // (undocumented)
     xAxis?: EChartsAxis | readonly EChartsAxis[];
     // (undocumented)
@@ -80,7 +80,15 @@ export interface EChartsOption {
 export function embedSources(urls: Iterable<string>, fetchFn?: typeof fetch): Promise<Map<string, string>>;
 
 // @public
-export interface HeadshotOptions {
+export interface FaceSeries extends Omit<LogoSeries, "renderItem"> {
+    // (undocumented)
+    renderItem: (params: RenderParams, api: RenderApi) => RenderedFace;
+}
+
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point echarts.d.ts
+//
+// @public
+export interface HeadshotOptions extends FaceOptions {
     alpha?: number;
     embed?: ReadonlyMap<string, string>;
     height?: number;
@@ -145,6 +153,28 @@ export interface RenderApi {
     value: (dim: number) => number | string;
 }
 
+// @public
+export interface RenderedFace {
+    // (undocumented)
+    children: ((RenderedImage & {
+        clipPath: {
+            type: "circle";
+            shape: Circle;
+        };
+    }) | {
+        type: "circle";
+        shape: Circle;
+        style: {
+            fill: string;
+            stroke?: string;
+            lineWidth?: number;
+            opacity: number;
+        };
+    })[];
+    // (undocumented)
+    type: "group";
+}
+
 // @public (undocumented)
 export interface RenderedImage {
     // (undocumented)
@@ -159,6 +189,9 @@ export interface RenderedImage {
     // (undocumented)
     type: "image";
 }
+
+// @public
+export function renderFace(params: RenderParams, api: RenderApi): RenderedFace;
 
 // @public
 export function renderLogo(params: RenderParams, api: RenderApi): RenderedImage;
@@ -212,6 +245,10 @@ export function withWordmarks(option: EChartsOption, rows: readonly Row[], o: EC
 
 // @public (undocumented)
 export function withWordmarks<F extends object>(option: F, rows: readonly Row[], o: EChartsMarkOptions): F;
+
+// Warnings were encountered during analysis:
+//
+// dist/echarts.d.ts:83:13 - (ae-forgotten-export) The symbol "Circle" needs to be exported by the entry point echarts.d.ts
 
 // (No @packageDocumentation comment for this package)
 

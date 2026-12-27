@@ -32,8 +32,10 @@ export interface UnovisColorOptions {
     which?: Which;
 }
 
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point unovis.d.ts
+//
 // @public
-export interface UnovisHeadshotOptions {
+export interface UnovisHeadshotOptions extends FaceOptions {
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point unovis.d.ts
     idSystem?: HeadshotIdSystem;
 }

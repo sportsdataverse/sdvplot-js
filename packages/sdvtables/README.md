@@ -365,7 +365,7 @@ the same table in code). Builder methods are on `defineTable()`, `c.*` inside `.
 |---|---|---|
 | `gt_sdv_logos` | `c.logo(key, {league, includeName, season, variant, height})` | ported |
 | `gt_sdv_wordmarks` | `c.wordmark(key, {league, season, variant, height})` | ported |
-| `gt_sdv_headshots` | `c.headshot(key, {league, idSystem, height})` | ported |
+| `gt_sdv_headshots` | `c.headshot(key, {league, idSystem, height, clip})` | ported |
 | `gt_sdv_cols_label` | image labels are not ported; use `.titleHeader()` or `subheader` | not ported (labels are text) |
 | `gt_merge_stack_team_color` | `c.mergeStackTeamColor(top, stack, team, {league, fontSizeTop, fontSizeBottom, color, background})` | ported |
 | `gt_theme_sdv` / `gt_theme_sdv_team` | `.theme("sdv", {options:{style}})` / `.theme("sdvTeam", {options:{league, team}})` | ported |

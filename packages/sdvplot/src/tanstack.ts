@@ -8,6 +8,7 @@
  * TanStack's own). The SVG renderer only: the Canvas renderer paints an unknown `url(#...)` fill as no fill, so the
  * logos are not drawn there. Call after `loadLeague(league)` / `preloadAll()`.
  */
+import { type FaceOptions, PLACEHOLDER_OPACITY, RING, faceShape, isFace, pickColor } from "./_face.js";
 import {
   type DrawnMark,
   type Row,
@@ -132,7 +133,8 @@ export interface TanstackDotOptions<X extends string = string, Y extends string 
 }
 /** `headshotDots` options. */
 export interface TanstackHeadshotOptions<X extends string = string, Y extends string = string>
-  extends Shared {
+  extends Shared,
+    FaceOptions {
   /** Name of the row field holding each headshot's x position. */
   x: X;
   /** Name of the row field holding each headshot's y position. */
@@ -180,6 +182,9 @@ export interface TanstackPattern {
   y: number;
   width: number;
   height: number;
+  /** `clip: "circle"`: the tint behind the photo and the ring round it. */
+  tint?: string;
+  ring?: string;
 }
 /** One image's dot: pass it to TanStack as `dot(d.data, d.options)`. */
 export interface TanstackImageDot<
@@ -221,6 +226,8 @@ function imageDots<R extends object, X extends string, Y extends string>(
   if (o.id !== undefined && !/^[A-Za-z0-9_-]+$/.test(o.id))
     throw new InputError(`id may hold only letters, digits, "_" and "-", got ${JSON.stringify(o.id)}`);
   const base = o.id ?? `sdv-${kind}`;
+  const f = o as TanstackHeadshotOptions<X, Y>;
+  const round = kind === "headshot" && isFace(f);
   // TanStack paints a dot's fill once per mark: one dot mark per image, its rows in their order
   const dots = new Map<string, TanstackImageDot<R, X, Y>>();
   for (const p of markPlacements(rows as readonly Row[], kind, o)) {
@@ -228,15 +235,27 @@ function imageDots<R extends object, X extends string, Y extends string>(
     let d = dots.get(href);
     if (d === undefined) {
       const a = aspect(p);
-      // the image's box (a·h by h) inscribed in the dot's circle, so the circle never cuts it
-      const r = (h / 2) * Math.hypot(1, a);
-      const w = (a * h) / (2 * r);
-      const ht = h / (2 * r);
-      const id = `${base}-${hash(href)}`;
+      const tint = round ? pickColor(f.placeholder, p.id) : undefined;
+      const ring = round ? pickColor(f.ring, p.id) : undefined;
+      // the image's box (a·h by h) inscribed in the dot's circle, so the circle never cuts it; a round headshot's dot
+      // is its circle, which cuts the photo
+      const r = round ? h / 2 : (h / 2) * Math.hypot(1, a);
+      const s = round ? faceShape(0.5, 0.5, 1, a) : undefined;
+      const w = s?.width ?? (a * h) / (2 * r);
+      const ht = s?.height ?? h / (2 * r);
+      const id = `${base}-${hash(round ? `${href}|circle|${tint}|${ring}` : href)}`;
       d = {
         data: [],
         options: { id, x: o.x, y: o.y, key: sdvKey, r, fill: `url(#${id})`, fillOpacity },
-        pattern: { href, x: (1 - w) / 2, y: (1 - ht) / 2, width: w, height: ht },
+        pattern: {
+          href,
+          x: (1 - w) / 2,
+          y: s?.y ?? (1 - ht) / 2,
+          width: w,
+          height: ht,
+          ...(tint === undefined ? {} : { tint }),
+          ...(ring === undefined ? {} : { ring }),
+        },
       };
       dots.set(href, d);
     }
@@ -362,7 +381,7 @@ export function withPatterns<S, O extends { idPrefix?: string }>(
       .replace(/url\(#([^)]+)\)/g, (m, id: string) => (patterns.has(id) ? `url(#${scoped(id)})` : m));
     let defs = "";
     for (const [id, p] of patterns)
-      defs += `<pattern data-ts-key="sdv-pattern:${escapeAttr(id)}" id="${escapeAttr(scoped(id))}" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="${escapeAttr(p.href)}" x="${n(p.x)}" y="${n(p.y)}" width="${n(p.width)}" height="${n(p.height)}" preserveAspectRatio="xMidYMid meet"/></pattern>`;
+      defs += `<pattern data-ts-key="sdv-pattern:${escapeAttr(id)}" id="${escapeAttr(scoped(id))}" patternContentUnits="objectBoundingBox" width="1" height="1">${p.tint === undefined ? "" : `<rect width="1" height="1" fill="${escapeAttr(p.tint)}" fill-opacity="${PLACEHOLDER_OPACITY}"/>`}<image href="${escapeAttr(p.href)}" x="${n(p.x)}" y="${n(p.y)}" width="${n(p.width)}" height="${n(p.height)}" preserveAspectRatio="xMidYMid meet"/>${p.ring === undefined ? "" : `<circle cx="0.5" cy="0.5" r="${n((1 - RING) / 2)}" fill="none" stroke="${escapeAttr(p.ring)}" stroke-width="${RING}"/>`}</pattern>`;
     return `${body}<defs data-ts-key="sdv-patterns">${defs}</defs>${svg.slice(end)}`;
   };
 }

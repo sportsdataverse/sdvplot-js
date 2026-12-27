@@ -35,8 +35,10 @@ export function drawnMarks(spec: VegaLiteSpec): DrawnMark[];
 // @public
 export function embedSources(urls: Iterable<string>, fetchFn?: typeof fetch): Promise<Map<string, string>>;
 
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point vega.d.ts
+//
 // @public
-export interface HeadshotOptions {
+export interface HeadshotOptions extends FaceOptions {
     alpha?: number;
     embed?: ReadonlyMap<string, string>;
     height?: number;

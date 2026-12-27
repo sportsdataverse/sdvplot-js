@@ -7,6 +7,7 @@
  * (for the container's `svgDefs`) hold one `<symbol>` per image. A Sankey's node icon is text only, so a Sankey takes
  * team colours, not logos. Pure: `@unovis/*` is never imported. Call after `loadLeague(league)` / `preloadAll()`.
  */
+import { type FaceOptions, faceMarkup, isFace, pickColor } from "./_face.js";
 import { aspect, colorPalette, imageSource } from "./_web.js";
 import { contentId } from "./content-id.js";
 import { warn } from "./errors.js";
@@ -146,7 +147,7 @@ export interface UnovisLogoOptions {
   idSystem?: IdSystem;
 }
 /** `headshotIcons` options. */
-export interface UnovisHeadshotOptions {
+export interface UnovisHeadshotOptions extends FaceOptions {
   /** ESPN athlete ids, or nflverse gsis ids (needs `loadGsis()` first). Default "espn". */
   idSystem?: HeadshotIdSystem;
 }
@@ -169,8 +170,9 @@ function icons<T>(
   kind: Kind,
   league: League | EspnHeadshotLeague,
   values: readonly T[],
-  o: { season?: SeasonInput; variant?: Variant; idSystem?: IdSystem | HeadshotIdSystem },
+  o: { season?: SeasonInput; variant?: Variant; idSystem?: IdSystem | HeadshotIdSystem } & FaceOptions,
 ): UnovisIcons<T> {
+  const round = isFace(o);
   const given = distinct(values);
   const at = given.map(() => 0); // a node's place is Unovis's layout: placeSync only pairs each value with its image
   const placed = placeSync(at, at, given as readonly Value[], {
@@ -195,10 +197,15 @@ function icons<T>(
   for (const p of placed) {
     if (byId.has(p.id)) continue;
     const href = imageSource(p);
-    const id = contentId(`sdv-${kind}`, href);
+    const face = round ? `|circle|${pickColor(o.placeholder, p.id)}|${pickColor(o.ring, p.id)}` : "";
+    const id = contentId(`sdv-${kind}`, href + face);
     // the symbol's box is the image's own aspect: a `<use>` of it fits the image, uncut, in nodeIconSize
     const w = 100 * aspect(p);
-    if (!svgDefs.includes(`id="${id}"`))
+    if (svgDefs.includes(`id="${id}"`)) {
+      // two values with one image share its symbol
+    } else if (round)
+      svgDefs += `<symbol id="${id}" viewBox="0 0 100 100">${faceMarkup(href, p.id, aspect(p), o, `${id}-clip`)}</symbol>`;
+    else
       svgDefs += `<symbol id="${id}" viewBox="0 0 ${n(w)} 100" preserveAspectRatio="xMidYMid meet"><image href="${escapeAttr(href)}" width="${n(w)}" height="100" preserveAspectRatio="xMidYMid meet"/></symbol>`;
     byId.set(p.id, `#${id}`);
   }

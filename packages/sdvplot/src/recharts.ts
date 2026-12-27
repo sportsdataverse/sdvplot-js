@@ -6,6 +6,8 @@
  * `<SurfaceBackdrop>` in `sdvplot/react`.
  */
 import { type ReactElement, createElement } from "react";
+import { withFace } from "./_face-react.js";
+import { type FaceOptions, isFace } from "./_face.js";
 import { type Row, aspect, checkAlpha, colorPalette, imageSource, place, seasons } from "./_web.js";
 import { InputError, warn } from "./errors.js";
 import type { EspnHeadshotLeague } from "./headshots.js";
@@ -74,7 +76,7 @@ export interface RechartsMarkOptions extends Shared {
   idSystem?: IdSystem;
 }
 /** `headshotDot` options. */
-export interface RechartsHeadshotOptions extends Shared {
+export interface RechartsHeadshotOptions extends Shared, FaceOptions {
   /** Name of the data row column holding the player id. */
   player: string;
   /** The league the players belong to, e.g. "nfl". */
@@ -123,15 +125,15 @@ function image(
   h: number,
   alpha: number,
   embed: ReadonlyMap<string, string> | undefined,
+  face: FaceOptions = {},
 ): ReactElement {
-  return createElement("image", {
+  const img = createElement("image", {
     href: imageSource(p, embed),
     x: at.x,
     y: at.y,
     width: h * aspect(p),
     height: h,
     preserveAspectRatio: "xMidYMid meet",
-    ...(alpha === 1 ? {} : { opacity: alpha }),
     role: "img",
     "aria-label": `${label} ${kind}`,
     "data-sdv-id": p.id,
@@ -140,6 +142,7 @@ function image(
     "data-sdv-y": String(at.cy),
     "data-sdv-frame": "1",
   });
+  return withFace(img, p.id, face, alpha === 1 ? {} : { opacity: alpha });
 }
 
 function dot(
@@ -149,6 +152,7 @@ function dot(
 ): DotRenderer {
   const h = checkSize(o.size ?? 24);
   const alpha = checkAlpha(o.alpha ?? 1);
+  if (kind === "headshot") isFace(o as RechartsHeadshotOptions); // a bad clip throws here, not at render
   return (props) => {
     const cx = px(props.cx);
     const cy = px(props.cy);
@@ -188,6 +192,7 @@ function dot(
       h,
       alpha,
       o.embed,
+      kind === "headshot" ? (o as RechartsHeadshotOptions) : {},
     );
   };
 }

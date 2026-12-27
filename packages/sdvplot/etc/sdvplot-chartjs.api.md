@@ -54,8 +54,10 @@ export interface ChartjsColorOptions {
 // @public (undocumented)
 export type ColorsFor<T> = T extends readonly Value[] ? string[] : string;
 
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point chartjs.d.ts
+//
 // @public (undocumented)
-export interface HeadshotPointOptions {
+export interface HeadshotPointOptions extends FaceOptions {
     background?: string;
     // (undocumented)
     fallback?: PointStyle | "text";

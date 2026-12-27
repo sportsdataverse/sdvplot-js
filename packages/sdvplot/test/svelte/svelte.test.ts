@@ -203,6 +203,38 @@ describe("HeadshotMark", () => {
     });
     await waitFor(() => expect(spy).toHaveBeenCalled());
   });
+
+  test('clip: "circle" clips each photo to a circle `height` tall, over its tint and under its ring', async () => {
+    const { container } = render(Host, {
+      chart: AXES,
+      marks: [
+        {
+          is: HeadshotMark,
+          props: {
+            data: WEST.slice(0, 2),
+            x: "pf",
+            y: "wins",
+            player: "qb_espn_id",
+            league: "nfl",
+            height: 0.2,
+            clip: "circle",
+            ring: (id: string) => (id === WEST[0]?.qb_espn_id ? "#e31837" : "#0080c6"),
+            placeholder: "#d4d4d4",
+          },
+        },
+      ],
+    });
+    const [img] = await images(container, 2);
+    const id = /^url\(#(.+)\)$/.exec(img?.getAttribute("clip-path") ?? "")?.[1];
+    const disc = container.querySelector(`clipPath[id="${id}"] circle`);
+    expect(Number(disc?.getAttribute("r"))).toBeCloseTo(30); // 0.2 of the 300 px plot, across
+    expect(Number(disc?.getAttribute("cx"))).toBeCloseTo(px(WEST[0]?.pf as number));
+    expect(box(img as Element).height).toBeCloseTo(69);
+    expect(
+      Array.from(container.querySelectorAll("circle[stroke]")).map((c) => c.getAttribute("stroke")),
+    ).toEqual(["#e31837", "#0080c6"]);
+    expect(container.querySelectorAll('circle[fill="#d4d4d4"]')).toHaveLength(2);
+  });
 });
 
 describe("teamColorPalette and the chart", () => {

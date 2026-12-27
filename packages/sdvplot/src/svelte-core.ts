@@ -3,6 +3,7 @@
  * components built by svelte-package import as ../svelte-core.js). Internal: not a package subpath; `sdvplot/svelte`
  * re-exports the public part. layerchart, sporty and the surface code are imported here only, and only lazily.
  */
+import { faceClipId, faceShape, isFace, pickColor } from "./_face.js";
 import {
   type HeadshotOptions,
   type MarkOptions,
@@ -17,6 +18,7 @@ import { type Kind, type Placement, checkAlpha, checkHeight, placedName } from "
 import type { SurfaceSceneOptions } from "./surfaces.js";
 import type { IdSystem, League, MarkType, SeasonInput, Which } from "./types.js";
 export type { Row } from "./_web.js";
+export { PLACEHOLDER_OPACITY, RING_PX } from "./_face.js";
 export { embedSources } from "./_web.js"; // public via sdvplot/svelte: build `embed` with it, as for the other adapters
 
 /** `<LogoMark>` props: the shared mark options (`x`, `y`, `team`, `league`, `height` a fraction of the plot height,
@@ -103,6 +105,8 @@ export function raise(e: unknown): never {
 export interface MarkImage {
   key: string;
   attrs: Record<string, string | number>;
+  /** A round headshot (`clip: "circle"`): the circle to clip to, and the tint and ring around it. */
+  face?: { id: string; cx: number; cy: number; r: number; tint?: string; ring?: string };
 }
 const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 /** A value's pixel on a scale: the middle of its band on a band scale. undefined off the scale. */
@@ -124,6 +128,8 @@ export function markImages(ctx: ChartContext, kind: Kind, o: LogoMarkProps | Hea
   const rows = o.data ?? (Array.isArray(ctx.data) ? (ctx.data as Row[]) : []);
   if (!(ctx.height > 0)) return [];
   const size = h * ctx.height;
+  const f = o as HeadshotMarkProps;
+  const round = kind === "headshot" && isFace(f);
   const ps: Placement[] = markPlacements(rows, kind, o);
   const raw = kind === "headshot" ? (o as HeadshotMarkProps).player : (o as LogoMarkProps).team;
   return ps.flatMap((p) => {
@@ -131,15 +137,32 @@ export function markImages(ctx: ChartContext, kind: Kind, o: LogoMarkProps | Hea
     const cy = pixel(ctx.yScale, p.y);
     if (cx === undefined || cy === undefined) return [];
     const w = size * aspect(p);
+    const s = round ? faceShape(cx, cy, size, aspect(p)) : undefined;
+    const clipId = s && faceClipId(p.id, s);
+    const tint = pickColor(f.placeholder, p.id);
+    const ring = pickColor(f.ring, p.id);
     return [
       {
         key: `${p.index}:${p.id}`,
+        ...(s && clipId
+          ? {
+              face: {
+                id: clipId,
+                cx,
+                cy,
+                r: s.r,
+                ...(tint === undefined ? {} : { tint }),
+                ...(ring === undefined ? {} : { ring }),
+              },
+            }
+          : {}),
         attrs: {
           href: imageSource(p, o.embed),
-          x: cx - w / 2,
-          y: cy - size / 2,
-          width: w,
-          height: size,
+          x: s?.x ?? cx - w / 2,
+          y: s?.y ?? cy - size / 2,
+          width: s?.width ?? w,
+          height: s?.height ?? size,
+          ...(clipId ? { "clip-path": `url(#${clipId})` } : {}),
           preserveAspectRatio: "xMidYMid meet",
           ...(alpha === 1 ? {} : { opacity: alpha }),
           role: "img",

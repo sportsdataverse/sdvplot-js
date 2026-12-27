@@ -199,6 +199,7 @@ export type ColumnSpec<Row> = (ColumnBase<Row> & {
     readonly league: EspnHeadshotLeague;
     readonly idSystem: HeadshotIdSystem;
     readonly height: number;
+    readonly clip?: "circle";
 }) | (ColumnBase<Row, NumericKey<Row>> & ColorRefOpts<Row> & {
     readonly kind: "colorPills";
     readonly palette: readonly string[];
@@ -740,6 +741,7 @@ export function listTableThemes(filter?: {
 export interface MarkOpts<Row> {
     // (undocumented)
     readonly mark?: "logo" | "wordmark" | "headshot";
+    readonly markClip?: "circle";
     // (undocumented)
     readonly markHeight?: number;
     // (undocumented)

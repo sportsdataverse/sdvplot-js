@@ -42,8 +42,8 @@ would treat the two rows as one. Without a `rowKey`, TanStack numbers the rows i
 ## Logos, headshots and ranks
 
 TanStack Table draws nothing, so a cell that is more than text comes to your `render` function as plain data, a
-`CellPart`: a `logo`, `wordmark` or `headshot` image (its `src`, `alt`, `height` and the team or player `id`, and the
-team's name after it with `includeName`), or a rank's number and its superscript suffix. `render` returns whatever your
+`CellPart`: a `logo`, `wordmark` or `headshot` image (its `src`, `alt`, `height` and the team or player `id`, `clip`
+for a round headshot, and the team's name after it with `includeName`), or a rank's number and its superscript suffix. `render` returns whatever your
 framework draws: a React element, or, in Svelte, `renderComponent(CellPart, { part })`. Without `render`, those cells are
 their text. The team can be an abbreviation, a name or a numeric id, as a number or as a string. A team with no image in
 the archive, or one that is not found, keeps its text and warns once, as the HTML table does; so does a player with no

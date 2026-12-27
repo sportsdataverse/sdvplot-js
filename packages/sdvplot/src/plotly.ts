@@ -1,5 +1,6 @@
 /** The Plotly adapter: logos, wordmarks, headshots and axis logos as layout images on a plain `{ data, layout }` figure.
  *  Pure: plotly.js is never imported at runtime; the figure is a plain object and a NEW one is returned. */
+import { facePlacements } from "./_face.js";
 import {
   type AxisOptions,
   type DrawnAxisMark,
@@ -344,7 +345,7 @@ function add(
   const fig = figureOf(target);
   axisKey(xref, "x");
   axisKey(yref, "y");
-  const placements = markPlacements(rows, kind, o);
+  const placements = facePlacements(markPlacements(rows, kind, o), o);
   const [xs, xIndex] = coords(
     fig,
     "x",

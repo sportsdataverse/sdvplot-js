@@ -23,6 +23,7 @@ import {
   toNumber,
 } from "../format.js";
 import { matches } from "../predicate.js";
+import { checkClip, roundCss } from "../round.js";
 import { averageRanks, domainOf, ntile, ramp } from "../scale.js";
 import type { ColumnSpec, IconName, MarkOpts, NumberFormat, TableSpec } from "../spec.js";
 import { teamNameSync } from "../team-name.js";
@@ -69,8 +70,20 @@ const tableBg = <Row>(ctx: RenderContext<Row>): string =>
   ctx.theme.tokens.bg === "transparent" ? "#ffffff" : hex6(ctx.theme.tokens.bg);
 
 // ---- image and team helpers
-export function markImg(src: string, alt: string, heightPx: number, teamId?: string): string {
-  return `<img class="sdvt-mark" src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" style="height:${heightPx}px"${teamId ? ` data-sdvplot-team="${escapeAttr(teamId)}"` : ""}>`;
+export function markImg(
+  src: string,
+  alt: string,
+  heightPx: number,
+  teamId?: string,
+  clip?: "circle",
+): string {
+  const round =
+    clip === undefined
+      ? ""
+      : Object.entries(roundCss(heightPx))
+          .map(([k, v]) => `;${k}:${v}`)
+          .join("");
+  return `<img class="sdvt-mark" src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" style="height:${heightPx}px${round}"${teamId ? ` data-sdvplot-team="${escapeAttr(teamId)}"` : ""}>`;
 }
 /** sdvplotR sdv_readable_ink() = Python readable_ink (_marks.py:373-386): primary, else secondary, else primary blended toward onColor(bg), weights 0.95 -> 0. */
 export function readableInk(
@@ -295,7 +308,7 @@ function markOf<Row>(
     const raw = col.markKey === undefined ? null : cellValue(row, col.markKey);
     if (isBlank(raw)) return "";
     const url = headshotUrl(String(raw).trim(), col.league as EspnHeadshotLeague, { idSystem: "espn" });
-    return url ? markImg(url, String(raw).trim(), h) : "";
+    return url ? markImg(url, String(raw).trim(), h, undefined, checkClip(col.markClip, "markClip")) : "";
   }
   const id = ctx.teamIds.get(col.key)?.[i];
   if (id === undefined) return "";
@@ -814,7 +827,10 @@ export function renderCell<Row>(col: ColumnSpec<Row>, row: Row, i: number, ctx: 
       const raw = cellValue(row, col.key);
       if (isBlank(raw)) return "";
       const url = headshotUrl(String(raw).trim(), col.league, { idSystem: col.idSystem });
-      return url ? markImg(url, String(raw).trim(), checkHeight(col.height, "headshot")) : blankOr(raw);
+      const clip = checkClip(col.clip, "headshot clip");
+      return url
+        ? markImg(url, String(raw).trim(), checkHeight(col.height, "headshot"), undefined, clip)
+        : blankOr(raw);
     }
     case "mergeStackTeamColor": {
       // gt_merge_stack_team_color (_marks.py:451-475): two divs; the bottom in the team's readable color, #bebebe when unresolved

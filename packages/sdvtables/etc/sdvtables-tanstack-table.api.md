@@ -22,6 +22,7 @@ export type CellPart = {
     readonly src: string;
     readonly alt: string;
     readonly height: number;
+    readonly clip?: "circle";
     readonly id: string;
     readonly text?: string;
 } | {

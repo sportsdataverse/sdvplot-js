@@ -42,9 +42,10 @@ export interface MuiColorOptions {
 export type MuiColorPalette = (mode: "light" | "dark") => string[];
 
 // Warning: (ae-forgotten-export) The symbol "Shared" needs to be exported by the entry point mui.d.ts
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point mui.d.ts
 //
 // @public
-export interface MuiHeadshotOptions extends Shared {
+export interface MuiHeadshotOptions extends Shared, FaceOptions {
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point mui.d.ts
     idSystem?: HeadshotIdSystem;
     // Warning: (ae-forgotten-export) The symbol "EspnHeadshotLeague" needs to be exported by the entry point mui.d.ts

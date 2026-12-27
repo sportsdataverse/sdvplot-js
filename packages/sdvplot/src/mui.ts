@@ -8,6 +8,8 @@
  * what the slots drew.
  */
 import { type ReactElement, createElement } from "react";
+import { withFace } from "./_face-react.js";
+import { type FaceOptions, isFace } from "./_face.js";
 import { aspect, checkAlpha, colorPalette, imageSource, place } from "./_web.js";
 import { InputError, warn } from "./errors.js";
 import type { EspnHeadshotLeague } from "./headshots.js";
@@ -232,7 +234,7 @@ export interface MuiMarkerOptions extends TeamShared {
   teams: MuiPointValues;
 }
 /** `headshotMarker` options. */
-export interface MuiHeadshotOptions extends Shared {
+export interface MuiHeadshotOptions extends Shared, FaceOptions {
   /** The player of each data point: `players[i]` is point i's. */
   players: MuiPointValues;
   /** The league the players belong to, e.g. "nfl". */
@@ -286,9 +288,9 @@ function image(
   at: { x: number; y: number },
   embed: ReadonlyMap<string, string> | undefined,
   extra: Record<string, unknown>,
+  face: FaceOptions = {},
 ): ReactElement {
-  return createElement("image", {
-    ...extra,
+  const img = createElement("image", {
     href: imageSource(p, embed),
     x: box.left,
     y: box.top,
@@ -303,6 +305,7 @@ function image(
     "data-sdv-y": String(at.y),
     "data-sdv-frame": "1",
   });
+  return withFace(img, p.id, face, extra);
 }
 
 const teamPlace = (x: number, y: number, raw: Value, o: TeamShared): Placement | undefined =>
@@ -321,11 +324,12 @@ function marker(
   name: string,
   kind: "logo" | "wordmark" | "headshot",
   values: MuiPointValues,
-  o: Shared,
+  o: Shared & FaceOptions,
   placed: (x: number, y: number, raw: Value) => Placement | undefined,
   league: League | EspnHeadshotLeague,
 ): MuiMarkerSlot {
   const alpha = checkAlpha(o.alpha ?? 1);
+  isFace(o); // a bad clip throws here, not at render
   return (props) => {
     const { seriesId, dataIndex, x, y, size } = props;
     const raw = valueAt(values, seriesId, dataIndex);
@@ -354,6 +358,7 @@ function marker(
       { x, y },
       o.embed,
       { ...passThrough(props), ...(opacity === 1 ? {} : { opacity }) },
+      o,
     );
   };
 }

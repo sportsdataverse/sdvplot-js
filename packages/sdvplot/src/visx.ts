@@ -5,6 +5,8 @@
  * returns. Call after `loadLeague(league)` / `preloadAll()`.
  */
 import { type Key, type ReactElement, createElement } from "react";
+import { withFace } from "./_face-react.js";
+import { type FaceOptions, isFace } from "./_face.js";
 import { type Row, aspect, checkAlpha, colorPalette, imageSource, place, seasons } from "./_web.js";
 import { InputError } from "./errors.js";
 import type { EspnHeadshotLeague } from "./headshots.js";
@@ -87,7 +89,7 @@ export interface VisxMarkOptions extends Shared {
   idSystem?: IdSystem;
 }
 /** Options for `headshotMark`. */
-export interface VisxHeadshotOptions extends Shared {
+export interface VisxHeadshotOptions extends Shared, FaceOptions {
   /** The field of each datum holding the player: ESPN athlete ids, or nflverse gsis ids (needs `loadGsis()` first). */
   player: string;
   /** The league the players belong to (an ESPN headshot league), e.g. "nfl". */
@@ -155,16 +157,15 @@ function image(
   alpha: number,
   embed: ReadonlyMap<string, string> | undefined,
   key?: Key | undefined,
+  face: FaceOptions = {},
 ): ReactElement {
-  return createElement("image", {
-    ...(key === undefined ? {} : { key }),
+  const img = createElement("image", {
     href: imageSource(p, embed),
     x: at.x,
     y: at.y,
     width: h * aspect(p),
     height: h,
     preserveAspectRatio: "xMidYMid meet",
-    ...(alpha === 1 ? {} : { opacity: alpha }),
     role: "img",
     "aria-label": `${label} ${kind}`,
     "data-sdv-id": p.id,
@@ -172,6 +173,10 @@ function image(
     "data-sdv-x": String(at.cx),
     "data-sdv-y": String(at.cy),
     "data-sdv-frame": "1",
+  });
+  return withFace(img, p.id, face, {
+    ...(key === undefined ? {} : { key }),
+    ...(alpha === 1 ? {} : { opacity: alpha }),
   });
 }
 
@@ -182,6 +187,7 @@ function mark(
 ): MarkRenderer {
   const h = checkSize(o.size ?? 24);
   const alpha = checkAlpha(o.alpha ?? 1);
+  if (kind === "headshot") isFace(o as VisxHeadshotOptions); // a bad clip throws here, not at render
   return ({ x, y, datum, key }) => {
     const cx = px(x);
     const cy = px(y);
@@ -218,6 +224,7 @@ function mark(
       alpha,
       o.embed,
       key,
+      kind === "headshot" ? (o as VisxHeadshotOptions) : {},
     );
   };
 }

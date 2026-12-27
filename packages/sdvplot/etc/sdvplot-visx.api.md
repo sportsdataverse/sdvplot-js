@@ -58,9 +58,10 @@ export interface VisxColorOptions {
 }
 
 // Warning: (ae-forgotten-export) The symbol "Shared" needs to be exported by the entry point visx.d.ts
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point visx.d.ts
 //
 // @public
-export interface VisxHeadshotOptions extends Shared {
+export interface VisxHeadshotOptions extends Shared, FaceOptions {
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point visx.d.ts
     idSystem?: HeadshotIdSystem;
     label?: string;

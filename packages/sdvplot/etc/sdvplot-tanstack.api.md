@@ -68,8 +68,10 @@ export interface TanstackDotOptions<X extends string = string, Y extends string 
     y: Y;
 }
 
+// Warning: (ae-forgotten-export) The symbol "FaceOptions" needs to be exported by the entry point tanstack.d.ts
+//
 // @public
-export interface TanstackHeadshotOptions<X extends string = string, Y extends string = string> extends Shared {
+export interface TanstackHeadshotOptions<X extends string = string, Y extends string = string> extends Shared, FaceOptions {
     // Warning: (ae-forgotten-export) The symbol "HeadshotIdSystem" needs to be exported by the entry point tanstack.d.ts
     idSystem?: HeadshotIdSystem;
     // Warning: (ae-forgotten-export) The symbol "EspnHeadshotLeague" needs to be exported by the entry point tanstack.d.ts
@@ -106,6 +108,9 @@ export interface TanstackPattern {
     height: number;
     // (undocumented)
     href: string;
+    // (undocumented)
+    ring?: string;
+    tint?: string;
     // (undocumented)
     width: number;
     // (undocumented)
