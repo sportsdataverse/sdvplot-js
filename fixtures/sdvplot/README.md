@@ -16,16 +16,16 @@ Python `sdvplot` answers for real inputs sampled from its own index; the TS port
 
 Python `sdvplot`'s answers for its cfbplotR-era functions (`teams(division=)`, `aliases`, `clean_names`, `team_factor`,
 `alt_colors`, `add_athlete_id`) on the inputs its own tests hold to sdvplotR (sdvplot's `tests/fixtures/sdvplotr_*.csv`,
-from sdvplotR 6f33f73, sdvplotR#129), so the TS port matches Python and, through it, R
+from sdvplotR 9096cfe, sdvplotR#132), so the TS port matches Python and, through it, R
 (`packages/sdvplot/test/cfbplotr-parity.test.ts`). Never hand-edit.
 
-- sdvplot's fixtures of sdvplot#226, index 39584485cb03
+- sdvplot's fixtures of sdvplot#231, index 0d431e68f6f8
 - contents: 40 division cases (7 college leagues), the md5 of every league's sorted aliases (94), 21 `clean_names`
   cases (4 leagues x 5 columns, and numbers in), 4 `team_factor` vectors, 6 `alt_colors` cases, and `add_athlete_id`
-  on 14 real players with the cfbfastR-data roster rows sdvplotR read (2026-12-25), on 6 with seasons as text,
+  on 14 real players with the cfbfastR-data roster rows sdvplotR read (2026-12-26), on 6 with seasons as text,
   fractions, missing and out of range and teams as ESPN ids, and real 2009 CSV lines (an empty name part included)
   with what Python reads from the same parquet rows
-- run date: 2026-12-25
+- run date: 2026-12-26
 - command: `SDVPLOT_PY_REPO=../sdvplot pnpm oracle:cfbplotr`
 
 ## manifest_sample.csv
