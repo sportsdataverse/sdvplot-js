@@ -6446,110 +6446,38 @@
 },
 {
 "league": "ha",
-"value": "AIK",
+"value": "Vimmerby Hockey",
 "season": null,
 "id_system": "auto",
 "palette": {
-"AIK": "#003155"
+"Vimmerby Hockey": "#fddd04"
 }
 },
 {
 "league": "ha",
-"value": "AIK",
+"value": "Vimmerby Hockey",
 "season": null,
 "id_system": "name",
 "palette": {
-"AIK": "#003155"
+"Vimmerby Hockey": "#fddd04"
 }
 },
 {
 "league": "ha",
-"value": "Almtuna IS",
+"value": "Timrå IK",
 "season": null,
 "id_system": "auto",
 "palette": {
-"Almtuna IS": "#ffe803"
+"Timrå IK": "#274fa6"
 }
 },
 {
 "league": "ha",
-"value": "Almtuna IS",
+"value": "Timrå IK",
 "season": null,
 "id_system": "name",
 "palette": {
-"Almtuna IS": "#ffe803"
-}
-},
-{
-"league": "ha",
-"value": "Asplöven HC",
-"season": null,
-"id_system": "auto",
-"palette": {
-"Asplöven HC": "#2c3748"
-}
-},
-{
-"league": "ha",
-"value": "Asplöven HC",
-"season": null,
-"id_system": "name",
-"palette": {
-"Asplöven HC": "#2c3748"
-}
-},
-{
-"league": "ha",
-"value": "BIK Karlskoga",
-"season": null,
-"id_system": "auto",
-"palette": {
-"BIK Karlskoga": "#002d74"
-}
-},
-{
-"league": "ha",
-"value": "BIK Karlskoga",
-"season": null,
-"id_system": "name",
-"palette": {
-"BIK Karlskoga": "#002d74"
-}
-},
-{
-"league": "ha",
-"value": "Borås HC",
-"season": null,
-"id_system": "auto",
-"palette": {
-"Borås HC": "#d9bc29"
-}
-},
-{
-"league": "ha",
-"value": "Borås HC",
-"season": null,
-"id_system": "name",
-"palette": {
-"Borås HC": "#d9bc29"
-}
-},
-{
-"league": "ha",
-"value": "Brynäs IF",
-"season": null,
-"id_system": "auto",
-"palette": {
-"Brynäs IF": "#f4c847"
-}
-},
-{
-"league": "ha",
-"value": "Brynäs IF",
-"season": null,
-"id_system": "name",
-"palette": {
-"Brynäs IF": "#f4c847"
+"Timrå IK": "#274fa6"
 }
 },
 {
@@ -6572,74 +6500,20 @@
 },
 {
 "league": "ha",
-"value": "HC Vita Hästen",
+"value": "Almtuna IS",
 "season": null,
 "id_system": "auto",
 "palette": {
-"HC Vita Hästen": "#d31019"
+"Almtuna IS": "#ffe803"
 }
 },
 {
 "league": "ha",
-"value": "HC Vita Hästen",
+"value": "Almtuna IS",
 "season": null,
 "id_system": "name",
 "palette": {
-"HC Vita Hästen": "#d31019"
-}
-},
-{
-"league": "ha",
-"value": "HV71",
-"season": null,
-"id_system": "auto",
-"palette": {
-"HV71": "#fdd314"
-}
-},
-{
-"league": "ha",
-"value": "HV71",
-"season": null,
-"id_system": "name",
-"palette": {
-"HV71": "#fdd314"
-}
-},
-{
-"league": "ha",
-"value": "Hammarby IF",
-"season": null,
-"id_system": "auto",
-"palette": {
-"Hammarby IF": "#ed332b"
-}
-},
-{
-"league": "ha",
-"value": "Hammarby IF",
-"season": null,
-"id_system": "name",
-"palette": {
-"Hammarby IF": "#ed332b"
-}
-},
-{
-"league": "ha",
-"value": "Huddinge IK",
-"season": null,
-"id_system": "auto",
-"palette": {
-"Huddinge IK": "#2c3748"
-}
-},
-{
-"league": "ha",
-"value": "Huddinge IK",
-"season": null,
-"id_system": "name",
-"palette": {
-"Huddinge IK": "#2c3748"
+"Almtuna IS": "#ffe803"
 }
 },
 {
@@ -6662,11 +6536,137 @@
 },
 {
 "league": "ha",
-"value": "IF Malmö Redhawks",
+"value": "Nybro Vikings",
 "season": null,
 "id_system": "auto",
 "palette": {
-"IF Malmö Redhawks": "#e50211"
+"Nybro Vikings": "#ed3b43"
+}
+},
+{
+"league": "ha",
+"value": "Nybro Vikings",
+"season": null,
+"id_system": "name",
+"palette": {
+"Nybro Vikings": "#ed3b43"
+}
+},
+{
+"league": "ha",
+"value": "Östersund IK",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Östersund IK": "#144929"
+}
+},
+{
+"league": "ha",
+"value": "Östersund IK",
+"season": null,
+"id_system": "name",
+"palette": {
+"Östersund IK": "#144929"
+}
+},
+{
+"league": "ha",
+"value": "Mora IK",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Mora IK": "#068135"
+}
+},
+{
+"league": "ha",
+"value": "Mora IK",
+"season": null,
+"id_system": "name",
+"palette": {
+"Mora IK": "#068135"
+}
+},
+{
+"league": "ha",
+"value": "Borås HC",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Borås HC": "#d9bc29"
+}
+},
+{
+"league": "ha",
+"value": "Borås HC",
+"season": null,
+"id_system": "name",
+"palette": {
+"Borås HC": "#d9bc29"
+}
+},
+{
+"league": "ha",
+"value": "IF Sundsvall Hockey",
+"season": null,
+"id_system": "auto",
+"palette": {
+"IF Sundsvall Hockey": "#2c3748"
+}
+},
+{
+"league": "ha",
+"value": "IF Sundsvall Hockey",
+"season": null,
+"id_system": "name",
+"palette": {
+"IF Sundsvall Hockey": "#2c3748"
+}
+},
+{
+"league": "ha",
+"value": "ÖIK",
+"season": null,
+"id_system": "auto",
+"palette": {
+"ÖIK": "#144929"
+}
+},
+{
+"league": "ha",
+"value": "ÖIK",
+"season": null,
+"id_system": "name",
+"palette": {
+"ÖIK": "#144929"
+}
+},
+{
+"league": "ha",
+"value": "Leksands IF",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Leksands IF": "#25358d"
+}
+},
+{
+"league": "ha",
+"value": "Leksands IF",
+"season": null,
+"id_system": "name",
+"palette": {
+"Leksands IF": "#25358d"
+}
+},
+{
+"league": "ha",
+"value": "IF Troja-Ljungby",
+"season": null,
+"id_system": "auto",
+"palette": {
+"IF Troja-Ljungby": "#ed1d26"
 }
 },
 {
@@ -8507,6 +8507,24 @@
 },
 {
 "league": "lkl",
+"value": "Jonavos Hipocredit",
+"season": null,
+"id_system": "auto",
+"palette": {
+"Jonavos Hipocredit": "#00224f"
+}
+},
+{
+"league": "lkl",
+"value": "Jonavos Hipocredit",
+"season": null,
+"id_system": "name",
+"palette": {
+"Jonavos Hipocredit": "#00224f"
+}
+},
+{
+"league": "lkl",
 "value": "Juventus",
 "season": null,
 "id_system": "auto",
@@ -8674,24 +8692,6 @@
 "id_system": "auto",
 "palette": {
 "11": "#000000"
-}
-},
-{
-"league": "lkl",
-"value": "11",
-"season": null,
-"id_system": "team_id",
-"palette": {
-"11": "#000000"
-}
-},
-{
-"league": "lkl",
-"value": "12",
-"season": null,
-"id_system": "auto",
-"palette": {
-"12": "#f9a417"
 }
 },
 {

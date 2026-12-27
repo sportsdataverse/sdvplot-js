@@ -3,13 +3,13 @@
 Python `sdvplot` answers for real inputs sampled from its own index; the TS port must match them exactly
 (`packages/sdvplot/test/parity.test.ts`). Never hand-edit; a parity failure is a port bug.
 
-- sdvplot commit: 1b39a7d2 (sdvplot#225), version 0.3.0
-- INDEX_VERSION: 39584485cb03
+- sdvplot commit: 1ef8f0af (sdvplot#230), version 0.3.0
+- INDEX_VERSION: 0d431e68f6f8
 - manifest rows: 56584
-- inputs: 19651 (resolve / team_colors / logo_url cases each; 341 expected `InputError` rows) + 7 headshot_url cases
+- inputs: 19657 (resolve / team_colors / logo_url cases each; 341 expected `InputError` rows) + 7 headshot_url cases
 - palette: `palette_whole.json` = `palette(league)` for all 94 leagues; `palette_keyed.json` = `palette(league, [value], season=, id_system=)`
   for the first 25 `inputs` rows of each league (2,350 cases, 83 expected errors); keys are the caller values as strings
-- run date: 2026-12-25
+- run date: 2026-12-26
 - command: `SDVPLOT_PY_REPO=/mnt/sdv_repos/sdvplot pnpm oracle:sdvplot`
 
 ## cfbplotr.json
