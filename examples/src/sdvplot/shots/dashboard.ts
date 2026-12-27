@@ -53,7 +53,7 @@ const pts = (v: number): string => `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).t
 const store = createSelection();
 
 // The court, hoop at the bottom: cells against the league in the same cell, sized by attempts; the tip names a cell's
-// zone, makes, league FG% and mean distance. Hexagons of radius 10 or squares of the same area.
+// zone, makes, league FG% and mean distance. Squares, or hexagons of radius 10 with the same area.
 const court = surface("nba", { displayRange: "defense", rotation: 90 });
 const drawCourt = (shape: "hex" | "square"): { svg: SVGSVGElement | HTMLElement; off: () => void } => {
   const index = shape === "hex" ? NBA_LEAGUE_2026.hex10 : NBA_LEAGUE_SQUARE_2026;
@@ -161,13 +161,13 @@ const side = Plot.plot({
 linkCursor(side, store, { field: D, shape: { axis: "y", scale: side.scale("y")!, width: 1 }, snap });
 
 // The court's cell shape: a toggle that redraws only the court, on the same store
-let current = drawCourt("hex");
+let current = drawCourt("square");
 const toggle = document.createElement("select");
 toggle.setAttribute("aria-label", "Cell shape");
-toggle.innerHTML = '<option value="hex">Hexagons</option><option value="square">Squares</option>';
+toggle.innerHTML = '<option value="square">Squares</option><option value="hex">Hexagons</option>';
 toggle.addEventListener("change", () => {
   current.off(); // first: its teardown clears the hover it wrote, before the new court reads the store
-  const next = drawCourt(toggle.value === "square" ? "square" : "hex");
+  const next = drawCourt(toggle.value === "hex" ? "hex" : "square");
   current.svg.replaceWith(next.svg);
   current = next;
 });

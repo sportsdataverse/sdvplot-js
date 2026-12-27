@@ -44,7 +44,10 @@ never touch. `{ minAttempts: 1, fill: 1 }` draws every cell up to full size, as 
 shot stats.nba.com places in the left corner (negative `x_legacy`, the shooter's left facing the basket) lands on the
 right of the chart.
 
-### Hexagons or squares
+### Squares or hexagons
+
+Squares are the default: `leagueIndex(shots, { side: 15 })` bins in 1.5 ft squares, and `{ shape: "hex", radius: 15 }`
+in the 1.5 ft hexagons of the chart above. `shotCells` draws the shape the cells were binned in.
 
 Both shapes bin the same shots into cells with the same counts, colours and sizes; only the outline differs. A
 hexagon's six neighbours all sit at the same distance from its centre, and its corners stay close to that centre, so a
@@ -53,7 +56,7 @@ blazing-the-nets apps use hexagons. Squares line up with the court's straight li
 corner-three strips) and read as a grid, so a cell is easy to name and to compare along a row or column. Their corners
 reach farther from the centre (s/√2 against r), so a square groups slightly less local shots than a hexagon of the
 same area. For a like-for-like comparison, give the squares the hexagon's area:
-`{ shape: "square", radius: 10, equalArea: true }` makes squares of side 16.12 tenths of a foot, 378 of them for these
+`{ shape: "square", radius: 10 }` makes squares of side 16.12 tenths of a foot, 378 of them for these
 2000 shots against 374 hexagons of radius 10. The league context for those squares is
 `NBA_LEAGUE_SQUARE_2026`, the same season's shots binned by sdvplot's own `squarebin`.
 

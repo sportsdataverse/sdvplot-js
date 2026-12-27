@@ -123,7 +123,7 @@ The backgrounds default to `#ffffff` (light) and `#181a1b` (dark); pass `theme: 
 | `@sportsdataverse/sdvplot/react` | `TeamLogo`, `Wordmark`, `Headshot`, `useTeamColors`, `useResolve`, `useSelection` (re-renders on every change of a selection store), `SurfaceBackdrop` (a court, field or rink under a Recharts chart; loads `recharts` and `@sportsdataverse/sporty` when it renders), `LogoBump` (a nivo bump chart with team colours and end logos; loads `@nivo/bump` when it renders), `LogoPoint` and `LogoTick` (team logos as a Victory scatter's points and an axis' tick labels), `Surface3D` and `Trajectory` (draw `/three`'s meshes; load `three` and `@react-three/fiber` when they render, and need React 19) (React >= 18, optional peer) |
 | `@sportsdataverse/sdvplot/plot` | Observable Plot marks and scales: `logos`, `wordmarks`, `headshots`, `axisLogos`, `teamColor`/`teamFill`, `meanLines`/`medianLines`, `titleImage`, `teamTiers`, `surface` (any of the 59 keys in `SURFACES`, ten sports: team leagues paint the surface, lacrosse, tennis, volleyball and curling keys draw it plain), shot-chart marks `shotCells`, `shotZones`, `shootingSignature`, `linkIds` (stamps any mark's link ids; the image marks take an `id` option) (needs `@observablehq/plot` and `@sportsdataverse/sporty` installed to import) |
 | `@sportsdataverse/sdvplot/d3` | `appendLogos`, `appendWordmarks`, `appendHeadshots` (circular faces: `clip`, `ring`, `placeholder`), `teamColorScale`, `appendSurface`, shot-chart `appendLegend` and `appendSignature` (needs `d3` and `@sportsdataverse/sporty` installed to import) |
-| `@sportsdataverse/sdvplot/bins` | Dependency-free x/y binning for any data: `hexbin` and `hexagonPath` (a d3-hexbin port), `squarebin` and `squarePath`, `binner` (hexagons, squares, or equal-area squares from one options object), `cellPath`, `cellPoints` |
+| `@sportsdataverse/sdvplot/bins` | Dependency-free x/y binning for any data: `hexbin` and `hexagonPath` (a d3-hexbin port), `squarebin` and `squarePath`, `binner` (squares, equal-area squares or hexagons from one options object), `cellPath`, `cellPoints` |
 | `@sportsdataverse/sdvplot/shots` | Shot-chart data and colour, no Plot or d3: the `./bins` binners, `diffScale`, `binShots`, `leagueIndex`, `cellsVsLeague`, `cellsVsDistance`, `shrunkDiff`, `LEAGUE_PRIOR_ATTEMPTS`, `sizeCells`, `statsByZone`, `fgPctByDistance`, `vsLeague`, `statsBySide`, `signaturePoints` (needs `@sportsdataverse/sporty` installed to import; `./bins` has the binners without it) |
 | `@sportsdataverse/sdvplot/chartjs` | Chart.js 4: `logoPoints`, `wordmarkPoints`, `headshotPoints`, `pointImages`, `axisLogos`, `logoWatermarks`, `teamColor`/`teamFill`, `teamColorPalette` (with `background`: 3:1 contrast and distinct colours for dark mode); works as is through react-chartjs-2 (optional peer `chart.js` >= 4.4; no sporty needed) |
 | `@sportsdataverse/sdvplot/chartjs/surface` | Chart.js 4 court, field or rink background: `surface` (needs `@sportsdataverse/sporty` installed to import; optional peer `chart.js` >= 4.4) |
@@ -330,7 +330,7 @@ import * as Plot from "@observablehq/plot";
 import { shotCells, surface } from "@sportsdataverse/sdvplot/plot";
 import { cellsVsLeague, diffScale, leagueIndex, sizeCells } from "@sportsdataverse/sdvplot/shots";
 
-const index = leagueIndex(leagueShots, 15); // the league's season in 1.5 ft hexagons (radius in tenths of a foot)
+const index = leagueIndex(leagueShots, { shape: "hex", radius: 15 }); // the league's season in 1.5 ft hexagons, as main
 const cells = cellsVsLeague(playerShots, index); // a cell under 25 league attempts takes its zone's league FG%
 const court = surface("nba", { displayRange: "defense", rotation: 90 });
 Plot.plot({
@@ -351,7 +351,7 @@ The d3 twins are `appendLegend` (colour bar plus a cell size key) and `appendSig
 
 | Setting | `main` (default) | `master` |
 | --- | --- | --- |
-| League baseline | `cellsVsLeague(player, leagueIndex(league, 15))`: the league in the same cell | `cellsVsDistance(player, fgPctByDistance(league))`: the league at the cell's distance (radius 10 by default). The distance is `Math.hypot`: master's `sqrt` read 13 of BKN's 374 cells, those a whole number of feet out, one foot short |
+| League baseline | `cellsVsLeague(player, leagueIndex(league, { shape: "hex", radius: 15 }))`: the league in the same cell | `cellsVsDistance(player, fgPctByDistance(league), { shape: "hex", radius: 10 })`: the league at the cell's distance. The distance is `Math.hypot`: master's `sqrt` read 13 of BKN's 374 cells, those a whole number of feet out, one foot short |
 | Size (`sizeCells` `rule`, `minAttempts`, `fill`) | `"sqrt-p95"`; `main` drew every cell up to full size, `{ minAttempts: 1, fill: 1 }`, where sdvplot's defaults skip single attempts and stop at 0.88 of the cell (`{ minAttempts: 2, fill: 0.88 }`) so neighbours never touch | `{ rule: "linear-cap", fill: 1 }` |
 | Colour prior in attempts (`shotCells` and `signaturePoints` `prior`, `shrunkDiff`'s `k`) | 25 | 0 |
 | Palette (`diffScale` `palette`) | `"rdbu"` | `"master"` |
@@ -361,9 +361,10 @@ The d3 twins are `appendLegend` (colour bar plus a cell size key) and `appendSig
 | `signaturePoints` options | the defaults, `{ step: 0.25, smooth: true, minAttempts: 5, prior: 25 }` | `{ step: 1, smooth: false, minAttempts: 1, prior: 0 }` |
 | `statsBySide` `centreHalfWidth` (4th argument) | `0`: `x == 0` is centre | `false`: `x == 0` is dropped |
 
-- Hexagons or squares: every lattice option takes `{ radius }` (hexagons, as both apps), `{ shape: "square", side }`,
-  or `{ shape: "square", radius, equalArea: true }` (squares of that hexagon's area). Pass the same `shape` to
-  `shotCells` and to `appendLegend`'s `size` key. `binner` bins any x/y data, not only shots.
+- Squares or hexagons: every lattice option takes `{ side }` (squares, the default), `{ shape: "hex", radius }`
+  (hexagons, as both apps), or `{ shape: "square", radius }` (squares of that hexagon's area). `shotCells` draws the
+  shape its cells were binned in; pass `shape: "hex"` to `appendLegend`'s `size` key for hexagons. `binner` bins any
+  x/y data, not only shots.
 - Hover: `tip: true` on `shotCells`, `shotZones` (given `stats: statsByZone(shots)`, each zone's makes/attempts) and
   `shootingSignature` ([tips](#tips-and-the-figures-value)). `shotCells` leaves out a cell centred outside the plot's
   frame (`dropOutside`, default `true`; it was `clip`), so a tip never points at a cell that is not drawn, and Plot's

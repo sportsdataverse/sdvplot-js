@@ -11,7 +11,13 @@ import {
 } from "@sportsdataverse/sporty";
 import { type BinShape, cellPoints } from "../bins/index.js";
 import { InputError } from "../errors.js";
-import { type CellVsLeague, LEAGUE_PRIOR_ATTEMPTS, type Split, shrunkDiff } from "../shots/aggregate.js";
+import {
+  type CellVsLeague,
+  LEAGUE_PRIOR_ATTEMPTS,
+  type Split,
+  cellShape,
+  shrunkDiff,
+} from "../shots/aggregate.js";
 import { type DiffScale, diffScale } from "../shots/diff.js";
 import { SIGNATURE_NAME, type SignaturePoint, signatureGradient } from "../shots/signature.js";
 import { stampRender } from "./link.js";
@@ -108,11 +114,14 @@ export type GeoPassThrough = Omit<Plot.GeoOptions, "geometry" | "fill" | "r" | "
 /** Options for `shotCells`. */
 export interface ShotCellsOptions extends GeoPassThrough {
   /**
-   * Size per cell in legacy tenths (`sizeCells(cells, …).r`) or one size for all: a hexagon's circumradius, or a
-   * square's side. 0 hides a cell.
+   * Size per cell in legacy tenths (`sizeCells(cells, …).r`) or one size for all: a square's side, or a
+   * hexagon's circumradius. 0 hides a cell.
    */
   r: readonly number[] | number;
-  /** The cells' shape, as binned (`binShots`, `leagueIndex`); default `"hex"`. */
+  /**
+   * The cells' shape. Default: the one `binShots`, `cellsVsLeague` or `cellsVsDistance` binned them in; `"square"`
+   * for cells from elsewhere, or copied into new objects.
+   */
   shape?: BinShape;
   /** Colour of each cell's shrunk FG% vs league; default `diffScale()`. */
   scale?: DiffScale;
@@ -133,7 +142,7 @@ export interface ShotCellsOptions extends GeoPassThrough {
 }
 
 /**
- * Data-space hexagons or squares (the dual encoding: `r` from `sizeCells`, `fill` from `diffScale`) drawn as
+ * Data-space squares or hexagons (the dual encoding: `r` from `sizeCells`, `fill` from `diffScale`) drawn as
  * `Plot.geo` through the plot's x/y scales, so they sit on a sporty court at any orientation. Fewest attempts first,
  * so busy cells stay on top (blazing-the-nets `main` `lib/charts/hexShotChart.ts:79`); `r = 0` is not drawn, nor
  * (by default, `dropOutside`) a cell centred outside the plot's frame. Each path carries `data-sdv-id="x,y"`, the cell's
@@ -158,7 +167,7 @@ export interface ShotCellsOptions extends GeoPassThrough {
  *   { x_legacy: -44, y_legacy: 252, shot_distance: 26, shot_value: 3, shot_result: "Made" },
  * ];
  * // the three shots stand in for the league; the gallery's hex chart uses the 2025-26 league's index
- * const cells = cellsVsLeague(shots, leagueIndex(shots, 15));
+ * const cells = cellsVsLeague(shots, leagueIndex(shots, { side: 15 }));
  * const court = surface("nba", { displayRange: "defense" });
  * Plot.plot({ ...court.scales, marks: [...court.marks, shotCells(cells, { r: 15 })] });
  * ```
@@ -166,7 +175,7 @@ export interface ShotCellsOptions extends GeoPassThrough {
 export function shotCells(cells: readonly CellVsLeague[], o: ShotCellsOptions): Plot.Markish {
   const {
     r,
-    shape = "hex",
+    shape = cellShape(cells) ?? "square",
     scale = diffScale(),
     prior = LEAGUE_PRIOR_ATTEMPTS,
     frame,

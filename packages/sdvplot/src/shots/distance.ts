@@ -2,7 +2,15 @@
 // distance baseline for cells (src/components/Hexagon/index.js @35dfda6). Pure; the parity gate is fixtures/shots/oracle.json.
 import type { BinnerOptions } from "../bins/index.js";
 import { InputError } from "../errors.js";
-import { type CellVsLeague, type ShotRow, type Split, binShots, made, split } from "./aggregate.js";
+import {
+  type CellVsLeague,
+  type ShotRow,
+  type Split,
+  binShots,
+  made,
+  split,
+  withFields,
+} from "./aggregate.js";
 
 /** One `fgPctByDistance` bin: the counts of the shots `distance` to `distance + binFt` ft out, and their share. */
 export interface DistanceBin extends Split {
@@ -159,9 +167,10 @@ export function statsBySide(
 
 /**
  * Player cells against the league FG% at the cell centre's distance, `floor(|centre| / 10)` ft, falling back one
- * foot when that bin is empty (blazing-the-nets `master` `src/components/Hexagon/index.js:44-49`). `cell` is a
- * hexagon radius (default 10, master's) or any `binner` lattice, e.g. `{ shape: "square", side: 10 }`. `byFoot` is
- * read as feet, so it must be 1-ft bins from 0 (`fgPctByDistance(league)`), else InputError.
+ * foot when that bin is empty (blazing-the-nets `master` `src/components/Hexagon/index.js:44-49`). `cell` is any
+ * lattice `binShots` takes; the default is squares with the area of master's radius-10 hexagon, which is
+ * `{ shape: "hex", radius: 10 }`. `byFoot` is read as feet, so it must be 1-ft bins from 0
+ * (`fgPctByDistance(league)`), else InputError.
  *
  * The distance is `Math.hypot(x, y)`, a deliberate divergence from master's `Math.sqrt(x ** 2 + y ** 2)`
  * (`src/lib/distance.js:3-4`). On a hexagon centre exactly a whole number of feet out, such as (15√3, 15) at 3 ft,
@@ -176,22 +185,22 @@ export function statsBySide(
  * // Brooklyn shots from the sportsdataverse-data nba_stats_shots release, 2025-26
  * const made = { x_legacy: 0, y_legacy: 0, shot_distance: 0, shot_value: 2, shot_result: "Made" };
  * const missed = { ...made, shot_result: "Missed" };
- * cellsVsDistance([made], fgPctByDistance([made, missed]), { shape: "square", side: 10 });
+ * cellsVsDistance([made], fgPctByDistance([made, missed]), { side: 10 });
  * ```
  */
 export function cellsVsDistance(
   player: readonly ShotRow[],
   byFoot: readonly DistanceBin[],
-  cell: number | BinnerOptions = 10,
+  cell: number | BinnerOptions = { shape: "square", radius: 10 },
 ): CellVsLeague[] {
   const bad = byFoot.findIndex((b, i) => b.distance !== i);
   if (bad >= 0)
     throw new InputError(
       `cellsVsDistance needs 1-ft distance bins from 0 (fgPctByDistance(shots, 1)); bin ${bad} is at ${String(byFoot[bad]?.distance)} ft`,
     );
-  return binShots(player, cell).map((h) => {
+  return withFields(binShots(player, cell), (h) => {
     // hypot, not master's sqrt(x ** 2 + y ** 2) (distance.js:3-4), which reads a whole-foot centre one foot short
     const d = Math.floor(Math.hypot(h.x, h.y) / 10);
-    return { ...h, leagueFgPct: byFoot[d]?.fgPct ?? byFoot[d - 1]?.fgPct ?? null };
+    return { leagueFgPct: byFoot[d]?.fgPct ?? byFoot[d - 1]?.fgPct ?? null };
   });
 }
