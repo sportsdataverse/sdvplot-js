@@ -30,6 +30,7 @@ export function withFace(
   const s = faceShape(x + width / 2, y + height / 2, height, width / height);
   const clipId = faceClipId(id, s);
   const at = { cx: s.cx, cy: s.cy, r: s.r };
+  const beside = { ...at, "data-sdv-id": id }; // a highlight dims by link id: the tint and ring with the photo
   const tint = pickColor(o.placeholder, id);
   const ring = pickColor(o.ring, id);
   return createElement(
@@ -38,7 +39,7 @@ export function withFace(
     createElement("clipPath", { id: clipId }, createElement("circle", at)),
     tint === undefined
       ? null
-      : createElement("circle", { ...at, fill: tint, fillOpacity: PLACEHOLDER_OPACITY }),
+      : createElement("circle", { ...beside, fill: tint, fillOpacity: PLACEHOLDER_OPACITY }),
     cloneElement(image, {
       x: s.x,
       y: s.y,
@@ -48,6 +49,6 @@ export function withFace(
     }),
     ring === undefined
       ? null
-      : createElement("circle", { ...at, fill: "none", stroke: ring, strokeWidth: RING_PX }),
+      : createElement("circle", { ...beside, fill: "none", stroke: ring, strokeWidth: RING_PX }),
   );
 }

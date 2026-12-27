@@ -298,4 +298,25 @@ describe('headshotPoints clip: "circle"', () => {
     expect(a.pointStyle[0]).toMatchObject({ width: 80, height: 80 });
     expect(() => headshotPoints(["3139477"], { ...face, loadImage: load })).toThrow(InputError);
   });
+  test("colours are read when asked for, a tiny circle still draws, and a failed canvas is not another factory's", async () => {
+    const { load, loads } = recording(photo);
+    const o = { ...face, ring: "red", loadImage: load, createCanvas };
+    const red = headshotPoints(["3139477"], o);
+    o.ring = "blue"; // before the photo loads
+    await Promise.all(loads);
+    const canvas = red.pointStyle[0] as unknown as ReturnType<typeof createCanvas>;
+    const g = canvas.getContext("2d");
+    expect(Array.from(g.getImageData(1, 120, 1, 1).data)).toEqual([255, 0, 0, 255]);
+
+    const tiny = headshotPoints(["3139477"], { ...o, radius: 0.5 });
+    setWarningHandler(() => {});
+    const noContext = () => ({ width: 1, height: 1, getContext: () => null });
+    const failed = headshotPoints(["3139477"], { ...o, radius: 9, createCanvas: noContext });
+    const works = headshotPoints(["3139477"], { ...o, radius: 9 });
+    await Promise.all(loads);
+    setWarningHandler(null);
+    expect(tiny.pointStyle[0]).toMatchObject({ width: 1, height: 1 });
+    expect(failed.pointStyle[0]).toBe(false);
+    expect(works.pointStyle[0]).toMatchObject({ width: 18, height: 18 });
+  });
 });

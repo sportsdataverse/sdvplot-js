@@ -139,8 +139,8 @@ export function markImages(ctx: ChartContext, kind: Kind, o: LogoMarkProps | Hea
     const w = size * aspect(p);
     const s = round ? faceShape(cx, cy, size, aspect(p)) : undefined;
     const clipId = s && faceClipId(p.id, s);
-    const tint = pickColor(f.placeholder, p.id);
-    const ring = pickColor(f.ring, p.id);
+    const tint = round ? pickColor(f.placeholder, p.id) : undefined;
+    const ring = round ? pickColor(f.ring, p.id) : undefined;
     return [
       {
         key: `${p.index}:${p.id}`,

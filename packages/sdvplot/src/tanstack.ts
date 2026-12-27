@@ -232,18 +232,19 @@ function imageDots<R extends object, X extends string, Y extends string>(
   const dots = new Map<string, TanstackImageDot<R, X, Y>>();
   for (const p of markPlacements(rows as readonly Row[], kind, o)) {
     const href = imageSource(p, o.embed);
-    let d = dots.get(href);
+    const tint = round ? pickColor(f.placeholder, p.id) : undefined;
+    const ring = round ? pickColor(f.ring, p.id) : undefined;
+    const look = round ? `${href}|circle|${tint}|${ring}` : href;
+    let d = dots.get(look);
     if (d === undefined) {
       const a = aspect(p);
-      const tint = round ? pickColor(f.placeholder, p.id) : undefined;
-      const ring = round ? pickColor(f.ring, p.id) : undefined;
       // the image's box (a·h by h) inscribed in the dot's circle, so the circle never cuts it; a round headshot's dot
       // is its circle, which cuts the photo
       const r = round ? h / 2 : (h / 2) * Math.hypot(1, a);
       const s = round ? faceShape(0.5, 0.5, 1, a) : undefined;
       const w = s?.width ?? (a * h) / (2 * r);
       const ht = s?.height ?? h / (2 * r);
-      const id = `${base}-${hash(round ? `${href}|circle|${tint}|${ring}` : href)}`;
+      const id = `${base}-${hash(look)}`;
       d = {
         data: [],
         options: { id, x: o.x, y: o.y, key: sdvKey, r, fill: `url(#${id})`, fillOpacity },
@@ -257,7 +258,7 @@ function imageDots<R extends object, X extends string, Y extends string>(
           ...(ring === undefined ? {} : { ring }),
         },
       };
-      dots.set(href, d);
+      dots.set(look, d);
     }
     // the whole row: a tooltip or a caller's channel callback reads its fields
     d.data.push({

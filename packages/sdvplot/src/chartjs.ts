@@ -213,14 +213,23 @@ const domLoad: LoadImage = (url) =>
   });
 /** Drawn this many times larger than shown, so a round headshot stays sharp on a high-density screen. */
 const DENSITY = 3;
+/** A round headshot's colours as they were when it was asked for, and what makes its canvas. */
+interface Face {
+  tint: string | undefined;
+  ring: string | undefined;
+  createCanvas: HeadshotPointOptions["createCanvas"];
+}
+/** A number for each `createCanvas` given, so a picture one factory could not draw is not another's. */
+const factories = new WeakMap<object, number>();
+let factoryCount = 0;
+function factoryId(make: object | undefined): number {
+  if (make === undefined) return 0;
+  const id = factories.get(make) ?? ++factoryCount;
+  factories.set(make, id);
+  return id;
+}
 /** The photo on a canvas of its own, clipped to a circle `d` px across, over its tint and under its ring. */
-function roundCanvas(
-  photo: ImageLike,
-  id: string,
-  d: number,
-  aspect: number,
-  o: HeadshotPointOptions,
-): ImageLike {
+function roundCanvas(photo: ImageLike, d: number, aspect: number, o: Face): ImageLike {
   const make =
     o.createCanvas ??
     ((w: number, h: number) =>
@@ -230,8 +239,7 @@ function roundCanvas(
   const g = canvas.getContext("2d") as CanvasRenderingContext2D | null;
   if (g === null) throw new Error("the canvas has no 2D context");
   const s = faceShape(px / 2, px / 2, px, aspect);
-  const tint = pickColor(o.placeholder, id);
-  const ring = pickColor(o.ring, id);
+  const { tint, ring } = o;
   const circle = (r: number): void => {
     g.beginPath();
     g.arc(s.cx, s.cy, r, 0, 2 * Math.PI);
@@ -249,7 +257,7 @@ function roundCanvas(
   g.drawImage(photo as CanvasImageSource, s.x, s.y, s.width, s.height);
   g.restore();
   if (ring !== undefined) {
-    g.lineWidth = RING_PX * DENSITY;
+    g.lineWidth = Math.min(RING_PX * DENSITY, s.r); // a tiny circle has no room for the whole ring
     circle(s.r - g.lineWidth / 2);
     g.strokeStyle = ring;
     g.stroke();
@@ -272,8 +280,13 @@ function imagesFor(
     throw new InputError('clip: "circle" without a DOM needs createCanvas: pass @napi-rs/canvas\'s');
   for (const p of placeSync(idx, idx, values, place)) {
     if (round) {
-      const finish = (img: ImageLike): ImageLike => roundCanvas(img, p.id, h, p.aspect ?? 1, face);
-      const look = ` circle|${pickColor(face.placeholder, p.id)}|${pickColor(face.ring, p.id)}`;
+      const f: Face = {
+        tint: pickColor(face.placeholder, p.id),
+        ring: pickColor(face.ring, p.id),
+        createCanvas: face.createCanvas,
+      };
+      const finish = (img: ImageLike): ImageLike => roundCanvas(img, h, p.aspect ?? 1, f);
+      const look = ` circle|${f.tint}|${f.ring}|${factoryId(f.createCanvas)}`;
       out[p.index] = loading(load ?? domLoad, p.url, h, 1, finish, look);
       continue;
     }

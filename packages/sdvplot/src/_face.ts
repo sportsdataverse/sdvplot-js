@@ -127,10 +127,10 @@ export function roundImage(
   clip.appendChild(disc);
   img.setAttribute("clip-path", `url(#${clipId})`);
   img.before(clip);
-  // the tint and the ring follow the image's own opacity and rotation
+  // the tint and the ring follow the image: its opacity, its rotation, and its link id, by which a highlight dims it
   const beside = (): Element => {
     const c = disc.cloneNode() as Element;
-    for (const k of ["opacity", "transform"]) {
+    for (const k of ["opacity", "transform", "transform-origin", "data-sdv-id"]) {
       const v = img.getAttribute(k);
       if (v !== null) c.setAttribute(k, v);
     }

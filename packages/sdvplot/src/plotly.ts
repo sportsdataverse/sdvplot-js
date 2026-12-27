@@ -345,7 +345,7 @@ function add(
   const fig = figureOf(target);
   axisKey(xref, "x");
   axisKey(yref, "y");
-  const placements = facePlacements(markPlacements(rows, kind, o), o);
+  const placements = markPlacements(rows, kind, o);
   const [xs, xIndex] = coords(
     fig,
     "x",
@@ -366,7 +366,10 @@ function add(
       `skipped ${off.length} point(s) whose category is not on the axis: ${JSON.stringify(off)}`,
     );
   }
-  const kept: Placement[] = keep.map((i) => placements[i]!);
+  const kept: Placement[] = facePlacements(
+    keep.map((i) => placements[i]!),
+    o,
+  );
   const kx = keep.map((i) => xs[i] as number);
   const ky = keep.map((i) => ys[i] as number);
   if (kept.length === 0) return fig;

@@ -76,5 +76,6 @@ test("a clip that is not a circle is a spec error", async () => {
     .build() as TableSpec<Standing>;
   await prepare(bad);
   expect(() => renderHTML(bad, rows)).toThrow(TableSpecError);
+  expect(() => renderHTML(bad, [])).toThrow(TableSpecError); // the spec is checked before any row
   expect(() => dataGridProps(bad, rows)).toThrow(TableSpecError);
 });

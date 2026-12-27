@@ -280,7 +280,9 @@ function refColor<Row>(
 }
 /** Spec errors a reactablefmtr-style column can only show once rendered: a mark without what it reads. */
 function checkRefs<Row>(c: ColumnSpec<Row>): void {
+  if (c.kind === "headshot") checkClip(c.clip, "headshot clip");
   if (!("mark" in c) || c.mark === undefined) return;
+  checkClip(c.markClip, "markClip");
   if ((c.mark === "logo" || c.mark === "wordmark") && (c.team === undefined || c.league === undefined))
     throw new TableSpecError(
       `column "${c.key}": mark "${c.mark}" reads the team column, so set team and league`,
@@ -308,7 +310,7 @@ function markOf<Row>(
     const raw = col.markKey === undefined ? null : cellValue(row, col.markKey);
     if (isBlank(raw)) return "";
     const url = headshotUrl(String(raw).trim(), col.league as EspnHeadshotLeague, { idSystem: "espn" });
-    return url ? markImg(url, String(raw).trim(), h, undefined, checkClip(col.markClip, "markClip")) : "";
+    return url ? markImg(url, String(raw).trim(), h, undefined, col.markClip) : "";
   }
   const id = ctx.teamIds.get(col.key)?.[i];
   if (id === undefined) return "";
@@ -827,9 +829,8 @@ export function renderCell<Row>(col: ColumnSpec<Row>, row: Row, i: number, ctx: 
       const raw = cellValue(row, col.key);
       if (isBlank(raw)) return "";
       const url = headshotUrl(String(raw).trim(), col.league, { idSystem: col.idSystem });
-      const clip = checkClip(col.clip, "headshot clip");
       return url
-        ? markImg(url, String(raw).trim(), checkHeight(col.height, "headshot"), undefined, clip)
+        ? markImg(url, String(raw).trim(), checkHeight(col.height, "headshot"), undefined, col.clip)
         : blankOr(raw);
     }
     case "mergeStackTeamColor": {

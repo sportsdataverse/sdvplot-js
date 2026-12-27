@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { headshotPoints } from "../src/chartjs.js";
 import { drawnMarks as echartsMarks, withHeadshots as echartsShots } from "../src/echarts.js";
 import { drawnMarks as g2Marks, headshotMark as g2Shot } from "../src/g2.js";
-import { InputError, headshotUrl, resetWarnings } from "../src/index.js";
+import { InputError, headshotUrl, resetWarnings, setWarningHandler } from "../src/index.js";
 import { headshotMarker } from "../src/mui.js";
 import { headshots } from "../src/plot/index.js";
 import { drawnMarks as plotlyMarks, withHeadshots as plotlyShots } from "../src/plotly.js";
@@ -94,6 +94,20 @@ describe("SVG adapters clip in place", () => {
       [40, 70, 10, 0.5],
       [160, expect.closeTo(30, 9), 10, 0.5],
     ]);
+  });
+  test("Observable Plot: a highlight dims the tint and ring with their photo, and rotation keeps them on it", () => {
+    const plot = Plot.plot({
+      marks: [headshots(rows, { ...at, id: ["a", "b"], rotate: 30, ...face })],
+    }) as unknown as Element;
+    const image = plot.querySelector("image") as Element;
+    for (const c of Array.from(plot.querySelectorAll("circle"))
+      .filter((e) => e.closest("clipPath") === null)
+      .slice(0, 2)) {
+      expect(c.getAttribute("data-sdv-id")).toBe("a");
+      expect(c.getAttribute("transform")).toBe(image.getAttribute("transform"));
+      expect(c.getAttribute("transform-origin")).toBe(image.getAttribute("transform-origin"));
+    }
+    expect(drawnMarks(plot)).toHaveLength(2); // the circles are no marks of their own
   });
   test("Observable Plot: the ring follows the player when the link id is another column, and Plot's own clip still passes", () => {
     const o = { width: 200, height: 100, x: { domain: [0, 10] }, y: { domain: [0, 10] } };
@@ -204,6 +218,12 @@ describe("SVG adapters clip in place", () => {
     const whole = headshotDots(rows, { ...at, size: 40 });
     expect(whole[0]?.options.id).not.toBe(dots[0]?.options.id); // both can be in one chart's defs
   });
+  test("TanStack: two players whose photos are one image keep their own colours", () => {
+    const one = new Map(URLS.map((u) => [u, PHOTO]));
+    const dots = headshotDots(rows, { ...at, embed: one, ...face });
+    expect(dots.map((d) => d.pattern.ring)).toEqual([RED[MAHOMES], RED[ACHANE]]);
+    expect(headshotDots(rows, { ...at, embed: one })).toHaveLength(1);
+  });
   test("Unovis: a square symbol with the clipped photo, apart from the whole photo's symbol", () => {
     const round = headshotIcons("nfl", [MAHOMES, ACHANE], face);
     const root = el(`<svg>${round.svgDefs}</svg>`);
@@ -235,6 +255,22 @@ describe("libraries that take an image by URL get one round picture", () => {
   });
   test.each(draw)("%s without the photo's data says how to pass it", (_name, marks) => {
     expect(() => marks(face)).toThrow(/pass embed: await embedSources\(urls\).*3139477/);
+  });
+  test("plotly: a player off the category axis is skipped with a warning, not asked for a photo", () => {
+    const spy = vi.fn();
+    setWarningHandler(spy);
+    const cat = [
+      { id: MAHOMES, x: "on", y: 3 },
+      { id: ACHANE, x: "off", y: 7 },
+    ];
+    const got = plotlyShots(
+      { data: [{ type: "scatter", x: ["on"], y: [3] }], layout: { xaxis: { type: "category" } } } as never,
+      cat,
+      { ...at, embed: new Map([[URLS[0] as string, PHOTO]]), ...face },
+    );
+    setWarningHandler(null);
+    expect(plotlyMarks(got as never).map((m) => m[0])).toEqual([MAHOMES]);
+    expect(spy).toHaveBeenCalledTimes(1);
   });
   test("a colour cannot close the attribute it is written into", () => {
     const [m] = g2Marks(g2Shot(rows.slice(0, 1), { ...at, embed, clip: "circle", ring: '"/><script>' }));

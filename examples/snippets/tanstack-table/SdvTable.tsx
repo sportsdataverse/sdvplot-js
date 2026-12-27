@@ -23,9 +23,17 @@ export function renderPart(p: CellPart): ReactNode {
         <sup style={{ fontSize: p.size }}>{p.suffix}</sup>
       </>
     );
+  const round = { width: p.height, borderRadius: "50%", objectFit: "cover", objectPosition: "top" } as const;
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: "0.4em" }}>
-      <img src={p.src} alt={p.alt} height={p.height} data-sdv-id={p.id} data-sdv-kind={p.kind} />
+      <img
+        src={p.src}
+        alt={p.alt}
+        height={p.height}
+        data-sdv-id={p.id}
+        data-sdv-kind={p.kind}
+        style={p.clip && round}
+      />
       {p.text}
     </span>
   );

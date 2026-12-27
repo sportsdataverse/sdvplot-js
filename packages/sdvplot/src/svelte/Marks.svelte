@@ -26,9 +26,9 @@
   {#if m.face}
     {@const { id, cx, cy, r, tint, ring } = m.face}
     <clipPath {id}><circle {cx} {cy} {r} /></clipPath>
-    {#if tint}<circle {cx} {cy} {r} fill={tint} fill-opacity={PLACEHOLDER_OPACITY} opacity={m.attrs.opacity} />{/if}
+    {#if tint}<circle {cx} {cy} {r} fill={tint} fill-opacity={PLACEHOLDER_OPACITY} opacity={m.attrs.opacity} data-sdv-id={m.attrs["data-sdv-id"]} />{/if}
     <image {...m.attrs} />
-    {#if ring}<circle {cx} {cy} {r} fill="none" stroke={ring} stroke-width={RING_PX} opacity={m.attrs.opacity} />{/if}
+    {#if ring}<circle {cx} {cy} {r} fill="none" stroke={ring} stroke-width={RING_PX} opacity={m.attrs.opacity} data-sdv-id={m.attrs["data-sdv-id"]} />{/if}
   {:else}
     <image {...m.attrs} />
   {/if}
