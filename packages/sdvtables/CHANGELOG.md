@@ -1,5 +1,11 @@
 # @sportsdataverse/sdvtables
 
+## 0.3.1
+
+### Patch Changes
+
+- 01f14b6: `colorPills` keeps each value on one line on pages that set `box-sizing: border-box` for everything, as most sites do. Wider values such as `-245` used to wrap.
+
 ## 0.3.0
 
 ### Minor Changes
