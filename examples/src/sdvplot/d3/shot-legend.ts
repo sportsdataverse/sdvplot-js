@@ -18,7 +18,7 @@ const svg = create("svg").attr("viewBox", "0 0 300 200").attr("width", 300);
 const height = appendLegend(svg.append("g"), diffScale(), {
   width: 280,
   notes: [`FG% is shrunk toward the league's by ${LEAGUE_PRIOR_ATTEMPTS} attempts.`],
-  size: { px: sizes.size, steps: sizes.steps },
+  size: { px: sizes.size, steps: sizes.steps, shape: "hex" },
 });
 svg.attr("viewBox", `0 0 300 ${height}`);
 export default svg.node();

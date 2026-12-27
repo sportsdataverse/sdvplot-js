@@ -1,24 +1,25 @@
 // squarebin() is the square twin of hexbin(): the same bin record (BinOf), first-seen order, NaN skipped, -0
 // folded. binner() picks either lattice from one plain options object, so everything downstream of the bins is
 // shape-agnostic.
-import { InputError } from "../errors.js";
+import { InputError, warn } from "../errors.js";
 import { type BinOf, hexagonPath, hexagonPoints, hexbin } from "./hexbin.js";
 
 /** The cell shape of a lattice. */
 export type BinShape = "hex" | "square";
 
 /**
- * A cell lattice as plain JSON: pointy-top hexagons of circumradius `radius` (d3-hexbin's), squares of side `side`,
- * or (`equalArea: true`) the square with the same area as a hexagon of circumradius `radius`.
+ * A cell lattice as plain JSON: squares (the default) of side `side`, or with the same area as a hexagon of
+ * circumradius `radius`; or, with `shape: "hex"`, pointy-top hexagons of circumradius `radius` (d3-hexbin's).
+ * `equalArea` only insists that squares are sized by `radius`, which giving `radius` already says.
  */
 export type BinnerOptions =
-  | { readonly shape?: "hex"; readonly radius: number }
-  | { readonly shape: "square"; readonly side: number }
-  | { readonly shape: "square"; readonly radius: number; readonly equalArea: true };
+  | { readonly shape?: "square"; readonly side: number }
+  | { readonly shape?: "square"; readonly radius: number; readonly equalArea?: true }
+  | { readonly shape: "hex"; readonly radius: number };
 
-/** A lattice with `equalArea` resolved: what an index stores so a later binning reproduces the same cells. */
+/** A lattice with its shape named and a square's side worked out: what an index stores so a later binning reproduces the same cells. */
 export type Lattice =
-  | { readonly shape?: "hex"; readonly radius: number }
+  | { readonly shape: "hex"; readonly radius: number }
   | { readonly shape: "square"; readonly side: number };
 
 /** One lattice, either shape. */
@@ -27,7 +28,7 @@ export interface Binner {
   readonly shape: BinShape;
   /** The full cell size in the points' units: the hexagon's circumradius, or the square's side. */
   readonly size: number;
-  /** The resolved options: `{ radius }` for hexagons, `{ shape: "square", side }` for squares. */
+  /** The resolved options: `{ shape: "hex", radius }` for hexagons, `{ shape: "square", side }` for squares. */
   readonly lattice: Lattice;
   /** Bin points (`hexbin` or `squarebin`). */
   bins<T>(points: readonly T[], o: { x: (p: T) => number; y: (p: T) => number }): BinOf<T>[];
@@ -148,16 +149,18 @@ export function cellPath(shape: BinShape, size: number): string {
 }
 
 /**
- * One binning API for both lattices: `binner({ radius: 15 })` is d3-hexbin's, `binner({ shape: "square", side: 15 })`
- * squares, and `binner({ shape: "square", radius: 15, equalArea: true })` squares of side 15·√(3√3/2) ≈ 24.18,
- * each the area of a radius-15 hexagon. Works on any x/y data, not just shots. Throws `InputError` on an unknown
- * `shape` or a size that is not a positive finite number, naming the option passed.
+ * One binning API for both lattices: `binner({ side: 15 })` is squares, `binner({ shape: "hex", radius: 15 })`
+ * d3-hexbin's hexagons, and `binner({ shape: "square", radius: 15 })` squares of side 15·√(3√3/2) ≈ 24.18, each the
+ * area of a radius-15 hexagon. Works on any x/y data, not just shots. Throws `InputError` on an unknown `shape` or a
+ * size that is not a positive finite number, naming the option passed.
+ *
+ * Up to 0.3.0 the default was hexagons. `radius` without a `shape` now gives the equal-area squares, and warns once.
  *
  * @example
  * ```ts
  * import { binner } from "@sportsdataverse/sdvplot/bins";
  *
- * const b = binner({ shape: "square", radius: 10, equalArea: true }); // side 16.1185…: a radius-10 hexagon's area
+ * const b = binner({ shape: "square", radius: 10 }); // side 16.1185…: a radius-10 hexagon's area
  * // three Brooklyn shots of 2025-26 (sportsdataverse-data nba_stats_shots): the two at the rim share a square
  * const shots = [
  *   { x_legacy: 0, y_legacy: 0 },
@@ -172,18 +175,24 @@ export function binner(o: BinnerOptions): Binner {
   const shape: unknown = o.shape;
   if (shape !== undefined && shape !== "hex" && shape !== "square")
     throw new InputError(`binner shape must be "hex" or "square", got ${String(shape)}`);
-  if (o.shape !== "square") {
+  if (o.shape === "hex") {
     const radius = positive("radius", o.radius);
     return {
       shape: "hex",
       size: radius,
-      lattice: { radius },
+      lattice: { shape: "hex", radius },
       bins: (points, a) => hexbin(points, { radius, x: a.x, y: a.y }),
       cell: (s = radius) => hexagonPath(s),
     };
   }
-  if (!("side" in o) && o.equalArea !== true)
-    throw new InputError("binner square needs side, or radius with equalArea: true");
+  if (!("side" in o) && !("radius" in o))
+    throw new InputError("binner square needs side, or radius for a square of that hexagon's area");
+  if (shape === undefined && !("side" in o) && o.equalArea !== true)
+    warn(
+      "binner-square-default",
+      'cells are squares by default now: radius alone gives squares with the area of that hexagon. Pass shape: "hex" ' +
+        'for hexagons, or shape: "square" (or side) to keep squares without this warning.',
+    );
   const side = "side" in o ? positive("side", o.side) : positive("radius", o.radius) * EQUAL_AREA;
   return {
     shape: "square",

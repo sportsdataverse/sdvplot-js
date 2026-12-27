@@ -1,12 +1,36 @@
 // Cell aggregations, ported from blazing-the-nets `main` lib/data/aggregate.ts (@31427b8). Pure; the parity gate
 // is fixtures/shots/oracle.json (hexagons). Squares run the same code on `squarebin`'s lattice.
 import { BASKETBALL_ZONES, type BasketballZone, basketballZoneOf } from "@sportsdataverse/sporty";
-import { type Binner, type BinnerOptions, type Lattice, binner } from "../bins/index.js";
+import { type BinShape, type Binner, type BinnerOptions, type Lattice, binner } from "../bins/index.js";
 import { InputError } from "../errors.js";
 
-/** A number is a hexagon radius (the parity default); an object is any lattice, squares included. */
-const latticeOf = (cell: number | BinnerOptions): Binner =>
-  binner(typeof cell === "number" ? { radius: cell } : cell);
+/**
+ * A number is `{ radius }`; an object is any lattice. A `LeagueIndex` saved by 0.3.0 or earlier names no shape when
+ * it holds hexagons, so `{ radius, cells }` is still read as hexagons.
+ */
+const latticeOf = (cell: number | BinnerOptions): Binner => {
+  if (typeof cell === "number") return binner({ radius: cell });
+  if (cell.shape === undefined && "radius" in cell && "cells" in cell)
+    return binner({ shape: "hex", radius: cell.radius });
+  return binner(cell);
+};
+
+/** The shape each cell was binned in, so `shotCells` draws it without being told. Survives filter and sort. */
+const shapes = new WeakMap<object, BinShape>();
+/** @internal */
+export const cellShape = (cells: readonly object[]): BinShape | undefined =>
+  cells[0] === undefined ? undefined : shapes.get(cells[0]);
+/** @internal Each cell with `add`'s fields, still knowing its shape. */
+export const withFields = <T extends object, U extends object>(
+  cells: readonly T[],
+  add: (c: T) => U,
+): (T & U)[] =>
+  cells.map((c) => {
+    const out = { ...c, ...add(c) };
+    const shape = shapes.get(c);
+    if (shape !== undefined) shapes.set(out, shape);
+    return out;
+  });
 
 /**
  * One field-goal attempt, as the `nba_stats_shots` release ships it: `x_legacy`/`y_legacy` in tenths of a foot,
@@ -61,9 +85,9 @@ export interface CellBin extends Split {
 
 /**
  * Bin shots in DATA space (legacy tenths), dropping off-court points (aggregate.ts:86-104) and points with a
- * non-finite coordinate (`main` lets `y_legacy = Infinity` through). `cell` is a hexagon
- * radius (10 = a 1 ft hex) or any `binner` lattice, e.g. `{ shape: "square", side: 15 }`. Bins come out in
- * first-seen order (d3-hexbin's, for hexagons).
+ * non-finite coordinate (`main` lets `y_legacy = Infinity` through). `cell` is any `binner` lattice: `{ side: 15 }`
+ * is 1.5 ft squares and `{ shape: "hex", radius: 15 }` 1.5 ft hexagons. A bare number is `{ radius }`: squares with
+ * the area of that hexagon. Bins come out in first-seen order (d3-hexbin's, for hexagons).
  *
  * @example
  * ```ts
@@ -75,12 +99,13 @@ export interface CellBin extends Split {
  *   { x_legacy: 0, y_legacy: 0, shot_distance: 0, shot_value: 2, shot_result: "Missed" },
  *   { x_legacy: -44, y_legacy: 252, shot_distance: 26, shot_value: 3, shot_result: "Made" },
  * ];
- * binShots(shots, 15);
- * binShots(shots, { shape: "square", side: 15 });
+ * binShots(shots, { side: 15 });
+ * binShots(shots, { shape: "hex", radius: 15 });
  * ```
  */
 export function binShots(shots: readonly ShotRow[], cell: number | BinnerOptions): CellBin[] {
-  const bins = latticeOf(cell).bins(shots.filter(onCourt), {
+  const lattice = latticeOf(cell);
+  const bins = lattice.bins(shots.filter(onCourt), {
     x: (s) => s.x_legacy,
     y: (s) => s.y_legacy,
   });
@@ -102,7 +127,15 @@ export function binShots(shots: readonly ShotRow[], cell: number | BinnerOptions
         most = n;
       }
     }
-    return { x: b.x, y: b.y, ...split(b.length, makes), meanDistance: distance / b.length, zone };
+    const out: CellBin = {
+      x: b.x,
+      y: b.y,
+      ...split(b.length, makes),
+      meanDistance: distance / b.length,
+      zone,
+    };
+    shapes.set(out, lattice.shape);
+    return out;
   });
 }
 
@@ -143,11 +176,12 @@ export interface LeagueCell {
   readonly fgPct: number | null;
 }
 /**
- * A season's league cells and zone rates on one lattice (`{ radius }` for hexagons, `{ shape: "square", side }`):
+ * A season's league cells and zone rates on one lattice (`{ shape: "square", side }`, or `{ shape: "hex", radius }`):
  * plain JSON, computed once (aggregate.ts:125-146). blazing-the-nets names the cells `hexes`; here they are `cells`
- * for either shape, so map that key when loading its JSON.
+ * for either shape, so map that key when loading its JSON. An index saved by 0.3.0 has no `shape` when it holds
+ * hexagons (`{ radius, cells, zones }`), and still works; `leagueIndex` always names one now.
  */
-export type LeagueIndex = Lattice & {
+export type LeagueIndex = (Lattice | { readonly shape?: never; readonly radius: number }) & {
   readonly cells: readonly LeagueCell[];
   readonly zones: Readonly<Record<BasketballZone, Split>>;
 };
@@ -157,8 +191,8 @@ export interface CellVsLeague extends CellBin {
 }
 
 /**
- * The league index every player chart compares against (aggregate.ts:140-146), on a hexagon radius or any `binner`
- * lattice; it stores the resolved lattice, so `equalArea` becomes the square's `side`.
+ * The league index every player chart compares against (aggregate.ts:140-146), on any lattice `binShots` takes;
+ * it stores the resolved lattice, so squares sized by `radius` keep their `side`.
  *
  * @example
  * ```ts
@@ -170,7 +204,7 @@ export interface CellVsLeague extends CellBin {
  *   { x_legacy: 0, y_legacy: 0, shot_distance: 0, shot_value: 2, shot_result: "Missed" },
  *   { x_legacy: -44, y_legacy: 252, shot_distance: 26, shot_value: 3, shot_result: "Made" },
  * ];
- * leagueIndex(shots, 15).cells;
+ * leagueIndex(shots, { side: 15 }).cells;
  * ```
  */
 export function leagueIndex(league: readonly ShotRow[], cell: number | BinnerOptions): LeagueIndex {
@@ -195,7 +229,7 @@ const centres = new WeakMap<LeagueIndex, Map<string, LeagueCell>>();
  * // Brooklyn shots from the sportsdataverse-data nba_stats_shots release, 2025-26
  * const made = { x_legacy: 0, y_legacy: 0, shot_distance: 0, shot_value: 2, shot_result: "Made" };
  * const missed = { ...made, shot_result: "Missed" };
- * cellsVsLeague([made], leagueIndex([made, missed], 15));
+ * cellsVsLeague([made], leagueIndex([made, missed], { side: 15 }));
  * ```
  */
 export function cellsVsLeague(
@@ -209,9 +243,9 @@ export function cellsVsLeague(
     centres.set(league, byCentre);
   }
   const index = byCentre;
-  return binShots(player, league).map((h) => {
+  return withFields(binShots(player, league), (h) => {
     const l = index.get(`${h.x},${h.y}`);
-    return { ...h, leagueFgPct: l && l.attempts >= minLeague ? l.fgPct : league.zones[h.zone].fgPct };
+    return { leagueFgPct: l && l.attempts >= minLeague ? l.fgPct : league.zones[h.zone].fgPct };
   });
 }
 
@@ -234,7 +268,7 @@ export type SizeCellsOptions = BinnerOptions & {
 };
 /** `sizeCells`' result: each cell's size, the cap, the size of any count, and the counts for a size key. */
 export interface CellSizes {
-  /** Size per cell in legacy tenths: a hexagon's circumradius, or a square's side. 0 hides a cell. */
+  /** Size per cell in legacy tenths: a square's side, or a hexagon's circumradius. 0 hides a cell. */
   readonly r: readonly number[];
   /** Attempts at which size saturates. */
   readonly cap: number;
@@ -263,7 +297,7 @@ function quantile(values: readonly number[], p: number): number | undefined {
 
 /**
  * Frequency size for each cell (the dual encoding's size half; colour is `diffScale`), on the lattice's full cell
- * size `R` (a hexagon's radius, or a square's side; pass the index itself: `sizeCells(cells, index)`).
+ * size `R` (a square's side, or a hexagon's radius; pass the index itself: `sizeCells(cells, index)`).
  * `"sqrt-p95"` (default, `main` `hexShotChart.ts:65-81`): a sqrt scale of attempts, capped at the 95th percentile of
  * all the cells so one busy rim cell does not shrink the rest; area follows attempts for either shape.
  * `"linear-cap"` (`master` `Hexagon/index.js:22-30`): attempts in tenths, capped at `R`.
@@ -282,11 +316,18 @@ function quantile(values: readonly number[], p: number): number | undefined {
  *   { x_legacy: 0, y_legacy: 0, shot_distance: 0, shot_value: 2, shot_result: "Missed" },
  *   { x_legacy: -44, y_legacy: 252, shot_distance: 26, shot_value: 3, shot_result: "Made" },
  * ];
- * sizeCells(binShots(shots, 15), { radius: 15 }).r; // the 2-attempt rim cell at 0.88 of full size, the 1-attempt three not drawn
+ * sizeCells(binShots(shots, { side: 15 }), { side: 15 }).r; // the 2-attempt rim cell at 0.88 of full size, the 1-attempt three not drawn
  * ```
  */
 export function sizeCells(cells: readonly { readonly attempts: number }[], o: SizeCellsOptions): CellSizes {
-  const R = binner(o).size; // throws InputError on a size that is not a finite number > 0
+  // cells binned as hexagons keep `{ radius }` a hexagon's
+  const hex =
+    o.shape === undefined &&
+    "radius" in o &&
+    !("side" in o) &&
+    o.equalArea !== true &&
+    cellShape(cells) === "hex";
+  const R = (hex ? binner({ shape: "hex", radius: o.radius }) : latticeOf(o)).size; // throws InputError on a size that is not a finite number > 0
   const min = o.minAttempts ?? 2;
   const fill = o.fill ?? 0.88;
   if (!Number.isFinite(min))

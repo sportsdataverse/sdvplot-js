@@ -249,13 +249,13 @@ test("shotCells shape 'square' (J38): four-corner data-space squares, id-stamped
   const index = leagueIndex(BKN, { shape: "square", side: 15 });
   const cells = cellsVsLeague(BKN, index);
   const court = surface("nba", { displayRange: "defense" });
-  const draw = (shape: "hex" | "square") =>
+  const draw = (shape?: "hex") =>
     Plot.plot({
       ...court.scales,
       width: 500,
-      marks: [...court.marks, shotCells(cells, { r: sizeCells(cells, index).r, shape })],
+      marks: [...court.marks, shotCells(cells, { r: sizeCells(cells, index).r, ...(shape && { shape }) })],
     });
-  const fig = draw("square");
+  const fig = draw(); // drawn as binned, no `shape` needed
   const paths = lastGeoPaths(fig);
   expect(cells).toHaveLength(395);
   expect(paths).toHaveLength(260); // the 135 single-attempt squares are not drawn

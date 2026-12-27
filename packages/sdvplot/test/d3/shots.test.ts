@@ -21,10 +21,10 @@ const newG = () => select(document.body).append("svg").append("g");
 
 test("appendLegend: main's 5-stop bar, -15/0/+15 ticks, caption, and a 1 / 15 / 30+ hex size key", () => {
   const svg = select(document.body).append("svg");
-  const s = sizeCells([{ attempts: 1 }, { attempts: 30 }, { attempts: 60 }], { radius: 15 });
+  const s = sizeCells([{ attempts: 1 }, { attempts: 30 }, { attempts: 60 }], { shape: "hex", radius: 15 });
   const used = appendLegend(svg.append("g"), diffScale(), {
     width: 476,
-    size: { px: s.size, steps: [1, 15, 30] },
+    size: { px: s.size, steps: [1, 15, 30], shape: "hex" },
   });
   const root = svg.node() as SVGSVGElement;
   expect(attr(root.querySelectorAll("stop"), "stop-color")).toEqual(
@@ -36,12 +36,12 @@ test("appendLegend: main's 5-stop bar, -15/0/+15 ticks, caption, and a 1 / 15 / 
   expect(used).toBe(8 + 11 + 6 + 2 * 15 + 8 + 42); // bar + ticks, caption + key-in-words, size key
 });
 
-test("appendLegend size key, shape 'square' (J38): squares at the same pixel sizes, and a square note", () => {
+test("appendLegend size key, the default square (J38): squares at the same pixel sizes, and a square note", () => {
   const svg = select(document.body).append("svg");
-  const s = sizeCells([{ attempts: 1 }, { attempts: 30 }, { attempts: 60 }], { shape: "square", side: 15 });
+  const s = sizeCells([{ attempts: 1 }, { attempts: 30 }, { attempts: 60 }], { side: 15 });
   appendLegend(svg.append("g"), diffScale(), {
     width: 476,
-    size: { px: s.size, steps: s.steps, shape: "square" },
+    size: { px: s.size, steps: s.steps },
   });
   const root = svg.node() as SVGSVGElement;
   expect(attr(root.querySelectorAll("path"), "d")).toEqual(s.steps.map((n) => squarePath(s.size(n))));
@@ -148,7 +148,7 @@ test("master options keep a stop at every drawn foot, as master drew them (Shoot
 test("the d3 legend and the signature's league lines take the page's ink: var(--sdv-muted, currentColor)", () => {
   const ink = "var(--sdv-muted, currentColor)";
   const svg = select(document.body).append("svg");
-  const s = sizeCells([{ attempts: 1 }, { attempts: 30 }, { attempts: 60 }], { radius: 15 });
+  const s = sizeCells([{ attempts: 1 }, { attempts: 30 }, { attempts: 60 }], { shape: "hex", radius: 15 });
   appendLegend(svg.append("g"), diffScale(), { width: 476, size: { px: s.size, steps: s.steps } });
   const root = svg.node() as SVGSVGElement;
   const fills = [...root.querySelectorAll<SVGElement>("text, path")].map((n) => n.style.fill);
@@ -200,13 +200,17 @@ test("appendLegend rejects a domain end that is not finite", () => {
 
 test("the size-key note wraps like main's drawNotes (theme.ts:94-106) to width - 118, 8 characters at the least", () => {
   // main drew single attempts, so its note is the plain one
-  const s = sizeCells([{ attempts: 1 }, { attempts: 30 }, { attempts: 60 }], { radius: 15, minAttempts: 1 });
+  const s = sizeCells([{ attempts: 1 }, { attempts: 30 }, { attempts: 60 }], {
+    shape: "hex",
+    radius: 15,
+    minAttempts: 1,
+  });
   const legend = (width: number) => {
     const svg = select(document.body).append("svg");
     const used = appendLegend(svg.append("g"), diffScale(), {
       width,
       caption: null,
-      size: { px: s.size, steps: s.steps },
+      size: { px: s.size, steps: s.steps, shape: "hex" },
     });
     const note = [...(svg.node() as SVGSVGElement).querySelectorAll("g > g > text")].filter(
       (n) => n.getAttribute("x") === "118",

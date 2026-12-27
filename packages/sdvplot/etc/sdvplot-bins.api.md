@@ -21,15 +21,15 @@ export function binner(o: BinnerOptions): Binner;
 
 // @public
 export type BinnerOptions = {
-    readonly shape?: "hex";
-    readonly radius: number;
-} | {
-    readonly shape: "square";
+    readonly shape?: "square";
     readonly side: number;
 } | {
-    readonly shape: "square";
+    readonly shape?: "square";
     readonly radius: number;
-    readonly equalArea: true;
+    readonly equalArea?: true;
+} | {
+    readonly shape: "hex";
+    readonly radius: number;
 };
 
 // @public
@@ -59,7 +59,7 @@ export function hexbin<T>(points: readonly T[], o: {
 
 // @public
 export type Lattice = {
-    readonly shape?: "hex";
+    readonly shape: "hex";
     readonly radius: number;
 } | {
     readonly shape: "square";

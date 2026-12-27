@@ -19,10 +19,10 @@ const [w, h] = [500 * k, 470 * k];
 // Hoop at the bottom, seen from above: the shooter's left (x_legacy < 0) is the screen's right.
 const x = d3.scaleLinear([-250, 250], [w, 0]);
 const y = d3.scaleLinear([-50, 420], [h, 0]);
-const hex = binner({ radius: 15 });
+const hex = binner({ shape: "hex", radius: 15 });
 const panels: { title: string; bins: BinOf<Shot>[]; path: string }[] = [
   {
-    title: "binner({ radius: 15 })",
+    title: 'binner({ shape: "hex", radius: 15 })',
     bins: hex.bins(shots, { x: (s) => s.x_legacy, y: (s) => s.y_legacy }),
     path: hex.cell(15 * k),
   },

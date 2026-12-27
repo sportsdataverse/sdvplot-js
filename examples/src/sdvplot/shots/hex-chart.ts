@@ -19,8 +19,8 @@ const frame = "nba-legacy-vertical";
 const main = cellsVsLeague(BKN_SHOTS_2026, NBA_LEAGUE_2026.hex15);
 const mainSizes = sizeCells(main, NBA_LEAGUE_2026.hex15);
 // master: 1 ft hexagons against the league at the hexagon's distance, the raw difference, sized by "linear-cap"
-const master = cellsVsDistance(BKN_SHOTS_2026, NBA_LEAGUE_2026.byFoot, 10);
-const masterSizes = sizeCells(master, { radius: 10, rule: "linear-cap" });
+const master = cellsVsDistance(BKN_SHOTS_2026, NBA_LEAGUE_2026.byFoot, { shape: "hex", radius: 10 });
+const masterSizes = sizeCells(master, { shape: "hex", radius: 10, rule: "linear-cap" });
 const masterScale = diffScale({ palette: "master" });
 
 // diffScale's domain is a fraction (0.15 is 15 points): label the ticks in points, as d3's appendLegend does

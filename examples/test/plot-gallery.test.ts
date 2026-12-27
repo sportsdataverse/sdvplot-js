@@ -83,7 +83,7 @@ test("shot dashboard: the menu swaps the court under a hovered cell, both ways, 
   resetWarnings();
   setWarningHandler((m) => warnings.push(m));
   try {
-    for (const shape of ["square", "hex"]) {
+    for (const shape of ["hex", "square"]) {
       // hover a cell as Plot's tip does: `value` on the figure, then `input`
       const court = select.nextElementSibling as Element;
       const [x, y] = (court.querySelector("[data-sdv-id]")?.getAttribute("data-sdv-id") ?? "")

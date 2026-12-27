@@ -15,6 +15,9 @@ import type { DistanceBin } from "../../src/shots/index.js";
 import { kernelSmooth, kernelSum } from "../../src/shots/signature.js";
 import { BKN, LEAGUE } from "./fixture.js";
 
+/** master\'s 1 ft hexagons. */
+const HEX10 = { shape: "hex", radius: 10 } as const;
+
 type MasterBin = { SHOT_MADE_FLAG: number; SHOT_ATTEMPTED_FLAG: number };
 /** Integer square root, exact for any safe integer: the expected feet below never go through the port's float formula. */
 const isqrt = (n: number): number => {
@@ -82,7 +85,7 @@ test("master signature: 1 ft samples, no smoothing, raw diff = per-bin FG% minus
   expect(checked).toBe(35); // one empty bin, where master drew 0% (ribbonShots.ts:14) and this draws a gap
 });
 test("master hex baseline: league FG% at floor(|centre| / 10) ft (Hexagon/index.js:44-49)", () => {
-  const hexes = cellsVsDistance(BKN, LEAGUE.byFoot, 10);
+  const hexes = cellsVsDistance(BKN, LEAGUE.byFoot, HEX10);
   expect(hexes.map((h) => [h.x, h.y, h.attempts])).toEqual(
     ORACLE.main.hex10.map((h) => [h.x, h.y, h.attempts]),
   );
@@ -117,7 +120,7 @@ test("master hex baseline falls back one foot over an empty bin: BKN against its
   ]);
   // two radius-15 cells are centred 34.07 ft out, (8·15√3, 270) and (5·15√3, 315), both √116100 tenths; each takes
   // bin 33's 0/1, not bin 34's null. The centres are hard-coded, so the distance formula cannot pick them.
-  const cells = cellsVsDistance(BKN, own, 15);
+  const cells = cellsVsDistance(BKN, own, { shape: "hex", radius: 15 });
   const at34 = [
     [208, 270],
     [130, 315],
@@ -138,7 +141,7 @@ test("the one-foot fallback reads the bin BELOW (d - 1), not above: BKN's first 
   ]);
   // five radius-10 cells are centred 23.x ft out, hard-coded: (±27·5√3, -15) and (27·5√3, 15) at √54900 tenths,
   // (27·5√3, 45) and (-9·5√3, 225) at √56700. Each takes bin 22's 0 (bin 24 would give 0.5, no fallback null).
-  const cells = cellsVsDistance(first100, own, 10);
+  const cells = cellsVsDistance(first100, own, HEX10);
   const at23 = [
     [234, -15],
     [234, 45],
@@ -151,7 +154,7 @@ test("the one-foot fallback reads the bin BELOW (d - 1), not above: BKN's first 
 test("S21: the radius-10 baseline reads master's foot on every cell but the 13 whole-foot centres sqrt reads short", () => {
   // Exact geometry, no float distance: a radius-10 hex centre is (m·5√3, 15j) tenths for integers m, j, so its
   // squared distance is 75m² + 225j², an integer, and its true foot is isqrt(floor(that / 100)).
-  const cells = cellsVsDistance(BKN, LEAGUE.byFoot, 10);
+  const cells = cellsVsDistance(BKN, LEAGUE.byFoot, HEX10);
   expect(cells).toHaveLength(374);
   const short: string[] = [];
   let whole = 0;
@@ -190,12 +193,12 @@ test("S21: the radius-10 baseline reads master's foot on every cell but the 13 w
 });
 test("cellsVsDistance reads its table as feet, so it refuses bins that are not 1 ft from 0 (M5)", () => {
   // 3-ft bins would read bin 9 (27 ft) for a cell 9 ft out
-  expect(() => cellsVsDistance(BKN, LEAGUE.byBin3, 10)).toThrow(InputError);
-  expect(() => cellsVsDistance(BKN, fgPctByDistance(BKN, 3), 10)).toThrow(
+  expect(() => cellsVsDistance(BKN, LEAGUE.byBin3, HEX10)).toThrow(InputError);
+  expect(() => cellsVsDistance(BKN, fgPctByDistance(BKN, 3), HEX10)).toThrow(
     "cellsVsDistance needs 1-ft distance bins from 0 (fgPctByDistance(shots, 1)); bin 1 is at 3 ft",
   );
-  expect(() => cellsVsDistance(BKN, LEAGUE.byFoot.slice(1), 10)).toThrow(/bin 0 is at 1 ft/);
-  expect(cellsVsDistance(BKN, LEAGUE.byFoot.slice(0, 20), 10)).toHaveLength(374); // a shorter 1-ft table is fine
+  expect(() => cellsVsDistance(BKN, LEAGUE.byFoot.slice(1), HEX10)).toThrow(/bin 0 is at 1 ft/);
+  expect(cellsVsDistance(BKN, LEAGUE.byFoot.slice(0, 20), HEX10)).toHaveLength(374); // a shorter 1-ft table is fine
 });
 test("statsBySide refuses a negative or non-finite centreHalfWidth (M5): -7.5 would put x = 3 on the left", () => {
   for (const bad of [-7.5, -1e-9, Number.NaN, Number.POSITIVE_INFINITY])

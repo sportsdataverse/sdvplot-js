@@ -14,7 +14,7 @@ import {
   squarebin,
 } from "../../src/bins/index.js";
 import { squarePoints } from "../../src/bins/squarebin.js";
-import { InputError } from "../../src/errors.js";
+import { InputError, resetWarnings, setWarningHandler } from "../../src/errors.js";
 
 /** The 2000 real BKN shot locations, legacy tenths (integers, so a side of 10 puts real shots ON cell edges). */
 const POINTS = columns.x_legacy.map((x, i) => ({ x, y: columns.y_legacy[i] as number }));
@@ -95,9 +95,25 @@ test("binner validation names the option the caller passed; non-finite sizes and
   expect(bad({ shape: "circle", radius: 10 })).toThrow(
     /^binner shape must be "hex" or "square", got circle$/,
   );
-  expect(bad({ shape: "square", radius: 10 })).toThrow(
-    /^binner square needs side, or radius with equalArea: true/,
-  );
+  for (const o of [{}, { shape: "square" }])
+    expect(bad(o)).toThrow(/^binner square needs side, or radius for a square of that hexagon's area$/);
+  expect(bad({ shape: "hex", side: 10 })).toThrow(/^binner radius /);
+});
+test("squares are the default; radius alone gives the equal-area square and warns once, naming both ways out", () => {
+  const messages: string[] = [];
+  setWarningHandler((m) => messages.push(m));
+  resetWarnings();
+  const eq = binner({ shape: "square", radius: 15, equalArea: true });
+  expect(binner({ side: 15 }).lattice).toEqual({ shape: "square", side: 15 });
+  expect(binner({ shape: "square", radius: 15 }).lattice).toEqual(eq.lattice);
+  expect(binner({ radius: 15, equalArea: true }).lattice).toEqual(eq.lattice);
+  expect(messages).toEqual([]);
+  expect(binner({ radius: 15 }).lattice).toEqual(eq.lattice);
+  binner({ radius: 10 });
+  expect(messages).toHaveLength(1);
+  expect(messages[0]).toMatch(/squares by default now.*shape: "hex".*shape: "square"/);
+  setWarningHandler(null);
+  resetWarnings();
 });
 test("squarePath is a relative path for the translate-per-bin drawing; cellPath / cellPoints switch by shape", () => {
   expect(squarePath(15)).toBe("m-7.5,-7.5h15v15h-15z");
@@ -122,16 +138,16 @@ test("equal area: side = r·√(3√3/2), the area of the drawn hexagon", () => 
   }
   expect(binner({ shape: "square", radius: 15, equalArea: true }).size).toBeCloseTo(24.1778, 4);
 });
-test("binner: { radius } is exactly Task 3's hexbin, { shape: 'square' } exactly squarebin", () => {
+test("binner: { shape: 'hex' } is exactly Task 3's hexbin, { shape: 'square' } exactly squarebin", () => {
   for (const radius of [10, 15]) {
     const want = hexbin(POINTS, { radius, x: X, y: Y });
-    for (const h of [binner({ radius }), binner({ shape: "hex", radius })]) {
+    for (const h of [binner({ shape: "hex", radius })]) {
       const got = h.bins(POINTS, { x: X, y: Y });
       expect(got.map((b) => [b.x, b.y, ...b])).toEqual(want.map((b) => [b.x, b.y, ...b]));
       expect([h.shape, h.size, h.lattice, h.cell()]).toEqual([
         "hex",
         radius,
-        { radius },
+        { shape: "hex", radius },
         hexagonPath(radius),
       ]);
     }
@@ -144,8 +160,10 @@ test("binner: { radius } is exactly Task 3's hexbin, { shape: 'square' } exactly
   expect([s.shape, s.size, s.cell(), s.cell(4)]).toEqual(["square", 15, squarePath(15), squarePath(4)]);
   // equal-area squares vs hexagons at main's two radii: 378 vs 374 cells at r = 10, 214 vs 211 at r = 15
   const n = (r: number, sq: boolean): number =>
-    binner(sq ? { shape: "square", radius: r, equalArea: true } : { radius: r }).bins(POINTS, { x: X, y: Y })
-      .length;
+    binner(sq ? { shape: "square", radius: r, equalArea: true } : { shape: "hex", radius: r }).bins(POINTS, {
+      x: X,
+      y: Y,
+    }).length;
   expect([n(10, true), n(10, false), n(15, true), n(15, false)]).toEqual([378, 374, 214, 211]);
 });
 test("hexbin and squarebin themselves reject a size that is not a finite number > 0 with InputError, as binner does", () => {

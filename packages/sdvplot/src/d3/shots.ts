@@ -60,10 +60,10 @@ export interface AppendLegendOptions {
   size?: {
     readonly px: (attempts: number) => number;
     readonly steps: readonly number[];
-    /** The key's cell shape; default `"hex"`. */
+    /** The key's cell shape; default `"square"`. */
     readonly shape?: BinShape;
     /**
-     * Default `"hex size: attempts"` or `"square size: attempts"`, plus `" (single attempts not drawn)"` when `px(1)`
+     * Default `"square size: attempts"` or `"hex size: attempts"`, plus `" (single attempts not drawn)"` when `px(1)`
      * is 0 (`sizeCells`' default `minAttempts: 2`; `" (under n attempts not drawn)"` for a larger first step).
      */
     readonly note?: string;
@@ -142,7 +142,7 @@ export function appendLegend<D>(
   used += lines.length * LINE_H;
   const size = o.size;
   if (size) {
-    const shape = size.shape ?? "hex";
+    const shape = size.shape ?? "square";
     const key = g.append("g").attr("transform", `translate(${x},${y + used + 8})`);
     size.steps.forEach((n, i) => {
       const cx = 12 + i * 34;
