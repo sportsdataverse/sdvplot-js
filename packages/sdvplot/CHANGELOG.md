@@ -1,5 +1,29 @@
 # @sportsdataverse/sdvplot
 
+## 0.4.0
+
+### Minor Changes
+
+- 6982223: Require Sporty 0.3.0 or later (before 1.0) so NBA shot charts using the legacy vertical frame use the corrected left/right orientation.
+- 42c7925: Teams resolve by the names people and older data use. `"Los Angeles Clippers"`, `"LA Lakers"` and `"NY Giants"` draw the team's logo, and so do more than 70 former names of today's NFL, NBA, WNBA, MLB and NHL franchises: `"Seattle SuperSonics"`, `"Oakland Athletics"` and `"Arizona Coyotes"` go to the team their old codes already went to. `"Washington Senators"`, once the Twins and later the Rangers, resolves to neither. Also new are MLS's `"Los Angeles FC"` and `"New York Red Bulls"`, and six codes and names that the Swedish and Lithuanian leagues' feeds use.
+- 9eee434: ESPN headshots for golf, tennis, MMA, racing, F1 and the G League: `headshotUrl(9478, "golf")`, and every headshot adapter with `league: "golf"`, `"tennis"`, `"mma"`, `"racing"`, `"f1"` or `"nbagl"`. The individual sports are headshot leagues only, each covering every tour, promotion or series ESPN has: they have no teams, so the logo and colour functions do not take them (F1 excepted). F1, NASCAR and IndyCar drivers share one ESPN id space, so `"racing"` and `"f1"` give the same photo; a G League player's id is the one ESPN uses for him in the NBA. ESPN has photos for only part of these fields.
+- beb3a54: `idSystem: "auto"` no longer reads a value as an NCAA (stats.ncaa.org) id. Those numbers are also other schools' ESPN ids, so an ESPN id the index does not hold came back as the wrong school: 513, Dakota Wesleyan at ESPN, answered Notre Dame, which is 513 at the NCAA. Pass `idSystem: "ncaa"` for NCAA ids, as with `"fox"`, `"cbs"`, `"sports247"` and `"on3"`. The warning for a value that did not resolve says so when the value is a known NCAA id. This matches sdvplot (Python) and sdvplotR.
+- f1a67fa: The bundled team index follows sdvplot's `0d431e68f6f8` and covers 94 leagues (was 80). Fourteen are new from ESPN, with 932 teams, their logos and colours: `"pll"` and `"nll"` (lacrosse), `"afl"` (Australian football), `"nrl"` (rugby league), `"rugby"` (rugby union, clubs and countries in one league), `"tgl"` and `"wtgl"` (indoor golf), and the college leagues `"ncaa_mlacrosse"`, `"ncaa_wlacrosse"`, `"ncaa_mvolleyball"`, `"ncaa_wvolleyball"`, `"ncaa_fieldhockey"`, `"ncaa_mwaterpolo"` and `"ncaa_wwaterpolo"`. Their ids are ESPN's.
+
+  `surfaceScene()` and `surface()` take a `team` for `"pll"`, `"nll"`, `"ncaa_mlacrosse"` and `"ncaa_wlacrosse"`, and `centerLogo` draws its logo at midfield. They threw `InputError` before.
+
+  Team names that ESPN misspells are corrected in the college leagues and in soccer (`"Massachusetts Minutewomen"`, `"Xavier Musketeers"`, `"Franklin Pierce"`), and names lose a trailing space. The old spellings still resolve.
+
+- 10f81bf: **Squares are the default bin shape.** `binner`, `binShots`, `leagueIndex` and `sizeCells` bin into squares unless you name hexagons: `{ side: 15 }` is squares and `{ shape: "hex", radius: 15 }` the hexagons, which are unchanged. `{ radius }` or a bare number with no `shape` used to mean hexagons; it now means squares with the area of that hexagon, and warns once. Squares take `radius` without `equalArea: true`. `cellsVsDistance` without a lattice uses squares of the same area as its old hexagons, and `appendLegend`'s size key draws squares unless its `shape` is `"hex"`.
+
+  `shotCells` draws the shape its cells were binned in, so hexagon charts need no `shape` and square charts no longer do.
+
+  A hexagon `Lattice` now names its shape, `{ shape: "hex", radius }`, in the types and in what `leagueIndex` returns. An index saved by 0.3.0 (`{ radius, cells, zones }`) is still read as hexagons.
+
+### Patch Changes
+
+- bcee803: The bundled team index follows sdvplot's `c2040e5f2334` (was `abd1a34c1550`). It covers 80 leagues (was 70): ten new international basketball and European hockey leagues (`"tpbl"`, `"cba"`, `"plg"`, `"nl"`, `"sihf"`, `"liiga"`, `"del"`, `"icehl"`, `"eihl"`, `"metal"`) add 127 teams with their logos and logo colours. Davenport joins college football and 28 clubs join soccer: 7,613 teams in all (was 7,457) and 76,835 aliases (was 76,325). Team names, abbreviations and logos follow ESPN's and the logo archive's current ones, so Eastern Oregon's college football abbreviation is now `"EOU"`.
+
 ## 0.3.0
 
 ### Minor Changes
