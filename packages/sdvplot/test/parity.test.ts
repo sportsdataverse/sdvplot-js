@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { beforeAll, describe, expect, test } from "vitest";
+import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { palette, teamColorsSync } from "../src/colors.js";
 import { INDEX_VERSION } from "../src/data/index.js";
 import { resetWarnings, setWarningHandler } from "../src/errors.js";
@@ -12,11 +12,16 @@ const fx = (n: string) =>
 type In = { league: string; value: unknown; season: number | null; id_system: string };
 const inputs = fx("inputs") as In[];
 const norm = (x: unknown) => (x === null ? undefined : x);
+// The latest valid season is next year, so the answers hold for the year the oracle ran in: run in that year.
 beforeAll(async () => {
+  vi.useFakeTimers({ now: new Date(fx("meta").year, 6, 1), toFake: ["Date"] });
   setWarningHandler(() => {});
   resetWarnings();
   await preloadAll();
 }, 120_000);
+afterAll(() => {
+  vi.useRealTimers();
+});
 test("fixture index matches the shards", () => {
   expect(fx("meta").index_version).toBe(INDEX_VERSION);
 });

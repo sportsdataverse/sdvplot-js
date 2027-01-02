@@ -1,6 +1,7 @@
 """Writes fixtures/sdvplot/*.json: real inputs sampled from sdvplot's own index + the Python package's answers."""
 from __future__ import annotations
 import json, random, sys, warnings
+from datetime import date
 from pathlib import Path
 
 # this file is named sdvplot.py: drop its own dir from sys.path so `import sdvplot` finds the package
@@ -52,7 +53,7 @@ pal_whole = {lg: sdvplot.palette(lg) for lg in leagues}  # dict keys are JSON st
 keyed_in = [i for lg in leagues for i in [x for x in inputs if x["league"] == lg][:25]]
 pal_keyed = [i | r for i, r in zip(keyed_in, run(lambda i: {"palette": sdvplot.palette(i["league"], [i["value"]], season=i["season"], id_system=i["id_system"])}, keyed_in), strict=True)]
 heads = [{"player_id": p, "league": lg, "id_system": s, "url": sdvplot.headshot_url(p, lg, id_system=s)} for p, lg, s in [("3139477", "nfl", "espn"), ("00-0033873", "nfl", "gsis"), ("00-0036355", "nfl", "gsis"), (2544, "nba", "espn"), ("x", "nba", "espn"), ("4433403", "cfb", "espn"), ("4433403.0", "mbb", "espn")]]
-meta = {"sdvplot_version": sdvplot.__version__, "index_version": _index.index_version(), "manifest_rows": load_manifest().height, "n_inputs": len(inputs)}
+meta = {"sdvplot_version": sdvplot.__version__, "index_version": _index.index_version(), "manifest_rows": load_manifest().height, "n_inputs": len(inputs), "year": date.today().year}
 for name, obj in [("inputs", inputs), ("resolve", res), ("team_colors", pal), ("palette_whole", pal_whole), ("palette_keyed", pal_keyed), ("logo_url", logos), ("headshot_url", heads), ("meta", meta)]:
     (OUT / f"{name}.json").write_text(json.dumps(obj, indent=0, ensure_ascii=False) + "\n", encoding="utf-8")
 print(f"wrote {len(inputs)} inputs; index {meta['index_version']}")
