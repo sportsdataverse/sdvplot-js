@@ -247,7 +247,7 @@ export function applyDecorations<Row>(
           return isBlank(v) ? null : String(v);
         };
         const keys = rows.map(keyOf);
-        // Levels from the source rows, so a row keeps its accent colour under paging, filtering and brushing
+        // Levels from the source rows, so a row keeps its accent color under paging, filtering and brushing
         const levels = [...new Set(ctx.domainRows.map(keyOf).filter((k): k is string => k !== null))].sort();
         const pal = d.palette;
         const colors = keys.map((k) =>

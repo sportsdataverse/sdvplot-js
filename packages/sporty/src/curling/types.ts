@@ -21,7 +21,7 @@ export type CurlingFeature = (typeof CURLING_FEATURES)[number];
 export const CURLING_DISPLAY_RANGES = ["full", "in_bounds_only", "in bounds only", "house"] as const;
 export type CurlingDisplayRange = (typeof CURLING_DISPLAY_RANGES)[number];
 
-/** The 14 argument names of `curling_features_set_colors()`, in R's declaration order (colour keys are NOT feature names). */
+/** The 14 argument names of `curling_features_set_colors()`, in R's declaration order (color keys are NOT feature names). */
 export const CURLING_COLOR_KEYS = [
   "plot_background",
   "end_1",

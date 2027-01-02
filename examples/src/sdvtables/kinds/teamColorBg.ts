@@ -4,7 +4,7 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "teamColorBg: a cell tinted with the team colour",
+  title: "teamColorBg: a cell tinted with the team color",
   tags: ["kind", "teamColorBg", "reactable_sdv_team_color_bg", "nfl"],
 } satisfies ExampleMeta;
 
@@ -14,6 +14,6 @@ const spec = defineTable<Standing>()
     c.text("qb"),
     c.int("wins"),
   ])
-  .title("AFC, 2024: secondary colours at 50%")
+  .title("AFC, 2024: secondary colors at 50%")
   .build();
 export default await renderHTMLAsync(spec, STANDINGS);

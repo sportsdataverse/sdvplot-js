@@ -205,7 +205,7 @@ export function closeMatches(name: string, names: readonly string[]): string[] {
     .map(([n]) => n);
 }
 
-/** The keys of a resolved registry palette: each a `#rrggbb` colour. */
+/** The keys of a resolved registry palette: each a `#rrggbb` color. */
 export type TableThemePaletteKey =
   | "page"
   | "bg"
@@ -261,7 +261,7 @@ export interface TableThemeSpec {
     readonly padY: number;
     readonly padX: number;
   };
-  /** The mode's colours, complete: a key the theme omits takes the shared default. */
+  /** The mode's colors, complete: a key the theme omits takes the shared default. */
   readonly palette: Readonly<Record<TableThemePaletteKey, string>>;
   /** Rules, borders, stripes, heat and the rest, as the registry has them, border strings substituted. */
   readonly structure: Readonly<Record<string, unknown>>;

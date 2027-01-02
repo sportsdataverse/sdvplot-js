@@ -7,7 +7,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "PWHL goals on the PWHL's own rink (no goaltender trapezoid): Boston at Montreal, 2 March 2024, in team colours",
+    "PWHL goals on the PWHL's own rink (no goaltender trapezoid): Boston at Montreal, 2 March 2024, in team colors",
   tags: ["plot", "surface", "centerLogo", "teamColor", "toSurfaceFrame", "hockeytech", "hockey", "pwhl"],
 } satisfies ExampleMeta;
 

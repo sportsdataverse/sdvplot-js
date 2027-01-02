@@ -4,16 +4,16 @@ sidebar_position: 7.6
 ---
 
 [uPlot](https://github.com/leeoniya/uPlot) draws time series on a canvas, fast enough for thousands of points and a
-live feed. `@sportsdataverse/sdvplot/uplot` gives a uPlot chart team colours for its series and a plugin that paints
+live feed. `@sportsdataverse/sdvplot/uplot` gives a uPlot chart team colors for its series and a plugin that paints
 team logos on the canvas. It never imports uplot (install `uplot` 1.6.31 or later beside it, an optional peer), so the
 options can be built anywhere, a server included; only `new uPlot(...)` needs a browser. It is synchronous: load the
 league first (`loadLeague`). The chart below is drawn by uPlot in your browser.
 
-## Team colours and a logo at the end of each line
+## Team colors and a logo at the end of each line
 
-`withTeamSeries(opts, rows, { team, league })` colours uPlot's series from rows of teams: row `i`'s team strokes
+`withTeamSeries(opts, rows, { team, league })` colors uPlot's series from rows of teams: row `i`'s team strokes
 `series[i + 1]` (`series[0]` is uPlot's x). The rest of each series (label, width, value formatter) is kept, and the
-options are copied, never changed. `fill: 0.2` also fills the area under each line in its colour at that opacity. A
+options are copied, never changed. `fill: 0.2` also fills the area under each line in its color at that opacity. A
 team that does not resolve takes `fallback` (default `#808080`).
 
 `logoPlugin(rows, { x, y, team, league, height })` is a uPlot plugin: put it in `plugins`. Its `draw` hook paints each
@@ -31,22 +31,22 @@ scale; pass `scale` for another one. `x` is on uPlot's "x" scale, and a time sca
 
 ## Dark mode
 
-uPlot draws on a transparent canvas, so the series colours have to read on whatever is behind it. Pass the chart's
-background as `background` and every colour keeps at least 3:1 contrast against it (WCAG's minimum for graphics): a
-team colour under that gives way to the team's other colour, else is lightened (on a dark background) or darkened
-until it reads. Each colour must also stay apart from every earlier team's (a CIE76 ΔE of 20 or more): one that
-would land too close takes the team's other colour, or else the colour nearest its own (its lightness, hue or chroma
-stepped) that is distinct and still reads, so two teams never share one colour (on a dark chart the Lakers and the Warriors would otherwise both turn
-gold). If nothing works it keeps the readable colour and warns once. A colour that already reads and is distinct is
-kept. Without `background` the colours are the teams' own.
+uPlot draws on a transparent canvas, so the series colors have to read on whatever is behind it. Pass the chart's
+background as `background` and every color keeps at least 3:1 contrast against it (WCAG's minimum for graphics): a
+team color under that gives way to the team's other color, else is lightened (on a dark background) or darkened
+until it reads. Each color must also stay apart from every earlier team's (a CIE76 ΔE of 20 or more): one that
+would land too close takes the team's other color, or else the color nearest its own (its lightness, hue or chroma
+stepped) that is distinct and still reads, so two teams never share one color (on a dark chart the Lakers and the Warriors would otherwise both turn
+gold). If nothing works it keeps the readable color and warns once. A color that already reads and is distinct is
+kept. Without `background` the colors are the teams' own.
 
 <Live id="sdvplot/uplot/dark-mode" />
 
-uPlot's own axes and legend are dark ink by default; on a dark page set each axis' `stroke` and the legend's colour too.
+uPlot's own axes and legend are dark ink by default; on a dark page set each axis' `stroke` and the legend's color too.
 
 ## A live feed
 
-There is no `withLiveAppend`: appending is uPlot's own `u.setData(data)`. The team colours live in the options, so
+There is no `withLiveAppend`: appending is uPlot's own `u.setData(data)`. The team colors live in the options, so
 they survive every `setData`. For logos that follow the data, pass `logoPlugin` a function of the chart instead of
 rows: it is called at every draw, so it can read the newest point from `u.data`.
 

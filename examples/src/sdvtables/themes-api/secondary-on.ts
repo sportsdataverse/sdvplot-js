@@ -5,11 +5,11 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "sdvTeam and secondaryOn: a header in the team colour",
+  title: "sdvTeam and secondaryOn: a header in the team color",
   tags: ["theme", "sdvTeam", "secondaryOn", "nfl"],
 } satisfies ExampleMeta;
 
-// sdvTeam fills the header with the team's primary colour. The title takes onColor(primary); the subtitle takes
+// sdvTeam fills the header with the team's primary color. The title takes onColor(primary); the subtitle takes
 // secondaryOn(primary, title ink): the title ink blended toward the fill as far as it still reads at 4.5:1.
 await loadLeague("nfl");
 const rows = STANDINGS.map((r) => {

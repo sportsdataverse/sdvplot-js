@@ -2,7 +2,7 @@
  * The AG Grid adapter (`ag-grid-community` 36, the MIT community package only): an sdvtables spec as the grid options
  * `createGrid(el, options)` (or `<AgGridReact {...options} />`) takes. Columns keep sdvtables' number formats,
  * alignment, px widths and sort; logo, wordmark and headshot columns draw their images through cell renderers that
- * work in plain JavaScript and in ag-grid-react alike; team-coloured rows and cells take sdvplot's team palette with
+ * work in plain JavaScript and in ag-grid-react alike; team-colored rows and cells take sdvplot's team palette with
  * black or white text by contrast, kept through AG Grid's hover and selection; the theme's tokens become an AG Grid
  * theme through its Theming API, from the base theme the caller passes in.
  * Pure: AG Grid is never imported at runtime (types only), and nothing touches the DOM until AG Grid renders a cell, so
@@ -67,7 +67,7 @@ export interface SdvGridOptions<Row> {
   rowData: Row[];
   /** `String(row[spec.rowKey])`, else the row's index in `rows`; checked unique and not blank when built. */
   getRowId: (params: GetRowIdParams<Row>) => string;
-  /** A team row's fill, text colour and hover and selected shades (`teamRows`); other rows keep the theme. */
+  /** A team row's fill, text color and hover and selected shades (`teamRows`); other rows keep the theme. */
   getRowStyle: (params: RowClassParams<Row>) => RowStyle | undefined;
   /** The theme's density as a row height in px, tall enough for the tallest image. */
   rowHeight: number;
@@ -83,8 +83,8 @@ export interface GridOptionsOptions<Row> {
    */
   theme?: Theme<ThemeDefaultParams>;
   /**
-   * Fill each row with its team's colour, from the row's `key` value (an abbreviation, a name or a numeric id).
-   * The colours are sdvplot's team palette for the theme's background (3:1 against it, distinct between teams) laid
+   * Fill each row with its team's color, from the row's `key` value (an abbreviation, a name or a numeric id).
+   * The colors are sdvplot's team palette for the theme's background (3:1 against it, distinct between teams) laid
    * over it at `alpha` (default 0.4), with black or white text, whichever reads better on the fill. A row whose team
    * is not found keeps the theme.
    */
@@ -102,7 +102,7 @@ export interface GridOptionsOptions<Row> {
 
 // a row height per density: compact, AG Grid Quartz's own (42), and a roomier one for social cards
 const ROW_HEIGHT = { compact: 32, comfortable: 42, social: 52 } as const;
-// how far a team row's hover and selected shades move away from its text colour (so the text only gains contrast)
+// how far a team row's hover and selected shades move away from its text color (so the text only gains contrast)
 const HOVER = 0.08;
 const SELECTED = 0.16;
 
@@ -173,14 +173,14 @@ function image(
  * - **Images**: `logo`, `wordmark` and `headshot` columns draw `<img>` cells `height` px tall, in plain JavaScript and
  *   in ag-grid-react alike. A team or player with no image keeps its text, with one warning. Team values may be
  *   abbreviations, names or numeric ids.
- * - **Team colours**: `teamColorBg` and `teamColorBar` columns, and whole rows with `teamRows`, take sdvplot's team
+ * - **Team colors**: `teamColorBg` and `teamColorBar` columns, and whole rows with `teamRows`, take sdvplot's team
  *   palette for the theme's background, with black or white text by contrast; a team row keeps a shade of its fill
  *   when AG Grid hovers or selects it.
- * - **Theme**: with `theme` (AG Grid's `themeQuartz`, say), the theme's fonts, colours, header style, rules, stripes and
- *   colour scheme as AG Grid theme params; its density as the row height.
+ * - **Theme**: with `theme` (AG Grid's `themeQuartz`, say), the theme's fonts, colors, header style, rules, stripes and
+ *   color scheme as AG Grid theme params; its density as the row height.
  *
  * Other column kinds (pills, bars, sparklines...) show their plain value, with one warning per kind. Synchronous: call
- * `await prepare(spec)` (`@sportsdataverse/sdvtables/html`) first. Images and colours are worked out once, from
+ * `await prepare(spec)` (`@sportsdataverse/sdvtables/html`) first. Images and colors are worked out once, from
  * `rows`: build the options again when the rows change. Community features only (MIT `ag-grid-community`):
  * register `AllCommunityModule`; nothing here needs AG Grid Enterprise.
  *

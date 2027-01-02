@@ -29,7 +29,7 @@ export function mergeParams<P extends object>(
   return out as P;
 }
 
-/** R `utils::modifyList(<set_colors()>, color_updates)`; an `undefined`/`null` colour keeps the default (as `mergeParams`). */
+/** R `utils::modifyList(<set_colors()>, color_updates)`; an `undefined`/`null` color keeps the default (as `mergeParams`). */
 export function mergeColors<F extends string>(
   defaults: Readonly<Record<F, Color | readonly Color[]>>,
   updates?: Partial<Record<F, Color | readonly Color[]>>,
@@ -49,7 +49,7 @@ export function arcResolution(n: number | undefined): number {
   return v;
 }
 
-/** R `data.frame()` recycling: colour i of a vector is `c[i % length]`. */
+/** R `data.frame()` recycling: color i of a vector is `c[i % length]`. */
 export const colorAt = (c: Color | readonly Color[], i: number): Color =>
   typeof c === "string" ? c : (c[i % c.length] ?? "#00000000");
 

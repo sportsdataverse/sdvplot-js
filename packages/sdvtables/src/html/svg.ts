@@ -68,7 +68,7 @@ const fixed = (v: number, d: number): string => {
   const s = v.toFixed(d);
   return /^-0(.0*)?$/.test(s) ? s.slice(1) : s;
 };
-/** A spec colour or size bound for an SVG attribute: a CSS value (cssValue names the field), escaped. */
+/** A spec color or size bound for an SVG attribute: a CSS value (cssValue names the field), escaped. */
 const att = (v: string, field: string): string => escapeAttr(cssValue(v, field));
 /** R type 7 (d3.quantile), as dataui's innerquartiles band. */
 function quantile(xs: readonly number[], p: number): number {
@@ -161,7 +161,7 @@ function pointsAt(values: readonly (number | null)[], idx: readonly number[]): A
   }
   return { first: idx[0] as number, last: idx.at(-1) as number, min, max };
 }
-/** Each marked index's colour: "all" first, then first/last/min/max, a later name winning where two coincide. */
+/** Each marked index's color: "all" first, then first/last/min/max, a later name winning where two coincide. */
 function markColors(
   h: SeriesHighlight | undefined,
   at: At,
@@ -196,7 +196,7 @@ const presentIdx = (values: readonly (number | null)[]): number[] =>
 
 /**
  * A sparkline cell. `values` holds a finite number or `null` (a gap) per point, at least one a number; `color` is the
- * line's colour (spec colours are checked here, through cssValue); `row` names the row in a bounds error.
+ * line's color (spec colors are checked here, through cssValue); `row` names the row in a bounds error.
  */
 export function sparklineSvg(
   col: Sparkline,

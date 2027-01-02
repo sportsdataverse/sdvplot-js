@@ -3,7 +3,7 @@ import { getLeagueSync, loadLeague } from "./index-data.js";
 import { type ResolveOptions, type Value, resolveSync } from "./resolve.js";
 import type { League } from "./types.js";
 
-// Port of Game on Paper's game colours (`pickGameColors`, astro/src/utils/misc.ts at b8b8eaad): its Lab
+// Port of Game on Paper's game colors (`pickGameColors`, astro/src/utils/misc.ts at b8b8eaad): its Lab
 // conversion, candidate order, thresholds and fallbacks, kept operation for operation so the pairs match
 // its output exactly (fixtures/matchup-colors).
 
@@ -11,7 +11,7 @@ const MIN_DELTA_E = 20;
 const MIN_CONTRAST = 2.5;
 /** Game on Paper's page backgrounds (`GAME_BACKGROUNDS`). */
 const BACKGROUNDS = { light: "#ffffff", dark: "#181a1b" } as const;
-/** A team with no colour gets Game on Paper's `STANDARD_THEME_COLOR`. */
+/** A team with no color gets Game on Paper's `STANDARD_THEME_COLOR`. */
 const NO_COLOR = "#2394fd";
 
 type Lab = [number, number, number];
@@ -52,7 +52,7 @@ function withLightness(hex: string, L: number): string {
     .join("")}`;
 }
 
-/** CIEDE2000 colour difference between two L*a*b* colours (Sharma, Wu and Dalal 2005). */
+/** CIEDE2000 color difference between two L*a*b* colors (Sharma, Wu and Dalal 2005). */
 export function deltaE2000Lab([L1, a1, b1]: Lab, [L2, a2, b2]: Lab): number {
   const rad = Math.PI / 180;
   const Cm = (Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2;
@@ -90,7 +90,7 @@ export function deltaE2000Lab([L1, a1, b1]: Lab, [L2, a2, b2]: Lab): number {
   return Math.sqrt((dL / Sl) ** 2 + (dC / Sc) ** 2 + (dH / Sh) ** 2 + Rt * (dC / Sc) * (dH / Sh));
 }
 
-/** CIEDE2000 between two `#rrggbb` colours, through Game on Paper's Lab conversion. */
+/** CIEDE2000 between two `#rrggbb` colors, through Game on Paper's Lab conversion. */
 export function deltaE2000(a: string, b: string): number {
   return deltaE2000Lab(lab(a), lab(b));
 }
@@ -101,7 +101,7 @@ function pickPair(candidates: [string, string][], background: string): [string, 
   const apart = (x: string, y: string) => deltaE2000(x, y) >= MIN_DELTA_E;
   // the side with room to read: darker on a light background, lighter on a dark one
   const dir = lab(background)[0] >= 50 ? -1 : 1;
-  // nearest L* at which the colour reads on this background
+  // nearest L* at which the color reads on this background
   const readableVariant = (c: string) => {
     if (readable(c)) return c;
     const L0 = lab(c)[0];
@@ -116,7 +116,7 @@ function pickPair(candidates: [string, string][], background: string): [string, 
   const variants = candidates.map(([x, y]): [string, string] => [readableVariant(x), readableVariant(y)]);
   for (const [x, y] of variants) if (apart(x, y)) return [x, y];
 
-  // move both colours' L* within the range where each still reads, least total movement first;
+  // move both colors' L* within the range where each still reads, least total movement first;
   // keep the widest readable separation seen in case nothing clears
   const [x, y] = variants[0] as [string, string];
   const readableShifts = (c: string) => {
@@ -158,7 +158,7 @@ export interface MatchupColorOptions extends ResolveOptions {
   /** The background each theme's pair must read on; default `{ light: "#ffffff", dark: "#181a1b" }` (Game on Paper's pages). */
   theme?: { light?: string; dark?: string };
 }
-/** One `[teamA, teamB]` colour pair per theme, as lowercase `#rrggbb`. */
+/** One `[teamA, teamB]` color pair per theme, as lowercase `#rrggbb`. */
 export interface MatchupColors {
   /** The pair for a light background. */
   light: [string, string];
@@ -198,15 +198,15 @@ export function matchupColorsSync(teamA: Value, teamB: Value, opts: MatchupColor
 }
 
 /**
- * Two team colours that tell the teams apart on a chart: Game on Paper's "game colours" picker.
+ * Two team colors that tell the teams apart on a chart: Game on Paper's "game colors" picker.
  *
  * @remarks
- * One pair per theme, each the first candidate whose colours are at least 20 apart in CIEDE2000 and each
+ * One pair per theme, each the first candidate whose colors are at least 20 apart in CIEDE2000 and each
  * at least 2.5:1 (WCAG) against that theme's background. Candidates, in order: both primaries, teamB's
  * secondary, teamA's secondary, both secondaries; so a team keeps its primary whenever it works, and teamA
- * (Game on Paper's home team) keeps it first. When no candidate works, an unreadable colour's L* moves just
- * far enough to read; then both colours' L* move, least total movement first, until they separate; failing
- * that, the widest readable separation found. A team with no colour gets `#2394fd`. Deterministic.
+ * (Game on Paper's home team) keeps it first. When no candidate works, an unreadable color's L* moves just
+ * far enough to read; then both colors' L* move, least total movement first, until they separate; failing
+ * that, the widest readable separation found. A team with no color gets `#2394fd`. Deterministic.
  *
  * @example
  * ```ts

@@ -34,7 +34,7 @@ export const BASEBALL_COLOR_KEYS = [
 ] as const;
 export type BaseballColorKey = (typeof BASEBALL_COLOR_KEYS)[number];
 
-/** Defaults of `baseball_features_set_colors()` — the only sport whose plot_background default is a colour (geom-baseball.R 35). */
+/** Defaults of `baseball_features_set_colors()` — the only sport whose plot_background default is a color (geom-baseball.R 35). */
 export const BASEBALL_DEFAULT_COLORS: Readonly<Record<BaseballColorKey, Color>> = {
   plot_background: "#395d33",
   infield_dirt: "#9b7653",

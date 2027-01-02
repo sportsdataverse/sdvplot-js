@@ -23,7 +23,7 @@ export default Plot.plot({
   color: teamColor("nba", { values: shots.map((s) => s.team), legend: true }),
   marks: [
     ...court.marks,
-    // made shots filled in the shooting team's colour, misses white with a ring in it: both read on the paint
+    // made shots filled in the shooting team's color, misses white with a ring in it: both read on the paint
     Plot.dot(
       shots.filter((s) => s.made),
       { ...at, fill: "team", stroke: "white" },

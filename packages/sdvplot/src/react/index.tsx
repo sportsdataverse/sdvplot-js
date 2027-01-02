@@ -105,9 +105,9 @@ export interface HeadshotProps extends ImgProps {
   name?: string;
   /** `"circle"`: a round headshot, `height` px across (the initials box too). Default: the whole photo. */
   clip?: "circle";
-  /** With `clip`: the colour of a 1.5 px ring outside the circle, e.g. the team colour. Default none. */
+  /** With `clip`: the color of a 1.5 px ring outside the circle, e.g. the team color. Default none. */
   ring?: string;
-  /** With `clip`: the colour of a disc behind the photo, at 0.35 opacity. Default none. */
+  /** With `clip`: the color of a disc behind the photo, at 0.35 opacity. Default none. */
   placeholder?: string;
 }
 
@@ -136,7 +136,7 @@ const useClientLayoutEffect = typeof document === "undefined" ? useEffect : useL
  * import { Headshot } from "@sportsdataverse/sdvplot/react";
  *
  * <Headshot playerId="3918298" league="nfl" height={80} alt="Josh Allen" />;
- * // round, with a ring in the team colour
+ * // round, with a ring in the team color
  * <Headshot playerId="3918298" league="nfl" height={80} alt="Josh Allen" clip="circle" ring="#00338d" />;
  * ```
  */

@@ -12,7 +12,7 @@ export const meta = {
 } satisfies ExampleMeta;
 
 await loadLeague("nba");
-// sdvplot's surface paints sporty's NBA court in a team's colours; `.scene` is the plain sporty scene drawScene takes.
+// sdvplot's surface paints sporty's NBA court in a team's colors; `.scene` is the plain sporty scene drawScene takes.
 const { scene } = surface("nba", { team: "BKN", displayRange: "defense" });
 // Release rows: x_legacy/y_legacy in tenths of a foot from the hoop, which the nba-legacy frame turns into court feet.
 const shots = toSurfaceFrame(
@@ -39,4 +39,4 @@ for (const s of shots) {
 }
 
 const png = canvas.toBuffer("image/png").toString("base64");
-export default `<img src="data:image/png;base64,${png}" width="${width}" height="${height}" alt="Brooklyn's first 2,000 shots of 2025-26 on a Nets-painted half court, made shots in the team's secondary colour, misses red">`;
+export default `<img src="data:image/png;base64,${png}" width="${width}" height="${height}" alt="Brooklyn's first 2,000 shots of 2025-26 on a Nets-painted half court, made shots in the team's secondary color, misses red">`;

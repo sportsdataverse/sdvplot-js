@@ -4,7 +4,7 @@ sidebar_position: 9
 ---
 
 `@sportsdataverse/sdvtables` is the table half of sdvplot-js: the formatting of sdvplotR's `gt` helpers and gtUtils
-(logos in cells, colour scales, tiers, themes) as a plain-data table spec and an HTML renderer. A spec is built once,
+(logos in cells, color scales, tiers, themes) as a plain-data table spec and an HTML renderer. A spec is built once,
 checked against your row type and validated when built, then rendered anywhere: on a server, in a static build or in
 the browser. This guide is the spec; the guides after it cover themes, cell kinds, decorations and rendering. The
 sample rows are on the [Sample data](../sample-data.mdx) page.
@@ -20,7 +20,7 @@ key).
 ## Rendering it
 
 `renderHTML(spec, rows)` returns the table as an HTML string. It is synchronous, so first `await prepare(spec)`,
-which loads the league data the spec's logo and team-colour columns need.
+which loads the league data the spec's logo and team-color columns need.
 
 <Live id="api/sdvtables/defineTable" />
 
@@ -30,15 +30,15 @@ which loads the league data the spec's logo and team-colour columns need.
 
 The same spec also drives data grids: [MUI X Data Grid](mui-x-data-grid.mdx) in React, and [AG Grid](ag-grid.mdx)
 (the MIT Community edition, in plain JavaScript or React, over as many rows as you have) take its formats, logos, team
-colours and theme from it. For a table whose markup you write yourself, [TanStack Table](tanstack-table.mdx) v9 takes
+colors and theme from it. For a table whose markup you write yourself, [TanStack Table](tanstack-table.mdx) v9 takes
 its labels, number text, sort, logos and headshots, in React, Svelte or another framework TanStack supports. For a grid users pivot and re-plot themselves, [Perspective](perspective.mdx)'s Datagrid
-takes team colours, number formats and a logo column from sdvplot instead.
+takes team colors, number formats and a logo column from sdvplot instead.
 
 ## The column factory and the builder
 
 `.columns((c) => [...])` hands you the column factory, the same object `columnFactory<Row>()` returns: each `c.*`
 call is one column with sdvplotR's defaults, and the gtUtils names are aliases (`c.fmtRank` is `c.rank`).
-`RANK_PALETTE` is the palette rank colours use.
+`RANK_PALETTE` is the palette rank colors use.
 
 <Live id="sdvtables/spec/column-factory" />
 

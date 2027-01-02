@@ -15,6 +15,6 @@ export default {
   "all themes": listTableThemes().length,
   "sports themes with a dark mode": sportsDark.length,
   "first three": sportsDark.slice(0, 3),
-  "datagolf dark colour tokens": { bg, text, accent, rule },
+  "datagolf dark color tokens": { bg, text, accent, rule },
   "datagolf fonts": datagolf.fonts.map((f) => f.family),
 };

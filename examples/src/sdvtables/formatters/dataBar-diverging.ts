@@ -8,7 +8,7 @@ export const meta = {
   tags: ["formatter", "dataBar", "data_bars", "reactablefmtr", "posNeg"],
 } satisfies ExampleMeta;
 
-// A column with a negative value draws its bars either side of a centre line; with two fill colours the first paints
+// A column with a negative value draws its bars either side of a centre line; with two fill colors the first paints
 // the negatives. New England's missing net EPA stays blank.
 const spec = defineTable<Standing>()
   .columns((c) => [

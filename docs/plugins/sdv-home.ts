@@ -6,7 +6,7 @@ import { abs } from "../../examples/sources";
 export interface LeagueCoverage {
   readonly league: string;
   readonly teams: number;
-  /** Teams with a primary colour. */
+  /** Teams with a primary color. */
   readonly colors: number;
   /** Teams with at least one logo / wordmark in the archive manifest. */
   readonly logos: number;

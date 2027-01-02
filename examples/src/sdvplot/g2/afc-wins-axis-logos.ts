@@ -4,7 +4,7 @@ import { axisLogos, teamColorScale } from "@sportsdataverse/sdvplot/g2";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "G2: 2024 AFC West and East wins, team-coloured columns, the logos as the axis labels",
+  title: "G2: 2024 AFC West and East wins, team-colored columns, the logos as the axis labels",
   tags: ["g2", "axisLogos", "teamColorScale", "nfl"],
 } satisfies ExampleMeta;
 
@@ -16,7 +16,7 @@ const rows = TEAMS.map((team) => {
   if (s === undefined) throw new Error(`${team} is not in STANDINGS`);
   return { team, wins: s.wins };
 }).sort((a, b) => b.wins - a.wins);
-// each column in its team's colour: G2's scale.color, keyed by the team values the data holds
+// each column in its team's color: G2's scale.color, keyed by the team values the data holds
 const color = teamColorScale(
   "nfl",
   rows.map((r) => r.team),
@@ -40,8 +40,8 @@ export const browser = {
   width: 560,
   height: 360,
   label:
-    "2024 wins for the AFC West and East, most first, each column in its team's colour with the team's logo under it: Kansas City 15, Buffalo 13, the Chargers 11, Denver 10, Miami 8, the Jets 5, New England and Las Vegas 4",
+    "2024 wins for the AFC West and East, most first, each column in its team's color with the team's logo under it: Kansas City 15, Buffalo 13, the Chargers 11, Denver 10, Miami 8, the Jets 5, New England and Las Vegas 4",
 } as const;
 
-// G2 draws only in a browser; without JavaScript the page shows each team's wins and colour
+// G2 draws only in a browser; without JavaScript the page shows each team's wins and color
 export default rows.map((r, i) => ({ ...r, color: color.range[i] }));

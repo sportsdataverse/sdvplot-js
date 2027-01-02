@@ -1,6 +1,6 @@
 /**
  * The Recharts adapter: team logos and player headshots as Recharts render props (a series' `dot` or `shape`, an
- * axis' `tick`), and team colours for the series' `stroke` / `fill`. Pure: recharts is never imported (the prop types
+ * axis' `tick`), and team colors for the series' `stroke` / `fill`. Pure: recharts is never imported (the prop types
  * here are structural, read from recharts 3.8 and later); React's `createElement` builds the SVG `<image>` each prop
  * returns. Call after `loadLeague(league)` / `preloadAll()`. The court / field / rink backdrop is a component,
  * `<SurfaceBackdrop>` in `sdvplot/react`.
@@ -40,7 +40,7 @@ export interface RechartsTickProps {
   payload?: { value?: any } | undefined;
   /** Which side of the plot the axis is on. Default "bottom". */
   orientation?: string | undefined;
-  /** The axis' tick text colour, kept for a category drawn as text. */
+  /** The axis' tick text color, kept for a category drawn as text. */
   fill?: string | undefined;
 }
 /** A render prop for a series' `dot` or `shape`: an `<image>`, or nothing where no image can be drawn. */
@@ -286,19 +286,19 @@ export interface RechartsColorOptions {
   which?: Which;
   season?: SeasonInput;
   idSystem?: IdSystem;
-  /** The colour of an unresolved team. Default "#808080". */
+  /** The color of an unresolved team. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. Given, a team colour under 3:1 contrast against it is swapped for the team's other
-   * colour, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
-   * colour that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other colour, or
-   * the nearest colour to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
+   * The chart's background. Given, a team color under 3:1 contrast against it is swapped for the team's other
+   * color, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
+   * color that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other color, or
+   * the nearest color to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
    * is kept, with one warning.
    */
   background?: string;
 }
 /**
- * One colour per team, in order, for each series' `stroke` / `fill`. With `background`, every colour keeps 3:1
+ * One color per team, in order, for each series' `stroke` / `fill`. With `background`, every color keeps 3:1
  * contrast against it (dark mode) and stays distinct from the others.
  *
  * @example

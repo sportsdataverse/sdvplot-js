@@ -5,7 +5,7 @@ import { headshots } from "@sportsdataverse/sdvplot/plot";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Round quarterback headshots, ringed in their team's colour, by team scoring",
+  title: "Round quarterback headshots, ringed in their team's color, by team scoring",
   tags: ["plot", "headshots", "nfl"],
 } satisfies ExampleMeta;
 

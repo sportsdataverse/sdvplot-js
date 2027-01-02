@@ -23,7 +23,7 @@ const games = KC_PHI_GAMES_2024.filter((g) => g.home_team === "KC" || g.away_tea
 if (games.length !== 17) throw new Error(`expected 17 Chiefs games, got ${games.length}`);
 
 export default (
-  // teamTheme over Victory's clean theme: a lone bar series takes the first team's colour, the Chiefs' red
+  // teamTheme over Victory's clean theme: a lone bar series takes the first team's color, the Chiefs' red
   <VictoryChart
     theme={teamTheme({ league: "nfl", teams: ["KC"], base: VictoryTheme.clean })}
     width={640}

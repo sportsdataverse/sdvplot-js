@@ -36,7 +36,7 @@ export interface RenderOptions {
   /**
    * Rows the scale/legend domains, outlier limits and row-accent levels are computed from, and the rows
    * an index row selector (`boldRows([5])`) counts in; default the rendered rows. Interactive renders pass the
-   * table's full source rows, so nothing re-colours or moves while the user pages, filters, sorts or brushes.
+   * table's full source rows, so nothing re-colors or moves while the user pages, filters, sorts or brushes.
    * It must hold the same row OBJECTS as `rows` (matched by identity, as the engine passes them), not equal copies:
    * a rendered row missing from it is colored from its own value (a rank fill gets none) and warns once per column.
    */

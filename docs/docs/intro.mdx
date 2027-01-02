@@ -4,7 +4,7 @@ sidebar_label: Getting started
 sidebar_position: 1
 ---
 
-sdvplot-js draws team logos, headshots, team colours, playing surfaces (courts, rinks, fields) and styled tables for
+sdvplot-js draws team logos, headshots, team colors, playing surfaces (courts, rinks, fields) and styled tables for
 [Observable Plot](https://observablehq.com/plot/), D3 and React, with adapters for 20+ chart, map, grid and 3D
 libraries, from Chart.js, Plotly, Vega-Lite and ECharts to Recharts, MUI X, nivo, Svelte, deck.gl, MapLibre and
 Three.js. It is made of three packages.
@@ -23,50 +23,50 @@ point needs. Keep `@sportsdataverse/sporty` in the install even if you draw no s
 
 ## Entry points
 
-`@sportsdataverse/sdvplot` (logo, headshot and colour data per league)
+`@sportsdataverse/sdvplot` (logo, headshot and color data per league)
 
-- `@sportsdataverse/sdvplot`: `loadLeague`, team lookup, colours, marks, tiers.
+- `@sportsdataverse/sdvplot`: `loadLeague`, team lookup, colors, marks, tiers.
 - `@sportsdataverse/sdvplot/plot`: Observable Plot marks: `logos`, `surface`, `teamColor`, `axisLogos`, `teamTiers`.
 - `@sportsdataverse/sdvplot/d3`: D3 helpers.
 - `@sportsdataverse/sdvplot/react`: React components and hooks.
 - `@sportsdataverse/sdvplot/bins`: hexagon and square binning (`hexbin`, `squarebin`, `binner`) in the points' own units.
 - `@sportsdataverse/sdvplot/shots`: shot-chart numbers, bins and FG% against a league (`binShots`, `cellsVsLeague`,
-  `fgPctByDistance`, `signaturePoints`) and the `diffScale` colours; it imports no Plot or d3.
+  `fgPctByDistance`, `signaturePoints`) and the `diffScale` colors; it imports no Plot or d3.
 - `@sportsdataverse/sdvplot/plotly`, `/vega`, `/echarts`: spec adapters for Plotly, Vega-Lite and ECharts.
-- `@sportsdataverse/sdvplot/chartjs` and `/chartjs/surface`: Chart.js colours, image plugins and surfaces (in React,
+- `@sportsdataverse/sdvplot/chartjs` and `/chartjs/surface`: Chart.js colors, image plugins and surfaces (in React,
   through react-chartjs-2).
-- `@sportsdataverse/sdvplot/g2`: G2 5 spec pieces (a team colour scale, logos as image marks, logos on a band axis),
+- `@sportsdataverse/sdvplot/g2`: G2 5 spec pieces (a team color scale, logos as image marks, logos on a band axis),
   for G2 and for Ant Design Charts configs (see [G2 and Ant Design Charts](guides/g2.mdx)).
-- `@sportsdataverse/sdvplot/visx`: logos as an axis' tick component and as marks, team colours, for visx's React
+- `@sportsdataverse/sdvplot/visx`: logos as an axis' tick component and as marks, team colors, for visx's React
   primitives (see [visx](guides/visx.mdx)).
-- `@sportsdataverse/sdvplot/recharts` and `/shadcn`: Recharts render props (logos as ticks and points, team colours),
+- `@sportsdataverse/sdvplot/recharts` and `/shadcn`: Recharts render props (logos as ticks and points, team colors),
   and `teamChartConfig`, shadcn/ui's chart config for teams (see [shadcn/ui charts](guides/shadcn.mdx)).
-- `@sportsdataverse/sdvplot/mui`: MUI X Charts team colours (`teamColors` follows MUI's light and dark mode) and
+- `@sportsdataverse/sdvplot/mui`: MUI X Charts team colors (`teamColors` follows MUI's light and dark mode) and
   logo slots for a scatter's points, a line's marks and an axis' ticks (see [MUI X Charts](guides/mui-x-charts.mdx)).
-- `@sportsdataverse/sdvplot/tanstack`: TanStack Charts team colours (the chart's `color` option) and logos as dots
+- `@sportsdataverse/sdvplot/tanstack`: TanStack Charts team colors (the chart's `color` option) and logos as dots
   filled with SVG patterns, for its React, Svelte and DOM charts (see [TanStack Charts](guides/tanstack-charts.mdx)).
 - `@sportsdataverse/sdvplot/maplibre`: MapLibre GL JS sources and layers, team logos at their venues and
-  team-coloured travel lines, and a keyless OpenFreeMap basemap (see [MapLibre GL JS](guides/maplibre.mdx)).
+  team-colored travel lines, and a keyless OpenFreeMap basemap (see [MapLibre GL JS](guides/maplibre.mdx)).
 - `@sportsdataverse/sdvplot/svelte`: Svelte 5 components for LayerChart charts (`LogoMark`, `HeadshotMark`,
   `SurfaceBackdrop`) and `teamColorPalette` (see [Svelte and LayerChart](guides/svelte.mdx)).
-- `@sportsdataverse/sdvplot/nivo`: nivo team colours, `logoLayer` (logos over a Bump, SwarmPlot or Chord) and
+- `@sportsdataverse/sdvplot/nivo`: nivo team colors, `logoLayer` (logos over a Bump, SwarmPlot or Chord) and
   `logoNode` (logos as nodes) (see [nivo](guides/nivo.mdx)).
 - `@sportsdataverse/sdvplot/victory`: `teamTheme` and `teamColorPalette` for Victory charts; `sdvplot/react`'s
   `<LogoPoint>` and `<LogoTick>` draw the logos (see [Victory](guides/victory.mdx)).
-- `@sportsdataverse/sdvplot/uplot`: `withTeamSeries` (series in team colours) and `logoPlugin` (logos painted on
+- `@sportsdataverse/sdvplot/uplot`: `withTeamSeries` (series in team colors) and `logoPlugin` (logos painted on
   the canvas at data points) (see [uPlot](guides/uplot.mdx)).
 - `@sportsdataverse/sdvplot/lightweight-charts`: `teamSeriesOptions`, `logoMarkers`, and TradingView's attribution
   through `withAttribution` and `attributionNotice` (see [Lightweight Charts](guides/lightweight-charts.mdx)).
-- `@sportsdataverse/sdvplot/deckgl`: deck.gl layer props: `logoIconLayer`, `passArcLayer` in team colours and
+- `@sportsdataverse/sdvplot/deckgl`: deck.gl layer props: `logoIconLayer`, `passArcLayer` in team colors and
   `surfaceLayer`, a sporty surface (see [deck.gl](guides/deckgl.mdx)).
 - `@sportsdataverse/sdvplot/cytoscape`: `passNetwork`, a passing network as Cytoscape elements and stylesheet, and
   `teamStylesheet` (see [Cytoscape.js](guides/cytoscape.mdx)).
 - `@sportsdataverse/sdvplot/three`: mesh buffers for Three.js (`surfaceMesh`, `trajectoryTube`,
   `statcastPitchPath`); `sdvplot/react`'s `<Surface3D>` and `<Trajectory>` draw them, on React 19 (see
   [Three.js](guides/three.mdx)).
-- `@sportsdataverse/sdvplot/unovis`: Unovis accessor helpers: team colours for nodes, links and flows, and logos and
+- `@sportsdataverse/sdvplot/unovis`: Unovis accessor helpers: team colors for nodes, links and flows, and logos and
   headshots as a Graph's node icons, for `@unovis/ts` and `@unovis/react` (see [Unovis](guides/unovis.mdx)).
-- `@sportsdataverse/sdvplot/perspective`: a Perspective viewer config with team colours in the Datagrid and in split
+- `@sportsdataverse/sdvplot/perspective`: a Perspective viewer config with team colors in the Datagrid and in split
   charts and number formats, and a logo column, the same config sdvplot for Python builds (see
   [Perspective](guides/perspective.mdx)).
 - `@sportsdataverse/sdvplot/interact`: linked figures and tables over one selection store (`brushFilter`,
@@ -94,9 +94,9 @@ point needs. Keep `@sportsdataverse/sporty` in the install even if you draw no s
 - `@sportsdataverse/sdvtables/export`: Node only: `tableToPNG`, `htmlToPNG` and page layouts (`stackTables`,
   `gridTables`, `composePage`, `socialCrop`) through Playwright (see [Export to PNG](guides/export.mdx)).
 - `@sportsdataverse/sdvtables/mui`: `dataGridProps`, a spec as MUI X Data Grid props: formats, logo and headshot cells,
-  team-coloured rows and the theme (see [MUI X Data Grid](guides/mui-x-data-grid.mdx)).
+  team-colored rows and the theme (see [MUI X Data Grid](guides/mui-x-data-grid.mdx)).
 - `@sportsdataverse/sdvtables/aggrid`: `gridOptions`, a spec as AG Grid Community options: formats, sorting, logo and
-  headshot cells, team-coloured rows and the theme (see [AG Grid](guides/ag-grid.mdx)).
+  headshot cells, team-colored rows and the theme (see [AG Grid](guides/ag-grid.mdx)).
 - `@sportsdataverse/sdvtables/tanstack-table`: `tanstackTable`, a spec as TanStack Table v9 options for React, Svelte
   and the other adapters: labels, number text, sorting, row ids, and logo and headshot cells as data (see
   [TanStack Table](guides/tanstack-table.mdx)).

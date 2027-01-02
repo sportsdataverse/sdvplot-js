@@ -1,4 +1,4 @@
-/** What the spec adapters (Plotly, Vega-Lite, ECharts) share: image sources, aspect ratios, row access, team colours. */
+/** What the spec adapters (Plotly, Vega-Lite, ECharts) share: image sources, aspect ratios, row access, team colors. */
 import type { FaceOptions } from "./_face.js";
 import { teamColorsSync } from "./colors.js";
 import { hex6 } from "./contrast.js";
@@ -178,12 +178,12 @@ export function colorList(
 }
 
 /**
- * The shared team palette behind every adapter's `teamColorPalette`: one colour per entry of `teams`, in order. Each
+ * The shared team palette behind every adapter's `teamColorPalette`: one color per entry of `teams`, in order. Each
  * value is resolved to its team (one warning for the values that do not resolve) and takes that team's `which`
- * colour, else its other colour, else `fallback`. With `background`, the colours are the shared palette
+ * color, else its other color, else `fallback`. With `background`, the colors are the shared palette
  * (`teamPalette`: 3:1 against it, ΔE 20 apart) over the distinct resolved teams in order of first appearance, so
- * aliases of one team ("KC", 12, "Kansas City Chiefs") share one colour, and a value that does not resolve takes
- * `fallback` with no palette slot, so it never moves a real team's colour. Python's `perspective._palette` and
+ * aliases of one team ("KC", 12, "Kansas City Chiefs") share one color, and a value that does not resolve takes
+ * `fallback` with no palette slot, so it never moves a real team's color. Python's `perspective._palette` and
  * `pydeck._end_colors`.
  */
 export function colorPalette(

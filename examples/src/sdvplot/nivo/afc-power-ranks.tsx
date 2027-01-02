@@ -34,8 +34,8 @@ export default (
     data={data}
     animate={false}
     margin={{ top: 24, right: 48, bottom: 40, left: 40 }}
-    // each series' id is a team: its line in the team's colour. Three of these eight wear navy, so pass the chart's
-    // background and every team: each colour then reads (3:1) and stays apart from the others
+    // each series' id is a team: its line in the team's color. Three of these eight wear navy, so pass the chart's
+    // background and every team: each color then reads (3:1) and stays apart from the others
     colors={teamColors({ league: "nfl", teams: AFC_WEEKS_2024.map((t) => t.team), background: "#ffffff" })}
     lineWidth={3}
     pointSize={6}

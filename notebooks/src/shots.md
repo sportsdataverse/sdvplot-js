@@ -72,7 +72,7 @@ ${shots.length} shots from ${kept.size} games: ${made} made (${pct(shots.length 
 
 ## The court
 
-Each hexagon or square is sized by how many shots Brooklyn took there (a cell of one shot is not drawn) and coloured by its FG% minus the league's, shrunk toward the league by 25 attempts so a 1-for-1 cell does not shout. **Cells** picks the shape: hexagons of 1.5 ft (blazing-the-nets `main`) or 1 ft, squares of a 1 ft hexagon's area, or the court's zones. **Compare with** picks the league figure: the league in the same cell (`cellsVsLeague`), or the league at the same distance in its own palette, unshrunk (`cellsVsDistance`, blazing-the-nets `master`; hexagons only). Hover a hexagon or square for its four lines: zone, makes and attempts, the league's FG% and the difference, and the mean distance. The zones are coloured the same way but not sized, and each is labelled with its makes and attempts; a zone's tip gives its name, makes and attempts, and FG%. The ring around the hoop follows the distance the charts below are pointing at.
+Each hexagon or square is sized by how many shots Brooklyn took there (a cell of one shot is not drawn) and colored by its FG% minus the league's, shrunk toward the league by 25 attempts so a 1-for-1 cell does not shout. **Cells** picks the shape: hexagons of 1.5 ft (blazing-the-nets `main`) or 1 ft, squares of a 1 ft hexagon's area, or the court's zones. **Compare with** picks the league figure: the league in the same cell (`cellsVsLeague`), or the league at the same distance in its own palette, unshrunk (`cellsVsDistance`, blazing-the-nets `master`; hexagons only). Hover a hexagon or square for its four lines: zone, makes and attempts, the league's FG% and the difference, and the mean distance. The zones are colored the same way but not sized, and each is labelled with its makes and attempts; a zone's tip gives its name, makes and attempts, and FG%. The ring around the hoop follows the distance the charts below are pointing at.
 
 ```js
 const cellShape = view(
@@ -152,7 +152,7 @@ ${cellShape.startsWith("Squares") && compare === "the league at the same distanc
 
 ## The shooting signature
 
-FG% by distance, drawn as wide as the share of shots taken from there and coloured by FG% minus the league's at that distance (the dashed line). Hover it for one distance; the court's ring and the charts below follow.
+FG% by distance, drawn as wide as the share of shots taken from there and colored by FG% minus the league's at that distance (the dashed line). Hover it for one distance; the court's ring and the charts below follow.
 
 ```js
 const byFoot = fgPctByDistance(shots, 1, 35);

@@ -1,5 +1,5 @@
 /**
- * The uPlot adapter: team colours for each series' `stroke` / `fill`, and team logos drawn on uPlot's canvas by a
+ * The uPlot adapter: team colors for each series' `stroke` / `fill`, and team logos drawn on uPlot's canvas by a
  * plugin (its `draw` hook), at points in data units. Pure: uplot is never imported (the types here are structural,
  * read from uplot 1.6.31 and later), so the options can be built anywhere, a server included; only `new uPlot(...)`
  * needs a browser. Call after `loadLeague(league)` / `preloadAll()`.
@@ -163,23 +163,23 @@ export interface UPlotSeriesOptions {
   team: string;
   /** The league the teams belong to, e.g. "nfl". */
   league: League;
-  /** The season the teams are resolved (and coloured) for. */
+  /** The season the teams are resolved (and colored) for. */
   season?: SeasonInput;
   /** "primary" (default) or "secondary". */
   which?: Which;
   /** How the `team` values are read. Default "auto". */
   idSystem?: IdSystem;
-  /** The colour of an unresolved team. Default "#808080". */
+  /** The color of an unresolved team. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. Given, a team colour under 3:1 contrast against it is swapped for the team's other
-   * colour, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
-   * colour that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other colour, or
-   * the nearest colour to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
+   * The chart's background. Given, a team color under 3:1 contrast against it is swapped for the team's other
+   * color, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
+   * color that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other color, or
+   * the nearest color to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
    * is kept, with one warning.
    */
   background?: string;
-  /** Also fill the area under each line in its colour, at this opacity in [0, 1]. Default: no fill. */
+  /** Also fill the area under each line in its color, at this opacity in [0, 1]. Default: no fill. */
   fill?: number;
 }
 const rgba = (hex: string, alpha: number): string => {
@@ -188,10 +188,10 @@ const rgba = (hex: string, alpha: number): string => {
 };
 
 /**
- * Team colours for a uPlot chart's series: row `i`'s team strokes `series[i + 1]` (series 0 is uPlot's x), and with
+ * Team colors for a uPlot chart's series: row `i`'s team strokes `series[i + 1]` (series 0 is uPlot's x), and with
  * `fill` also fills the area under it. The rest of each series is kept and the options are copied, never changed. With
- * `background`, every colour keeps 3:1 contrast against it (dark mode) and aims to stay distinct from the others (when
- * it cannot, it keeps the readable colour and warns once).
+ * `background`, every color keeps 3:1 contrast against it (dark mode) and aims to stay distinct from the others (when
+ * it cannot, it keeps the readable color and warns once).
  *
  * @example
  * ```ts

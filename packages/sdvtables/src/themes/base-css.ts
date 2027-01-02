@@ -24,7 +24,7 @@ export function BASE_CSS(sel: string): string {
     // author's class-qualified rule (.page td at (0,1,1)) and to every theme rule and inline cell style.
     `:where(${s}) .sdvt-cell{color:inherit}`,
     // Hosts paint rows: Infima stripes every second one (table tr:nth-child(2n), (0,1,2)) under cells that leave the
-    // ground to the root, and Framework and Infima rule them. sdvtables' own sheets never colour or border a <tr>
+    // ground to the root, and Framework and Infima rule them. sdvtables' own sheets never color or border a <tr>
     // (themes and decorations style cells; cutlines and watermarks are images; row decorations are inline), so rows
     // stay clear. ponytail: :nth-child(n) lifts this to (0,2,1), past that stripe whatever the stylesheet order.
     `${s} tr:nth-child(n){background-color:transparent;border:0}`,
@@ -47,15 +47,15 @@ export function BASE_CSS(sel: string): string {
     `${s} th[aria-sort="ascending"] .sdvt-sort::after{content:" ▲";content:" ▲"/"";font-size:.7em}`,
     `${s} th[aria-sort="descending"] .sdvt-sort::after{content:" ▼";content:" ▼"/"";font-size:.7em}`,
     `${s} .sdvt-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}`,
-    // WCAG 1.4.11: the theme's rule taken 60% of the way to the text colour, 3:1 or better on the table background
-    // in every theme (a black or ink rule stays itself); where color-mix is unsupported, the text colour
+    // WCAG 1.4.11: the theme's rule taken 60% of the way to the text color, 3:1 or better on the table background
+    // in every theme (a black or ink rule stays itself); where color-mix is unsupported, the text color
     `${s} .sdvt-toolbar input{font:inherit;padding:2px 6px;border:1px solid var(--sdvt-text);border-color:color-mix(in srgb,var(--sdvt-text) 60%,var(--sdvt-rule));background:var(--sdvt-bg);color:var(--sdvt-text)}`,
     `${s} .sdvt-pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:6px}`,
     `${s} .sdvt-page{font:inherit;cursor:pointer}`,
     `${s} .sdvt-page[aria-disabled="true"]{opacity:.4;cursor:default}`, // aria-disabled, so focus stays on an edge button
     `${s} tr.sdvt-selected>td{box-shadow:inset 0 0 0 9999px rgba(127,127,127,.18)}`,
-    `${s} tr.sdvt-selected>td:first-child{box-shadow:inset 3px 0 0 var(--sdvt-text),inset 0 0 0 9999px rgba(127,127,127,.18)}`, // the tint is 1.2:1; a text-coloured bar gives the state 3:1
-    // A hovered row (its own pointer, or a linked figure's) gets a text-coloured underline, 3:1 like the selected row's bar.
+    `${s} tr.sdvt-selected>td:first-child{box-shadow:inset 3px 0 0 var(--sdvt-text),inset 0 0 0 9999px rgba(127,127,127,.18)}`, // the tint is 1.2:1; a text-colored bar gives the state 3:1
+    // A hovered row (its own pointer, or a linked figure's) gets a text-colored underline, 3:1 like the selected row's bar.
     // A background image: it sits beside the selected overlay (box-shadow) and moves no layout. The scope and the row
     // sit in :where(), so the rule weighs (0,1,1), td.sdvt-cell alone: the documented one-rule opt-out
     // tr.sdvt-hover>td.sdvt-cell{background-image:none}, at (0,2,2), wins wherever a page puts it

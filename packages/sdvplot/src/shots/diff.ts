@@ -1,4 +1,4 @@
-// diffScale reproduces blazing-the-nets' diff colours with no d3 at runtime. "rdbu" = main lib/charts/theme.ts:47-64;
+// diffScale reproduces blazing-the-nets' diff colors with no d3 at runtime. "rdbu" = main lib/charts/theme.ts:47-64;
 // "master" = master src/components/HexShotchart/index.js:57-64. The RdBu ramp ports d3-scale-chromatic 3.1.0
 // src/diverging/RdBu.js:13 + src/ramp.js:3 and d3-interpolate 3.0.1 src/basis.js:1-19 + src/rgb.js:28-52 (ISC,
 // Mike Bostock; notice in NOTICE.md). Strings match d3-color's `rgb(r, g, b)` exactly.
@@ -61,7 +61,7 @@ const lerp = (a: Rgb, b: Rgb, t: number): Rgb => [
   a[1] + t * (b[1] - a[1]),
   a[2] + t * (b[2] - a[2]),
 ];
-/** A d3 piecewise scaleLinear over colours: bisectRight segment, unclamped t unless the input was clamped. */
+/** A d3 piecewise scaleLinear over colors: bisectRight segment, unclamped t unless the input was clamped. */
 function piecewise(domain: readonly number[], range: readonly Rgb[], x: number): Rgb {
   let i = 1;
   while (i < domain.length - 1 && (domain[i] as number) <= x) i++;
@@ -70,14 +70,14 @@ function piecewise(domain: readonly number[], range: readonly Rgb[], x: number):
   return lerp(range[i - 1] as Rgb, range[i] as Rgb, (x - a) / (b - a));
 }
 
-/** The diff colours: `"rdbu"` (blazing-the-nets `main`, the default) or `"master"` (its 2021 five stops). */
+/** The diff colors: `"rdbu"` (blazing-the-nets `main`, the default) or `"master"` (its 2021 five stops). */
 export type DiffPalette = "rdbu" | "master";
 /** Options for `diffScale`. */
 export interface DiffScaleOptions {
   /**
    * `"rdbu"` (default): RdBu reversed, above league red (blazing-the-nets `main`), clamped at `±domain`.
    * `"master"`: the 2021 five-stop red-yellow-green, UNCLAMPED like master's d3 `scaleLinear`: a diff past the end
-   * stops (±0.99) extrapolates, each channel then clamped to 0-255. An infinite diff takes the end colour (d3 gives
+   * stops (±0.99) extrapolates, each channel then clamped to 0-255. An infinite diff takes the end color (d3 gives
    * `rgb(0, 0, 0)` for `Infinity` and `rgb(0, 255, 0)` for `-Infinity`).
    */
   palette?: DiffPalette;
@@ -85,10 +85,10 @@ export interface DiffScaleOptions {
   theme?: "light" | "dark";
   /** Saturation in FG% fraction, finite and above 0 (else InputError); default 0.15 (`theme.ts:29`). `"master"` keeps its own stops. */
   domain?: number;
-  /** Colour for `null` (no league figure); default `var(--sdv-muted, #525252)`. */
+  /** Color for `null` (no league figure); default `var(--sdv-muted, #525252)`. */
   nullColor?: string;
 }
-/** A diff colour function plus the equivalent Plot colour-scale options (for fills and `Plot.legend`). */
+/** A diff color function plus the equivalent Plot color-scale options (for fills and `Plot.legend`). */
 export interface DiffScale {
   (diff: number | null): string;
   /** Diffs to place gradient stops at: 5 across [-D, D] (`theme.ts:127-130`), or `master`'s own 5 stops. */
@@ -106,7 +106,7 @@ export interface DiffScale {
 }
 
 /**
- * The FG%-vs-league colour: `diffScale()(0.05)`. Light RdBu, dark RdBu, or `master`'s palette; `null` is
+ * The FG%-vs-league color: `diffScale()(0.05)`. Light RdBu, dark RdBu, or `master`'s palette; `null` is
  * `nullColor`. `.plot` is the same scale as Observable Plot `color` options, so `Plot.legend({ color: s.plot })`
  * draws the matching key.
  *
@@ -128,7 +128,7 @@ export function diffScale(o: DiffScaleOptions = {}): DiffScale {
   let stops: readonly number[] = [0, 0.25, 0.5, 0.75, 1].map((t) => (t * 2 - 1) * D);
   if (palette === "master") {
     const range = MASTER.map(fmt);
-    // Deliberate divergence from d3: ±Infinity takes the end colour, where d3 gives black (+) or green (-).
+    // Deliberate divergence from d3: ±Infinity takes the end color, where d3 gives black (+) or green (-).
     colour = (d) =>
       Number.isFinite(d)
         ? fmt(piecewise(MASTER_DOMAIN, MASTER, d))

@@ -1,6 +1,6 @@
 /**
  * The MapLibre GL JS 6 adapter: team logos as a native `symbol` layer (`logoSymbols`, with `addLogoImages` to load
- * each logo once into the map's images), team-coloured travel lines as a `line` layer (`routeLines`), and a free,
+ * each logo once into the map's images), team-colored travel lines as a `line` layer (`routeLines`), and a free,
  * keyless basemap (`basemap`, OpenFreeMap). Each builder returns plain style JSON: a GeoJSON source and a layer that
  * reads it, for `map.addSource(set.id, set.source)` and `map.addLayer(set.layer)`. Pure: `maplibre-gl` (an optional
  * peer, 6.14 or later) is never imported at runtime, only its types; the map is passed in. For deck.gl layers on a
@@ -105,7 +105,7 @@ export interface RouteLineOptions {
   xend: string;
   /** Name of the row column holding each leg's end latitude. */
   yend: string;
-  /** Name of the row column holding the team the leg is coloured by. */
+  /** Name of the row column holding the team the leg is colored by. */
   team: string;
   /** The league the teams belong to, e.g. "nfl". */
   league: League;
@@ -113,15 +113,15 @@ export interface RouteLineOptions {
   season?: SeasonInput;
   /** How the `team` values are read. Default "auto". */
   idSystem?: IdSystem;
-  /** "primary" (default) or "secondary" colour. */
+  /** "primary" (default) or "secondary" color. */
   which?: Which;
   /**
-   * The basemap's background (`basemap("dark").background` under the dark basemap). Given, every team colour keeps 3:1
+   * The basemap's background (`basemap("dark").background` under the dark basemap). Given, every team color keeps 3:1
    * contrast against it and aims to stay distinct from the other teams' (CIE76 ΔE of 20 or more), through the shared
    * team palette, as `teamColorPalette` does in the other adapters.
    */
   background?: string;
-  /** The colour of a team that does not resolve, or has no colour. Default "#808080". */
+  /** The color of a team that does not resolve, or has no color. Default "#808080". */
   fallback?: string;
   /** The line's width in px, 1 or more. Default 3. */
   width?: number;
@@ -134,7 +134,7 @@ export interface RouteLineOptions {
 export interface RouteProperties {
   /** The resolved team id, or the row's own value as text when it does not resolve. */
   team: string;
-  /** The line's colour, `#rrggbb`. */
+  /** The line's color, `#rrggbb`. */
   color: string;
   /** The row's position in the input (left-out rows leave gaps). */
   index: number;
@@ -295,9 +295,9 @@ const label = (t: unknown): string =>
   t === null || t === undefined ? "" : typeof t === "number" ? (normValue(t) ?? "") : String(t);
 
 /**
- * Team-coloured travel legs as a GeoJSON source and a MapLibre `line` layer: one straight line per row from (x, y) to
- * (xend, yend) in longitude and latitude, in the team's colour (`line-color: ["get", "color"]`). Each team keeps one
- * colour, from the shared team palette; with `background` the colours read on the basemap (dark mode) and stay
+ * Team-colored travel legs as a GeoJSON source and a MapLibre `line` layer: one straight line per row from (x, y) to
+ * (xend, yend) in longitude and latitude, in the team's color (`line-color: ["get", "color"]`). Each team keeps one
+ * color, from the shared team palette; with `background` the colors read on the basemap (dark mode) and stay
  * distinct. A team that does not resolve takes `fallback`. A coordinate may be a number or a numeric string, as for
  * `logoSymbols`; a row with a missing, non-numeric or infinite one is left out with one warning. The feature id is the row's index. The same rows feed `./deckgl`'s `passArcLayer` for arcs instead.
  *
@@ -336,7 +336,7 @@ export function routeLines(rows: readonly Row[], o: RouteLineOptions): RouteLine
     ...(o.idSystem === undefined ? {} : { idSystem: o.idSystem }),
   };
   const resolved = resolveSync(kept, o.league, ro);
-  // keyed by the resolved team, so 12 and "12" (or "KC" and 12) are one team with one colour
+  // keyed by the resolved team, so 12 and "12" (or "KC" and 12) are one team with one color
   const keys = kept.map((t, j) => resolved[j] ?? `?${label(t)}`);
   const distinct = [...new Set(keys)];
   const known = distinct.filter((k) => !k.startsWith("?"));
@@ -395,7 +395,7 @@ export interface Basemap {
    */
   attribution: string;
   /**
-   * The colour of the style's `background` layer, the land (read from the style on 2026-10-27), for `routeLines`' and
+   * The color of the style's `background` layer, the land (read from the style on 2026-10-27), for `routeLines`' and
    * `passArcLayer`'s `background` (dark mode). Their 3:1 contrast is measured against it, not against the water,
    * which is a little lighter on the dark style (#1b1b1d) and a little darker on the light one (#c2c8ca).
    */

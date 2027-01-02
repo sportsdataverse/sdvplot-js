@@ -4,11 +4,11 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "mergeStackTeamColor: two lines, the lower in the team colour",
+  title: "mergeStackTeamColor: two lines, the lower in the team color",
   tags: ["kind", "mergeStackTeamColor", "gt_merge_stack_team_color", "nfl"],
 } satisfies ExampleMeta;
 
-// key on top, stack below; team picks the colour (made readable against the table background).
+// key on top, stack below; team picks the color (made readable against the table background).
 const spec = defineTable<Standing>()
   .columns((c) => [
     c.mergeStackTeamColor("qb", "team", "team", { league: "nfl", label: "Quarterback" }),

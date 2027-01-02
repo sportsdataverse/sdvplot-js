@@ -214,7 +214,7 @@ function TableView<Row>({
     restore.current = null;
   });
   const base: RenderOptions = { fonts: false, ...(css !== undefined && { css }) };
-  // Without controls, the engine's current page, coloured from all its rows
+  // Without controls, the engine's current page, colored from all its rows
   if (!interactive)
     return staticBlock(
       renderParts(table.spec, table.rows, { ...base, ...tableRenderOptions(table), interactive: false }),

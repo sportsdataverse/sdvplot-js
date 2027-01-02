@@ -7,7 +7,7 @@ import type { ExamplePackage, Prerendered } from "../src/contract.js";
  * the bare folder. Unknown sections use their folder name.
  */
 const SECTIONS: Readonly<Record<string, string>> = {
-  core: "Identity, colours, marks",
+  core: "Identity, colors, marks",
   "sporty/core": "Surfaces, options, units, shapes",
   plot: "Observable Plot",
   d3: "D3",

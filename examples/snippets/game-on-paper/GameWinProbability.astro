@@ -13,7 +13,7 @@ interface Props {
 const { home, away, plays }: Props = Astro.props;
 
 await loadLeague("cfb");
-// Game on Paper's "game colours": a light and a dark pair, home first, chosen here so no picker code ships
+// Game on Paper's "game colors": a light and a dark pair, home first, chosen here so no picker code ships
 const colors = matchupColorsSync(home, away, { league: "cfb" });
 ---
 

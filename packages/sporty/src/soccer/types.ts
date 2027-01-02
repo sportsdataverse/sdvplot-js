@@ -36,7 +36,7 @@ export const SOCCER_DISPLAY_RANGES = [
 ] as const;
 export type SoccerDisplayRange = (typeof SOCCER_DISPLAY_RANGES)[number];
 
-/** The 15 argument names of `soccer_features_set_colors()`, in R's declaration order (colour keys are NOT feature names). */
+/** The 15 argument names of `soccer_features_set_colors()`, in R's declaration order (color keys are NOT feature names). */
 export const SOCCER_COLOR_KEYS = [
   "plot_background",
   "offensive_half_pitch",

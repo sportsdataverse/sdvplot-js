@@ -15,7 +15,7 @@ import {
 
 /**
  * sdvplot/shadcn's config drawn through the vendored shadcn chart.tsx (examples/src/vendor/shadcn), in jsdom: the
- * <style> its ChartStyle writes, the series' colours, and the logos its legend and tooltip draw.
+ * <style> its ChartStyle writes, the series' colors, and the logos its legend and tooltip draw.
  */
 const TEAMS = ["KC", "LAC", "DEN", "LV"];
 const SIZE = { width: 480, height: 300 };
@@ -68,14 +68,14 @@ test("ChartStyle writes each team's --color-<key>: theme.light under the chart, 
   const want = (theme: "light" | "dark") => Object.fromEntries(keys.map((k) => [k, config[k]?.theme[theme]]));
   expect(colorsIn(css, " [data-chart=chart-t-style]")).toEqual(want("light"));
   expect(colorsIn(css, ".dark [data-chart=chart-t-style]")).toEqual(want("dark"));
-  // each line strokes with its key's variable (the docs render test reads the colour Chromium resolves for it)
+  // each line strokes with its key's variable (the docs render test reads the color Chromium resolves for it)
   expect([...el.querySelectorAll(".recharts-line-curve")].map((p) => p.getAttribute("stroke"))).toEqual(
     keys.map((k) => `var(--color-${k})`),
   );
 });
 
 test("ChartLegendContent draws each team's logo and name; a team with no logo keeps shadcn's swatch", async () => {
-  await withoutLogos("ncaa_whockey", "48"); // Delaware keeps its colours; its archived logo is taken away
+  await withoutLogos("ncaa_whockey", "48"); // Delaware keeps its colors; its archived logo is taken away
   const { config, keys } = teamChartConfig("nfl", TEAMS);
   const rows = [{ week: 1, ...Object.fromEntries(keys.map((k, i) => [k, i])) }];
   const el = await mount(
@@ -116,7 +116,7 @@ test("ChartLegendContent draws each team's logo and name; a team with no logo ke
   const item = swatch.querySelector(".recharts-legend-wrapper .gap-1\\.5");
   expect(item?.textContent).toBe("Delaware Blue Hens");
   expect(item?.querySelector("img")).toBeNull();
-  expect(item?.querySelector(".rounded-\\[2px\\]")).not.toBeNull(); // shadcn's colour swatch
+  expect(item?.querySelector(".rounded-\\[2px\\]")).not.toBeNull(); // shadcn's color swatch
 });
 
 test("ChartTooltipContent with nameKey shows the bar's team logo and name; the bars fill var(--color-<key>)", async () => {

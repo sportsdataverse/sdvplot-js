@@ -115,7 +115,7 @@ export const SURFACES: Readonly<Record<string, readonly [SurfaceSport, string]>>
   wcf: ["curling", "wcf"],
   curling_canada: ["curling", "curling canada"],
 };
-/** sportyR's regulation surface colours (sdvplotR's `surface_base`, sdvplot's `SURFACE_BASE`): court wood, grass, ice. */
+/** sportyR's regulation surface colors (sdvplotR's `surface_base`, sdvplot's `SURFACE_BASE`): court wood, grass, ice. */
 export const SURFACE_BASE = {
   basketball: "#d2ab6f",
   football: "#196f0c",
@@ -143,7 +143,7 @@ type AnyColorKey =
   | TennisColorKey
   | VolleyballColorKey;
 /**
- * Port of `_surface.color_updates`: the team colours a sport's surface takes, keyed by sporty colour key. Sports without a
+ * Port of `_surface.color_updates`: the team colors a sport's surface takes, keyed by sporty color key. Sports without a
  * team painting (baseball, softball, soccer and the team-less surfaces) take none, as in sdvplotR.
  */
 export function colorUpdates(
@@ -203,7 +203,7 @@ export interface SurfaceSceneOptions {
   /** A team of the league, painting the surface; only for keys that are sdv team leagues (otherwise `InputError`). */
   team?: Value;
   season?: SeasonInput;
-  /** Overrides on top of the team painting, keyed by sporty colour key. */
+  /** Overrides on top of the team painting, keyed by sporty color key. */
   colorUpdates?: Paint<AnyColorKey>;
   rotation?: number;
   /** A sporty display range for the league's sport; one the sport does not know throws sporty's UnknownDisplayRangeError. */
@@ -230,7 +230,7 @@ export interface SurfaceSceneOptions {
 const isTeamLeague = (v: string): v is League => (LEAGUES as readonly string[]).includes(v);
 
 /**
- * Build the sporty scene for an sdv surface key, painted in `team`'s colours. The league check and a `team` on a key
+ * Build the sporty scene for an sdv surface key, painted in `team`'s colors. The league check and a `team` on a key
  * without team identities throw `InputError`; sporty's own errors (unknown displayRange/unit, bad arcResolution) escape
  * unwrapped.
  */

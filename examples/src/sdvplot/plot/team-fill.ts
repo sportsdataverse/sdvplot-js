@@ -5,7 +5,7 @@ import { teamFill } from "@sportsdataverse/sdvplot/plot";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Bars in team colours, with a legend",
+  title: "Bars in team colors, with a legend",
   tags: ["plot", "teamFill", "colors", "nfl"],
 } satisfies ExampleMeta;
 

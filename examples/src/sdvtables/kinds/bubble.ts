@@ -4,11 +4,11 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "bubble: a circle sized and coloured by its value",
+  title: "bubble: a circle sized and colored by its value",
   tags: ["kind", "bubble", "bubble_grid", "reactablefmtr"],
 } satisfies ExampleMeta;
 
-// reactablefmtr bubble_grid: the circle's width is the value over the column's largest, its colour a ramp over the
+// reactablefmtr bubble_grid: the circle's width is the value over the column's largest, its color a ramp over the
 // column's range. maxSize shrinks reactablefmtr's 100px to fit a row.
 const spec = defineTable<Standing>()
   .columns((c) => [

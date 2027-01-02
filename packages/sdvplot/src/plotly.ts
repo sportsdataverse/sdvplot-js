@@ -551,7 +551,7 @@ export function withAxisLogos(figure: object, axis: "x" | "y", o: PlotlyAxisOpti
   return fig;
 }
 
-/** One colour per team, in order, for `layout.colorway` (Plotly cycles it per trace). */
+/** One color per team, in order, for `layout.colorway` (Plotly cycles it per trace). */
 export function teamColorway(
   league: League,
   teams: readonly unknown[],

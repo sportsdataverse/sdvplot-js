@@ -23,7 +23,7 @@ export const meta = {
 } satisfies ExampleMeta;
 
 await loadLeague("nfl");
-// Philadelphia was the home team: both end zones in its colours.
+// Philadelphia was the home team: both end zones in its colors.
 const { scene } = surface("nfl", { team: "PHI" });
 // ESPN's 0-100 yardline from Philadelphia's goal line, as yards from midfield: PHI scores at +50, KC at -50.
 const tds = toSurfaceFrame(SUPER_BOWL_LIX_TDS, { from: "espn-football-0-100", x: "yardline" });
@@ -62,4 +62,4 @@ tds.forEach((t, i) => {
 });
 
 const png = canvas.toBuffer("image/png").toString("base64");
-export default `<img src="data:image/png;base64,${png}" width="${width}" height="${height}" alt="Super Bowl LIX's six offensive touchdowns as arrows from the line of scrimmage to the goal line on an Eagles-painted field, three Philadelphia arrows to the right, three Kansas City arrows to the left, each in its team's secondary colour">`;
+export default `<img src="data:image/png;base64,${png}" width="${width}" height="${height}" alt="Super Bowl LIX's six offensive touchdowns as arrows from the line of scrimmage to the goal line on an Eagles-painted field, three Philadelphia arrows to the right, three Kansas City arrows to the left, each in its team's secondary color">`;

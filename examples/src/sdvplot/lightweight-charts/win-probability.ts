@@ -11,7 +11,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Lightweight Charts: Super Bowl LIX win probability in team colours, read as percentages, a logo at the end of each line",
+    "Lightweight Charts: Super Bowl LIX win probability in team colors, read as percentages, a logo at the end of each line",
   tags: [
     "lightweight-charts",
     "teamSeriesOptions",

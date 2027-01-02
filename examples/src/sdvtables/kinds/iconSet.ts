@@ -8,8 +8,8 @@ export const meta = {
   tags: ["kind", "iconSet", "icon_sets", "reactablefmtr"],
 } satisfies ExampleMeta;
 
-// reactablefmtr icon_sets: icons and colours are each dealt out in equal-count buckets (dplyr::ntile), so the bottom
-// third of points scored gets the first icon and colour. The icons are inline SVG, not an icon font.
+// reactablefmtr icon_sets: icons and colors are each dealt out in equal-count buckets (dplyr::ntile), so the bottom
+// third of points scored gets the first icon and color. The icons are inline SVG, not an icon font.
 const spec = defineTable<Standing>()
   .columns((c) => [
     c.text("team"),

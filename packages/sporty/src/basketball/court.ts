@@ -119,7 +119,7 @@ export function basketballCourt(
       conv ? { ...extra, units: conv } : extra,
     );
 
-  // Multi-instance tables (R 382-515). Colours are bound to rows BEFORE sorting, so they travel with them.
+  // Multi-instance tables (R 382-515). Colors are bound to rows BEFORE sorting, so they travel with them.
   const centerCircles = frame({
     radius: orVec(p.center_circle_radius, 0),
     outline: asArray(colors.center_circle_outline),
@@ -149,7 +149,7 @@ export function basketballCourt(
   const lsmColors = asArray(colors.lane_space_mark);
   const nSets = p.lane_space_mark_lengths.length;
   const markSets = p.lane_space_mark_lengths.map((lengths, i) => {
-    // R ifelse() with a scalar test keeps one element: set i gets colour i only when there are several sets.
+    // R ifelse() with a scalar test keeps one element: set i gets color i only when there are several sets.
     const color = (nSets > 1 && lsmColors.length > i ? lsmColors[i] : lsmColors[0]) ?? HIDDEN;
     return lengths.map((length, j) => ({
       yAnchor: (p.lane_width[i] ?? Number.NaN) / 2,
@@ -210,7 +210,7 @@ export function basketballCourt(
   });
 
   threePointArcs.forEach((arc, i) => {
-    // R builds arc i from the UNSORTED spec vectors but colours it from the sorted row i.
+    // R builds arc i from the UNSORTED spec vectors but colors it from the sorted row i.
     const radius = p.basket_center_to_three_point_arc[i] ?? 0;
     const shape = {
       basketCenterToBaseline: bcb,

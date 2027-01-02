@@ -1,6 +1,6 @@
 /**
  * The visx adapter: team logos as an axis' `tickComponent`, team logos and player headshots as marks you place at a
- * scale's output, and team colours for the marks' `fill` / `stroke`. Pure: no `@visx/*` package is imported (the prop
+ * scale's output, and team colors for the marks' `fill` / `stroke`. Pure: no `@visx/*` package is imported (the prop
  * types here are structural, read from visx 4); React's `createElement` builds the SVG `<image>` each function
  * returns. Call after `loadLeague(league)` / `preloadAll()`.
  */
@@ -373,12 +373,12 @@ export interface VisxColorOptions {
   which?: Which;
   season?: SeasonInput;
   idSystem?: IdSystem;
-  /** The colour of a team that does not resolve. Default "#808080". */
+  /** The color of a team that does not resolve. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. A resolved team's colour under 3:1 contrast against it gives way to the team's other
-   * colour, or is lightened (on a dark background) or darkened until it reads, and one too close to an earlier team's
-   * takes the team's other colour or a nearby one that tells the two apart. `fallback` (an unresolved team) is never
+   * The chart's background. A resolved team's color under 3:1 contrast against it gives way to the team's other
+   * color, or is lightened (on a dark background) or darkened until it reads, and one too close to an earlier team's
+   * takes the team's other color or a nearby one that tells the two apart. `fallback` (an unresolved team) is never
    * adjusted, so pick one that reads on your background.
    */
   background?: string;
@@ -386,7 +386,7 @@ export interface VisxColorOptions {
 
 /**
  * One `#hex` per team, in the order given, for a mark's `fill` or `stroke`. The same palette as the Recharts adapter's, so a
- * team has one colour across libraries.
+ * team has one color across libraries.
  *
  * @example
  * ```ts

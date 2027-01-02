@@ -16,7 +16,7 @@ export default {
       name: "Identity",
       pages: [
         { name: "Logos by league", path: "/logos" },
-        { name: "Team colours", path: "/colors" },
+        { name: "Team colors", path: "/colors" },
       ],
     },
     { name: "Surfaces", pages: [{ name: "Playing surfaces", path: "/surfaces" }] },

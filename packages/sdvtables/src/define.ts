@@ -108,7 +108,7 @@ export interface ColumnFactory<Row> {
     key: K,
     o?: Base<Row, K> & Partial<Opt<Col<Row, "dataBar">, never>>,
   ): Col<Row, "dataBar">;
-  /** reactablefmtr `icon_sets` (defaults: one circle, colours `#15607A` / `#B0B0B0` / `#FA8C00`, icon right, 16px). */
+  /** reactablefmtr `icon_sets` (defaults: one circle, colors `#15607A` / `#B0B0B0` / `#FA8C00`, icon right, 16px). */
   iconSet<K extends NumericKey<Row>>(
     key: K,
     o?: Base<Row, K> & Partial<Opt<Col<Row, "iconSet">, never>>,
@@ -124,7 +124,7 @@ export interface ColumnFactory<Row> {
     stack: keyof Row & string,
     o?: Base<Row, K> & Partial<Opt<Col<Row, "mergeStack">, "stack">>,
   ): Col<Row, "mergeStack">;
-  /** reactablefmtr `bubble_grid` (defaults: circles, colours `#15607A` / `#FFFFFF` / `#FA8C00`, 100px at the max). */
+  /** reactablefmtr `bubble_grid` (defaults: circles, colors `#15607A` / `#FFFFFF` / `#FA8C00`, 100px at the max). */
   bubble<K extends NumericKey<Row>>(
     key: K,
     o?: Base<Row, K> & Partial<Opt<Col<Row, "bubble">, never>>,

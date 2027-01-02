@@ -8,7 +8,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "toPNG on a dark background: Super Bowl LIX win probability in the matchup's dark-theme colours, logos at the final whistle (resvg, no browser)",
+    "toPNG on a dark background: Super Bowl LIX win probability in the matchup's dark-theme colors, logos at the final whistle (resvg, no browser)",
   tags: ["node", "network", "export", "toPNG", "matchupColors", "logos", "dark", "png", "nfl"],
 } satisfies ExampleMeta;
 
@@ -36,6 +36,6 @@ const svg = Plot.plot({
   ],
 }).outerHTML;
 
-// `background` fills under the figure; with no `color`, the root text colour turns white, the one that reads on it.
+// `background` fills under the figure; with no `color`, the root text color turns white, the one that reads on it.
 const png = await toPNG(svg, { background: "#16181d" });
 export default `<img src="data:image/png;base64,${Buffer.from(png).toString("base64")}" width="640" height="320" alt="Super Bowl LIX win probability by minute on a dark background, Philadelphia's line climbing to the top and Kansas City's falling to the bottom, each ending at its team's logo">`;

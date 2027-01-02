@@ -15,7 +15,7 @@ export default {
   THEME_NAMES,
   "THEMES.midnight is a function": typeof THEMES.midnight === "function",
   "TOKEN_KEYS.length": TOKEN_KEYS.length,
-  "midnight colour tokens": { bg, text, muted, accent, rule, stripe },
+  "midnight color tokens": { bg, text, muted, accent, rule, stripe },
   "midnight fonts": midnight.fonts.map((f) => f.family),
   PAL_MIDNIGHT,
 };

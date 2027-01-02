@@ -5,13 +5,13 @@ import { logos } from "@sportsdataverse/sdvplot/plot";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "sportsdataverse-js standings: logos at points scored against points allowed, in team colours",
+  title: "sportsdataverse-js standings: logos at points scored against points allowed, in team colors",
   tags: ["plot", "logos", "teamColorsSync", "sportsdataverse-js", "nba"],
 } satisfies ExampleMeta;
 
 await loadLeague("nba");
 // `team_id` is what sportsdataverse-js returns: ESPN's id as a decimal string ("5"). idSystem "espn" reads it as one, so
-// a number that is another provider's id for another team can never be taken for it: the logo and the colour both
+// a number that is another provider's id for another team can never be taken for it: the logo and the color both
 // come from it.
 const colors = teamColorsSync(
   "nba",

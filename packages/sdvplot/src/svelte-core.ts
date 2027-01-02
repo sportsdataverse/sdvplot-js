@@ -42,11 +42,11 @@ export interface HeadshotMarkProps extends HeadshotOptions {
 export interface SurfaceBackdropProps {
   /** The league whose court, field or rink to draw, e.g. "nba". */
   league: League;
-  /** The team whose colours paint the surface. */
+  /** The team whose colors paint the surface. */
   team?: string | number;
-  /** The season the team's colours are taken from. */
+  /** The season the team's colors are taken from. */
   season?: SeasonInput;
-  /** Overrides on top of the team painting, keyed by sporty colour key (e.g. `{ painted_area: "#0e2240" }`). */
+  /** Overrides on top of the team painting, keyed by sporty color key (e.g. `{ painted_area: "#0e2240" }`). */
   colorUpdates?: Readonly<Record<string, string>>;
   /** Degrees to rotate the surface by. */
   rotation?: number;
@@ -261,21 +261,21 @@ export interface TeamColorPaletteOptions {
   which?: Which;
   season?: SeasonInput;
   idSystem?: IdSystem;
-  /** The colour of an unresolved team. Default "#808080". */
+  /** The color of an unresolved team. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. Given, a team colour under 3:1 contrast against it is swapped for the team's other
-   * colour, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
-   * colour that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other colour, or
-   * the nearest colour to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
+   * The chart's background. Given, a team color under 3:1 contrast against it is swapped for the team's other
+   * color, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
+   * color that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other color, or
+   * the nearest color to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
    * is kept, with one warning.
    */
   background?: string;
 }
 /**
- * One colour per team, in order: a LayerChart series' `color`, a `<Spline stroke>`, or the chart's `cRange`. With
- * `background`, every colour keeps 3:1 contrast against it (dark mode) and aims to stay distinct from the others (when
- * it cannot, it keeps the readable colour and warns once).
+ * One color per team, in order: a LayerChart series' `color`, a `<Spline stroke>`, or the chart's `cRange`. With
+ * `background`, every color keeps 3:1 contrast against it (dark mode) and aims to stay distinct from the others (when
+ * it cannot, it keeps the readable color and warns once).
  *
  * @example
  * ```ts

@@ -9,7 +9,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "TanStack Charts: the 2024 AFC East's running point differential in team colours, a logo at each line's end",
+    "TanStack Charts: the 2024 AFC East's running point differential in team colors, a logo at each line's end",
   tags: ["react", "tanstack-charts", "line", "teamColorScale", "logoDots", "nfl"],
 } satisfies ExampleMeta;
 
@@ -25,7 +25,7 @@ const rows = TEAMS.flatMap((team) => {
     return { team, week: i + 1, diff: total };
   });
 });
-// each line in its team's colour, keyed by the team value the `z` channel reads
+// each line in its team's color, keyed by the team value the `z` channel reads
 const color = teamColorScale("nfl", TEAMS);
 // one logo per team, at its week-18 point
 const ends = logoDots(

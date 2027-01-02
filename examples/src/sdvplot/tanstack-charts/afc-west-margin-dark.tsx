@@ -9,7 +9,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "TanStack Charts: the 2024 AFC West's running point differential on a dark card, team colours that read on it and end logos",
+    "TanStack Charts: the 2024 AFC West's running point differential on a dark card, team colors that read on it and end logos",
   tags: ["react", "tanstack-charts", "line", "teamColorScale", "logoDots", "dark mode", "nfl"],
 } satisfies ExampleMeta;
 
@@ -24,7 +24,7 @@ const rows = TEAMS.flatMap((team) => {
     return { team, week: i + 1, diff: total };
   });
 });
-// the card's background: every team colour keeps 3:1 contrast on it (the Raiders' black and the Broncos' navy
+// the card's background: every team color keeps 3:1 contrast on it (the Raiders' black and the Broncos' navy
 // would not), and the four stay distinct
 const BG = "#111827";
 const color = teamColorScale("nfl", TEAMS, { background: BG });

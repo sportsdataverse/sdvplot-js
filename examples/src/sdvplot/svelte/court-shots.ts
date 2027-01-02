@@ -27,7 +27,7 @@ export const browser = {
   component: "CourtShots",
   props: { shots, bbox, width, height },
   label:
-    "The Lakers' and the Nuggets' 38 fourth-quarter shots of 24 October 2023 on Denver's defensive half court, makes filled and misses ringed in each team's colour",
+    "The Lakers' and the Nuggets' 38 fourth-quarter shots of 24 October 2023 on Denver's defensive half court, makes filled and misses ringed in each team's color",
 } as const;
 
 // Svelte draws only in a browser here; without JavaScript the page shows each team's makes and attempts.

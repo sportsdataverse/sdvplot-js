@@ -1,8 +1,8 @@
 // src/themes/fmtr.ts — the 27 reactablefmtr themes (reactablefmtr 2.1.0, R/themes.R), registered as `fmtr-<name>`, and
-// `fmtr-team`, the same look built from a team's colours. Every value is reactablefmtr's own, read by evaluating each
+// `fmtr-team`, the same look built from a team's colors. Every value is reactablefmtr's own, read by evaluating each
 // theme function (defaults) under R 4.6.1 and printing its reactableTheme(); where a theme leaves a value unset, the
 // reactable 0.4 stylesheet's default applies (td rule 1px #f2f2f2, header rule 2px #e6e6e6, header weight 600, a white
-// ground). CSS colour names are written as their hex (grey #808080, lightgrey #d3d3d3, lightblue #add8e6, white).
+// ground). CSS color names are written as their hex (grey #808080, lightgrey #d3d3d3, lightblue #add8e6, white).
 // Values changed to pass sdvtables' contrast gate (test/a11y-contrast.test.ts) carry an `a11y:` comment naming the
 // reactablefmtr value. reactable's `highlight = TRUE` hover becomes a fill on the engine's hovered row (tr.sdvt-hover),
 // on by default in hoverdark/hoverlight; `striped = TRUE` is options.striped. Sizes are px at "comfortable", scaled by
@@ -40,7 +40,7 @@ interface Fmtr {
   readonly color: string;
   /** headerStyle fontSize (`header_font_size`) */
   readonly headerSize: number;
-  /** headerStyle color (`header_font_color`); unset = the body colour */
+  /** headerStyle color (`header_font_color`); unset = the body color */
   readonly headerColor?: string;
   /** style backgroundColor, else backgroundColor (`background_color`); the container's ground */
   readonly bg?: string;
@@ -598,8 +598,8 @@ export const FMTR_THEMES: Readonly<Record<string, ThemeDef>> = Object.fromEntrie
 );
 
 /**
- * `fmtr-team`: reactablefmtr's `default` look with the header filled in a team's primary colour (options `league`,
- * `team`). The header ink is `onColor(primary)`; the header's bottom rule is the secondary colour unless it is too
+ * `fmtr-team`: reactablefmtr's `default` look with the header filled in a team's primary color (options `league`,
+ * `team`). The header ink is `onColor(primary)`; the header's bottom rule is the secondary color unless it is too
  * pale on the table background (under 1.5:1, as sdvTeam), then the primary; the stripe and hover fills are tints of
  * the primary over the background that keep the body type above 4.5:1. Both checks use the `fontColor` and
  * `backgroundColor` overrides when given. No team: the SportsDataverse navy and cyan. A `league` without a `team`,
@@ -638,7 +638,7 @@ export const fmtrTeam: ThemeDef = (ref) => {
   }
   const base = FMTR.default as Fmtr;
   const o = ref.options ?? {};
-  // the colours the table really paints, so the checks below follow the fontColor / backgroundColor overrides
+  // the colors the table really paints, so the checks below follow the fontColor / backgroundColor overrides
   const text = o.fontColor === undefined ? base.color : hexOption(o.fontColor, "fontColor");
   const ground =
     o.backgroundColor === undefined ? "#ffffff" : hexOption(o.backgroundColor, "backgroundColor");

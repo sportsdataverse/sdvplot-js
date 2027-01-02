@@ -21,9 +21,9 @@ const trips = KC_PHI_GAMES_2024.filter((g) => g.away_team === "KC" || g.away_tea
   const [from, to] = [airport(g.away_team), airport(g.home_team)];
   return { team: g.away_team, lon: from.lon, lat: from.lat, lon_to: to.lon, lat_to: to.lat };
 });
-// The dark basemap's background is what the arc colours must read on (3:1). Each arc runs from the team's primary
-// colour at home to its secondary at the host: the Chiefs' red to gold. The Eagles' midnight green does not read on
-// it, so both ends of their arcs take the colour that does, their silver.
+// The dark basemap's background is what the arc colors must read on (3:1). Each arc runs from the team's primary
+// color at home to its secondary at the host: the Chiefs' red to gold. The Eagles' midnight green does not read on
+// it, so both ends of their arcs take the color that does, their silver.
 const { style, background } = basemap("dark");
 const arcs = passArcLayer(trips, {
   x: "lon",
@@ -82,10 +82,10 @@ export const browser = {
   width: 720,
   height: 420,
   label:
-    "Dark map of the United States with the Kansas City Chiefs' and the Philadelphia Eagles' 2024 road trips as arcs in each team's colours, from its home airport to its host's, each team's logo at home",
+    "Dark map of the United States with the Kansas City Chiefs' and the Philadelphia Eagles' 2024 road trips as arcs in each team's colors, from its home airport to its host's, each team's logo at home",
 } as const;
 
-// Without JavaScript the page shows each team's arc colours and the number of trips.
+// Without JavaScript the page shows each team's arc colors and the number of trips.
 export default {
   background,
   trips: arcs.data.length,

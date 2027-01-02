@@ -1,5 +1,5 @@
 /**
- * The Cytoscape.js adapter: passing networks as Cytoscape elements and a team-coloured stylesheet. Pure: it never
+ * The Cytoscape.js adapter: passing networks as Cytoscape elements and a team-colored stylesheet. Pure: it never
  * imports cytoscape (3.34.3 or later is an optional peer), so the network can be built anywhere, a server included,
  * and handed to the library as plain JSON: `cytoscape({ container, elements, style, layout: { name: "preset" } })`.
  * Sizes are Cytoscape style units, px at zoom 1: a node's diameter, an edge's width. Synchronous: call after
@@ -15,7 +15,7 @@ import type { IdSystem, League, SeasonInput, Which } from "./types.js";
 
 export type { Row } from "./_web.js";
 
-/** A player node. `classes` is "headshot" (its image drawn as the node) or "initials" (team colour and initials). */
+/** A player node. `classes` is "headshot" (its image drawn as the node) or "initials" (team color and initials). */
 export interface CyNode {
   data: {
     /** The player id, as text. */
@@ -24,7 +24,7 @@ export interface CyNode {
     label: string;
     /** The first letters of the name's first and last words, else the id. */
     initials: string;
-    /** The resolved team id; absent when the team does not resolve (the node keeps the fallback colour). */
+    /** The resolved team id; absent when the team does not resolve (the node keeps the fallback color). */
     team?: string;
     /** The headshot URL, on a headshot node only. */
     image?: string;
@@ -64,22 +64,22 @@ export interface PassNetwork {
   style: StyleBlock[];
 }
 
-/** The colour options `teamStylesheet` and `passNetwork` share. */
+/** The color options `teamStylesheet` and `passNetwork` share. */
 export interface CyColorOptions {
   /** The season the teams are resolved for. */
   season?: SeasonInput;
   /** How the team values are read. Default "auto". */
   idSystem?: IdSystem;
-  /** The team colour drawn, "primary" (default) or "secondary". */
+  /** The team color drawn, "primary" (default) or "secondary". */
   which?: Which;
   /**
-   * The background the network is drawn on (Cytoscape's container). Given, every team colour keeps 3:1 contrast
+   * The background the network is drawn on (Cytoscape's container). Given, every team color keeps 3:1 contrast
    * against it (dark mode) and aims to stay distinct (CIE76 ΔE of 20 or more) from every other team's, through the
-   * shared team palette, as `teamColorPalette` does in the other adapters (when it cannot, it keeps the readable colour
+   * shared team palette, as `teamColorPalette` does in the other adapters (when it cannot, it keeps the readable color
    * and warns once); a headshot node's name takes the ink that reads on it.
    */
   background?: string;
-  /** The colour of an element whose team does not resolve, or has no colour. Default "#808080". */
+  /** The color of an element whose team does not resolve, or has no color. Default "#808080". */
   fallback?: string;
   /** A node's diameter in px, 1 or more. Default 40. */
   nodeSize?: number;
@@ -88,7 +88,7 @@ export interface CyColorOptions {
 export interface TeamStylesheetOptions extends CyColorOptions {
   /** The league the teams belong to, e.g. "soccer". */
   league: League;
-  /** The teams to colour, as the elements name them before resolving (see `idSystem`). */
+  /** The teams to color, as the elements name them before resolving (see `idSystem`). */
   teams: readonly unknown[];
 }
 /** `passNetwork` options. */
@@ -160,8 +160,8 @@ const shownList = (v: readonly unknown[]): string =>
   v.slice(0, 10).map(String).join(", ") + (v.length > 10 ? ` and ${v.length - 10} more` : "");
 
 /**
- * A Cytoscape stylesheet that draws elements in team colours: a node whose `data.team` is a team's id is filled with
- * its colour (a headshot node shows the colour as its border), its initials in the ink that reads on it, and an edge
+ * A Cytoscape stylesheet that draws elements in team colors: a node whose `data.team` is a team's id is filled with
+ * its color (a headshot node shows the color as its border), its initials in the ink that reads on it, and an edge
  * with that `data.team` is stroked in it, arrow included. The base blocks draw `passNetwork`'s elements: node size,
  * headshot nodes (`data.image` as the background, the name below), initials nodes, directed bezier edges as wide as
  * `data.width` px. Elements whose team does not resolve take `fallback`. `data.team` holds the resolved team id, as
@@ -187,7 +187,7 @@ export function teamStylesheet(o: TeamStylesheetOptions): StyleBlock[] {
     ...(o.idSystem === undefined ? {} : { idSystem: o.idSystem }),
   };
   // one rule per distinct team, in order of first appearance; a team that does not resolve gets none, so it never
-  // moves a real team's colour
+  // moves a real team's color
   const ids: string[] = [];
   for (const id of resolveSync(o.teams as readonly Value[], o.league, ro))
     if (id !== undefined && !ids.includes(id)) ids.push(id);
@@ -259,9 +259,9 @@ export function teamStylesheet(o: TeamStylesheetOptions): StyleBlock[] {
 /**
  * A passing network as Cytoscape elements and stylesheet: one node per player, one directed edge per passer to
  * receiver pair, weighted by its passes (a row is a pass; `weight` sums a column instead) and as wide as that weight
- * (`edgeWidth` px for the heaviest pair, the others in proportion), stroked in the passing team's colour with an arrow at
+ * (`edgeWidth` px for the heaviest pair, the others in proportion), stroked in the passing team's color with an arrow at
  * the receiver. A player whose headshot resolves is drawn as it (`background-image`), with the name below; any other is
- * a node in the team's colour with the name's initials, the clean fallback, with one warning naming those players
+ * a node in the team's color with the name's initials, the clean fallback, with one warning naming those players
  * (soccer has no headshots, so every soccer player is this node; `headshots: false` asks for none). With x, y, xend and
  * yend, each node sits at the mean of where the player passed from and received (y up, flipped for Cytoscape's y-down
  * model, `scale` px per unit): draw it with the `preset` layout. Without them, use a layout such as `cose`. A row with

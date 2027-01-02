@@ -6,7 +6,7 @@ import { type TopLevelSpec, compile } from "vega-lite";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Vega-Lite: wins by team, logos on the axis, team-coloured bars (an SVG in Node)",
+  title: "Vega-Lite: wins by team, logos on the axis, team-colored bars (an SVG in Node)",
   tags: ["node", "vega", "withAxisLogos", "teamColorScale", "nfl"],
 } satisfies ExampleMeta;
 

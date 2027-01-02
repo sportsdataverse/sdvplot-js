@@ -1,5 +1,5 @@
 /**
- * The deck.gl adapter: team logos, team-coloured arcs and sporty playing surfaces as deck.gl layer props. Pure: it
+ * The deck.gl adapter: team logos, team-colored arcs and sporty playing surfaces as deck.gl layer props. Pure: it
  * never imports deck.gl (`@deck.gl/core` and `@deck.gl/layers` 9.4 or later are optional peers), so the props can be
  * built anywhere, a server included; pass them to the layer, as in `new IconLayer(logoIconLayer(rows, o))`. The props
  * are plain objects: the data rows, accessor functions that read them, and the layer's own settings. `surfaceLayer`
@@ -19,7 +19,7 @@ import { teamPalette } from "./team-palette.js";
 import type { IdSystem, League, SeasonInput, Variant, Which } from "./types.js";
 
 export type { Row } from "./_web.js";
-/** A deck.gl colour: `[r, g, b, a]`, each 0-255. */
+/** A deck.gl color: `[r, g, b, a]`, each 0-255. */
 export type Rgba = [r: number, g: number, b: number, a: number];
 /** An icon deck.gl fetches and packs into its atlas itself (an "auto-packed" icon), keyed by its URL. */
 export interface LogoIcon {
@@ -126,7 +126,7 @@ export interface PassArcOptions {
   xend: string;
   /** Name of the row column holding each arc's target y. */
   yend: string;
-  /** Name of the row column holding the team the arc is coloured by. */
+  /** Name of the row column holding the team the arc is colored by. */
   team: string;
   /** The league the teams belong to, e.g. "soccer". */
   league: League;
@@ -134,19 +134,19 @@ export interface PassArcOptions {
   season?: SeasonInput;
   /** How the `team` values are read. Default "auto". */
   idSystem?: IdSystem;
-  /** The colour at the source end, "primary" (default) or "secondary"; the target end takes the other. */
+  /** The color at the source end, "primary" (default) or "secondary"; the target end takes the other. */
   which?: Which;
   /**
-   * The background the arcs are drawn on. Given, each end's colour keeps 3:1 contrast against it (dark mode) and
-   * aims to stay distinct (CIE76 ΔE of 20 or more) from every other team's colour at that end, through the shared team
-   * palette, as `teamColorPalette` does in the other adapters. Caveat: a colour that does not read gives way to the
-   * team's other colour, so when only one of a team's two colours reads on the background, both ends take it and the
+   * The background the arcs are drawn on. Given, each end's color keeps 3:1 contrast against it (dark mode) and
+   * aims to stay distinct (CIE76 ΔE of 20 or more) from every other team's color at that end, through the shared team
+   * palette, as `teamColorPalette` does in the other adapters. Caveat: a color that does not read gives way to the
+   * team's other color, so when only one of a team's two colors reads on the background, both ends take it and the
    * arcs no longer show their direction (France's navy and mint on a dark pitch are both mint). Pick a background on
-   * which both colours read (France's both read on a mid-tone green such as `#4a7f3a`), or check that
+   * which both colors read (France's both read on a mid-tone green such as `#4a7f3a`), or check that
    * `sourceColor` and `targetColor` differ.
    */
   background?: string;
-  /** The colour of a team that does not resolve, or has no colour. Default "#808080". */
+  /** The color of a team that does not resolve, or has no color. Default "#808080". */
   fallback?: string;
   /** The arc's width in px, 1 or more. Default 2. */
   width?: number;
@@ -241,9 +241,9 @@ const label = (t: unknown): string =>
   t === null || t === undefined ? "" : typeof t === "number" ? (normValue(t) ?? "") : String(t);
 
 /**
- * One colour per distinct team at one end of the arcs (`ids[j]` null for a team that did not resolve): the teams'
- * `which` colours, or the shared palette of them on `background`. A team that did not resolve takes the fallback and
- * stays out of the palette, so it never moves a real team's colour (and no warning names it).
+ * One color per distinct team at one end of the arcs (`ids[j]` null for a team that did not resolve): the teams'
+ * `which` colors, or the shared palette of them on `background`. A team that did not resolve takes the fallback and
+ * stays out of the palette, so it never moves a real team's color (and no warning names it).
  */
 function endColors(ids: readonly (string | null)[], o: PassArcOptions, which: Which): string[] {
   const fallback = hex6(o.fallback ?? "#808080");
@@ -251,7 +251,7 @@ function endColors(ids: readonly (string | null)[], o: PassArcOptions, which: Wh
   const known = ids.filter((id): id is string => id !== null);
   const main = colorList(o.league, known, { ...co, which });
   const other = colorList(o.league, known, { ...co, which: which === "primary" ? "secondary" : "primary" });
-  // a team with no `which` colour (often no secondary) takes its other colour, then the fallback
+  // a team with no `which` color (often no secondary) takes its other color, then the fallback
   let colors = main.map((c, i) => hex6(c ?? other[i] ?? fallback, { dropAlpha: true }));
   if (o.background !== undefined) colors = teamPalette(colors, other, hex6(o.background), known);
   let k = 0;
@@ -259,11 +259,11 @@ function endColors(ids: readonly (string | null)[], o: PassArcOptions, which: Wh
 }
 
 /**
- * deck.gl `ArcLayer` props: one arc per row from (x, y) to (xend, yend), in the team's colours: its primary colour at
+ * deck.gl `ArcLayer` props: one arc per row from (x, y) to (xend, yend), in the team's colors: its primary color at
  * the source and its secondary at the target (`which: "secondary"` swaps them), so the two ends tell the direction
- * apart where the two colours differ (see `background`). Each team keeps one colour per end, the teams taken in the
- * order they first appear. With `background`, every colour keeps 3:1 contrast against it and aims to stay distinct from
- * the other teams' (the shared team palette; when it cannot, it keeps the readable colour and warns once). A team that
+ * apart where the two colors differ (see `background`). Each team keeps one color per end, the teams taken in the
+ * order they first appear. With `background`, every color keeps 3:1 contrast against it and aims to stay distinct from
+ * the other teams' (the shared team palette; when it cannot, it keeps the readable color and warns once). A team that
  * does not resolve takes `fallback`, as given (its contrast is not checked); a row with a missing
  * coordinate is left out with one warning.
  *
@@ -322,7 +322,7 @@ export function passArcLayer(rows: readonly Row[], o: PassArcOptions): PassArcLa
   };
   const kept = keep.map((i) => teams[i] as Value);
   const resolved = resolveSync(kept, o.league, ro);
-  // one colour per distinct team, in order of first appearance; an unresolved team is keyed by its own value
+  // one color per distinct team, in order of first appearance; an unresolved team is keyed by its own value
   const keys = kept.map((t, j) => resolved[j] ?? `?${label(t)}`);
   const distinct = [...new Set(keys)];
   const ids = distinct.map((k) => (k.startsWith("?") ? null : k));
@@ -444,7 +444,7 @@ const drawn = (f: PolygonFeature): boolean =>
  * `"cartesian"` coordinate system, in the surface's units (feet for a rink, metres for a pitch) with the origin at its
  * centre, the frame sporty draws in and NHL api-web's shot coordinates are in. Each closed loop of a polygon feature
  * is one data row (a faceoff circle is two: its half rings; a loop that crosses itself is split at the crossing into
- * rings that do not, and a loop with no area is left out), in sporty's drawing order, filled with its colour (alpha
+ * rings that do not, and a loop with no area is left out), in sporty's drawing order, filled with its color (alpha
  * included). sporty's default strokes equal their fills, so
  * the layer is fill-only; a hidden feature (a `#rrggbb00` fill) and text features (a football field's yard numbers)
  * are left out. `o` is passed to sporty's `surface()` (`updates`, `colorUpdates`, `units`, `rotation`, ...); sporty's

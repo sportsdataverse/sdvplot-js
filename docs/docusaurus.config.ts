@@ -26,7 +26,7 @@ const fontPreloads = ["inter-latin-wght-normal", "barlow-condensed-latin-700-nor
   },
 }));
 
-// Code-block themes on the family surfaces (white / #111b2e), as sdvplot's: every token colour is a
+// Code-block themes on the family surfaces (white / #111b2e), as sdvplot's: every token color is a
 // sportsdataverse.org token and clears 4.5:1 on its background.
 const sdvPrismLight: PrismTheme = {
   plain: { color: "#0e1626", backgroundColor: "#ffffff" },
@@ -71,7 +71,7 @@ const sdvtables = "../packages/sdvtables";
 
 const config: Config = {
   title: "sdvplot-js",
-  tagline: "Team logos, colours, playing surfaces and tables for JavaScript charts",
+  tagline: "Team logos, colors, playing surfaces and tables for JavaScript charts",
   favicon: "img/favicon.ico",
   future: { v4: true },
 
@@ -241,7 +241,7 @@ const config: Config = {
     ],
     navbar: {
       hideOnScroll: true,
-      // Navy in both colour modes, like sportsdataverse.org; sdv-theme.css sets the colours.
+      // Navy in both color modes, like sportsdataverse.org; sdv-theme.css sets the colors.
       style: "dark",
       title: "sdvplot-js",
       logo: { alt: "sdvplot-js hex mark", src: "img/sdvplot-js-mark.svg" },

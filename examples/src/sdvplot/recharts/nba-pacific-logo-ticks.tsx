@@ -5,7 +5,7 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Recharts: Pacific Division wins, logos on the axis and team-coloured bars on a dark chart",
+  title: "Recharts: Pacific Division wins, logos on the axis and team-colored bars on a dark chart",
   tags: ["react", "recharts", "logoTick", "teamColorPalette", "dark", "nba"],
 } satisfies ExampleMeta;
 
@@ -13,7 +13,7 @@ await loadLeague("nba");
 // The Pacific Division, 2023-24 (stats.nba.com): `team` is the nickname ("Lakers"), which sdvplot resolves.
 const background = "#181a1b";
 const teams = [...NBA_STANDINGS].sort((a, b) => b.wins - a.wins);
-// with `background`, a team colour too dark to read on it (3:1) gives way to its other colour, or is lightened
+// with `background`, a team color too dark to read on it (3:1) gives way to its other color, or is lightened
 const colors = teamColorPalette(
   "nba",
   teams.map((t) => t.team),

@@ -16,7 +16,7 @@ await loadLeague("nba");
 // Toronto). Each zone is filled by its FG% minus the game's FG% (both teams), shrunk toward it by 25 attempts.
 const all = SDVJS_NBA_SHOTS_401585607;
 const gameZones = statsByZone(all);
-const colour = diffScale();
+const color = diffScale();
 const court = surface("nba", { displayRange: "defense", rotation: 90 });
 
 const panel = (id: string, name: string): HTMLDivElement => {
@@ -35,7 +35,7 @@ const panel = (id: string, name: string): HTMLDivElement => {
       marks: [
         ...court.marks,
         ...shotZones(basketballZones("nba", { scale: 10, top: 350 }), {
-          fill: (z) => colour(diff(z)),
+          fill: (z) => color(diff(z)),
           text: (z) => `${stats[z].makes}/${stats[z].attempts}`,
           frame: "nba-legacy-vertical",
           stats,

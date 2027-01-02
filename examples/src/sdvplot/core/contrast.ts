@@ -2,7 +2,7 @@ import { contrast, hex6, luminance, mix, onColor, solid, teamColors } from "@spo
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Contrast and mixing of team colours",
+  title: "Contrast and mixing of team colors",
   tags: ["contrast", "colors", "nfl"],
 } satisfies ExampleMeta;
 
@@ -16,5 +16,5 @@ export default {
   "contrast(kc, lv)": contrast(kc, lv).toFixed(2), // WCAG ratio; 4.5 is the body-text bar
   "onColor(kc)": onColor(kc), // black or white text on it
   "mix(kc, lv, 0.5)": mix(kc, lv, 0.5),
-  "solid(`${kc}80`)": solid(`${kc}80`), // half-transparent over white, as an opaque colour
+  "solid(`${kc}80`)": solid(`${kc}80`), // half-transparent over white, as an opaque color
 };

@@ -6,7 +6,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Perspective's Datagrid in a registry table theme: the 2024 NFL offences by EPA per play, numbers in the theme's sign colours and numeric face",
+    "Perspective's Datagrid in a registry table theme: the 2024 NFL offences by EPA per play, numbers in the theme's sign colors and numeric face",
   tags: ["perspective", "datagrid", "perspectiveConfig", "tableThemeSpec", "table", "theme", "nfl"],
 } satisfies ExampleMeta;
 
@@ -19,7 +19,7 @@ const offence = NFL_TEAM_EPA_2024.map((t) => ({
   def_epa_per_play: t.def_epa / t.def_plays,
 })).sort((a, b) => b.epa_per_play - a.epa_per_play);
 // the NFL Next Gen Stats look: Roboto for the grid, Roboto Mono for the numbers, its red and green for the sign. No
-// font file is loaded here: a reader without the faces sees the browser's fallback, in the same colours
+// font file is loaded here: a reader without the faces sees the browser's fallback, in the same colors
 const config = perspectiveConfig(offence, {
   teamCol: "team",
   league: "nfl",

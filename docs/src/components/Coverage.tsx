@@ -130,7 +130,7 @@ export default function Coverage({ data }: { data: Data }): ReactNode {
       <p>
         Teams per league with each resource. Browse them in the{" "}
         <Link to="pathname:///notebooks/logos.html">Logos by league</Link> and{" "}
-        <Link to="pathname:///notebooks/colors.html">Team colours</Link> notebooks.
+        <Link to="pathname:///notebooks/colors.html">Team colors</Link> notebooks.
       </p>
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region must be reachable by keyboard */}
       <section className="sdv-cov-scroll" aria-label="Leagues and resources" tabIndex={0}>
@@ -142,7 +142,7 @@ export default function Coverage({ data }: { data: Data }): ReactNode {
                 <Link to="/guides/identity">Teams</Link>
               </th>
               <th scope="col" className="sdv-cov-num">
-                <Link to="/guides/colors">Colours</Link>
+                <Link to="/guides/colors">Colors</Link>
               </th>
               <th scope="col" className="sdv-cov-num">
                 <Link to="/guides/marks">Logos</Link>
@@ -215,8 +215,8 @@ export default function Coverage({ data }: { data: Data }): ReactNode {
           The SportsDataverse logo archive: content-addressed files on <code>{data.archiveHost}</code>,
           manifest of {data.manifestDate}. Marks by source: {tally(data.markSources)}.
         </dd>
-        <dt>Team colours</dt>
-        <dd>Teams by colour source: {tally(data.colorSources)}.</dd>
+        <dt>Team colors</dt>
+        <dd>Teams by color source: {tally(data.colorSources)}.</dd>
         <dt>Headshots</dt>
         <dd>
           ESPN's image CDN by athlete id (
@@ -233,7 +233,7 @@ export default function Coverage({ data }: { data: Data }): ReactNode {
         </dd>
         <dt>nflverse</dt>
         <dd>
-          The gsis map, the NFL colours and the <code>nflverse</code> aliases derive from{" "}
+          The gsis map, the NFL colors and the <code>nflverse</code> aliases derive from{" "}
           <Link to="https://github.com/nflverse/nflverse-data">nflverse-data</Link>, licensed{" "}
           <Link to="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</Link> (see{" "}
           <Link to="https://github.com/sportsdataverse/sdvplot-js/blob/main/NOTICE.md">NOTICE</Link>).

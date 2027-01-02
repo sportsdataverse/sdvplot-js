@@ -114,7 +114,7 @@ export function teamIdsOf<Row>(
   for (const c of spec.columns) {
     checkRefs(c);
     checkChart(c); // a hand-written (JSON) spec skips build(): its chart numbers reach SVG attributes
-    // the reactablefmtr-style kinds join in when they name a team column (team colours, or a logo/wordmark mark)
+    // the reactablefmtr-style kinds join in when they name a team column (team colors, or a logo/wordmark mark)
     const optIn = "team" in c && c.kind !== "mergeStackTeamColor" && c.team !== undefined;
     if (
       !optIn &&
@@ -166,7 +166,7 @@ const isNa = (col: HighlightNaCol, v: unknown): boolean =>
 const fmtNum = (n: number, f: NumberFormat | undefined): string =>
   `${f?.prefix ?? ""}${formatValue(n * (f?.scale ?? 1), f?.digits, f?.type ?? "number", f?.suffix ?? "")}`;
 const clamp01 = (x: number): number => (x < 0 ? 0 : x > 1 ? 1 : x);
-/** grDevices::adjustcolor(alpha.f): a hex colour with its alpha replaced; opacity 1 leaves the colour as given. */
+/** grDevices::adjustcolor(alpha.f): a hex color with its alpha replaced; opacity 1 leaves the color as given. */
 function withAlpha(color: string, opacity: number, field: string): string {
   if (!(opacity >= 0 && opacity <= 1))
     throw new TableSpecError(`${field} must be between 0 and 1, got ${opacity}`);
@@ -234,12 +234,12 @@ function sizeOf(v: number, st: Stats, minValue: number | undefined, maxValue: nu
   const r = minValue === undefined ? Math.abs(v) / top : (Math.abs(v) - minValue) / (top - minValue);
   return Number.isFinite(r) ? clamp01(r) : 0;
 }
-/** reactablefmtr's colour position: (v - min) / (max - min) over the column, 1 when every value is the same. */
+/** reactablefmtr's color position: (v - min) / (max - min) over the column, 1 when every value is the same. */
 const normalized = (v: number, lo: number, hi: number): number =>
   hi === lo ? 1 : clamp01((v - lo) / (hi - lo));
 /**
- * A row's colour value (`colorRef`, `iconColorRef`): a CSS colour name (case-insensitive, `"steelblue"`) resolved to
- * its `#rrggbb`, or the trimmed string when it is a hex colour `solid()` can read (`#rgb`, `#rgba`, `#rrggbb`,
+ * A row's color value (`colorRef`, `iconColorRef`): a CSS color name (case-insensitive, `"steelblue"`) resolved to
+ * its `#rrggbb`, or the trimmed string when it is a hex color `solid()` can read (`#rgb`, `#rgba`, `#rrggbb`,
  * `#rrggbbaa`), else undefined. Only hex ever reaches CSS and this never throws: a blank, `transparent`, unknown name,
  * `rgb()` / `hsl()` or hostile (`url(...)`) value is treated as blank.
  */
@@ -255,7 +255,7 @@ function dataColor(v: unknown): string | undefined {
     return undefined;
   }
 }
-/** The row's own colour: `colorRef`'s value, else `team`'s `which` colour; undefined when neither gives one. */
+/** The row's own color: `colorRef`'s value, else `team`'s `which` color; undefined when neither gives one. */
 function refColor<Row>(
   col: {
     readonly key: string;
@@ -348,7 +348,7 @@ function dataBar<Row>(col: DataBarCol<Row>, row: Row, i: number, ctx: RenderCont
             col.fill.map((c) => hex6(c)),
             [0, 1],
             col.bias,
-          )(normalized(v, st.min, st.max)) as string)); // reactablefmtr data_bars: colour over the column's range, minValue/maxValue set width only (bubble_grid uses them for both)
+          )(normalized(v, st.min, st.max)) as string)); // reactablefmtr data_bars: color over the column's range, minValue/maxValue set width only (bubble_grid uses them for both)
   const gradient = col.gradient ? `linear-gradient(to right, ${col.fill.join(", ")})` : undefined;
   const inside = pos === "inside-end" || pos === "inside-base" || pos === "center";
   const inkOn = col.gradient ? (col.fill.at(v < 0 ? 0 : -1) as string) : fill;
@@ -401,12 +401,12 @@ function dataBar<Row>(col: DataBarCol<Row>, row: Row, i: number, ctx: RenderCont
 }
 
 type IconSetCol<Row> = Extract<ColumnSpec<Row>, { kind: "iconSet" }>;
-/** reactablefmtr icon_sets: icon and colour by equal-count bucket (or per row), beside the value. */
+/** reactablefmtr icon_sets: icon and color by equal-count bucket (or per row), beside the value. */
 function iconSet<Row>(col: IconSetCol<Row>, row: Row, i: number, ctx: RenderContext<Row>): string {
   const raw = cellValue(row, col.key);
   const v = toNumber(raw);
   if (v === null) return blankOr(raw);
-  // a blank or unknown iconRef / iconColorRef value falls back to the row's bucket icon / colour (one bad row never throws)
+  // a blank or unknown iconRef / iconColorRef value falls back to the row's bucket icon / color (one bad row never throws)
   const named = col.iconRef === undefined ? undefined : cellValue(row, col.iconRef);
   const icon: IconName =
     !isBlank(named) && ICON_NAMES.includes(String(named).trim() as IconName)
@@ -507,7 +507,7 @@ function mergeStack<Row>(col: MergeStackCol<Row>, row: Row, i: number, ctx: Rend
 }
 
 type BubbleCol<Row> = Extract<ColumnSpec<Row>, { kind: "bubble" }>;
-/** reactablefmtr bubble_grid: a circle or square `maxSize * |v| / max|v|` px across, coloured on the column's ramp. */
+/** reactablefmtr bubble_grid: a circle or square `maxSize * |v| / max|v|` px across, colored on the column's ramp. */
 function bubble<Row>(col: BubbleCol<Row>, row: Row, i: number, ctx: RenderContext<Row>): string {
   const raw = cellValue(row, col.key);
   const v = toNumber(raw);
@@ -543,8 +543,8 @@ function bubble<Row>(col: BubbleCol<Row>, row: Row, i: number, ctx: RenderContex
 
 type ChartCol<Row> = Extract<ColumnSpec<Row>, { kind: "sparkline" | "sparkbar" | "gauge" }>;
 /**
- * The row's own chart colour: `colorRef`'s hex value as given, else the team's `which` colour checked for 3:1
- * non-text contrast (WCAG 1.4.11) on the table background: its other colour when that reads, else blended toward
+ * The row's own chart color: `colorRef`'s hex value as given, else the team's `which` color checked for 3:1
+ * non-text contrast (WCAG 1.4.11) on the table background: its other color when that reads, else blended toward
  * readable. Undefined when the row has neither.
  */
 function chartColor<Row>(
@@ -672,7 +672,7 @@ export function columnScales<Row>(
       own = () => null; // a rank exists only within domainRows
     }
     if (col.kind === "colorRanks" && col.evenBreaks) {
-      // reactablefmtr even_breaks: colour i of n for the i-th equal-count bucket (dplyr::ntile), no ramp
+      // reactablefmtr even_breaks: color i of n for the i-th equal-count bucket (dplyr::ntile), no ramp
       buckets = col.palette.map((c) => hex6(c));
       values = ntile(nums, buckets.length);
       own = () => null;
@@ -806,7 +806,7 @@ export function renderCell<Row>(col: ColumnSpec<Row>, row: Row, i: number, ctx: 
         `${text}${col.sharePrefix}${formatNumber(((xs[col.shareOf] ?? 0) / total) * 100, { digits: col.shareDecimals })}%${col.shareSuffix}`,
       );
     }
-    // ---- logo, headshot and team-colour kinds
+    // ---- logo, headshot and team-color kinds
     case "logo":
     case "wordmark": {
       const raw = cellValue(row, col.key);

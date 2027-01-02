@@ -86,11 +86,11 @@ export interface NumberFormat {
   readonly suffix?: string;
 }
 /**
- * Per-row colour for a reactablefmtr-style kind (reactablefmtr `fill_color_ref` / `color_ref`): `colorRef` names a
- * column holding a hex colour or CSS colour name (`"steelblue"`) per row; or `team` names a column of team names/ids,
- * resolved in `league` to the team's `which` colour. `colorRef` wins over `team`. Any other `colorRef` value (blank,
- * unknown name, `rgb()`, `url(...)`) counts as no row colour: never written to CSS, the row falls back to `team`, then
- * the kind's own scale (or `iconSet`'s bucket colour). A `dataBar` with `gradient: true` ignores both, as reactablefmtr
+ * Per-row color for a reactablefmtr-style kind (reactablefmtr `fill_color_ref` / `color_ref`): `colorRef` names a
+ * column holding a hex color or CSS color name (`"steelblue"`) per row; or `team` names a column of team names/ids,
+ * resolved in `league` to the team's `which` color. `colorRef` wins over `team`. Any other `colorRef` value (blank,
+ * unknown name, `rgb()`, `url(...)`) counts as no row color: never written to CSS, the row falls back to `team`, then
+ * the kind's own scale (or `iconSet`'s bucket color). A `dataBar` with `gradient: true` ignores both, as reactablefmtr
  * does (`fill_gradient` drops `fill_color_ref`).
  */
 export interface ColorRefOpts<Row> {
@@ -142,9 +142,9 @@ export type BarTextPosition =
 /** A point of a series: its first, last, minimum or maximum present value (the first of ties), or every point ("all"). */
 export type SeriesPoint = "first" | "last" | "min" | "max" | "all";
 /**
- * Points (or bars) to mark: a list of names, each drawn in red, or a colour per name, as reactablefmtr's
+ * Points (or bars) to mark: a list of names, each drawn in red, or a color per name, as reactablefmtr's
  * `highlight_points(min = "red", max = "blue")`. Where two names fall on one point, the later of first, last, min,
- * max wins; "all" colours every point the others do not.
+ * max wins; "all" colors every point the others do not.
  */
 export type SeriesHighlight = readonly SeriesPoint[] | Readonly<Partial<Record<SeriesPoint, string>>>;
 /** A sparkline / sparkbar reference line (reactablefmtr `statline`): at the series' mean, median, minimum or maximum. */
@@ -155,13 +155,13 @@ export type SeriesBand = "innerquartiles" | "range";
 export interface SeriesChartOpts {
   /** A dashed reference line across the chart, labelled at its right end. */
   readonly statline?: SeriesStat;
-  /** The reference line's and its label's colour (reactablefmtr: red). */
+  /** The reference line's and its label's color (reactablefmtr: red). */
   readonly statlineColor: string;
   /** The reference line label's CSS font size. */
   readonly statlineLabelSize: string;
   /** A shaded band across the chart (reactablefmtr `bandline`). */
   readonly bandline?: SeriesBand;
-  /** The band's colour (reactablefmtr: red). */
+  /** The band's color (reactablefmtr: red). */
   readonly bandlineColor: string;
   /** The band's opacity, 0 to 1. */
   readonly bandlineOpacity: number;
@@ -247,7 +247,7 @@ export type ColumnSpec<Row> =
     })
   | (ColumnBase<Row, NumericKey<Row>> &
       ColorRefOpts<Row> & {
-        /** `colorRef` / `team` (reactablefmtr `pill_buttons(color_ref)`): the pill takes the row's colour, not the scale's. */
+        /** `colorRef` / `team` (reactablefmtr `pill_buttons(color_ref)`): the pill takes the row's color, not the scale's. */
         readonly kind: "colorPills";
         readonly palette: readonly string[];
         readonly domain?: readonly [number, number];
@@ -266,7 +266,7 @@ export type ColumnSpec<Row> =
       })
   | (ColumnBase<Row, NumericKey<Row>> &
       ColorRefOpts<Row> & {
-        /** reactablefmtr `color_tiles` / `color_scales`: fills the cell on a scale (`colorRef` / `team`: the row's colour). */
+        /** reactablefmtr `color_tiles` / `color_scales`: fills the cell on a scale (`colorRef` / `team`: the row's color). */
         readonly kind: "colorRanks";
         readonly palette: readonly string[];
         readonly domain?: readonly [number, number];
@@ -275,9 +275,9 @@ export type ColumnSpec<Row> =
         readonly bias?: number;
         /** reactablefmtr `span`: `true` takes the domain from every numeric column of the rows, a list from those columns. */
         readonly span?: boolean | readonly (keyof Row & string)[];
-        /** reactablefmtr `show_text` (default true): false keeps the colour and hides the value. */
+        /** reactablefmtr `show_text` (default true): false keeps the color and hides the value. */
         readonly showText?: boolean;
-        /** reactablefmtr `even_breaks`: the palette's colours as equal-count buckets (dplyr::ntile), not a ramp. */
+        /** reactablefmtr `even_breaks`: the palette's colors as equal-count buckets (dplyr::ntile), not a ramp. */
         readonly evenBreaks?: boolean;
       })
   | (ColumnBase<Row> & {
@@ -372,10 +372,10 @@ export type ColumnSpec<Row> =
     })
   /**
    * reactablefmtr `data_bars`: a horizontal bar per cell, its length `|value| / max|value|` (or scaled between
-   * `minValue` and `maxValue`). `align` ("left" | "right") is the side the bar grows from. One `fill` colour paints
+   * `minValue` and `maxValue`). `align` ("left" | "right") is the side the bar grows from. One `fill` color paints
    * every bar; several are a ramp over the column's range (or, with `gradient`, a left-to-right gradient). A column
    * with negatives (or `posNeg: true`) draws diverging bars around a centre line, `fill[0]` left and `fill[1]` right
-   * when two colours are given.
+   * when two colors are given.
    */
   | (ColumnBase<Row, NumericKey<Row>> &
       ColorRefOpts<Row> &
@@ -388,20 +388,20 @@ export type ColumnSpec<Row> =
         readonly minValue?: number;
         readonly maxValue?: number;
         readonly textPosition: BarTextPosition;
-        /** Text colour; default: black or white by contrast for text on the bar, the table's ink otherwise. */
+        /** Text color; default: black or white by contrast for text on the bar, the table's ink otherwise. */
         readonly textColor?: string;
         readonly numberFormat?: NumberFormat;
         /** Bar thickness in px (default 18, or 5 for `textPosition: "above"`). */
         readonly barHeight?: number;
         readonly roundEdges: boolean;
-        /** Paint `fill` (2+ colours) as a left-to-right gradient; overrides `colorRef` / `team`, as reactablefmtr does. */
+        /** Paint `fill` (2+ colors) as a left-to-right gradient; overrides `colorRef` / `team`, as reactablefmtr does. */
         readonly gradient: boolean;
         /** Diverging bars; default: when the column has a negative value. */
         readonly posNeg?: boolean;
       })
   /**
-   * reactablefmtr `icon_sets`: the value with an icon, icons and colours each assigned by equal-count buckets of the
-   * column (dplyr::ntile): with three colours the bottom third gets `colors[0]`.
+   * reactablefmtr `icon_sets`: the value with an icon, icons and colors each assigned by equal-count buckets of the
+   * column (dplyr::ntile): with three colors the bottom third gets `colors[0]`.
    */
   | (ColumnBase<Row, NumericKey<Row>> & {
       readonly kind: "iconSet";
@@ -413,7 +413,7 @@ export type ColumnSpec<Row> =
       readonly iconSize: number;
       /** A column naming each row's icon (an `IconName`), instead of the buckets. */
       readonly iconRef?: keyof Row & string;
-      /** A column holding each row's icon colour (hex or CSS colour name, else blank), instead of the buckets. */
+      /** A column holding each row's icon color (hex or CSS color name, else blank), instead of the buckets. */
       readonly iconColorRef?: keyof Row & string;
       readonly numberFormat?: NumberFormat;
     })
@@ -437,7 +437,7 @@ export type ColumnSpec<Row> =
     })
   /**
    * reactablefmtr `merge_column`: the cell's value with a second column's value beside it (`position`), each with its
-   * own size, colour, weight and style; optionally a logo, wordmark or headshot first.
+   * own size, color, weight and style; optionally a logo, wordmark or headshot first.
    */
   | (ColumnBase<Row> &
       MarkOpts<Row> & {
@@ -462,8 +462,8 @@ export type ColumnSpec<Row> =
         readonly strict?: boolean;
       })
   /**
-   * reactablefmtr `bubble_grid`: a circle (or square) per cell, `maxSize * |value| / max|value|` px across, coloured on
-   * a ramp of the column's range (or the row's `colorRef` / `team` colour), with the value inside.
+   * reactablefmtr `bubble_grid`: a circle (or square) per cell, `maxSize * |value| / max|value|` px across, colored on
+   * a ramp of the column's range (or the row's `colorRef` / `team` color), with the value inside.
    */
   | (ColumnBase<Row, NumericKey<Row>> &
       ColorRefOpts<Row> & {
@@ -483,20 +483,20 @@ export type ColumnSpec<Row> =
   /**
    * reactablefmtr `react_sparkline`: each cell's array of numbers as a line, an inline `<svg role="img">` whose
    * `aria-label` (and `<title>`) gives the count, minimum, maximum and last value. A gap breaks the line; a point with
-   * gaps on both sides draws as a dot. `colorRef` / `team` colours the line (and area) per row, a team colour checked
+   * gaps on both sides draws as a dot. `colorRef` / `team` colors the line (and area) per row, a team color checked
    * for 3:1 contrast against the table background. Drawn without dataui: straight segments, no per-point tooltips.
    */
   | (ColumnBase<Row, SeriesKey<Row>> &
       ColorRefOpts<Row> &
       SeriesChartOpts & {
         readonly kind: "sparkline";
-        /** The line's colour when the row has no `colorRef` / team colour (reactablefmtr: slategray). */
+        /** The line's color when the row has no `colorRef` / team color (reactablefmtr: slategray). */
         readonly lineColor: string;
         /** The line's stroke width in px. */
         readonly lineWidth: number;
         /** Fill the area under the line. */
         readonly showArea: boolean;
-        /** The area's colour; default: the line's. */
+        /** The area's color; default: the line's. */
         readonly areaColor?: string;
         /** The area's opacity, 0 to 1. */
         readonly areaOpacity: number;
@@ -513,11 +513,11 @@ export type ColumnSpec<Row> =
       ColorRefOpts<Row> &
       SeriesChartOpts & {
         readonly kind: "sparkbar";
-        /** The bars' colour when the row has no `colorRef` / team colour (reactablefmtr: slategray). */
+        /** The bars' color when the row has no `colorRef` / team color (reactablefmtr: slategray). */
         readonly fillColor: string;
         /** The bars' opacity, 0 to 1. */
         readonly fillOpacity: number;
-        /** Bars to recolour, as `sparkline`'s `highlightPoints`. */
+        /** Bars to recolor, as `sparkline`'s `highlightPoints`. */
         readonly highlightBars?: SeriesHighlight;
       })
   /**
@@ -528,7 +528,7 @@ export type ColumnSpec<Row> =
   | (ColumnBase<Row, NumericKey<Row>> &
       ColorRefOpts<Row> & {
         readonly kind: "gauge";
-        /** One colour, or several to ramp through from the column's smallest value to its largest. */
+        /** One color, or several to ramp through from the column's smallest value to its largest. */
         readonly fill: readonly string[];
         /** The unfilled track. */
         readonly background: string;
@@ -542,13 +542,13 @@ export type ColumnSpec<Row> =
         readonly numberFormat?: NumberFormat;
         /** The gauge's scale: 1 is 50px wide (reactablefmtr `size = 1`), 2 is 100px. */
         readonly size: number;
-        /** The value's colour; default: the cell's text colour. */
+        /** The value's color; default: the cell's text color. */
         readonly textColor?: string;
         /** Print the value in bold. */
         readonly boldText: boolean;
         /** The value's CSS font size; default: the cell's. */
         readonly textSize?: string;
-        /** grDevices::colorRamp `bias` for a several-colour `fill`. */
+        /** grDevices::colorRamp `bias` for a several-color `fill`. */
         readonly bias: number;
         /** The fill's opacity, 0 to 1. */
         readonly opacity: number;
@@ -795,8 +795,8 @@ export type LegendIconShape =
   | "battery-full";
 /**
  * reactablefmtr `add_icon_legend`: a row of icons with labels above or below the table. Either a preset `iconSet`
- * (reactablefmtr's "ski rating", "medals" or "batteries", with its colours and labels) or your own `icons`, one
- * colour and one label each. Pass `iconSet` or `icons`, not both. reactablefmtr's `centered` argument is not ported
+ * (reactablefmtr's "ski rating", "medals" or "batteries", with its colors and labels) or your own `icons`, one
+ * color and one label each. Pass `iconSet` or `icons`, not both. reactablefmtr's `centered` argument is not ported
  * (`align` places the row left or right).
  */
 export interface LegendIconDecoration {
@@ -805,7 +805,7 @@ export interface LegendIconDecoration {
   readonly iconSet?: "ski rating" | "medals" | "batteries";
   /** Custom shapes, used when `iconSet` is absent. */
   readonly icons?: readonly LegendIconShape[];
-  /** One CSS colour per custom icon (recycled when shorter). */
+  /** One CSS color per custom icon (recycled when shorter). */
   readonly colors?: readonly string[];
   /** One label per icon; required with `icons` when `showLabels` is true (otherwise each shape's name is its accessible name). */
   readonly labels?: readonly string[];

@@ -9,7 +9,7 @@ export const meta = {
 } satisfies ExampleMeta;
 
 // span puts points for and against on one scale; bias spreads the high end; evenBreaks deals the palette out in
-// equal-count buckets; showText: false keeps only the colour.
+// equal-count buckets; showText: false keeps only the color.
 const spec = defineTable<Standing>()
   .columns((c) => [
     c.text("team"),

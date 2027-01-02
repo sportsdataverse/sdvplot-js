@@ -6,8 +6,8 @@ import type { League, Which } from "./types.js";
 export interface ColorOptions extends ResolveOptions {
   which?: Which;
   /**
-   * Teams (any value `resolve` reads) drawn in their other colour: the secondary one, or the primary one with
-   * `which: "secondary"`. A team with no other colour keeps its own (Python's and sdvplotR's `alt_colors`).
+   * Teams (any value `resolve` reads) drawn in their other color: the secondary one, or the primary one with
+   * `which: "secondary"`. A team with no other color keeps its own (Python's and sdvplotR's `alt_colors`).
    */
   altColors?: Value | readonly Value[];
 }
@@ -24,7 +24,7 @@ function colorMap(league: League, col: "color_primary" | "color_secondary"): Map
   for (const t of getLeagueSync(league).teams) if (t[col]) m.set(t.team_id, t[col] as string);
   return m;
 }
-/** `colors` with the `altColors` teams in their other colour, where they have one (Python `_colors._with_alt`). */
+/** `colors` with the `altColors` teams in their other color, where they have one (Python `_colors._with_alt`). */
 function withAlt(
   league: League,
   which: Which,
@@ -129,7 +129,7 @@ export function teamColorsSync<T extends Value | readonly Value[]>(
   ) as ColorResult<T>;
 }
 
-/** Both colours for ONE team from a single resolve (one warning if unresolved). Internal: not in the barrel. */
+/** Both colors for ONE team from a single resolve (one warning if unresolved). Internal: not in the barrel. */
 export function teamColorPairSync(
   league: League,
   team: Value,
@@ -143,8 +143,8 @@ export function teamColorPairSync(
 }
 
 /**
- * Team colour(s), loading the league first: one team gives one `#hex` (or `undefined`), an array gives one per team.
- * `which: "secondary"` picks the second colour; an unknown team gives `undefined` and one warning.
+ * Team color(s), loading the league first: one team gives one `#hex` (or `undefined`), an array gives one per team.
+ * `which: "secondary"` picks the second color; an unknown team gives `undefined` and one warning.
  *
  * @example
  * ```ts

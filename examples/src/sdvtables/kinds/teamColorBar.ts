@@ -4,7 +4,7 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "teamColorBar: a bar in the team colour",
+  title: "teamColorBar: a bar in the team color",
   tags: ["kind", "teamColorBar", "reactable_sdv_team_color_bar", "nfl"],
 } satisfies ExampleMeta;
 

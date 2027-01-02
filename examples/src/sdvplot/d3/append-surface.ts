@@ -4,7 +4,7 @@ import * as d3 from "d3";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "d3: a court in team colours",
+  title: "d3: a court in team colors",
   tags: ["d3", "appendSurface", "surface", "nba"],
 } satisfies ExampleMeta;
 

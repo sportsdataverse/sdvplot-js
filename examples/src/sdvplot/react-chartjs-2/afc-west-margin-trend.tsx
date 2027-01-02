@@ -10,7 +10,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "react-chartjs-2: the 2024 AFC West's running point differential week by week, team-coloured lines ending in logos",
+    "react-chartjs-2: the 2024 AFC West's running point differential week by week, team-colored lines ending in logos",
   tags: ["node", "network", "react", "react-chartjs-2", "chartjs", "teamColor", "logoPoints", "png", "nfl"],
 } satisfies ExampleMeta;
 
@@ -63,7 +63,7 @@ export const browser = {
   width: 640,
   height: 400,
   label:
-    "The 2024 AFC West's point differential summed week by week in team colours, each line ending in its team's logo: Denver +114, the Chargers +101, Kansas City +59, Las Vegas -125",
+    "The 2024 AFC West's point differential summed week by week in team colors, each line ending in its team's logo: Denver +114, the Chargers +101, Kansas City +59, Las Vegas -125",
 } as const;
 
 // In Node the image helpers load marks through `loadImage`: fetch each URL and decode it on @napi-rs/canvas. Keep the

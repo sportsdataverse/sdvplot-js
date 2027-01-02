@@ -24,7 +24,7 @@ const running = teams.map((team) => {
 });
 const option: echarts.EChartsOption = {
   tooltip: { trigger: "axis" },
-  color: teamColorPalette("nfl", [...teams]), // one colour per series, in order
+  color: teamColorPalette("nfl", [...teams]), // one color per series, in order
   xAxis: { type: "value", name: "Week", min: 1, max: 19.5, interval: 2 },
   yAxis: { type: "value", name: "Point differential" },
   series: teams.map((team, i) => ({
@@ -49,7 +49,7 @@ export const browser = {
   width: 600,
   height: 360,
   label:
-    "Kansas City's and Philadelphia's running point differential over the 2024 regular season, by week, each line in its team's colour and ending at its logo",
+    "Kansas City's and Philadelphia's running point differential over the 2024 regular season, by week, each line in its team's color and ending at its logo",
 } as const;
 
 // SSR: no DOM, no canvas. The logos are <image href> links the browser loads when it shows the SVG.

@@ -31,9 +31,9 @@ export const browser = {
   component: "BumpChart",
   props: { rows, teams, width: 640, height: 320 },
   label:
-    "The AFC West's division rank after each week of 2024: Kansas City first from week 3 on, each line in its team's colour and ending in its logo",
+    "The AFC West's division rank after each week of 2024: Kansas City first from week 3 on, each line in its team's color and ending in its logo",
 } as const;
 
-// Svelte draws only in a browser here; without JavaScript the page shows the final week and each team's colour.
+// Svelte draws only in a browser here; without JavaScript the page shows the final week and each team's color.
 const colors = teamColorPalette("nfl", teams, { background: "#ffffff" });
 export default rows.filter((r) => r.week === 18).map((r) => ({ ...r, color: colors[teams.indexOf(r.team)] }));

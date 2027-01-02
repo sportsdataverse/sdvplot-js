@@ -6,7 +6,7 @@ sidebar_position: 7.97
 [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) draws interactive vector maps in the browser with WebGL.
 A map's look is a style, a JSON document of sources (where the data comes from) and layers (how it is drawn), and
 your own data joins it the same way: a GeoJSON source and a layer that reads it. `@sportsdataverse/sdvplot/maplibre`
-builds that JSON for teams: logos at their venues as a native symbol layer, team-coloured travel lines as a line
+builds that JSON for teams: logos at their venues as a native symbol layer, team-colored travel lines as a line
 layer, and a free basemap that needs no API key. It never imports MapLibre (install `maplibre-gl` 6.14.0 or later
 beside it, an optional peer, BSD-3-Clause); you pass your map in where one is needed. Every piece but the image
 loader can be built anywhere, a server included. It is synchronous: load the league first (`loadLeague`). The maps
@@ -42,18 +42,18 @@ other.
 
 <Live id="sdvplot/maplibre/nfl-stadiums" />
 
-## Team-coloured travel
+## Team-colored travel
 
 `routeLines(rows, o)` draws one straight line per row, from (`x`, `y`) to (`xend`, `yend`) in longitude and
-latitude, in the team's colour: `{ id, source, layer }`, a GeoJSON source of two-point lines (the feature id is the
-row's index; the properties are the team and its colour) and a `line` layer whose `line-color` reads the colour.
-Each team keeps one colour, its primary unless `which` says secondary. `width` is in pixels (3 by default) and
+latitude, in the team's color: `{ id, source, layer }`, a GeoJSON source of two-point lines (the feature id is the
+row's index; the properties are the team and its color) and a `line` layer whose `line-color` reads the color.
+Each team keeps one color, its primary unless `which` says secondary. `width` is in pixels (3 by default) and
 `alpha` sets the opacity. A team that does not resolve takes `fallback` (grey by default) and a row with a missing
 coordinate is left out with one warning. Add the lines before the logos, so the logos sit on top.
 
-On a dark basemap, pass its background as `background`: every team colour then keeps 3:1 contrast against it and
-stays apart from the other teams' colours, through the palette every sdvplot adapter shares. The contrast is measured
-against the basemap's land colour, its `background` layer, not its water, which on OpenFreeMap's dark style is a
+On a dark basemap, pass its background as `background`: every team color then keeps 3:1 contrast against it and
+stays apart from the other teams' colors, through the palette every sdvplot adapter shares. The contrast is measured
+against the basemap's land color, its `background` layer, not its water, which on OpenFreeMap's dark style is a
 little lighter and on its light style a little darker. At low zoom the dark style also lays a shaded-relief raster
 (`ne2_shaded`) over the land, so land there is not exactly `#0c0c0c` either. The guarantee covers teams that resolve: a
 team that does not takes `fallback` as given, outside the palette. The default grey, `#808080`, keeps 3:1 on both
@@ -70,7 +70,7 @@ The road trips below fly airport to airport: each team's home airport comes from
 deck.gl draws over a MapLibre map through `@deck.gl/mapbox`'s `MapboxOverlay` (9.4.0 or later, an optional peer; the
 name is historical, it works with MapLibre). Build its layers with `@sportsdataverse/sdvplot/deckgl`, exactly as
 for deck.gl alone, in longitude and latitude (deck.gl's default coordinates): `passArcLayer` gives arcs in team
-colours, primary at the source and secondary at the target, and `logoIconLayer` gives logos. Construct deck.gl's
+colors, primary at the source and secondary at the target, and `logoIconLayer` gives logos. Construct deck.gl's
 `ArcLayer` and `IconLayer` from those props, hand them to a `MapboxOverlay`, and add the overlay to the map as a
 control (`map.addControl`). Pass the basemap's background to `passArcLayer` as `background` for dark mode, as for
 `routeLines`. See [deck.gl](deckgl.mdx) for the layers themselves.
@@ -81,7 +81,7 @@ control (`map.addControl`). Pass the basemap's background to `passArcLayer` as `
 
 `basemap("light")` or `basemap("dark")` returns `{ style, attribution, background }`. The style is the URL of
 [OpenFreeMap](https://openfreemap.org/)'s `positron` (light) or `dark` vector style, built from OpenStreetMap data;
-pass it as the map's `style`. The background is the colour the style paints its land in (`#f2f3f0` and `#0c0c0c`),
+pass it as the map's `style`. The background is the color the style paints its land in (`#f2f3f0` and `#0c0c0c`),
 for `routeLines` and `passArcLayer`. The attribution is OpenFreeMap's credit, as HTML.
 
 No API key, token or account is involved anywhere. OpenFreeMap's terms, as its site states them: the public instance

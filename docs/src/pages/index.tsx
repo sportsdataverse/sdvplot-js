@@ -33,11 +33,11 @@ const FEATURES: readonly { title: string; to: string; body: ReactNode }[] = [
     ),
   },
   {
-    title: "Team colours",
+    title: "Team colors",
     to: "/guides/colors",
     body: (
       <>
-        <code>teamColors()</code>, <code>palette()</code> and matchup colours that keep two teams apart, with
+        <code>teamColors()</code>, <code>palette()</code> and matchup colors that keep two teams apart, with
         WCAG contrast helpers.
       </>
     ),
@@ -51,9 +51,7 @@ const FEATURES: readonly { title: string; to: string; body: ReactNode }[] = [
     title: "Tables",
     to: "/guides/tables",
     body: (
-      <>
-        sdvtables: a plain-data spec with logo, colour and bar cells, themes, and HTML, React or PNG output.
-      </>
+      <>sdvtables: a plain-data spec with logo, color and bar cells, themes, and HTML, React or PNG output.</>
     ),
   },
   {

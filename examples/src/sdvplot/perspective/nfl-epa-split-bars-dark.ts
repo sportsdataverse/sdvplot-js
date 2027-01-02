@@ -5,15 +5,15 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Perspective on Pro Dark: EPA per play of every 2024 NFL offence as bars split by team, each in its colour made to read on the dark theme",
+    "Perspective on Pro Dark: EPA per play of every 2024 NFL offence as bars split by team, each in its color made to read on the dark theme",
   tags: ["perspective", "y bar", "split_by", "perspectiveConfig", "dark mode", "nfl"],
 } satisfies ExampleMeta;
 
 await loadLeague("nfl");
 // nflverse's 2024 regular season: each offence's EPA per play
 const rows = NFL_TEAM_EPA_2024.map((t) => ({ team: t.team, epa_per_play: t.off_epa / t.off_plays }));
-// a chart splits by team in sorted order and colours each series from the value column's palette; on Pro Dark
-// (#242526) every team colour keeps 3:1 contrast and stays apart from the others
+// a chart splits by team in sorted order and colors each series from the value column's palette; on Pro Dark
+// (#242526) every team color keeps 3:1 contrast and stays apart from the others
 const config = {
   ...perspectiveConfig(rows, { teamCol: "team", league: "nfl", plugin: "Y Bar", mode: "dark" }),
   group_by: ["team"],
@@ -36,7 +36,7 @@ export const browser = {
     return () => void table.delete();
   },
   height: 480,
-  label: `EPA per play of every 2024 NFL offence, a bar per team in its colour on a dark background: ${rows
+  label: `EPA per play of every 2024 NFL offence, a bar per team in its color on a dark background: ${rows
     .map((r) => `${r.team} ${r.epa_per_play.toFixed(3)}`)
     .join(", ")}`,
 } as const;

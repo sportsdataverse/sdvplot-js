@@ -445,7 +445,7 @@ function renderNothing(): RenderedImage {
   return { type: "image", style: { image: "", x: 0, y: 0, width: 0, height: 0, opacity: 0 } };
 }
 
-/** One colour per team, in order, for `option.color`. */
+/** One color per team, in order, for `option.color`. */
 export function teamColorPalette(
   league: League,
   teams: readonly unknown[],

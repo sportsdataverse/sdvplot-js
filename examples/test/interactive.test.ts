@@ -95,7 +95,7 @@ const OPENFREEMAP_CREDIT =
   '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a>';
 /**
  * Answers every request to OpenFreeMap here, so a MapLibre page never reaches the tile provider. Each style is a
- * stand-in with that style's own background colour (positron #f2f3f0, dark #0c0c0c, read 2026-10-27) and one empty
+ * stand-in with that style's own background color (positron #f2f3f0, dark #0c0c0c, read 2026-10-27) and one empty
  * GeoJSON source carrying OpenFreeMap's credit, drawn by a layer so MapLibre shows the credit. It has no tiles: a
  * tile is fetched by MapLibre's worker, which a page route may not see. Anything else asked of OpenFreeMap is aborted.
  * Resolves to the URLs asked for.
@@ -190,7 +190,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
       }
       // react-chartjs-2: sample where Chart.js put each mark (the drawer leaves the chart on its box). A logo point (an
       // image point style with a radius) is mostly opaque around its centre, which a 1 px grid line under it is not; a
-      // bar's middle is its own team colour.
+      // bar's middle is its own team color.
       if (lib === "react-chartjs-2") {
         const marks = await figure
           .locator('.sdv-live-output [role="figure"]')
@@ -292,7 +292,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
       // Cytoscape draws on stacked canvases. Sample where marks are known to be, from Cytoscape's own rendered
       // positions: the first nodes' fill (below the initials, inside the circle), and the midpoints of the widest edges
       // that lie clear of every node (so the pixel can only be the edge's, even when a team's nodes and edges share a
-      // colour). The canvases are composited over the page's own background, and every sampled colour must differ from
+      // color). The canvases are composited over the page's own background, and every sampled color must differ from
       // that background, so neither a dark docs theme nor a transparent hole can pass for a mark.
       if (lib === "cytoscape") {
         const marks = await figure.locator('.sdv-live-output [role="figure"]').evaluate(async (el) => {
@@ -341,7 +341,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           const out: string[] = [];
           const check = (what: string, x: number, y: number, want: number[]) => {
             if (near(want, page))
-              out.push(`${what}: its colour ${want} cannot be told from the page's ${page}`);
+              out.push(`${what}: its color ${want} cannot be told from the page's ${page}`);
             else if (!holds(x, y, want)) out.push(`${what}: no ${want} drawn there`);
           };
           const nodes = cy.nodes().toArray();
@@ -373,13 +373,13 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
             ? out.join("; ")
             : "no nodes, or no edge clear of the nodes";
         });
-        expect(marks, "each sampled node and edge is drawn in its colour where Cytoscape placed it").toBe("");
+        expect(marks, "each sampled node and edge is drawn in its color where Cytoscape placed it").toBe("");
       }
       // Three.js draws with WebGL (the drawer keeps its drawing buffer: copy it onto a 2D canvas to read it). Sample
       // where a mark is known to be: project a point 85% along each tube to the screen, check by raycast that the tube
-      // is what is in front there, and read its pixel: the tube's own colour (unlit and not tone-mapped, so the team
-      // colour exactly). Then raycast points low in the frame onto the field and read the colour of the loop on top there:
-      // the field's vertex colours, back in sRGB.
+      // is what is in front there, and read its pixel: the tube's own color (unlit and not tone-mapped, so the team
+      // color exactly). Then raycast points low in the frame onto the field and read the color of the loop on top there:
+      // the field's vertex colors, back in sRGB.
       if (lib === "three") {
         const marks = await figure.locator('.sdv-live-output [role="figure"]').evaluate(async (el) => {
           // biome-ignore lint/suspicious/noExplicitAny: three.js objects, read through the drawer's handle
@@ -432,11 +432,11 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
             checked++;
             const hex: string = tube.material.color.getHexString();
             const rgb = [0, 2, 4].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
-            if (!shows(ndc, rgb, 2)) out.push(`tube #${hex}: not drawn in its colour where it is`);
+            if (!shows(ndc, rgb, 2)) out.push(`tube #${hex}: not drawn in its color where it is`);
           }
           if (checked < tubes.length / 2)
             out.push(`only ${checked} of ${tubes.length} tubes in front to sample`);
-          const colour = surface.geometry.getAttribute("color");
+          const color = surface.geometry.getAttribute("color");
           const srgb = (v: number): number =>
             Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
           let field = 0;
@@ -454,16 +454,16 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
               .intersectObject(surface)
               .reduce((m: Any, h: Any) => (m === undefined || h.faceIndex > m.faceIndex ? h : m), undefined);
             field++;
-            const rgb = [colour.getX(top.face.a), colour.getY(top.face.a), colour.getZ(top.face.a)].map(srgb);
-            if (!shows({ x, y }, rgb, 1)) out.push(`field at ${x}, ${y}: not its loop's colour ${rgb}`);
+            const rgb = [color.getX(top.face.a), color.getY(top.face.a), color.getZ(top.face.a)].map(srgb);
+            if (!shows({ x, y }, rgb, 1)) out.push(`field at ${x}, ${y}: not its loop's color ${rgb}`);
           }
           if (field < 3) out.push(`only ${field} field points hit`);
           return out.join("; ");
         });
-        expect(marks, "each tube and the field show their own colours where they are").toBe("");
+        expect(marks, "each tube and the field show their own colors where they are").toBe("");
       }
       if (lib === "lightweight-charts") {
-        // Each line's middle point holds its team colour (exact, within anti-aliasing), and each line's logo is painted
+        // Each line's middle point holds its team color (exact, within anti-aliasing), and each line's logo is painted
         // where logoMarkers puts it: detaching the primitive changes the pixels of the logo's box. Then the
         // attribution: TradingView's logo links to tradingview.com, and attributionNotice put the notice on the page once.
         const got = await figure.evaluate(async (f) => {
@@ -527,7 +527,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
           return { lines, changed };
         });
-        for (const l of got.lines) expect(l.match, `a pixel of the ${l.color} line is its colour`).toBe(true);
+        for (const l of got.lines) expect(l.match, `a pixel of the ${l.color} line is its color`).toBe(true);
         expect(got.changed.length).toBeGreaterThan(0);
         for (const c of got.changed) expect(c, "the logo painted its box").toBeGreaterThan(0.2);
         const link = figure.locator(
@@ -546,7 +546,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
       }
       // G2, and Ant Design Charts (G2 underneath), on G2's canvas renderer. Where G2 put each mark is read from its scene
       // graph, then the canvas is sampled there: hiding sdvplot's image elements must change the pixels of each logo's
-      // box (the logo painted it), a column's centre is its team colour, and each line holds its colour at its middle
+      // box (the logo painted it), a column's centre is its team color, and each line holds its color at its middle
       // point. Axis logos are G2 HTML labels: each <img> loads and sits centred under its column.
       if (lib === "g2" || lib === "ant-design-charts") {
         const got = await figure.evaluate(async (f) => {
@@ -641,8 +641,8 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
         // the examples that draw columns or lines have them: neither check may pass on an empty list
         if (id.endsWith("axis-logos")) expect(got.columns.length, "columns drawn").toBeGreaterThan(0);
         if (id.endsWith("margin-dark")) expect(got.lines.length, "lines drawn").toBeGreaterThan(0);
-        for (const c of got.columns) expect(c.match, `a ${c.color} column's centre is its colour`).toBe(true);
-        for (const l of got.lines) expect(l.match, `a pixel of the ${l.color} line is its colour`).toBe(true);
+        for (const c of got.columns) expect(c.match, `a ${c.color} column's centre is its color`).toBe(true);
+        for (const l of got.lines) expect(l.match, `a pixel of the ${l.color} line is its color`).toBe(true);
         for (const a of got.axis) {
           expect(a.loaded, `${a.id}'s axis logo loaded`).toBe(true);
           expect(a.off, `${a.id}'s axis logo is centred over its column`).toBeLessThan(1.5);
@@ -711,11 +711,11 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
   });
 
   // shadcn/ui charts are React examples (no browser upgrade): the docs re-run each live through the vendored chart.tsx.
-  // Sample real mark pixels: points along each line and each bar's centre must show the colour Chromium resolves for
-  // the mark's var(--color-<key>), and that colour must be the chart's own <style> value for the theme it sits in
+  // Sample real mark pixels: points along each line and each bar's centre must show the color Chromium resolves for
+  // the mark's var(--color-<key>), and that color must be the chart's own <style> value for the theme it sits in
   // (its `.dark` block under a .dark ancestor). Each logo (legend <img>, axis <image>) is loaded and paints its box.
   test.each(EXAMPLES.filter((e) => e.id.startsWith("sdvplot/shadcn/")).map((e) => e.id))(
-    "%s re-runs live and paints its theme's team colours",
+    "%s re-runs live and paints its theme's team colors",
     async (id) => {
       const entry = EXAMPLES.find((e) => e.id === id);
       if (entry === undefined) throw new Error(`${id} is not in the registry`);
@@ -798,9 +798,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           expect(m.want, `--color-${m.key} is in the chart's ${got.dark ? "dark" : "light"} block`).toMatch(
             /^#/,
           );
-          expect(rgb(m.resolved), `var(--color-${m.key}) resolves to the theme's colour`).toEqual(
-            hex(m.want),
-          );
+          expect(rgb(m.resolved), `var(--color-${m.key}) resolves to the theme's color`).toEqual(hex(m.want));
           const painted = m.points.some(([x, y]) =>
             pixels((x as number) - 2, (y as number) - 2, 5, 5).some((p) => near(p, hex(m.want), 24)),
           );
@@ -828,7 +826,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
 
   // MUI X Charts examples are React examples (no browser upgrade): the docs re-run each live. Sample real mark pixels:
   // hiding sdvplot's logos must change each logo's box (the image painted there), each bar's centre and points along
-  // each line must show the colour MUI wrote on the mark, and the dark example's lines must be the dark-mode palette.
+  // each line must show the color MUI wrote on the mark, and the dark example's lines must be the dark-mode palette.
   // Tabbing into the chart and pressing an arrow key must show MUI's own focus mark (why the gate lets MUI's keyboard
   // layer set outline:none).
   /** The teams each example draws a logo for, in the order MUI draws them (points, ticks, series). */
@@ -906,7 +904,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           (MUI_LOGOS[id] ?? []).map((t) => resolveSync(t, "nfl")),
         );
         for (const m of [...got.bars, ...got.lines]) {
-          expect(m.want, "MUI wrote a hex colour on the mark").toMatch(/^#[0-9a-f]{6}$/i);
+          expect(m.want, "MUI wrote a hex color on the mark").toMatch(/^#[0-9a-f]{6}$/i);
           const painted = m.points.some(([x, y]) =>
             pixels((x as number) - 2, (y as number) - 2, 5, 5).some((p) => near(p, hex(m.want), 24)),
           );
@@ -1001,7 +999,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
   // expectation comes from outside the dots: each team's centre from its data through the chart's own axes (two tick
   // rules give each axis' data-to-pixel line), and each line found by TanStack's series key (`margin:string:2:KC`, the
   // examples' line mark being "margin"), not by order. Then the logos' own pixels (hiding the dots' fill changes each logo box round that expected centre) and
-  // points along each line in its team's colour, the dark palette on the dark card.
+  // points along each line in its team's color, the dark palette on the dark card.
   const lastDiff = (team: string) => {
     const s = AFC_WEEKS_2024.find((w) => w.team === team);
     if (s === undefined) throw new Error(`no 2024 weeks for ${team}`);
@@ -1089,7 +1087,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
               },
             ];
           });
-          // each team's line by TanStack's series key, so a line in another team's colour cannot pass
+          // each team's line by TanStack's series key, so a line in another team's color cannot pass
           const lines = Object.fromEntries(
             ts.flatMap((team) => {
               const path = el.querySelector(
@@ -1153,13 +1151,13 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
         });
         const pixels = await shoot();
         if (!id.endsWith("scatter")) {
-          // each team's line is its colour in the shared team palette (for the dark card, the palette on #111827),
+          // each team's line is its color in the shared team palette (for the dark card, the palette on #111827),
           // taken from the recharts adapter: independent of the tanstack module under test
           const want = rechartsPalette("nfl", teams, variant === "dark" ? { background: "#111827" } : {});
           if (variant === "dark") expect(want).not.toEqual(rechartsPalette("nfl", teams));
           teams.forEach((team, i) => {
             const line = got.lines[team];
-            expect.soft(line?.stroke.toLowerCase(), `${team}'s line colour`).toBe(want[i]?.toLowerCase());
+            expect.soft(line?.stroke.toLowerCase(), `${team}'s line color`).toBe(want[i]?.toLowerCase());
             const painted = (line?.points ?? []).some(([x, y]) =>
               pixels((x as number) - 2, (y as number) - 2, 5, 5).some((p) => near(p, hex(want[i] ?? ""), 24)),
             );
@@ -1193,7 +1191,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
 
   // MUI X Data Grid examples (sdvtables/mui) are React examples too, re-run live by the docs. The grid shows exactly the
   // example's rows, in its sort order; each row's image is its own team's or player's (by id); hiding the images changes
-  // each image's box (real logo pixels); and a team-coloured row paints the fill dataGridProps worked out from the
+  // each image's box (real logo pixels); and a team-colored row paints the fill dataGridProps worked out from the
   // palette, under text that reads on it. The dark example's grid paints midnight's background and header.
   const byWins = [...STANDINGS].sort((a, b) => b.wins - a.wins);
   const byEpa = [...STANDINGS].sort(
@@ -1297,7 +1295,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
             header: head === null ? "" : getComputedStyle(head).backgroundColor,
           };
         }, want.field);
-        // a computed colour: rgb(r, g, b), or color(srgb r g b) in 0-1 (what Chromium gives a color-mix)
+        // a computed color: rgb(r, g, b), or color(srgb r g b) in 0-1 (what Chromium gives a color-mix)
         const rgb = (s: string) => {
           const n = (s.match(/[\d.]+/g) ?? []).map(Number);
           return (s.startsWith("color(srgb") ? n.map((v) => Math.round(v * 255)) : n).slice(0, 3);
@@ -1375,7 +1373,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
         if (want.fills !== undefined) {
           // MUI's own :hover and .Mui-selected rules must not replace a team fill: a hovered row and a selected row (the
           // class MUI puts on it) keep a shade of their fill, within 36 per channel (the shade moves at most 14% toward
-          // its text colour; MUI's own grey sat 57 to 82 away before the fix), with text at 4.5:1 or better
+          // its text color; MUI's own grey sat 57 to 82 away before the fix), with text at 4.5:1 or better
           const fills = want.fills();
           const state = async (i: number) =>
             grid
@@ -1423,7 +1421,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
 
   // AG Grid examples (sdvtables/aggrid): the grid shows exactly the example's rows (by AG Grid's row-id), in its sort
   // order; each row's image is its own team's (by id); hiding the images changes each image's box (real logo pixels); a
-  // team-coloured row paints the fill gridOptions worked out from the palette, to the grid's right edge, under text that
+  // team-colored row paints the fill gridOptions worked out from the palette, to the grid's right edge, under text that
   // reads on it, and AG Grid's hover and selected overlays paint exactly its shades of that fill.
   const agByWins = [...STANDINGS].sort((a, b) => b.wins - a.wins);
   const AG_GRIDS: Readonly<
@@ -1484,7 +1482,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
       stripe: "#f4f4f4", // savant's odd-row stripe
     },
   };
-  // a computed colour as [r, g, b]: rgb(r, g, b), or color(srgb r g b) in 0-1
+  // a computed color as [r, g, b]: rgb(r, g, b), or color(srgb r g b) in 0-1
   const agRgb = (s: string) => {
     const n = (s.match(/[\d.]+/g) ?? []).map(Number);
     return (s.startsWith("color(srgb") ? n.map((v) => Math.round(v * 255)) : n).slice(0, 3);
@@ -1607,7 +1605,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           expect(contrast(agCss(agRgb(r.ink)), f), `row ${r.id}'s text`).toBeGreaterThanOrEqual(4.5);
         });
         if (want.stripe !== undefined) {
-          // a striped theme: AG Grid's odd rows carry its stripe colour, and each odd team row's painted pixel above is
+          // a striped theme: AG Grid's odd rows carry its stripe color, and each odd team row's painted pixel above is
           // its team fill, not the stripe (checked against both: the fill is the expected one, and it is not the stripe)
           const odd = got.rows.filter((r) => r.odd);
           expect(odd.length, "AG Grid striped the odd rows").toBe(Math.floor(got.rows.length / 2));
@@ -1640,7 +1638,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
         });
         // AG Grid's hover and selected overlays: a hovered row, a selected one (the class AG Grid puts on it) and a
         // selected, hovered one paint exactly the opaque shades gridOptions set on the row (its accent tint would not),
-        // each the fill moved away from the text colour, so the text reads at least as well
+        // each the fill moved away from the text color, so the text reads at least as well
         const row = (i: number) => grid.locator(`.ag-row[row-index="${i}"]`);
         const spot = async (i: number) => {
           const r = got.rows[i];
@@ -1791,12 +1789,12 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
   });
 
   // MapLibre GL JS examples (sdvplot/maplibre). The basemap never reaches the network: every OpenFreeMap request is
-  // answered here (`stubOpenFreeMap`), a stand-in style with the style's own background colour and an empty source
+  // answered here (`stubOpenFreeMap`), a stand-in style with the style's own background color and an empty source
   // carrying OpenFreeMap's credit, no tiles. On it: each team's logo sits at its own stadium or airport, projected
   // through the map (`map.project`) and read back from the map (`queryRenderedFeatures`); hiding the logos changes each
   // logo's box (real logo pixels), and the pixels there are that team's logo image, not another's; each route leg is
-  // found by its feature id at its midpoint and painted in its team's colour there; each deck.gl arc, drawn alone,
-  // leaves home in its team's source colour and lands in its target colour; the credit shows.
+  // found by its feature id at its midpoint and painted in its team's color there; each deck.gl arc, drawn alone,
+  // leaves home in its team's source color and lands in its target color; the credit shows.
   const STADIUM_IDS = new Set(EXAMPLES.filter((e) => e.id.startsWith("sdvplot/maplibre/")).map((e) => e.id));
   const airportOf = (team: string) =>
     NFL_AIRPORTS.find((a) => a.team === team) as (typeof NFL_AIRPORTS)[number];
@@ -1856,7 +1854,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
   });
 
   test.each(Object.keys(MAPS))(
-    "%s re-runs live on a local basemap: logos at their venues, real logo pixels, route colours by feature id",
+    "%s re-runs live on a local basemap: logos at their venues, real logo pixels, route colors by feature id",
     async (id) => {
       const entry = EXAMPLES.find((e) => e.id === id);
       const spec = MAPS[id];
@@ -2043,7 +2041,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           if (overlapped) return;
           identified++;
           const [x0, y0] = [Math.round(cx - w / 2), Math.round(cy - spec.px / 2)];
-          // compared at a quarter of the size, and over offsets of up to 2 px: the logo's own colours decide, not where
+          // compared at a quarter of the size, and over offsets of up to 2 px: the logo's own colors decide, not where
           // MapLibre or deck.gl rounded its edge to
           const S = 4;
           const [sw, sh] = [Math.ceil(w / S), Math.ceil(spec.px / S)];
@@ -2093,7 +2091,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
 
         if (id.endsWith("road-trips")) {
           // each leg by its feature id, at the middle of its line (a straight line on the flat map): the map has that
-          // feature there, and the pixel is the colour of the leg drawn on top there, its team's primary colour
+          // feature there, and the pixel is the color of the leg drawn on top there, its team's primary color
           const ends = await project(TRIPS.flatMap((t) => [t.from, t.to]));
           const homes = at;
           let checked = 0;
@@ -2126,7 +2124,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
             checked++;
           }
           expect(checked, "most legs are checked").toBeGreaterThanOrEqual(12);
-          // and the two teams' colours differ, so a leg in the other team's colour fails
+          // and the two teams' colors differ, so a leg in the other team's color fails
           expect(teamColorsSync("nfl", ["KC"])[0]).not.toBe(teamColorsSync("nfl", ["PHI"])[0]);
         }
         if (deck) {
@@ -2145,7 +2143,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           const corner = bare(4, (size[1] as number) - 5, 1, 1)[0] ?? [];
           expect(near(corner, hex("#0c0c0c"), 2), `the dark basemap, got ${corner}`).toBe(true);
           // each arc alone (the example's own layer, cloned with that one row, through the overlay's setProps): where it
-          // leaves its home airport it is its team's source colour, where it lands its target colour, both from the
+          // leaves its home airport it is its team's source color, where it lands its target color, both from the
           // shared palette on the dark background (worked out here through the recharts adapter, not ./deckgl)
           const src = rechartsPalette("nfl", ["KC", "PHI"], { background: "#0c0c0c" });
           const tgt = rechartsPalette("nfl", ["KC", "PHI"], { background: "#0c0c0c", which: "secondary" });
@@ -2171,7 +2169,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
             }, i);
             await settle();
             const one = await shoot();
-            // the arc's most saturated pixel within 8 px of an end (its own colour, not an edge blended into the map)
+            // the arc's most saturated pixel within 8 px of an end (its own color, not an edge blended into the map)
             const endColor = ([x, y]: [number, number]) => {
               const near8 = one(x - 8, y - 8, 17, 17).filter((p, k) => {
                 const q = bare(x - 8, y - 8, 17, 17)[k] ?? [];
@@ -2396,8 +2394,8 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
   // Mosaic: DuckDB-WASM runs in the page from the site's own files, and nothing leaves the docs server (this check
   // caught DuckDB fetching its Parquet reader from extensions.duckdb.org: the example now hands DuckDB CSV). Brushing
   // the EPA histogram (a real drag) filters the team bars and the table to exactly the plays a plain filter of
-  // nflPlays2024() gives for the brushed range, and every bar is drawn at its count, in its team's palette colour.
-  test("sdvplot/mosaic/nfl-plays-epa-crossfilter: local files only; the brush filters the bars and the table to the plays in its range; team-coloured bars", async () => {
+  // nflPlays2024() gives for the brushed range, and every bar is drawn at its count, in its team's palette color.
+  test("sdvplot/mosaic/nfl-plays-epa-crossfilter: local files only; the brush filters the bars and the table to the plays in its range; team-colored bars", async () => {
     const id = "sdvplot/mosaic/nfl-plays-epa-crossfilter";
     const entry = EXAMPLES.find((e) => e.id === id);
     if (entry === undefined) throw new Error(`${id} is not in the registry`);
@@ -2478,15 +2476,15 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           .locator(".sdv-live-output table tbody tr")
           .evaluateAll((trs) => trs.map((tr) => tr.querySelector("td")?.textContent ?? ""));
       const hex = (s: string) => [1, 3, 5].map((i) => Number.parseInt(s.slice(i, i + 2), 16));
-      /** Every bar's fill is its team's palette colour; each at least `min` px wide is painted so at its middle. */
-      const colours = async (rows: Awaited<ReturnType<typeof drawn>>, min: number) => {
+      /** Every bar's fill is its team's palette color; each at least `min` px wide is painted so at its middle. */
+      const colors = async (rows: Awaited<ReturnType<typeof drawn>>, min: number) => {
         const shot = await loadImage(await bars.screenshot());
         const ctx = createCanvas(shot.width, shot.height).getContext("2d");
         ctx.drawImage(shot, 0, 0);
         let checked = 0;
         for (const r of rows) {
           const want = colorOf.get(r.team) ?? "";
-          expect(r.fill, `${r.team}'s bar is its palette colour`).toBe(want);
+          expect(r.fill, `${r.team}'s bar is its palette color`).toBe(want);
           if (r.width < min) continue;
           const px = ctx.getImageData(
             Math.round(r.x + r.width / 2),
@@ -2506,7 +2504,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
 
       // before brushing: a bar per offence, each drawn at that team's number of plays
       await expect.poll(async () => counts(await drawn()), { timeout: 15_000 }).toEqual(countBy(plays));
-      expect(await colours(await drawn(), 4), "all 32 bars sampled").toBe(32);
+      expect(await colors(await drawn(), 4), "all 32 bars sampled").toBe(32);
 
       // brush the histogram with the mouse, from EPA 4.5 to the end of its x axis
       const box = await hist.boundingBox();
@@ -2542,7 +2540,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
       await expect
         .poll(async () => (await tableIds()).sort(), { timeout: 15_000 })
         .toEqual(inBrush.map((p) => p.play).sort());
-      expect(await colours(await drawn(), 4), "brushed bars wide enough to sample").toBeGreaterThan(0);
+      expect(await colors(await drawn(), 4), "brushed bars wide enough to sample").toBeGreaterThan(0);
 
       // nothing left the docs server: the page and DuckDB's worker and WebAssembly module all came from it
       expect(asked.filter((u) => new URL(u).origin !== base)).toEqual([]);
@@ -2562,7 +2560,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
   });
 
   // Perspective (sdvplot/perspective): the engine and the viewer are WebAssembly served from the docs' own files, and
-  // nothing leaves the docs server. Every expectation is worked out here from the shared data, with the colours from
+  // nothing leaves the docs server. Every expectation is worked out here from the shared data, with the colors from
   // the Recharts adapter's palette (the shared palette by another path: every team here resolves, none repeats), and
   // checked against what Perspective painted: the grid's computed cell fills and screenshot pixels, the chart's WebGL
   // pixels, and the streamed table's own size and aggregates.
@@ -2618,7 +2616,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
     epa: t.off_epa / t.off_plays,
   }));
 
-  test("sdvplot/perspective/nfl-offense-datagrid: local files only; each team's cell is filled with its colour, computed and painted, in the rows' order; EPA to 3 decimals; logos as links", async () => {
+  test("sdvplot/perspective/nfl-offense-datagrid: local files only; each team's cell is filled with its color, computed and painted, in the rows' order; EPA to 3 decimals; logos as links", async () => {
     const id = "sdvplot/perspective/nfl-offense-datagrid";
     await loadLeague("nfl");
     const order = [...offence].sort((a, b) => b.epa - a.epa);
@@ -2670,12 +2668,12 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
       expect([...seen.keys()].sort(), "every team's row").toEqual(sorted);
       for (const t of order) {
         const r = seen.get(t.team);
-        expect(rgbHex(r?.fill ?? ""), `${t.team}'s cell is filled with its colour`).toBe(colorOf.get(t.team));
+        expect(rgbHex(r?.fill ?? ""), `${t.team}'s cell is filled with its color`).toBe(colorOf.get(t.team));
         // plays as typed, EPA per play to 3 decimals, and the logo's URL as a link
         expect([r?.plays, r?.epa]).toEqual([String(t.plays), t.epa.toFixed(3)]);
         expect(r?.href).toBe(logoUrlSync(t.team, "nfl"));
       }
-      // painted: a pixel inside each drawn team cell, in its padding left of the text, is the cell's colour
+      // painted: a pixel inside each drawn team cell, in its padding left of the text, is the cell's color
       const cells = viewer.locator("perspective-viewer-datagrid regular-table tbody tr td:first-of-type");
       let painted = 0;
       for (let i = 0; i < (await cells.count()); i++) {
@@ -2705,7 +2703,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
     }
   });
 
-  test("sdvplot/perspective/nfl-offense-datagrid-themed: local files only; each number painted in the theme's sign colour (its gradient's ends), in its numeric face; the grid in the body face; each team's cell keeps its colour", async () => {
+  test("sdvplot/perspective/nfl-offense-datagrid-themed: local files only; each number painted in the theme's sign color (its gradient's ends), in its numeric face; the grid in the body face; each team's cell keeps its color", async () => {
     const id = "sdvplot/perspective/nfl-offense-datagrid-themed";
     // expected from the registry, not from the config under test: Perspective 5.5.1 paints a positive number in the
     // fg_color gradient's last stop and a negative one in its first (viewer-datagrid's restore.ts end_records and
@@ -2729,7 +2727,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           ? t.off_epa / t.off_plays
           : t.def_epa / t.def_plays;
     };
-    const signColour = (v: number) => (v > 0 ? pos : neg);
+    const signColor = (v: number) => (v > 0 ? pos : neg);
     const NUMBERS = ["plays", "epa_per_play", "def_epa_per_play"] as const;
     /** A CSS font-family list's first family, unquoted. */
     const firstFace = (css: string) => (css.split(",")[0] ?? "").trim().replace(/^["']|["']$/g, "");
@@ -2737,7 +2735,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
     try {
       const figure = await openPerspective(page, id);
       const viewer = figure.locator("perspective-viewer");
-      /** The grid's font, and its drawn rows: the team cell's fill and face, each number cell's colour and face. */
+      /** The grid's font, and its drawn rows: the team cell's fill and face, each number cell's color and face. */
       const drawn = () =>
         viewer.evaluate((v, numbers) => {
           const grid = v.querySelector("perspective-viewer-datagrid");
@@ -2793,7 +2791,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           .toBe(end ? order.at(-1)?.team : order[first - 1]?.team);
         for (const r of (await drawn()).rows) seen.set(r.team, r);
         // painted: each visible number cell's inkiest pixel (the one farthest from the cell's padding) is its sign's
-        // colour, and nearer it than the other sign's
+        // color, and nearer it than the other sign's
         const rows = viewer.locator("perspective-viewer-datagrid regular-table tbody tr");
         for (let i = 0; i < (await rows.count()); i++) {
           const tr = rows.nth(i);
@@ -2820,14 +2818,14 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
             let ink = 0;
             for (let k = 0; k < px.length; k += 4) if (dist(k, bg) > dist(ink, bg)) ink = k;
             const v = value(team, col);
-            const want = signColour(v);
+            const want = signColor(v);
             const other = v > 0 ? neg : pos;
             const got = [...px.slice(ink, ink + 3)];
-            // an antialiased glyph pixel is the text colour blended over the padding: bg + a * (colour - bg) on all
+            // an antialiased glyph pixel is the text color blended over the padding: bg + a * (color - bg) on all
             // three channels with one a. Thin strokes may cover no pixel whole (Linux CI drew #327835 as 89,146,91,
-            // an 81% blend), so the check is that the inkiest pixel is such a blend of its sign's colour (one a for
+            // an 81% blend), so the check is that the inkiest pixel is such a blend of its sign's color (one a for
             // every channel, at least 40% ink) and fits it better than the other sign's; the grid's default dark text
-            // or the other sign's colour fits no single a
+            // or the other sign's color fits no single a
             const blend = (c: number[]) => {
               const d = [0, 1, 2].map((ch) => (bg[ch] as number) - (c[ch] as number));
               const p = [0, 1, 2].map((ch) => (bg[ch] as number) - (px[ink + ch] as number));
@@ -2849,13 +2847,11 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
       expect([...seen.keys()].sort(), "every team's row").toEqual(sorted);
       for (const t of order) {
         const r = seen.get(t.team);
-        expect(rgbHex(r?.fill ?? ""), `${t.team}'s cell is filled with its colour`).toBe(colorOf.get(t.team));
+        expect(rgbHex(r?.fill ?? ""), `${t.team}'s cell is filled with its color`).toBe(colorOf.get(t.team));
         expect(firstFace(r?.teamFace ?? ""), `${t.team}'s cell is in the body face`).toBe(body);
         for (const n of r?.numbers ?? []) {
           const v = value(t.team, n.col);
-          expect(rgbHex(n.color), `${t.team} ${n.col} (${n.text}) is coloured by its sign`).toBe(
-            signColour(v),
-          );
+          expect(rgbHex(n.color), `${t.team} ${n.col} (${n.text}) is colored by its sign`).toBe(signColor(v));
           expect(firstFace(n.face), `${t.team} ${n.col} is in the numeric face`).toBe(numeric);
         }
       }
@@ -2872,10 +2868,10 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
 
   type Box = { x0: number; x1: number; y0: number; y1: number };
   /**
-   * A Perspective bar chart split by team, checked by its WebGL pixels: each palette colour's pixels are boxed (the
+   * A Perspective bar chart split by team, checked by its WebGL pixels: each palette color's pixels are boxed (the
    * legend's columns left out); the theme's background fills most of the canvas; pixels per unit come from all the
    * bars, and each team's bar of at least 8 px must be its own value tall at that scale (within 3 px), in its own
-   * colour; the bars stand on one zero line; and left to right they are the teams in sorted order.
+   * color; the bars stand on one zero line; and left to right they are the teams in sorted order.
    */
   async function checkTeamBars(
     canvas: ReturnType<Page["locator"]>,
@@ -2955,7 +2951,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
     const byX = [...box.entries()].sort((a, b) => a[1].x0 - b[1].x0).map(([i]) => sorted[i]);
     expect(byX).toEqual(drawnTeams);
   }
-  test("sdvplot/perspective/nfl-epa-split-bars-dark: local files only; each team's bar is drawn in its colour on Pro Dark, at its place on the axis, as tall as its EPA per play", async () => {
+  test("sdvplot/perspective/nfl-epa-split-bars-dark: local files only; each team's bar is drawn in its color on Pro Dark, at its place on the axis, as tall as its EPA per play", async () => {
     const id = "sdvplot/perspective/nfl-epa-split-bars-dark";
     await loadLeague("nfl");
     const sorted = offence.map((r) => r.team).sort();
@@ -2978,7 +2974,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
     }
   });
 
-  test("sdvplot/perspective/nfl-plays-streaming: local files only; every week's batch lands whole, the table growing to each running total and ending at every play; each offence's bar is its EPA total, in its colour", async () => {
+  test("sdvplot/perspective/nfl-plays-streaming: local files only; every week's batch lands whole, the table growing to each running total and ending at every play; each offence's bar is its EPA total, in its color", async () => {
     const id = "sdvplot/perspective/nfl-plays-streaming";
     await loadLeague("nfl");
     const plays = await nflPlays2024();
@@ -3034,7 +3030,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
       });
       expect(Object.keys(sums).sort()).toEqual(sorted);
       for (const [team, want] of epaBy) expect(Math.abs((sums[team] ?? 0) - want), team).toBeLessThan(1e-6);
-      // drawn: each offence's bar in its own colour, as tall as its EPA total
+      // drawn: each offence's bar in its own color, as tall as its EPA total
       const canvas = figure.locator("perspective-viewer canvas.webgl-canvas");
       await checkTeamBars(canvas, { sorted, palette, value: epaBy, background: "#ffffff", minChecked: 24 });
       servedLocally(asked);
@@ -3052,7 +3048,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
   // and drops the note that plotly.js draws the figure here.
   // Unovis examples (sdvplot/unovis): Unovis itself draws each node and flow. What each drew is matched to the datum d3
   // bound to it, so every flow and link is checked by its own ids. Every expectation here is worked out in the test
-  // from the shared data, with colours from the recharts adapter's palette (independent of the unovis module), and
+  // from the shared data, with colors from the recharts adapter's palette (independent of the unovis module), and
   // checked against REAL pixels: a flow's or a link's middle, a node's ring, and each image's box with the images
   // hidden and shown.
   const SANKEY_BAND = (y: number) =>
@@ -3069,9 +3065,9 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
         links: readonly [key: string, team: string][];
         /** Graph nodes: each node's id and the image its icon must show. */
         images?: () => readonly [id: string, href: string][];
-        /** Graph nodes: each node's id and team (its ring's colour). */
+        /** Graph nodes: each node's id and team (its ring's color). */
         rings?: readonly [id: string, team: string][];
-        /** Sankey nodes in a team's colour: each node's id and team. */
+        /** Sankey nodes in a team's color: each node's id and team. */
         teamNodes?: readonly [id: string, team: string][];
       }
     >
@@ -3127,7 +3123,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
     },
   };
   test.each(EXAMPLES.filter((e) => e.id.startsWith("sdvplot/unovis/")).map((e) => e.id))(
-    "%s re-runs live: Unovis draws exactly its nodes and flows, each in its team's colour, with real image pixels",
+    "%s re-runs live: Unovis draws exactly its nodes and flows, each in its team's color, with real image pixels",
     async (id) => {
       const entry = EXAMPLES.find((e) => e.id === id);
       const spec = UNOVIS[id];
@@ -3192,7 +3188,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
             return { x: sx - box.left, y: sy - box.top };
           };
           const data = (e: Element) => (e as unknown as { __data__: D }).__data__;
-          // Chromium reads a style colour back as rgb(r, g, b): as #rrggbb
+          // Chromium reads a style color back as rgb(r, g, b): as #rrggbb
           const toHex = (c: string) => {
             const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);
             return m === null
@@ -3202,7 +3198,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
                   .map((v) => Number(v).toString(16).padStart(2, "0"))
                   .join("")}`;
           };
-          // flows (Sankey) and links (Graph): ids, colour, and five points along the middle
+          // flows (Sankey) and links (Graph): ids, color, and five points along the middle
           const links = [
             ...el.querySelectorAll(
               "path[class*=visible], g[class*=g-link] > path[class*=-link]:not([class*=support]):not([class*=band])",
@@ -3243,7 +3239,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
               points,
             };
           });
-          // graph nodes: id, ring colour and a point on the ring, the icon's image and its box
+          // graph nodes: id, ring color and a point on the ring, the icon's image and its box
           const nodes = [...el.querySelectorAll("g[class*=g-node]")].map((g) => {
             const shape = g.querySelector("circle[class*=node-shape]") as SVGCircleElement;
             const use = g.querySelector("use") as SVGUseElement | null;
@@ -3291,13 +3287,13 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
         const hex = (s: string) => [1, 3, 5].map((i) => Number.parseInt(s.slice(i, i + 2), 16));
         const near = (a: number[], b: number[], d: number) =>
           [0, 1, 2].every((c) => Math.abs((a[c] ?? 0) - (b[c] ?? 0)) <= d);
-        // exactly the example's links, each once, each in its own team's colour (the shared palette)
+        // exactly the example's links, each once, each in its own team's color (the shared palette)
         expect(got.links.map((l) => l.key).sort(), "every flow or link, by its ids, and no other").toEqual(
           spec.links.map(([k]) => k).sort(),
         );
         for (const l of got.links)
-          expect.soft(l.color, `${l.key}'s colour`).toBe(colorOf(l.key.split(">")[2] as string));
-        // real pixels: at one of five points along a link's middle, its pixel is its colour over what is under it
+          expect.soft(l.color, `${l.key}'s color`).toBe(colorOf(l.key.split(">")[2] as string));
+        // real pixels: at one of five points along a link's middle, its pixel is its color over what is under it
         // (Unovis draws flows half transparent), what is under it read with the links hidden
         const shown = await shoot();
         await svg.evaluate((el) => {
@@ -3311,13 +3307,13 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
         });
         let painted = 0;
         for (const l of got.links) {
-          // the expected team's colour, not the attribute read back: a link painted in another team's colour fails
+          // the expected team's color, not the attribute read back: a link painted in another team's color fails
           const c = hex(colorOf(l.key.split(">")[2] as string));
           const seen = l.points.map((p) => {
             const [a] = shown(p.x, p.y);
             const [b] = under(p.x, p.y);
-            // one, two or three layers of this team's colour: half-transparent flows of one team stack where they
-            // overlap (two PHI flows read 0.75 PHI on CI), and that is still this team's colour, not another's
+            // one, two or three layers of this team's color: half-transparent flows of one team stack where they
+            // overlap (two PHI flows read 0.75 PHI on CI), and that is still this team's color, not another's
             const blends = [1, 2, 3].map((k) => {
               const w = 1 - (1 - l.alpha) ** k;
               return c.map((v, i) => w * v + (1 - w) * ((b ?? [])[i] ?? 0));
@@ -3331,16 +3327,16 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
               `${id}: ${l.key} has no pixel of ${l.color}: ${JSON.stringify(seen[0])} alpha ${l.alpha}`,
             );
         }
-        console.log(`${id}: ${painted} of ${got.links.length} links painted in their colour`);
+        console.log(`${id}: ${painted} of ${got.links.length} links painted in their color`);
         // a link can cross under a node, a label or another link at all five points. In every run so far exactly one
         // link per example missed (27/28, 8/9, 16/17), each under a node or a label: all but one must show. Two wrong
         // links in the dark example (its background dropped: BUF and DEN) already fail this. Soft, so the node checks
         // below still run and report.
         expect
-          .soft(painted, "links whose middle pixels are their team's colour")
+          .soft(painted, "links whose middle pixels are their team's color")
           .toBeGreaterThanOrEqual(got.links.length - 1);
         if (spec.rings !== undefined && spec.images !== undefined) {
-          // exactly the example's nodes; each ring its team's colour, in its pixels; each icon its own image
+          // exactly the example's nodes; each ring its team's color, in its pixels; each icon its own image
           expect(got.nodes.map((v) => v.id).sort(), "every node, by id").toEqual(
             spec.rings.map(([v]) => v).sort(),
           );
@@ -3377,7 +3373,7 @@ describe.skipIf(process.env.SDV_RENDER_TESTS !== "1")("browser upgrades on the b
           });
         }
         if (spec.teamNodes !== undefined) {
-          // each team's node bar: its fill, and its pixels, are the expected team colour over what is under it
+          // each team's node bar: its fill, and its pixels, are the expected team color over what is under it
           await svg.evaluate((el) => {
             for (const r of el.querySelectorAll("rect[class*=-node]"))
               (r as SVGElement).style.visibility = "hidden";

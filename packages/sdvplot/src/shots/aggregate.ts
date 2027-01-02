@@ -140,8 +140,8 @@ export function binShots(shots: readonly ShotRow[], cell: number | BinnerOptions
 }
 
 /**
- * League attempts behind a cell's league rate before it falls back to the zone, and the colour prior: one number for
- * both (aggregate.ts:106-110). It is blazing-the-nets' tunable, set in its commit 25c3ab9f ("shrunk colours"), not a
+ * League attempts behind a cell's league rate before it falls back to the zone, and the color prior: one number for
+ * both (aggregate.ts:106-110). It is blazing-the-nets' tunable, set in its commit 25c3ab9f ("shrunk colors"), not a
  * derived or measured constant; `cellsVsLeague`'s `minLeague`, `shrunkDiff`'s `k` and `signaturePoints`' `prior`
  * override it per call.
  */
@@ -149,7 +149,7 @@ export const LEAGUE_PRIOR_ATTEMPTS = 25;
 
 /**
  * FG% minus the league rate `league`, shrunk toward it by a `k`-attempt prior: `(makes + k*L)/(attempts + k) - L`
- * (aggregate.ts:112-119). `k = 0` is the raw difference (blazing-the-nets `master`). For colour, not labels.
+ * (aggregate.ts:112-119). `k = 0` is the raw difference (blazing-the-nets `master`). For color, not labels.
  *
  * @example
  * ```ts
@@ -296,7 +296,7 @@ function quantile(values: readonly number[], p: number): number | undefined {
 }
 
 /**
- * Frequency size for each cell (the dual encoding's size half; colour is `diffScale`), on the lattice's full cell
+ * Frequency size for each cell (the dual encoding's size half; color is `diffScale`), on the lattice's full cell
  * size `R` (a square's side, or a hexagon's radius; pass the index itself: `sizeCells(cells, index)`).
  * `"sqrt-p95"` (default, `main` `hexShotChart.ts:65-81`): a sqrt scale of attempts, capped at the 95th percentile of
  * all the cells so one busy rim cell does not shrink the rest; area follows attempts for either shape.

@@ -12,7 +12,7 @@ import {
 } from "../../vendor/shadcn/chart.js";
 
 export const meta = {
-  title: "shadcn/ui, dark: the AFC West's running 2024 point differential, the dark theme's team colours",
+  title: "shadcn/ui, dark: the AFC West's running 2024 point differential, the dark theme's team colors",
   tags: ["react", "shadcn", "recharts", "teamChartConfig", "dark", "nfl"],
 } satisfies ExampleMeta;
 
@@ -23,7 +23,7 @@ const west = TEAMS.map((team) => {
   if (t === undefined) throw new Error(`${team} is not in AFC_WEEKS_2024`);
   return t;
 });
-// each team's `theme.dark` colour reads on shadcn's dark card (3:1): Denver's navy and the Raiders' black are lifted
+// each team's `theme.dark` color reads on shadcn's dark card (3:1): Denver's navy and the Raiders' black are lifted
 const { config, keys } = teamChartConfig("nfl", TEAMS);
 const rows = Array.from({ length: 18 }, (_, w) => ({
   week: w + 1,

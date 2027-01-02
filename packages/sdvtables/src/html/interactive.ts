@@ -11,7 +11,7 @@ export function tableRenderOptions<Row>(table: Table<Row>): RenderOptions {
     sort: table.state.sort,
     hidden: table.state.hidden,
     selected: new Set(table.rows.flatMap((r, i) => (sel.has(table.rowId(r)) ? [i] : []))),
-    // Always the full source rows, so colours, legends, outlier limits and row-accent palettes hold still
+    // Always the full source rows, so colors, legends, outlier limits and row-accent palettes hold still
     // while the user pages, types, sorts or brushes, and index row selectors mean source rows
     domainRows: table.allRows,
     // A selectable grid whose one tab stop is the cursor row

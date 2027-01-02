@@ -9,11 +9,11 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Chart.js: Super Bowl LIX win probability in the matchup's two colours, logos watermarked (a PNG in Node)",
+    "Chart.js: Super Bowl LIX win probability in the matchup's two colors, logos watermarked (a PNG in Node)",
   tags: ["node", "network", "chartjs", "matchupColors", "logoWatermarks", "loadImage", "png", "nfl"],
 } satisfies ExampleMeta;
 
-// Two colours that read apart and on a light page: Philadelphia (home) first, as on Game on Paper.
+// Two colors that read apart and on a light page: Philadelphia (home) first, as on Game on Paper.
 const { light } = await matchupColors("PHI", "KC", { league: "nfl" });
 const [phi, kc] = light;
 const line = (label: string, color: string, wp: (p: number) => number) => ({

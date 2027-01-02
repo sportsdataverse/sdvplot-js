@@ -47,7 +47,7 @@ export async function loadLeague(league: League): Promise<LeagueData> {
   if (!p) {
     p = loaders[league]().then(
       (raw) => {
-        // Python `_index.team_table`: the rows palettes, colours, tables and every team listing read
+        // Python `_index.team_table`: the rows palettes, colors, tables and every team listing read
         const d = raw.teams.every(isTeam) ? raw : { ...raw, teams: raw.teams.filter(isTeam) };
         allRows.set(league, raw.teams);
         loaded.set(league, d);

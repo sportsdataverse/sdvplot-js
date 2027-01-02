@@ -41,7 +41,7 @@ export async function replay(el: HTMLElement, ms = 100): Promise<() => void> {
     minutes.push(play.minute);
     phi.push(play.home_wp);
     kc.push(1 - play.home_wp);
-    // the append is uPlot's own: the team colours live in the options, and the logos move with the data
+    // the append is uPlot's own: the team colors live in the options, and the logos move with the data
     u.setData([minutes, phi, kc]);
   }, ms);
   return () => {

@@ -7,26 +7,26 @@ import type { IdSystem, League, SeasonInput, TeamId, Which } from "../types.js";
 
 /** `teamColorPalette` options. */
 export interface ThreeColorOptions {
-  /** "primary" (default) or "secondary": the team colour each team gets. */
+  /** "primary" (default) or "secondary": the team color each team gets. */
   which?: Which;
   season?: SeasonInput;
   idSystem?: IdSystem;
-  /** The colour of a team that does not resolve. Default "#808080". */
+  /** The color of a team that does not resolve. Default "#808080". */
   fallback?: string;
   /**
-   * The scene's background (what the colours are seen against, such as the surface under them). Given, a colour under
-   * 3:1 contrast against it is swapped for the team's other colour, else moved towards white (on a dark background)
-   * or black (a light one) until it reads; a colour that would then sit too close to an earlier team's (CIE76 ΔE under
-   * 20) takes the team's other colour, or the nearest colour to its own that is distinct and still reads; failing that
+   * The scene's background (what the colors are seen against, such as the surface under them). Given, a color under
+   * 3:1 contrast against it is swapped for the team's other color, else moved towards white (on a dark background)
+   * or black (a light one) until it reads; a color that would then sit too close to an earlier team's (CIE76 ΔE under
+   * 20) takes the team's other color, or the nearest color to its own that is distinct and still reads; failing that
    * it is kept, with one warning. A team that does not resolve keeps `fallback` and stays out of that search.
    */
   background?: string;
 }
 
 /**
- * One colour per team, in order, for each team's mesh material (a `Trajectory`'s `color`, a `MeshBasicMaterial`'s
- * `color`). With `background`, every colour keeps 3:1 contrast against it (dark mode) and the teams aim to stay
- * distinct (when they cannot, it keeps the readable colour and warns once). A team listed twice gets one colour.
+ * One color per team, in order, for each team's mesh material (a `Trajectory`'s `color`, a `MeshBasicMaterial`'s
+ * `color`). With `background`, every color keeps 3:1 contrast against it (dark mode) and the teams aim to stay
+ * distinct (when they cannot, it keeps the readable color and warns once). A team listed twice gets one color.
  *
  * @example
  * ```ts
@@ -53,7 +53,7 @@ export function teamColorPalette(
   const co = { ...season, idSystem: "team_id" as const };
   const main = colorList(league, known, { ...co, which });
   const other = colorList(league, known, { ...co, which: which === "primary" ? "secondary" : "primary" });
-  // a team with no `which` colour (often no secondary) takes its other colour, then the fallback
+  // a team with no `which` color (often no secondary) takes its other color, then the fallback
   let colors = main.map((c, i) => hex6(c ?? other[i] ?? fallback, { dropAlpha: true }));
   if (o.background !== undefined) colors = teamPalette(colors, other, hex6(o.background), known);
   const by = new Map(known.map((id, i) => [id, colors[i] as string]));
@@ -63,7 +63,7 @@ export function teamColorPalette(
 /** A point in world units: `[x, y, z]`, z up. */
 export type Point3 = readonly [x: number, y: number, z: number];
 type P3 = Point3;
-/** `trajectoryTube` options: the radius in world units, and either a colour or a team. */
+/** `trajectoryTube` options: the radius in world units, and either a color or a team. */
 export interface TrajectoryTubeOptions extends Omit<ThreeColorOptions, "fallback"> {
   /**
    * The tube's radius in world units: the points' own units (feet for a pitch over a baseball field), not px. Three.js
@@ -72,12 +72,12 @@ export interface TrajectoryTubeOptions extends Omit<ThreeColorOptions, "fallback
   radius: number;
   /** Vertices round each ring, 3 or more. Default 12. */
   radialSegments?: number;
-  /** The tube's colour, `#rrggbb`. Give this or `team` and `league`. */
+  /** The tube's color, `#rrggbb`. Give this or `team` and `league`. */
   color?: string;
-  /** The team whose colour the tube takes (abbreviation, name or id), with `league`. */
+  /** The team whose color the tube takes (abbreviation, name or id), with `league`. */
   team?: unknown;
   league?: League;
-  /** The colour of a team that does not resolve. Default "#808080". */
+  /** The color of a team that does not resolve. Default "#808080". */
   fallback?: string;
 }
 /** A tube mesh, ready for a three.js `BufferGeometry` (world units). */
@@ -88,7 +88,7 @@ export interface TubeMesh {
   normals: Float32Array;
   /** Three vertex indices per triangle, counter-clockwise seen from outside the tube. */
   indices: Uint32Array;
-  /** The tube's colour, `#rrggbb` (sRGB, as a three.js `Color` takes it). */
+  /** The tube's color, `#rrggbb` (sRGB, as a three.js `Color` takes it). */
   color: string;
   radius: number;
   /** The path's length, world units. */
@@ -113,9 +113,9 @@ const unit = (a: P3): P3 => {
  * units: ready for `new BufferGeometry()` in three.js, or the `<Trajectory>` component in `sdvplot/react` for
  * react-three-fiber. The tube is `radius` round (world units, not px), one ring of `radialSegments` vertices at each
  * point, the rings turned along the path without twisting (each ring's frame is the last one's, carried along: a
- * parallel-transport frame), with open ends. Its colour is `color`, or the team's (`team` and `league`; `background`
- * makes it read against the scene, as `teamColorPalette` does); draw it with that colour unlit and not tone-mapped
- * (`MeshBasicMaterial`, `toneMapped: false`) to show the team's colour as it is. A repeated point is skipped.
+ * parallel-transport frame), with open ends. Its color is `color`, or the team's (`team` and `league`; `background`
+ * makes it read against the scene, as `teamColorPalette` does); draw it with that color unlit and not tone-mapped
+ * (`MeshBasicMaterial`, `toneMapped: false`) to show the team's color as it is. A repeated point is skipped.
  *
  * @example
  * ```ts

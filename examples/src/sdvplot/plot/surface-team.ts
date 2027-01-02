@@ -4,16 +4,16 @@ import { SURFACES, SURFACE_BASE, colorUpdates, surface } from "@sportsdataverse/
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "A field in team colours",
+  title: "A field in team colors",
   tags: ["plot", "surface", "colorUpdates", "nfl"],
 } satisfies ExampleMeta;
 
 await loadLeague("nfl");
 const red = teamColorsSync("nfl", "KC") ?? SURFACE_BASE.football;
 const gold = teamColorsSync("nfl", "KC", { which: "secondary" }) ?? SURFACE_BASE.football;
-// What `team` paints, keyed by sporty colour key: both end zones in the primary colour.
+// What `team` paints, keyed by sporty color key: both end zones in the primary color.
 const painted = colorUpdates("football", red, gold);
-// colorUpdates overrides any key on top of that: here the defensive end zone takes the secondary colour.
+// colorUpdates overrides any key on top of that: here the defensive end zone takes the secondary color.
 const field = surface("nfl", { team: "KC", colorUpdates: { defensive_endzone: gold }, centerLogo: true });
 
 export default Plot.plot({

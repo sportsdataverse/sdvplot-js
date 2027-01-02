@@ -44,7 +44,7 @@ export interface SignaturePoint {
   readonly fgPct: number | null;
   readonly leagueFgPct: number | null;
   readonly share: number;
-  /** The colour value: `shrunkDiff(makes, attempts, league, prior)`, null in a gap. */
+  /** The color value: `shrunkDiff(makes, attempts, league, prior)`, null in a gap. */
   readonly colourDiff: number | null;
 }
 
@@ -56,13 +56,13 @@ export interface SignatureOptions {
   smooth?: boolean;
   /** No ribbon past the last bin with this many attempts, nor where the effective attempts fall below it; default 5 (`:19-21`). */
   minAttempts?: number;
-  /** Colour prior in attempts (`shrunkDiff` k); default 25. 0 = the raw difference (`master`). */
+  /** Color prior in attempts (`shrunkDiff` k); default 25. 0 = the raw difference (`master`). */
   prior?: number;
 }
 
 /**
  * The shooting signature's samples: FG% from separately kernel-summed makes and attempts (a stretch with no
- * shots is a gap, never 0%), the smoothed league FG% and shot share, and the shrunk colour value (`:69-100`).
+ * shots is a gap, never 0%), the smoothed league FG% and shot share, and the shrunk color value (`:69-100`).
  * Input: 1-ft bins from `vsLeague(fgPctByDistance(player), fgPctByDistance(league))`.
  *
  * @example
@@ -140,7 +140,7 @@ export function signaturePoints(
  * percentages of [0, maxFt]) and its id for a pixel x range. The stops are thinned by spacing, not by index: `main`'s
  * 0.25-ft samples keep every other one (`:192`), and `master`'s 1-ft samples keep every foot, as master drew them
  * (`ShootingSignature/index.js:52-67`). The gradient is in user space (pixels), so the id hashes that range
- * with the colours: the same signature at two widths never shares one, and two signatures never steal each other's
+ * with the colors: the same signature at two widths never shares one, and two signatures never steal each other's
  * (`master`'s fixed id did, `Gradient.js:10`). Internal: not exported from `sdvplot/shots`.
  */
 /**

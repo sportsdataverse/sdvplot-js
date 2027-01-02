@@ -10,11 +10,11 @@ Twelve live notebooks that run the sdvplot-js packages in your browser: `@sports
 ## Identity
 
 - [Logos by league](./logos.html): every team's logo or wordmark for a league and season, one franchise across its eras, logos as the marks of a Plot chart and on its axis, linked to a table by `id`, and player headshots.
-- [Team colours](./colors.html): a league's palette, `matchupColors` for two teams that clash with the contrast of each colour, and a team-coloured chart on a light or a dark page.
+- [Team colors](./colors.html): a league's palette, `matchupColors` for two teams that clash with the contrast of each color, and a team-colored chart on a light or a dark page.
 
 ## Surfaces
 
-- [Playing surfaces](./surfaces.html): sporty's courts, fields, rinks and pitches for eleven sports, each rule set, display range and rotation; a surface in a team's colours; and real NBA, NHL, PWHL and NFL events moved onto them with `toSurfaceFrame`.
+- [Playing surfaces](./surfaces.html): sporty's courts, fields, rinks and pitches for eleven sports, each rule set, display range and rotation; a surface in a team's colors; and real NBA, NHL, PWHL and NFL events moved onto them with `toSurfaceFrame`.
 
 ## Shot charts
 
@@ -36,7 +36,7 @@ Twelve live notebooks that run the sdvplot-js packages in your browser: `@sports
 
 Five pages that start from ESPN data fetched with [sportsdataverse-js](https://js.sportsdataverse.org) and end at a chart or a table someone would publish. Each draws a committed snapshot (its URL, capture time and sha256 are on the page) and has a **Fetch live from ESPN** toggle: tick it and your browser fetches today's data from ESPN and parses it with sdv-js's own parser.
 
-- [Live scoreboard](./scoreboard.html): today's games for six leagues as cards in each matchup's colours, from `matchupColors` and `onColor`.
+- [Live scoreboard](./scoreboard.html): today's games for six leagues as cards in each matchup's colors, from `matchupColors` and `onColor`.
 - [Win-probability scrubber](./win-probability.html): an NFL or college football game's win probability, play by play, with a scrubber, the nearest play on hover, and the plays that swung it most.
 - [Build your own game dashboard](./game-dashboard.html): one NBA or WNBA game's shots on a court, linked to its box score; the athlete-id join is checked before it is made.
 - [Season ratings scatter](./ratings.html): every NBA team's points scored and allowed per game as logos with mean lines, and tiers by point differential.

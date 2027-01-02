@@ -5,7 +5,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Mosaic (experimental): brush an EPA histogram of 11,778 plays and the team-coloured bars and the table follow, queried by DuckDB-WASM in the page",
+    "Mosaic (experimental): brush an EPA histogram of 11,778 plays and the team-colored bars and the table follow, queried by DuckDB-WASM in the page",
   tags: ["mosaic", "vgplot", "duckdb", "linked views", "crossfilter", "play-by-play", "nfl"],
 } satisfies ExampleMeta;
 
@@ -13,7 +13,7 @@ await loadLeague("nfl");
 // nflverse's 2024 play-by-play, weeks 1 to 6: the same rows go to DuckDB in the browser and to the static copy below
 const plays = await nflPlays2024();
 const teams = [...new Set(plays.map((p) => p.posteam))].sort();
-// sdvplot's shared team palette, on the views' white background: every colour reads at 3:1 and stays apart
+// sdvplot's shared team palette, on the views' white background: every color reads at 3:1 and stays apart
 const colors = teamColorPalette("nfl", teams, { background: "#ffffff" });
 
 // In the browser this page calls mount with vgplot (Mosaic's coordinator already connected to DuckDB-WASM) and the
@@ -74,7 +74,7 @@ export const browser = {
   },
   width: 700,
   label:
-    "Three linked views of the 11,778 rush and pass plays of weeks 1 to 6 of the 2024 NFL season: an EPA histogram to brush, plays per offence as team-coloured bars, and the plays in a table",
+    "Three linked views of the 11,778 rush and pass plays of weeks 1 to 6 of the 2024 NFL season: an EPA histogram to brush, plays per offence as team-colored bars, and the plays in a table",
 } as const;
 
 // Mosaic draws only in a browser (DuckDB-WASM runs there); without JavaScript the page shows what the bars start at

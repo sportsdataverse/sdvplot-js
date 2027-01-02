@@ -5,7 +5,7 @@ import { logos, teamColor } from "@sportsdataverse/sdvplot/plot";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Ligue Magnus points: bars in team colours, a logo at each end",
+  title: "Ligue Magnus points: bars in team colors, a logo at each end",
   tags: ["plot", "logos", "teamColor", "magnus"],
 } satisfies ExampleMeta;
 

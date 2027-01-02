@@ -4,7 +4,7 @@ sidebar_position: 7.57
 ---
 
 [MUI X Charts](https://mui.com/x/react-charts/) (`@mui/x-charts`, the MIT community package) draws React charts as SVG,
-styled by Material UI's theme. `@sportsdataverse/sdvplot/mui` gives them team colours and puts team logos and player
+styled by Material UI's theme. `@sportsdataverse/sdvplot/mui` gives them team colors and puts team logos and player
 headshots where MUI draws its own marks, through the slots MUI provides for that: a scatter's `marker`, a line's `mark`
 and an axis' `axisTickLabel`. The subpath never imports MUI: its slots are plain function components that return an
 SVG `<image>`, and its types only match MUI's shapes (checked against MUI's own types). `@mui/x-charts` is an optional
@@ -39,24 +39,24 @@ a map from series id to team. Which points get a mark is the series' own `showMa
 index === 17` keeps one mark, so one logo, at the end of each line. A logo at the right edge of the plot overflows it by
 half its width; leave room with the chart's `margin`.
 
-## Team colours, light and dark
+## Team colors, light and dark
 
 `teamColors(league, teams)` is a chart's `colors`, in the form MUI calls with the theme's mode: under a dark
-`ThemeProvider` each series takes its team colour for MUI's dark background (#121212), and under a light one its colour
-for white. Series i takes `teams[i]`'s colour, so give the series in the same order. Every colour keeps 3:1 contrast
-against its background: a team colour that falls short, such as Denver's navy or the Raiders' black on #121212, gives
-way to the team's other colour, or is lightened until it reads. Each colour also aims to stay distinct from the earlier
+`ThemeProvider` each series takes its team color for MUI's dark background (#121212), and under a light one its color
+for white. Series i takes `teams[i]`'s color, so give the series in the same order. Every color keeps 3:1 contrast
+against its background: a team color that falls short, such as Denver's navy or the Raiders' black on #121212, gives
+way to the team's other color, or is lightened until it reads. Each color also aims to stay distinct from the earlier
 teams' (CIE76 ΔE 20), as in the other adapters. For other backgrounds, pass them as hex: `background: { light, dark }`.
-`which`, `season` and `idSystem` work as they do in `teamColorPalette`, which returns the colours for one background as
+`which`, `season` and `idSystem` work as they do in `teamColorPalette`, which returns the colors for one background as
 a plain list (for a series' `color`, say).
 
 This chart sits in a dark `ThemeProvider` (`createTheme({ palette: { mode: "dark" } })`): MUI draws its axes and text
-for the dark theme, `teamColors` gives the lines their dark-mode colours, and `logoMark` ends each line in its logo.
+for the dark theme, `teamColors` gives the lines their dark-mode colors, and `logoMark` ends each line in its logo.
 
 <Live id="sdvplot/mui-x-charts/afc-west-margin-dark" />
 
-`teamColorGetter(league, teams)` is a series' `colorGetter`, a colour per data point: bar or point i takes `teams[i]`'s
-colour. A team that repeats keeps one colour. It takes `background` too, but MUI hands a `colorGetter` no theme mode, so
+`teamColorGetter(league, teams)` is a series' `colorGetter`, a color per data point: bar or point i takes `teams[i]`'s
+color. A team that repeats keeps one color. It takes `background` too, but MUI hands a `colorGetter` no theme mode, so
 pass the background yourself.
 
 ## Logos on an axis

@@ -10,7 +10,7 @@ export const meta = {
 } satisfies ExampleMeta;
 
 // FG% by distance for Brooklyn's first 2000 shots of 2025-26, as wide as the share of shots taken from there and
-// coloured by FG% minus the 2025-26 league's (the dashed line), shrunk toward the league by 25 attempts.
+// colored by FG% minus the 2025-26 league's (the dashed line), shrunk toward the league by 25 attempts.
 const points = signaturePoints(vsLeague(fgPctByDistance(BKN_SHOTS_2026), NBA_LEAGUE_2026.byFoot));
 // diffScale's domain is a fraction (0.15 is 15 points): label the ticks in points, as d3's appendLegend does
 const pts = (d: number): string => (d === 0 ? "0" : `${d > 0 ? "+" : "−"}${Math.abs(d * 100).toFixed(1)}`);

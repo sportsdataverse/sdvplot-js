@@ -215,7 +215,7 @@ display(scroller(epaHost));
 
 ## Logos on an axis
 
-`axisLogos("y")` replaces the y axis's tick labels with logos; a value that resolves to no team keeps its text. The bars take each team's colour from `teamColor`. **Rank by** re-sorts the same 32 teams.
+`axisLogos("y")` replaces the y axis's tick labels with logos; a value that resolves to no team keeps its text. The bars take each team's color from `teamColor`. **Rank by** re-sorts the same 32 teams.
 
 ```js
 const metric = view(select(["net", "offense", "defense"], { label: "Rank by", value: "net" }));
@@ -236,7 +236,7 @@ display(
         x: metric,
         y: "team",
         fill: "team",
-        // a thin outline keeps a navy or black team colour visible on a dark page
+        // a thin outline keeps a navy or black team color visible on a dark page
         stroke: dark ? "#8a8a8a" : null,
         strokeWidth: 0.6,
         sort: { y: metric === "defense" ? "x" : "-x" },

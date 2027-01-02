@@ -83,7 +83,7 @@ linkCursor(hexes, store, {
 
 // The zones, each filled by its FG% against the league's in that zone and labelled makes/attempts
 const player = statsByZone(BKN_SHOTS_2026);
-const colour = diffScale();
+const color = diffScale();
 const zones = Plot.plot({
   ...court.scales,
   width: 500,
@@ -92,7 +92,7 @@ const zones = Plot.plot({
     ...shotZones(basketballZones("nba", { scale: 10 }), {
       fill: (z) => {
         const rate = NBA_LEAGUE_2026.hex15.zones[z].fgPct;
-        return colour(rate === null ? null : shrunkDiff(player[z].makes, player[z].attempts, rate));
+        return color(rate === null ? null : shrunkDiff(player[z].makes, player[z].attempts, rate));
       },
       text: (z) => `${player[z].makes}/${player[z].attempts}`,
       frame,

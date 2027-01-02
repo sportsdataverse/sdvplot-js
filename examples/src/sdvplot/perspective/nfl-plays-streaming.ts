@@ -5,7 +5,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Streaming into Perspective: 11,778 plays of the 2024 NFL season replayed a week at a time with table.update, each offence's total EPA growing in its colour",
+    "Streaming into Perspective: 11,778 plays of the 2024 NFL season replayed a week at a time with table.update, each offence's total EPA growing in its color",
   tags: ["perspective", "streaming", "table.update", "play-by-play", "perspectiveConfig", "nfl"],
 } satisfies ExampleMeta;
 
@@ -47,7 +47,7 @@ export const browser = {
   }) => {
     const table = await worker.table(schema, { index: "play" });
     // the first week before the config: Perspective 5.5 drops a columns_config restored onto an empty table (the
-    // team colours and number formats would be lost)
+    // team colors and number formats would be lost)
     await table.update((batches[0] ?? []).map((p) => ({ ...p })));
     await viewer.load(worker);
     await viewer.restore({ table: await table.get_name(), ...config });
@@ -64,7 +64,7 @@ export const browser = {
     };
   },
   height: 480,
-  label: `The 2024 NFL season's first ${weeks.length} weeks replayed into Perspective a week at a time: each offence's total EPA as a bar in its colour, growing with each batch of plays (${batches
+  label: `The 2024 NFL season's first ${weeks.length} weeks replayed into Perspective a week at a time: each offence's total EPA as a bar in its color, growing with each batch of plays (${batches
     .map((b, i) => `week ${weeks[i]}: ${b.length} plays`)
     .join(", ")})`,
 } as const;

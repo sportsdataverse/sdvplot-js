@@ -1,6 +1,6 @@
 /**
  * Chart.js 4 helpers: team logo / wordmark / headshot point styles, axis-tick logos, faint logo watermarks, team
- * colours and a sporty surface background. `chart.js` is a type-only import (optional peer, 4.4 or later): everything
+ * colors and a sporty surface background. `chart.js` is a type-only import (optional peer, 4.4 or later): everything
  * here is a dataset option or a plugin object, so Svelte, Astro, React or plain scripts pass it to `new Chart(...)`
  * unchanged.
  * The sporty court background lives in `sdvplot/chartjs/surface`, so this entry never needs `@sportsdataverse/sporty`.
@@ -27,7 +27,7 @@ export interface PointOptions {
   idSystem?: IdSystem;
   /** What an unresolved value draws: `"text"` (its own label, the default) or any Chart.js point style. */
   fallback?: PointStyle | "text";
-  /** The chart's background colour, so the text fallback reads on it (default white, or black with `variant: "dark"`). */
+  /** The chart's background color, so the text fallback reads on it (default white, or black with `variant: "dark"`). */
   background?: string;
   /**
    * Loads each image instead of a DOM image element, so this also runs in Node: pass `@napi-rs/canvas`'s `loadImage`.
@@ -40,7 +40,7 @@ export interface HeadshotPointOptions extends FaceOptions {
   radius?: number;
   idSystem?: HeadshotIdSystem;
   fallback?: PointStyle | "text";
-  /** The chart's background colour, so the text fallback reads on it (default white). */
+  /** The chart's background color, so the text fallback reads on it (default white). */
   background?: string;
   /**
    * Loads each image instead of a DOM image element, so this also runs in Node: pass `@napi-rs/canvas`'s `loadImage`.
@@ -185,7 +185,7 @@ function loading(
   }
   return m;
 }
-/** Game on Paper's light-theme or dark-theme canvas text colour, whichever reads better on `background`. */
+/** Game on Paper's light-theme or dark-theme canvas text color, whichever reads better on `background`. */
 function textInk(background: string): string {
   return contrast("#555555", background) >= contrast("#e8e6e3", background) ? "#555555" : "#e8e6e3";
 }
@@ -216,7 +216,7 @@ const domLoad: LoadImage = (url) =>
   });
 /** Drawn this many times larger than shown, so a round headshot stays sharp on a high-density screen. */
 const DENSITY = 3;
-/** A round headshot's colours as they were when it was asked for, and what makes its canvas. */
+/** A round headshot's colors as they were when it was asked for, and what makes its canvas. */
 interface Face {
   tint: string | undefined;
   ring: string | undefined;
@@ -314,7 +314,7 @@ function points(
   const r = radius ?? 12;
   if (!(Number.isFinite(r) && r > 0))
     throw new InputError(`radius is a point radius in px > 0, got ${String(radius)}`);
-  const ink = textInk(background ?? (place.variant === "dark" ? "#000000" : "#ffffff")); // a bad colour throws here
+  const ink = textInk(background ?? (place.variant === "dark" ? "#000000" : "#ffffff")); // a bad color throws here
   const styles = new Array<PointStyle>(values.length);
   const waiting: Loading[] = [];
   imagesFor(values, 2 * r, { ...place, kind }, load, face).forEach((m, i) => {
@@ -437,15 +437,15 @@ export interface TeamColorOptions {
   which?: Which;
   season?: SeasonInput;
   idSystem?: IdSystem;
-  /** Opacity in [0, 1]; below 1 the colour is written `rgba(r, g, b, a)`. */
+  /** Opacity in [0, 1]; below 1 the color is written `rgba(r, g, b, a)`. */
   alpha?: number;
-  /** The colour of an unresolved team (default `#808080`). */
+  /** The color of an unresolved team (default `#808080`). */
   fallback?: string;
-  /** Return black or white, whichever reads on the team colour (labels, point borders). */
+  /** Return black or white, whichever reads on the team color (labels, point borders). */
   onColor?: boolean;
 }
 export type ColorsFor<T> = T extends readonly Value[] ? string[] : string;
-/** Team colour(s) for `backgroundColor` / `borderColor`: one team gives one string, an array gives one per team. */
+/** Team color(s) for `backgroundColor` / `borderColor`: one team gives one string, an array gives one per team. */
 export function teamColor<T extends Value | readonly Value[]>(
   teams: T,
   league: League,
@@ -468,19 +468,19 @@ export interface ChartjsColorOptions {
   which?: Which;
   season?: SeasonInput;
   idSystem?: IdSystem;
-  /** The colour of an unresolved team. Default "#808080". A hex colour when `background` is given. */
+  /** The color of an unresolved team. Default "#808080". A hex color when `background` is given. */
   fallback?: string;
   /**
-   * The chart's background, as an opaque hex colour (`#181a1b` or `#000`; a CSS colour name or `rgb()` throws).
-   * Given, a team colour under 3:1 contrast against it is swapped for the team's other
-   * colour, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
-   * colour that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other colour, or
-   * the nearest colour to its own that is distinct and still reads; failing that it is kept, with one warning.
+   * The chart's background, as an opaque hex color (`#181a1b` or `#000`; a CSS color name or `rgb()` throws).
+   * Given, a team color under 3:1 contrast against it is swapped for the team's other
+   * color, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
+   * color that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other color, or
+   * the nearest color to its own that is distinct and still reads; failing that it is kept, with one warning.
    */
   background?: string;
 }
 /**
- * One colour per team, in order, for `backgroundColor` / `borderColor`. With `background`, every colour keeps 3:1
+ * One color per team, in order, for `backgroundColor` / `borderColor`. With `background`, every color keeps 3:1
  * contrast against it (dark mode) and stays distinct from the others, as every sdvplot adapter's `teamColorPalette`.
  *
  * @example

@@ -54,7 +54,7 @@ export interface AppendLegendOptions {
   /** More lines under the caption, wrapped to `width` (e.g. a shrinkage note). */
   notes?: readonly string[];
   /**
-   * A cell size key under the colour key: pixel size per attempt count and the counts (`sizeCells(...).steps`, which
+   * A cell size key under the color key: pixel size per attempt count and the counts (`sizeCells(...).steps`, which
    * start at `minAttempts`).
    */
   size?: {
@@ -71,7 +71,7 @@ export interface AppendLegendOptions {
 }
 
 /**
- * A diff-colour legend for d3 charts: gradient bar, ticks, caption, notes and an optional cell size key
+ * A diff-color legend for d3 charts: gradient bar, ticks, caption, notes and an optional cell size key
  * (blazing-the-nets `main` `lib/charts/theme.ts:109-143`, `lib/charts/hexShotChart.ts:196-213`). It replaces
  * `master`'s static PNG ramp (`ShootingSignature/Legend.js:45-50`, `rgy5.png`) with a gradient generated from the
  * scale, whose id is a hash of its stops. Nothing is measured (text wraps at an estimated 6.2 px per character), so
@@ -189,7 +189,7 @@ export interface AppendSignatureOptions {
   x: (distance: number) => number;
   /** The caller's scale from FG% (0-1) to px; a clamped scale clamps the ribbon's centre. */
   y: (fgPct: number) => number;
-  /** Colour of `colourDiff`; default `diffScale()`. */
+  /** Color of `colourDiff`; default `diffScale()`. */
   fill?: DiffScale;
   /** `"monotone-x"` (default, `main`) or `"basis"` (`master` `ShootingSignature/index.js:96`). */
   curve?: "monotone-x" | "basis";
@@ -201,7 +201,7 @@ export interface AppendSignatureOptions {
 
 /**
  * The d3 twin of `sdvplot/plot`'s `shootingSignature`: the dashed league line and the ribbon along FG% by distance,
- * as wide as the shot share and coloured along x by the shrunk FG% vs league (blazing-the-nets `main`
+ * as wide as the shot share and colored along x by the shrunk FG% vs league (blazing-the-nets `main`
  * `lib/charts/shootingSignature.ts:165-211`). The same points give the Plot mark's ribbon and league paths, gradient
  * stops and gradient id when the scales match (with a 190 px [0, 1] y axis for the default half-width). A null
  * `fgPct` is a gap. The gradient id hashes its stops and its pixel x range, so two signatures on a page, or one at

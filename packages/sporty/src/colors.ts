@@ -1,6 +1,6 @@
 import type { Color } from "./scene.js";
 
-/** The 148 CSS Color Module Level 4 names (lower case) as `name:rrggbb` pairs, the colours SVG and canvas render. */
+/** The 148 CSS Color Module Level 4 names (lower case) as `name:rrggbb` pairs, the colors SVG and canvas render. */
 const NAMED: ReadonlyMap<string, string> = new Map(
   (
     "aliceblue:f0f8ff antiquewhite:faebd7 aqua:00ffff aquamarine:7fffd4 azure:f0ffff beige:f5f5dc " +
@@ -34,7 +34,7 @@ const NAMED: ReadonlyMap<string, string> = new Map(
     .map((p): [string, string] => [p.slice(0, p.indexOf(":")), `#${p.slice(p.indexOf(":") + 1)}ff`]),
 );
 
-/** A colour as `#rrggbbaa` (lower case): a CSS name, `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`; anything else as given. */
+/** A color as `#rrggbbaa` (lower case): a CSS name, `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa`; anything else as given. */
 function rgba(c: Color): string {
   const v = c.trim().toLowerCase();
   const named = NAMED.get(v);
@@ -45,8 +45,8 @@ function rgba(c: Color): string {
 }
 
 /**
- * sportyR `same_color()` (2.4.5, #94): two colours (or colour vectors) compared by the RGBA they render, not their
- * spelling, so `"white"`, `"#fff"`, `"#FFFFFF"` and `"#ffffffff"` are the same colour. Names are CSS's, which is what
+ * sportyR `same_color()` (2.4.5, #94): two colors (or color vectors) compared by the RGBA they render, not their
+ * spelling, so `"white"`, `"#fff"`, `"#FFFFFF"` and `"#ffffffff"` are the same color. Names are CSS's, which is what
  * sporty's SVG and canvas renderers draw (R's `col2rgb()` names agree for the common ones such as white and black).
  */
 export function sameColor(a: Color | readonly Color[], b: Color | readonly Color[]): boolean {

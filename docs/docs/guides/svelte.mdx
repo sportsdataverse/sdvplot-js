@@ -6,7 +6,7 @@ sidebar_position: 7.7
 [LayerChart](https://layerchart.com) builds charts out of Svelte components: a `<Chart>` holds the scales, and marks
 such as `<Spline>` or `<Points>` sit in its `<Svg>` layer. `@sportsdataverse/sdvplot/svelte` adds Svelte 5
 components that sit there too: team logos and player headshots as marks, a team-painted court, field or rink as a
-backdrop, and a palette for team-coloured series. Install `svelte` (5.57 or later: 5.56 cannot compile LayerChart 2.5.1) and `layerchart` (2.5.1 or later)
+backdrop, and a palette for team-colored series. Install `svelte` (5.57 or later: 5.56 cannot compile LayerChart 2.5.1) and `layerchart` (2.5.1 or later)
 beside it; both are optional peers. The components read sdvplot's team data synchronously, so load the league first
 (`loadLeague`). The charts below are drawn by Svelte in your browser.
 
@@ -19,13 +19,13 @@ area's size, so a pixel size such as `24` is refused with an error that says so.
 data. `markType="wordmark"` draws wordmarks, and `season`, `variant`, `idSystem`, `alpha` and `embed` work as in the
 other adapters.
 
-`teamColorPalette(league, teams, { background })` gives one colour per team for the lines (a `<Spline stroke>`, a
-series' `color` or the chart's `cRange`). With `background`, each colour keeps at least 3:1 contrast against it and
+`teamColorPalette(league, teams, { background })` gives one color per team for the lines (a `<Spline stroke>`, a
+series' `color` or the chart's `cRange`). With `background`, each color keeps at least 3:1 contrast against it and
 aims to stay apart from every earlier team's (a CIE76 ΔE of 20 or more), as in the uPlot and Recharts adapters: a team
-whose colours both clash takes the nearest colour to its own (lightness, hue or chroma stepped) that is distinct and
-reads. If no candidate is both, it keeps the readable colour and warns once, so ΔE 20 is a target, not a guarantee.
+whose colors both clash takes the nearest color to its own (lightness, hue or chroma stepped) that is distinct and
+reads. If no candidate is both, it keeps the readable color and warns once, so ΔE 20 is a target, not a guarantee.
 
-Here each AFC West team's division rank after every week of 2024 is a line in its colour, and the rows of the last
+Here each AFC West team's division rank after every week of 2024 is a line in its color, and the rows of the last
 week, picked by week, put each team's logo at its line's end:
 
 <Live id="sdvplot/svelte/bump-chart" />
@@ -49,7 +49,7 @@ reads nflverse gsis ids after `loadGsis()`. An id with no headshot draws nothing
 
 ## A court, field or rink under the marks
 
-`<SurfaceBackdrop league team displayRange />` paints the league's surface in the team's colours, in the chart's x and
+`<SurfaceBackdrop league team displayRange />` paints the league's surface in the team's colors, in the chart's x and
 y units: put it first in the `<Svg>` layer so the marks draw over it, and set the chart's `xDomain` and `yDomain` to
 the surface's bbox (sporty's `surface(...).bbox`) to fill the plot area, or to any range in those units to show part
 of it. It is clipped to the plot area. Both scales must be numeric, linear and unreversed: on a band, log or reversed

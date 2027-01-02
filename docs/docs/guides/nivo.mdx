@@ -14,12 +14,12 @@ your browser.
 ## A weekly power ranking, a logo at the end of each line
 
 `teamColors({ league })` is a `colors` accessor: a Bump series (and a Chord arc) is read by its `id`, so a series whose
-`id` is a team is drawn in the team's colour. `logoLayer({ league, height })` goes into the chart's `layers`, after the
+`id` is a team is drawn in the team's color. `logoLayer({ league, height })` goes into the chart's `layers`, after the
 built-in layers it should sit over. On a Bump it draws a logo at each series' last point (`at: "first"` or `"all"` for
 the others; a week with no rank has no point), reading the team from the series' `id` or, with `team`, from a field of
 the series object. The ranks here come from the AFC East's and West's 2024 results, week by week: most wins so far (a
 tie counts half), then the best point differential, then the name. Denver and New England share one navy, and
-Buffalo's is close, so the chart passes its `background` and every team (`teams`): each colour then reads and stays
+Buffalo's is close, so the chart passes its `background` and every team (`teams`): each color then reads and stays
 apart from the others (New England moves off Denver's navy to a blue of its own), as in the dark-mode section below.
 
 <Live id="sdvplot/nivo/afc-power-ranks" />
@@ -31,12 +31,12 @@ than travel with it. The layer's group has `pointer-events: none`, so the lines 
 
 ## `<LogoBump>` on a dark background
 
-`<LogoBump league data />` is nivo's `Bump` with both of the above: team-coloured lines and a logo at the end of each
+`<LogoBump league data />` is nivo's `Bump` with both of the above: team-colored lines and a logo at the end of each
 line (`logoHeight`, `at`). Every other prop goes to nivo as is. With `width` and `height` it draws at that size, without
-them it fills its parent (`ResponsiveBump`). `background` turns on the dark-mode palette: a team colour under 3:1
-contrast against it gives way to the team's other colour, or is lightened until it reads, and a colour that would then
-sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other colour, or else the colour nearest its
-own (its lightness, hue or chroma stepped) that is distinct and still reads; if none is, it keeps the readable colour
+them it fills its parent (`ResponsiveBump`). `background` turns on the dark-mode palette: a team color under 3:1
+contrast against it gives way to the team's other color, or is lightened until it reads, and a color that would then
+sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other color, or else the color nearest its
+own (its lightness, hue or chroma stepped) that is distinct and still reads; if none is, it keeps the readable color
 and warns once. `@nivo/bump` loads when the
 component first renders, never with `sdvplot/react`, and a missing package throws `OptionalDependencyError` then. A
 server render draws nothing; the chart appears once the page's scripts run. (nivo's own `Bump` with `logoLayer`
@@ -45,9 +45,9 @@ renders on the server, logos included.)
 <Live id="sdvplot/nivo/logo-bump-dark" />
 
 For the same palette on nivo's own chart, pass every team the chart draws: `teamColors({ league, teams, background
-})`. The colours depend on the whole set, so `background` without `teams` throws, and a team outside `teams` is drawn
-in the `fallback` colour, with one warning. `teamColors` is the nivo counterpart of `teamColorPalette` in the ECharts,
-Recharts and Svelte adapters: an accessor nivo calls per datum, rather than a list of colours.
+})`. The colors depend on the whole set, so `background` without `teams` throws, and a team outside `teams` is drawn
+in the `fallback` color, with one warning. `teamColors` is the nivo counterpart of `teamColorPalette` in the ECharts,
+Recharts and Svelte adapters: an accessor nivo calls per datum, rather than a list of colors.
 
 ## Logos as the nodes
 
@@ -60,7 +60,7 @@ so pass `useMesh` for tooltips. The data is nflverse's 2024 regular season: EPA 
 
 ## A Chord
 
-On a Chord, `teamColors({ league })` colours each arc and its ribbons by the arc's id (the chart's `keys`), and
+On a Chord, `teamColors({ league })` colors each arc and its ribbons by the arc's id (the chart's `keys`), and
 `logoLayer({ league, height })` in its `layers` puts each team's logo outside the ring at the middle of its
 arc, `height` × the plot height tall. nivo sizes the ring to the plot area, so leave room for the logos in the chart's
 `margin`.

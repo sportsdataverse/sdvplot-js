@@ -4,7 +4,7 @@ import { TableSpecError } from "../errors.js";
 import type { LegendIconDecoration, LegendIconShape } from "../spec.js";
 import { checkPx, cssValue, escapeAttr, escapeHtml } from "./escape.js";
 
-/** reactablefmtr's three icon sets: shape, colour and default label of each icon. */
+/** reactablefmtr's three icon sets: shape, color and default label of each icon. */
 export const LEGEND_ICON_SETS: Readonly<
   Record<
     NonNullable<LegendIconDecoration["iconSet"]>,
@@ -53,7 +53,7 @@ const SHAPES: Readonly<Record<LegendIconShape, readonly [number, string]>> = {
   "battery-full": [16, battery(1)],
 };
 
-/** One icon as an inline SVG `size` px high, coloured through `color` (validated CSS). */
+/** One icon as an inline SVG `size` px high, colored through `color` (validated CSS). */
 export function legendIconSvg(shape: LegendIconShape, color: string, size: number): string {
   const s = Object.hasOwn(SHAPES, shape) ? SHAPES[shape] : undefined;
   if (!s)

@@ -4,7 +4,7 @@ import { hydrate, prepare, renderHTML } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "NBA standings: logos, team-colour bars and coloured ranks, sortable and filterable",
+  title: "NBA standings: logos, team-color bars and colored ranks, sortable and filterable",
   tags: ["table", "recipe", "interactive", "logo", "teamColorBar", "colorRanks", "pct", "nba"],
 } satisfies ExampleMeta;
 

@@ -2,7 +2,7 @@ import { InputError } from "../errors.js";
 import { hasDom } from "./highlight.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-/** Colours are CSS custom properties with fallbacks, so a page's light/dark tokens restyle the box with no JS. */
+/** Colors are CSS custom properties with fallbacks, so a page's light/dark tokens restyle the box with no JS. */
 const CSS =
   ".sdv-tip>.sdv-tip-box{fill:var(--sdv-tip-bg,rgba(34,34,34,.85))}.sdv-tip>text{fill:var(--sdv-tip-fg,#ddd)}" +
   ".sdv-tip>.sdv-tip-swatch{stroke:var(--sdv-tip-fg,#ddd)}";
@@ -19,7 +19,7 @@ export interface TooltipOptions {
 /** A live tooltip that {@link tooltip} returns. */
 export interface TooltipHandle {
   /**
-   * Show `lines` (the first bold) beside the point `x`, `y` in the svg's user space, with an optional colour swatch
+   * Show `lines` (the first bold) beside the point `x`, `y` in the svg's user space, with an optional color swatch
    * at the right. Placed 12 px right of the point and above it; flipped to its left when it would pass the right
    * edge, and kept inside the top and bottom.
    */
@@ -57,10 +57,10 @@ const NOOP: TooltipHandle = { show: () => {}, hide: () => {}, destroy: () => {} 
 
 /**
  * An in-SVG tooltip for d3-drawn and other non-Plot figures (a Plot figure uses its own `tip` mark): a rounded box of
- * text lines, the first bold, with an optional 12 px colour swatch, kept inside the svg. It is drawn hidden, with
+ * text lines, the first bold, with an optional 12 px color swatch, kept inside the svg. It is drawn hidden, with
  * `pointer-events="none"`, and re-appended last on each `show` so it stays above the marks. Its size is ESTIMATED from
  * the text (`0.6 * fontSize` per character, `1.35 * fontSize` per line), never measured, so it renders the same under
- * jsdom and in every browser. Colours: `--sdv-tip-bg` (default `rgba(34,34,34,.85)`) and `--sdv-tip-fg` (default
+ * jsdom and in every browser. Colors: `--sdv-tip-bg` (default `rgba(34,34,34,.85)`) and `--sdv-tip-fg` (default
  * `#ddd`). Throws `InputError` on a non-positive `fontSize` or a negative size, in Node too, and when `root` is not an
  * `<svg>`. Returns a HANDLE (`show`, `hide`, `destroy`), not a teardown function, because it has more to do than tear
  * down. A no-op handle without a DOM: a server render never holds a tooltip.

@@ -35,7 +35,7 @@ export default (
   <LogoBump
     league="nfl"
     data={data}
-    // the line colours keep 3:1 against the background and stay apart from each other
+    // the line colors keep 3:1 against the background and stay apart from each other
     background={background}
     logoHeight={0.14}
     width={640}

@@ -7,24 +7,24 @@ sidebar_position: 7.99
 ...) read your rows through channels, `defineChart` puts them over shared scales, and a renderer draws the resulting
 keyed scene, as SVG by default, with thin adapters for React (`@tanstack/charts/react`), Svelte
 (`@tanstack/charts/svelte`), the plain DOM (`mountChart` from `@tanstack/charts/dom`) and more.
-`@sportsdataverse/sdvplot/tanstack` builds the pieces a chart of teams needs: team colours as the chart's `color`
+`@sportsdataverse/sdvplot/tanstack` builds the pieces a chart of teams needs: team colors as the chart's `color`
 option, and team logos, wordmarks and headshots as `dot` marks filled with their image. It never imports TanStack
 Charts (install `@tanstack/charts` 1.1.0 or later beside it, an optional peer); you hand it TanStack's `dot` and
 `renderChartSvg`. Every piece can be built anywhere, a server included. It is synchronous: load the league first
 (`loadLeague`). The charts below are React examples, drawn by TanStack in your browser.
 
-## Team colours
+## Team colors
 
 `teamColorScale(league, teams)` returns TanStack's `color` option for those teams, `{ domain, range }`: the domain is
-the team values exactly as your data holds them (each once, in order) and the range their colours. Put the team field
+the team values exactly as your data holds them (each once, in order) and the range their colors. Put the team field
 on a mark's `z` (or `color`) channel and give the chart `color: teamColorScale(...)`: each team draws in its own
-colour, and a `colorLegend` lists them in this order (spread the scale and add `legend: colorLegend(...)`). TanStack
+color, and a `colorLegend` lists them in this order (spread the scale and add `legend: colorLegend(...)`). TanStack
 matches a value by its type as well as its value, so `12` and `"12"` are two keys: pass a numeric team column (ESPN
-ids, say) as numbers. `teamColorPalette` returns the colours alone, for anything that takes them by position, such as a
+ids, say) as numbers. `teamColorPalette` returns the colors alone, for anything that takes them by position, such as a
 `theme.palette`.
 
-Pass `background` (a hex colour) for a dark chart: a team colour under 3:1 contrast against it is swapped for the
-team's other colour or lifted until it reads, and the colours are kept apart from each other. TanStack's default
+Pass `background` (a hex color) for a dark chart: a team color under 3:1 contrast against it is swapped for the
+team's other color or lifted until it reads, and the colors are kept apart from each other. TanStack's default
 theme paints no background (it is transparent) and draws axes and text in `currentColor`, so dark mode is the card's
 CSS: give the container its `background` and `color`, and pass that background to `teamColorScale`.
 

@@ -196,8 +196,8 @@ whose rows share one tab stop, the current row; the current column's header carr
 `aria-current="true"` and a selected row `aria-selected="true"`. Keys pressed with Ctrl, Meta or Alt, during IME
 composition, or in a text field are left alone. Clicking a row toggles its selection too.
 
-In an interactive table, colour scales, legends, outlier limits and row-accent palettes are computed from all of the
-table's rows, not the page on screen, so a value keeps its colour while the user pages, filters or sorts. Row
+In an interactive table, color scales, legends, outlier limits and row-accent palettes are computed from all of the
+table's rows, not the page on screen, so a value keeps its color while the user pages, filters or sorts. Row
 selectors by index (`.boldRows([0])`) count in the rows passed to `createTable`. `snake` layouts are static only: an
 interactive render of a `.snake()` spec throws `TableSpecError`.
 
@@ -258,7 +258,7 @@ await prepare(spec);
 `dataGridProps(spec, rows, o)` maps a spec onto MUI X Data Grid: one `GridColDef` per column (label, alignment, px
 width, sdvtables' number formats through `valueFormatter`), logo, wordmark and headshot cells through `renderCell`,
 `teamColorBg` / `teamColorBar` cells and `teamRows` in sdvplot's team palette (`@sportsdataverse/sdvplot/mui`'s
-`teamColorPalette`) with black or white text by contrast, and the theme's fonts, colours, stripes and density as the
+`teamColorPalette`) with black or white text by contrast, and the theme's fonts, colors, stripes and density as the
 grid's `sx` and `density`. It never imports MUI. Kinds drawn in HTML or SVG (pills, bars, sparklines...) show their
 plain value, with one warning per kind. Guide: [MUI X Data Grid](https://plot.sportsdataverse.org/guides/mui-x-data-grid).
 
@@ -283,7 +283,7 @@ px width, sdvtables' number formats through `valueFormatter`, sdvtables' sort wi
 logo, wordmark and headshot cells through cell renderer classes that work in plain JavaScript and in ag-grid-react,
 `teamColorBg` / `teamColorBar` cells and `teamRows` in sdvplot's team palette with black or white text by contrast
 (kept through AG Grid's hover and selection), unique row ids, and, given AG Grid's `themeQuartz` (or another base), the
-theme's fonts and colours through AG Grid's Theming API. It never imports AG Grid at runtime. Community only: nothing
+theme's fonts and colors through AG Grid's Theming API. It never imports AG Grid at runtime. Community only: nothing
 here uses or needs `ag-grid-enterprise`. Guide: [AG Grid](https://plot.sportsdataverse.org/guides/ag-grid).
 
 ### TanStack Table v9

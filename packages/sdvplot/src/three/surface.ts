@@ -22,7 +22,7 @@ export interface SurfaceLoop {
 export interface SurfaceMesh {
   /** x, y, z per vertex; z is 0. */
   positions: Float32Array;
-  /** r, g, b, a per vertex, 0 to 1, in linear sRGB (three.js's working colour space): a vertex-colour attribute. */
+  /** r, g, b, a per vertex, 0 to 1, in linear sRGB (three.js's working color space): a vertex-color attribute. */
   colors: Float32Array;
   /** Three vertex indices per triangle, counter-clockwise seen from +z, back to front. */
   indices: Uint32Array;
@@ -184,7 +184,7 @@ function triangulate(r: readonly Pt[]): number[] {
 
 /**
  * A feature's fill ("#rgb", "#rgba", "#rrggbb" or "#rrggbbaa") as r, g, b in linear sRGB and a, each 0 to 1. Anything
- * else (a CSS colour name given through `colorUpdates`, say) is an InputError naming the feature: a vertex colour
+ * else (a CSS color name given through `colorUpdates`, say) is an InputError naming the feature: a vertex color
  * cannot be parsed from it.
  */
 function linear(color: string, name: string): [number, number, number, number] {
@@ -207,13 +207,13 @@ const drawn = (f: PolygonFeature): boolean =>
 /**
  * sporty's playing surface for `sport` and `league` (sporty's own league keys, e.g. `surfaceMesh("baseball", "mlb")`,
  * `surfaceMesh("hockey", "nhl")`) as one triangle mesh in the z = 0 plane: plain buffers (positions, linear-sRGB
- * vertex colours, indices), with no three.js import, ready for `new BufferGeometry()` in three.js or the `<Surface3D>`
+ * vertex colors, indices), with no three.js import, ready for `new BufferGeometry()` in three.js or the `<Surface3D>`
  * component in `sdvplot/react`. World units: the surface's own (feet for a baseball field or a rink, metres for a
  * pitch), in sporty's frame: a baseball field has home plate's point at the origin and +y towards centre field,
  * Statcast's frame, so `statcastPitchPath` points draw over it unconverted; the other surfaces have the origin at
- * their centre. The surface's background colour (a baseball field's outfield grass) is the first loop, over the
+ * their centre. The surface's background color (a baseball field's outfield grass) is the first loop, over the
  * extent; then each closed loop of each polygon feature, in sporty's drawing order (a faceoff circle is two loops,
- * its half rings), filled with its colour, alpha included. Hidden features (a `#rrggbb00` fill) and text (a football
+ * its half rings), filled with its color, alpha included. Hidden features (a `#rrggbb00` fill) and text (a football
  * field's numbers) are left out, and sporty's heights (goal frames, backboards) are flattened: z is 0 throughout.
  * Every loop lies in one plane, so draw the mesh in order without depth writes (`depthWrite: false`), first
  * (`renderOrder` -1), with `vertexColors`, `transparent` and `toneMapped: false`, as `<Surface3D>` does: later loops
