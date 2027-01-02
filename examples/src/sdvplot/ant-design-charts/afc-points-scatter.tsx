@@ -5,7 +5,7 @@ import { logoMark, teamColorScale } from "@sportsdataverse/sdvplot/g2";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Ant Design Charts: 2024 AFC points for and against, each team a logo over its team-coloured point",
+  title: "Ant Design Charts: 2024 AFC points for and against, each team a logo over its team-colored point",
   tags: ["react", "ant-design-charts", "g2", "logoMark", "teamColorScale", "nfl"],
 } satisfies ExampleMeta;
 
@@ -39,8 +39,8 @@ export const browser = {
   width: 560,
   height: 400,
   label:
-    "2024 points for against points against for the AFC West and East, each team drawn as its logo over a point in its colour: Buffalo scored most (525), the Chargers allowed fewest (301)",
+    "2024 points for against points against for the AFC West and East, each team drawn as its logo over a point in its color: Buffalo scored most (525), the Chargers allowed fewest (301)",
 } as const;
 
-// Ant Design Charts draws only in a browser; without JavaScript the page shows each team's points and colour
+// Ant Design Charts draws only in a browser; without JavaScript the page shows each team's points and color
 export default rows.map((r, i) => ({ ...r, color: config.scale.color.range[i] }));

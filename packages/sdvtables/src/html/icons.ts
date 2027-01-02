@@ -24,7 +24,7 @@ const PATHS = {
 /** Every icon name iconSet / iconAssign accept. */
 export const ICON_NAMES: readonly IconName[] = Object.keys(PATHS) as IconName[];
 
-/** One icon as inline SVG, `size` px square, filled with `color` (a CSS colour, already validated by the caller). */
+/** One icon as inline SVG, `size` px square, filled with `color` (a CSS color, already validated by the caller). */
 export function iconSvg(name: IconName, color: string, size: number): string {
   const d = Object.hasOwn(PATHS, name) ? PATHS[name] : undefined;
   if (d === undefined)

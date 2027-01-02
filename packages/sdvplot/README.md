@@ -100,9 +100,9 @@ Plot.plot({
 `resolveSync`, `teamColorsSync`, `logoUrlSync` and `selectMarkSync` are available once `loadLeague(league)` (or `preloadAll()`) has run.
 `headshotUrl` is sync; gsis ids additionally need `loadGsis()` (or `preloadAll()`) first — the nflverse map is its own ~3 MB chunk, loaded only on demand. Mark rows never store `archive_url`: it is derived from `sha256` + `ext` at load time, so only the content-addressed CDN URL can ever reach a page.
 
-## **Two-team colours**
+## **Two-team colors**
 
-`matchupColors(teamA, teamB, { league })` picks colours that tell two teams apart on one chart (Game on Paper's "game colours"). It returns one `[teamA, teamB]` pair per theme: each colour reads at WCAG 2.5:1 or better on that theme's background, and the two are at least 20 apart in CIEDE2000. The primaries are kept whenever they work; otherwise teamB's secondary is tried, then teamA's, then both, and only then is a colour's lightness moved.
+`matchupColors(teamA, teamB, { league })` picks colors that tell two teams apart on one chart (Game on Paper's "game colors"). It returns one `[teamA, teamB]` pair per theme: each color reads at WCAG 2.5:1 or better on that theme's background, and the two are at least 20 apart in CIEDE2000. The primaries are kept whenever they work; otherwise teamB's secondary is tried, then teamA's, then both, and only then is a color's lightness moved.
 
 ```ts
 import { matchupColors } from "@sportsdataverse/sdvplot";
@@ -120,12 +120,12 @@ The backgrounds default to `#ffffff` (light) and `#181a1b` (dark); pass `theme: 
 | Import | Contents |
 | --- | --- |
 | `@sportsdataverse/sdvplot` | `resolve`, `suggest`, `teams` (with `division`), `aliases`, `cleanNames`, `teamFactor`, `addAthleteId`, `rowsFrom`, `palette`, `teamColors` (both with `altColors`), `matchupColors`, `logoUrl`, `marks` (`full: true` fetches the whole manifest lazily), `selectMark`, `selectMarkSync`, `place`, `placeSync`, `prepareTiers`, `headshotUrl`, `loadGsis`, contrast helpers (`hex6`, `luminance`, `contrast`, `onColor`, `mix`, `solid`), the selection store `createSelection` with `focusIds`, `toId`, `sameIds`, `sameCursor` (see [Linked interactivity](#linked-interactivity)), `versions`, errors, types |
-| `@sportsdataverse/sdvplot/react` | `TeamLogo`, `Wordmark`, `Headshot`, `useTeamColors`, `useResolve`, `useSelection` (re-renders on every change of a selection store), `SurfaceBackdrop` (a court, field or rink under a Recharts chart; loads `recharts` and `@sportsdataverse/sporty` when it renders), `LogoBump` (a nivo bump chart with team colours and end logos; loads `@nivo/bump` when it renders), `LogoPoint` and `LogoTick` (team logos as a Victory scatter's points and an axis' tick labels), `Surface3D` and `Trajectory` (draw `/three`'s meshes; load `three` and `@react-three/fiber` when they render, and need React 19) (React >= 18, optional peer) |
+| `@sportsdataverse/sdvplot/react` | `TeamLogo`, `Wordmark`, `Headshot`, `useTeamColors`, `useResolve`, `useSelection` (re-renders on every change of a selection store), `SurfaceBackdrop` (a court, field or rink under a Recharts chart; loads `recharts` and `@sportsdataverse/sporty` when it renders), `LogoBump` (a nivo bump chart with team colors and end logos; loads `@nivo/bump` when it renders), `LogoPoint` and `LogoTick` (team logos as a Victory scatter's points and an axis' tick labels), `Surface3D` and `Trajectory` (draw `/three`'s meshes; load `three` and `@react-three/fiber` when they render, and need React 19) (React >= 18, optional peer) |
 | `@sportsdataverse/sdvplot/plot` | Observable Plot marks and scales: `logos`, `wordmarks`, `headshots`, `axisLogos`, `teamColor`/`teamFill`, `meanLines`/`medianLines`, `titleImage`, `teamTiers`, `surface` (any of the 59 keys in `SURFACES`, ten sports: team leagues paint the surface, lacrosse, tennis, volleyball and curling keys draw it plain), shot-chart marks `shotCells`, `shotZones`, `shootingSignature`, `linkIds` (stamps any mark's link ids; the image marks take an `id` option) (needs `@observablehq/plot` and `@sportsdataverse/sporty` installed to import) |
 | `@sportsdataverse/sdvplot/d3` | `appendLogos`, `appendWordmarks`, `appendHeadshots` (circular faces: `clip`, `ring`, `placeholder`), `teamColorScale`, `appendSurface`, shot-chart `appendLegend` and `appendSignature` (needs `d3` and `@sportsdataverse/sporty` installed to import) |
 | `@sportsdataverse/sdvplot/bins` | Dependency-free x/y binning for any data: `hexbin` and `hexagonPath` (a d3-hexbin port), `squarebin` and `squarePath`, `binner` (squares, equal-area squares or hexagons from one options object), `cellPath`, `cellPoints` |
-| `@sportsdataverse/sdvplot/shots` | Shot-chart data and colour, no Plot or d3: the `./bins` binners, `diffScale`, `binShots`, `leagueIndex`, `cellsVsLeague`, `cellsVsDistance`, `shrunkDiff`, `LEAGUE_PRIOR_ATTEMPTS`, `sizeCells`, `statsByZone`, `fgPctByDistance`, `vsLeague`, `statsBySide`, `signaturePoints` (needs `@sportsdataverse/sporty` installed to import; `./bins` has the binners without it) |
-| `@sportsdataverse/sdvplot/chartjs` | Chart.js 4: `logoPoints`, `wordmarkPoints`, `headshotPoints`, `pointImages`, `axisLogos`, `logoWatermarks`, `teamColor`/`teamFill`, `teamColorPalette` (with `background`: 3:1 contrast and distinct colours for dark mode); works as is through react-chartjs-2 (optional peer `chart.js` >= 4.4; no sporty needed) |
+| `@sportsdataverse/sdvplot/shots` | Shot-chart data and color, no Plot or d3: the `./bins` binners, `diffScale`, `binShots`, `leagueIndex`, `cellsVsLeague`, `cellsVsDistance`, `shrunkDiff`, `LEAGUE_PRIOR_ATTEMPTS`, `sizeCells`, `statsByZone`, `fgPctByDistance`, `vsLeague`, `statsBySide`, `signaturePoints` (needs `@sportsdataverse/sporty` installed to import; `./bins` has the binners without it) |
+| `@sportsdataverse/sdvplot/chartjs` | Chart.js 4: `logoPoints`, `wordmarkPoints`, `headshotPoints`, `pointImages`, `axisLogos`, `logoWatermarks`, `teamColor`/`teamFill`, `teamColorPalette` (with `background`: 3:1 contrast and distinct colors for dark mode); works as is through react-chartjs-2 (optional peer `chart.js` >= 4.4; no sporty needed) |
 | `@sportsdataverse/sdvplot/chartjs/surface` | Chart.js 4 court, field or rink background: `surface` (needs `@sportsdataverse/sporty` installed to import; optional peer `chart.js` >= 4.4) |
 | `@sportsdataverse/sdvplot/export` | Node only: `toPNG` (SVG to PNG; optional peer `@resvg/resvg-js`), `socialCard` (fixed-ratio framing, `gt_social_crop`), `svgSize`, `parseAspect`, `parseGravity`, `checkColor`, `canvasFor`, `offsetFor`, `peerMissing` |
 | `@sportsdataverse/sdvplot/interact` | Linked figures over a selection store: `brushFilter` (a d3-brush overlay behind the marks writes the brushed ids and region; on a figure with a Plot `tip`, the press that starts a brush also pins the tip showing at that moment), `highlight`, `linkSelection` (one figure or one sdvtables table per call: hover and selection both ways, and a brush filters a linked table; a Plot `tip` hovers through `hover: { id }`), `linkCursor` (the store's `cursor`, one shared hover value such as a shot distance, drawn and emitted through each figure's own scale as a rule, a band or a ring around the hoop; unrelated to sdvtables' keyboard `TableCursor`), `nearestHover` (the nearest mark of a d3 or other non-Plot figure within a radius writes `hover`), `tooltip` (an in-SVG tooltip box for non-Plot figures), `hasDom` (optional peer `d3`; inert without a DOM) |
@@ -135,25 +135,25 @@ The backgrounds default to `#ffffff` (light) and `#181a1b` (dark); pass `theme: 
 | `@sportsdataverse/sdvplot/echarts` | `withLogos`, `withWordmarks`, `withHeadshots`, `withAxisLogos`, `teamColorPalette`, `embedSources` (no runtime dependency) |
 | `@sportsdataverse/sdvplot/recharts` | Recharts render props: `logoDot`, `headshotDot` (a series' `dot` / `shape`), `logoTick` (an axis' `tick`), `teamColorPalette` (with `background`: 3:1 contrast for dark mode), `embedSources` (React >= 18; never imports recharts, an optional peer >= 3.8) |
 | `@sportsdataverse/sdvplot/visx` | visx marks and ticks: `logoMark`, `headshotMark` (call with a datum and its position from your scales), `logoTick` (an axis' `tickComponent`), `teamColorPalette` (with `background`: 3:1 contrast for dark mode), `embedSources` (React >= 18; never imports `@visx/*`) |
-| `@sportsdataverse/sdvplot/shadcn` | `teamChartConfig`: shadcn/ui's `ChartConfig` for teams, with CSS-safe `keys`, `theme` light and dark colours (3:1 on shadcn's backgrounds) and team logos as the legend and tooltip `icon` (React >= 18; shadcn's `chart.tsx` is copied into your app, not installed) |
-| `@sportsdataverse/sdvplot/mui` | MUI X Charts: `teamColors` (a chart's `colors`, following MUI's light and dark mode with 3:1 contrast), `teamColorPalette`, `teamColorGetter` (a series' `colorGetter`, a colour per bar or point), `logoMarker` and `headshotMarker` (a scatter's `marker` slot), `logoMark` (a line's `mark` slot: logos at the ends of lines), `logoTickLabel` (an axis' `axisTickLabel` slot), `embedSources` (React >= 18; never imports MUI, `@mui/x-charts` >= 9.15.0 is an optional peer) |
-| `@sportsdataverse/sdvplot/uplot` | `withTeamSeries` (series strokes and fills in team colours; with `background`, 3:1 contrast for dark mode), `logoPlugin` (a uPlot plugin painting team logos on the canvas at data points; rows can follow live data) (no runtime dependency; draw with `uplot` >= 1.6.31, an optional peer) |
+| `@sportsdataverse/sdvplot/shadcn` | `teamChartConfig`: shadcn/ui's `ChartConfig` for teams, with CSS-safe `keys`, `theme` light and dark colors (3:1 on shadcn's backgrounds) and team logos as the legend and tooltip `icon` (React >= 18; shadcn's `chart.tsx` is copied into your app, not installed) |
+| `@sportsdataverse/sdvplot/mui` | MUI X Charts: `teamColors` (a chart's `colors`, following MUI's light and dark mode with 3:1 contrast), `teamColorPalette`, `teamColorGetter` (a series' `colorGetter`, a color per bar or point), `logoMarker` and `headshotMarker` (a scatter's `marker` slot), `logoMark` (a line's `mark` slot: logos at the ends of lines), `logoTickLabel` (an axis' `axisTickLabel` slot), `embedSources` (React >= 18; never imports MUI, `@mui/x-charts` >= 9.15.0 is an optional peer) |
+| `@sportsdataverse/sdvplot/uplot` | `withTeamSeries` (series strokes and fills in team colors; with `background`, 3:1 contrast for dark mode), `logoPlugin` (a uPlot plugin painting team logos on the canvas at data points; rows can follow live data) (no runtime dependency; draw with `uplot` >= 1.6.31, an optional peer) |
 | `@sportsdataverse/sdvplot/svelte` | Svelte 5 components for LayerChart charts: `LogoMark` (team logos or wordmarks at data points), `HeadshotMark`, `SurfaceBackdrop` (a team-painted court, field or rink in the chart's units), plus `teamColorPalette` (with `background`, 3:1 contrast for dark mode and distinct teams) and `embedSources` (optional peers `svelte` >= 5.57 and `layerchart` >= 2.5.1, loaded when a component renders; `SurfaceBackdrop` also needs `@sportsdataverse/sporty`) |
-| `@sportsdataverse/sdvplot/nivo` | `teamColors` (a chart's `colors`; with `background` and `teams`: 3:1 contrast and distinct colours for dark mode), `logoLayer` (a custom layer of logos over a Bump, SwarmPlot or Chord), `logoNode` (logos as a SwarmPlot's or Bump's nodes), `embedSources` (React >= 18; never imports nivo, optional peers >= 0.99) |
-| `@sportsdataverse/sdvplot/victory` | `teamTheme` (a Victory theme from team colours), `teamColorPalette` (a `colorScale`; with `background`: 3:1 contrast and distinct colours for dark mode), `embedSources` (no runtime dependency; draw with `victory` >= 37.3.6) |
-| `@sportsdataverse/sdvplot/deckgl` | `logoIconLayer` (IconLayer props: team logos at points), `passArcLayer` (ArcLayer props in team colours; with `background`, 3:1 contrast and distinct), `surfaceLayer` (PolygonLayer props: a sporty surface in its own cartesian coordinates) (never imports deck.gl; `@deck.gl/core` and `@deck.gl/layers` >= 9.4 are optional peers) |
-| `@sportsdataverse/sdvplot/cytoscape` | `passNetwork` (a passing network as Cytoscape elements and stylesheet: headshot or team-coloured initials nodes, directed edges as wide as their passes), `teamStylesheet` (team colours for nodes and edges; with `background`, 3:1 contrast and distinct) (never imports cytoscape; `cytoscape` >= 3.34.3 is an optional peer) |
-| `@sportsdataverse/sdvplot/three` | Plain mesh buffers in world units for Three.js: `surfaceMesh` (a sporty surface as one triangle mesh at z = 0), `trajectoryTube` (a team-coloured tube along a 3D path), `teamColorPalette`, `statcastPitchPath` (a Statcast pitch's flight); `/react` draws them with `<Surface3D>` and `<Trajectory>` (React 19) (never imports three; `three` >= 0.186.1 and `@react-three/fiber` >= 9.8.1 are optional peers) |
+| `@sportsdataverse/sdvplot/nivo` | `teamColors` (a chart's `colors`; with `background` and `teams`: 3:1 contrast and distinct colors for dark mode), `logoLayer` (a custom layer of logos over a Bump, SwarmPlot or Chord), `logoNode` (logos as a SwarmPlot's or Bump's nodes), `embedSources` (React >= 18; never imports nivo, optional peers >= 0.99) |
+| `@sportsdataverse/sdvplot/victory` | `teamTheme` (a Victory theme from team colors), `teamColorPalette` (a `colorScale`; with `background`: 3:1 contrast and distinct colors for dark mode), `embedSources` (no runtime dependency; draw with `victory` >= 37.3.6) |
+| `@sportsdataverse/sdvplot/deckgl` | `logoIconLayer` (IconLayer props: team logos at points), `passArcLayer` (ArcLayer props in team colors; with `background`, 3:1 contrast and distinct), `surfaceLayer` (PolygonLayer props: a sporty surface in its own cartesian coordinates) (never imports deck.gl; `@deck.gl/core` and `@deck.gl/layers` >= 9.4 are optional peers) |
+| `@sportsdataverse/sdvplot/cytoscape` | `passNetwork` (a passing network as Cytoscape elements and stylesheet: headshot or team-colored initials nodes, directed edges as wide as their passes), `teamStylesheet` (team colors for nodes and edges; with `background`, 3:1 contrast and distinct) (never imports cytoscape; `cytoscape` >= 3.34.3 is an optional peer) |
+| `@sportsdataverse/sdvplot/three` | Plain mesh buffers in world units for Three.js: `surfaceMesh` (a sporty surface as one triangle mesh at z = 0), `trajectoryTube` (a team-colored tube along a 3D path), `teamColorPalette`, `statcastPitchPath` (a Statcast pitch's flight); `/react` draws them with `<Surface3D>` and `<Trajectory>` (React 19) (never imports three; `three` >= 0.186.1 and `@react-three/fiber` >= 9.8.1 are optional peers) |
 | `@sportsdataverse/sdvplot/g2` | G2 5 spec pieces, for G2 and for Ant Design Charts (`@ant-design/plots`) configs: `teamColorScale` (a `scale.color`; with `background`, 3:1 contrast for dark mode), `teamColorPalette`, `logoMark`, `wordmarkMark`, `headshotMark` (G2 `image` marks, sized in px, for a view's `children` or an Ant Design Charts config's `annotations`), `axisLogos` (logos as a horizontal band axis' labels, through G2's `labelRender`), `drawnMarks`, `embedSources` (no runtime dependency; draw with `@antv/g2` >= 5.4.8, an optional peer; `axisLogos` needs `@antv/component` >= 2.1.12, also an optional peer) |
 | `@sportsdataverse/sdvplot/tanstack` | TanStack Charts: `teamColorScale` (the chart's `color` option, the team values kept as the data holds them; with `background`, 3:1 contrast for dark mode), `teamColorPalette`, `logoDots`, `wordmarkDots`, `headshotDots` (one `dot` mark per image, filled with an SVG pattern of it, sized in px), `withPatterns` (the chart's `renderSvg`, writing the patterns into its SVG), `drawnMarks`, `embedSources` (no runtime dependency; draw with `@tanstack/charts` >= 1.1.0, an optional peer, on its SVG renderer) |
-| `@sportsdataverse/sdvplot/maplibre` | MapLibre GL JS style JSON: `logoSymbols` (a GeoJSON source and a `symbol` layer of team logos at longitude and latitude, numeric or string team ids), `addLogoImages` (loads each logo into a map once, `size` px tall), `routeLines` (a `line` layer of travel legs in team colours; with `background`, 3:1 contrast for dark mode), `basemap` (OpenFreeMap's keyless light or dark style, with its credit and background), `drawnMarks` (no runtime dependency; draw with `maplibre-gl` >= 6.14.0, an optional peer, which TypeScript also needs installed because the type declarations name its types; for deck.gl layers over the map, `/deckgl`'s props through `@deck.gl/mapbox` >= 9.4.0; see the [MapLibre guide](https://plot.sportsdataverse.org/guides/maplibre)) |
-| `@sportsdataverse/sdvplot/unovis` | Unovis accessor helpers: `teamColorScale` (a team colour function for `nodeFill`, `nodeStroke`, `linkStroke`, `nodeColor` or `linkColor`, by any value naming the team; with `background`, 3:1 contrast for dark mode), `teamColorPalette`, `logoIcons`, `headshotIcons` (images for a Graph's `nodeIcon`, with the `<symbol>`s for the container's `svgDefs`) (no runtime dependency; draw with `@unovis/ts` >= 1.7.1, an optional peer; in React, `@unovis/react` together with `@unovis/ts` at the same version; guide: [Unovis](https://plot.sportsdataverse.org/guides/unovis)) |
-| `@sportsdataverse/sdvplot/perspective` | Perspective viewer data, the same as sdvplot (Python)'s `sdvplot.perspective` builds: `perspectiveConfig` (a config for `viewer.restore()`: team colours on the Datagrid's team cells and on split charts' series, number formats, a logo column as links; with `mode: "dark"`, Pro Dark and 3:1 contrast; with `theme`, a registry table theme's fonts and sign colours on the Datagrid, from sdvtables' `tableThemeSpec`), `perspectiveLogoColumn` (rows with a logo URL column after the team) (no runtime dependency, and its type declarations name no Perspective type; draw with `@perspective-dev/viewer` >= 5.5.1, an optional peer, with `-datagrid`, `-charts`, `@perspective-dev/client` and `@perspective-dev/server` at the same version; guide: [Perspective](https://plot.sportsdataverse.org/guides/perspective)) |
-| `@sportsdataverse/sdvplot/lightweight-charts` | `withAttribution` (TradingView's attribution logo on by default), `attributionNotice` (puts TradingView's notice, `TRADINGVIEW_NOTICE`, on the page under the chart), `teamSeriesOptions` (a line in team colours; prices read as probabilities or American odds), `logoMarkers` (a series primitive painting team logos at points) (no runtime dependency; draw with `lightweight-charts` >= 5.2.1, an optional peer, Apache-2.0 with an attribution notice) |
+| `@sportsdataverse/sdvplot/maplibre` | MapLibre GL JS style JSON: `logoSymbols` (a GeoJSON source and a `symbol` layer of team logos at longitude and latitude, numeric or string team ids), `addLogoImages` (loads each logo into a map once, `size` px tall), `routeLines` (a `line` layer of travel legs in team colors; with `background`, 3:1 contrast for dark mode), `basemap` (OpenFreeMap's keyless light or dark style, with its credit and background), `drawnMarks` (no runtime dependency; draw with `maplibre-gl` >= 6.14.0, an optional peer, which TypeScript also needs installed because the type declarations name its types; for deck.gl layers over the map, `/deckgl`'s props through `@deck.gl/mapbox` >= 9.4.0; see the [MapLibre guide](https://plot.sportsdataverse.org/guides/maplibre)) |
+| `@sportsdataverse/sdvplot/unovis` | Unovis accessor helpers: `teamColorScale` (a team color function for `nodeFill`, `nodeStroke`, `linkStroke`, `nodeColor` or `linkColor`, by any value naming the team; with `background`, 3:1 contrast for dark mode), `teamColorPalette`, `logoIcons`, `headshotIcons` (images for a Graph's `nodeIcon`, with the `<symbol>`s for the container's `svgDefs`) (no runtime dependency; draw with `@unovis/ts` >= 1.7.1, an optional peer; in React, `@unovis/react` together with `@unovis/ts` at the same version; guide: [Unovis](https://plot.sportsdataverse.org/guides/unovis)) |
+| `@sportsdataverse/sdvplot/perspective` | Perspective viewer data, the same as sdvplot (Python)'s `sdvplot.perspective` builds: `perspectiveConfig` (a config for `viewer.restore()`: team colors on the Datagrid's team cells and on split charts' series, number formats, a logo column as links; with `mode: "dark"`, Pro Dark and 3:1 contrast; with `theme`, a registry table theme's fonts and sign colors on the Datagrid, from sdvtables' `tableThemeSpec`), `perspectiveLogoColumn` (rows with a logo URL column after the team) (no runtime dependency, and its type declarations name no Perspective type; draw with `@perspective-dev/viewer` >= 5.5.1, an optional peer, with `-datagrid`, `-charts`, `@perspective-dev/client` and `@perspective-dev/server` at the same version; guide: [Perspective](https://plot.sportsdataverse.org/guides/perspective)) |
+| `@sportsdataverse/sdvplot/lightweight-charts` | `withAttribution` (TradingView's attribution logo on by default), `attributionNotice` (puts TradingView's notice, `TRADINGVIEW_NOTICE`, on the page under the chart), `teamSeriesOptions` (a line in team colors; prices read as probabilities or American odds), `logoMarkers` (a series primitive painting team logos at points) (no runtime dependency; draw with `lightweight-charts` >= 5.2.1, an optional peer, Apache-2.0 with an attribution notice) |
 
 ## **Round headshots**
 
-Every headshot mark takes `clip: "circle"`, with `ring` (an edge) and `placeholder` (a tint behind the photo): a colour
+Every headshot mark takes `clip: "circle"`, with `ring` (an edge) and `placeholder` (a tint behind the photo): a color
 or a function of the player id. Plotly, Vega-Lite and G2 draw images by URL alone, so they also need the photos' data:
 `embed: await embedSources(urls)`.
 
@@ -270,7 +270,7 @@ and `axisLogos`, the Vega image layers and d3's `appendLogos`, `appendWordmarks`
 marks `ariaLabel` is Plot's per-image channel, so a string is a column name (`ariaLabel: "qb"`) and an accessor or an
 array gives any other text; the d3 helpers take `ariaLabel: (value, i) => text`. `shotZones` names each path by its
 zone and `shotCells` each cell by its makes, attempts and FG% ("147 of 181 made, 81.2%"), the shooting signature's
-ribbon is named in Plot and d3, `appendLegend` names its colour bar, a titled `teamTiers` figure is labelled by its
+ribbon is named in Plot and d3, `appendLegend` names its color bar, a titled `teamTiers` figure is labelled by its
 title, and `ariaDescription` passes through to a mark's group. sporty describes every surface it draws ("nba
 basketball surface"; `ariaDescription` replaces it): `surfaceMark`, `toSVG` and d3's `appendSurface`, sdvplot's
 included. Plotly, ECharts and Chart.js draw to a canvas or to layout images, so
@@ -314,16 +314,16 @@ island, and [react-chartjs-2](https://plot.sportsdataverse.org/guides/react-char
 
 ## **Victory (React; React Native notes)**
 
-`@sportsdataverse/sdvplot/victory` gives a Victory chart its team colours: `teamTheme({ league, teams, base })` is a
-theme (pass it as a `VictoryChart`'s `theme`) whose group, stack, pie and legend `colorScale` is the teams' colours,
-and `teamColorPalette(league, teams)` is the same colours as a list. `sdvplot/react` adds `<LogoPoint>` (a
+`@sportsdataverse/sdvplot/victory` gives a Victory chart its team colors: `teamTheme({ league, teams, base })` is a
+theme (pass it as a `VictoryChart`'s `theme`) whose group, stack, pie and legend `colorScale` is the teams' colors,
+and `teamColorPalette(league, teams)` is the same colors as a list. `sdvplot/react` adds `<LogoPoint>` (a
 `VictoryScatter`'s `dataComponent`: each point drawn as its team's logo, twice the scatter's `size` tall) and
 `<LogoTick>` (a `VictoryAxis`' `tickLabelComponent`: each team label drawn as its logo, `size` px tall). The guide is
 [Victory](https://plot.sportsdataverse.org/guides/victory).
 
 React Native: these target Victory on the web, and none of them has been tried in React Native. `victory-native` 41
 and later is a different library from `victory`, drawn with Skia, with no theme object and no `dataComponent`, so
-`teamTheme`, `<LogoPoint>` and `<LogoTick>` (react-dom SVG) do not carry over. What does is the data: the colours
+`teamTheme`, `<LogoPoint>` and `<LogoTick>` (react-dom SVG) do not carry over. What does is the data: the colors
 `teamColorPalette` returns are plain hex strings for a victory-native series' `color`, and `logoUrlSync` (core) gives
 the logo URL to load as a Skia image.
 
@@ -345,7 +345,7 @@ const shots = rows.map((r) => ({
 }));
 ```
 
-`main`'s chart, hoop at the bottom: colour is the cell's FG% against the league's in the same cell, size is attempts.
+`main`'s chart, hoop at the bottom: color is the cell's FG% against the league's in the same cell, size is attempts.
 
 ```js
 import * as Plot from "@observablehq/plot";
@@ -360,13 +360,13 @@ Plot.plot({
   width: 500,
   marks: [...court.marks, shotCells(cells, { r: sizeCells(cells, index).r, frame: "nba-legacy-vertical" })],
 });
-Plot.legend({ color: diffScale().plot }); // the matching colour key
+Plot.legend({ color: diffScale().plot }); // the matching color key
 ```
 
 Zones are `shotZones(basketballZones("nba", { scale: 10 }), { fill, text, frame: "nba-legacy-vertical" })` over
 `statsByZone(shots)` (the shots' frame, so the zones sit under them on this court), and the
 shooting signature is `shootingSignature(signaturePoints(vsLeague(fgPctByDistance(player), fgPctByDistance(league))))`.
-The d3 twins are `appendLegend` (colour bar plus a cell size key) and `appendSignature`. The shot-charts guide,
+The d3 twins are `appendLegend` (color bar plus a cell size key) and `appendSignature`. The shot-charts guide,
 <https://plot.sportsdataverse.org/guides/shot-charts>, draws each one.
 
 `main` against `master`:
@@ -375,7 +375,7 @@ The d3 twins are `appendLegend` (colour bar plus a cell size key) and `appendSig
 | --- | --- | --- |
 | League baseline | `cellsVsLeague(player, leagueIndex(league, { shape: "hex", radius: 15 }))`: the league in the same cell | `cellsVsDistance(player, fgPctByDistance(league), { shape: "hex", radius: 10 })`: the league at the cell's distance. The distance is `Math.hypot`: master's `sqrt` read 13 of BKN's 374 cells, those a whole number of feet out, one foot short |
 | Size (`sizeCells` `rule`, `minAttempts`, `fill`) | `"sqrt-p95"`; `main` drew every cell up to full size, `{ minAttempts: 1, fill: 1 }`, where sdvplot's defaults skip single attempts and stop at 0.88 of the cell (`{ minAttempts: 2, fill: 0.88 }`) so neighbours never touch | `{ rule: "linear-cap", fill: 1 }` |
-| Colour prior in attempts (`shotCells` and `signaturePoints` `prior`, `shrunkDiff`'s `k`) | 25 | 0 |
+| Color prior in attempts (`shotCells` and `signaturePoints` `prior`, `shrunkDiff`'s `k`) | 25 | 0 |
 | Palette (`diffScale` `palette`) | `"rdbu"` | `"master"` |
 | Signature curve (`shootingSignature`, `appendSignature` `curve`) | `"monotone-x"` | `"basis"` |
 | Signature half-width (`shootingSignature` `halfWidth`, in y units) | the default, `max(share / maxShare * 20, 0.75) / 190` | `(p) => (1 + p.share * 199) / 200` (in `appendSignature`'s pixels on master's 200 px axis, `(p) => 1 + p.share * 199`) |
@@ -589,7 +589,7 @@ Curation lives only in the Python `sdvplot` repo; this package ships generated p
 SDVPLOT_PY_REPO=/path/to/sdvplot pnpm build:index
 ```
 
-Parity is enforced by the Python oracle (`pnpm oracle:sdvplot`): the test suite replays every input × resolve/team colours/logo URLs/palette, plus headshot cases, against the Python package and requires 100% agreement.
+Parity is enforced by the Python oracle (`pnpm oracle:sdvplot`): the test suite replays every input × resolve/team colors/logo URLs/palette, plus headshot cases, against the Python package and requires 100% agreement.
 
 ## **Documentation**
 
@@ -599,7 +599,7 @@ The [**sdvplot-js** documentation website](https://plot.sportsdataverse.org) has
 
 **Guides:**
 [Identity and resolution](https://plot.sportsdataverse.org/guides/identity) ·
-[Team colours](https://plot.sportsdataverse.org/guides/colors) ·
+[Team colors](https://plot.sportsdataverse.org/guides/colors) ·
 [Logos, wordmarks, headshots](https://plot.sportsdataverse.org/guides/marks) ·
 [Observable Plot](https://plot.sportsdataverse.org/guides/observable-plot) ·
 [D3](https://plot.sportsdataverse.org/guides/d3) ·

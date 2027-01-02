@@ -7,7 +7,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "MUI X Charts: the 2024 AFC West's running point differential in a dark theme, team colours and end logos",
+    "MUI X Charts: the 2024 AFC West's running point differential in a dark theme, team colors and end logos",
   tags: ["react", "mui-x-charts", "line", "logoMark", "teamColors", "dark mode", "nfl"],
 } satisfies ExampleMeta;
 
@@ -27,7 +27,7 @@ const dark = createTheme({ palette: { mode: "dark" } });
 
 export default (
   <ThemeProvider theme={dark}>
-    {/* MUI's dark background; teamColors gives each line its colour for the theme's mode */}
+    {/* MUI's dark background; teamColors gives each line its color for the theme's mode */}
     <div style={{ background: dark.palette.background.default, width: 640 }}>
       <LineChart
         width={640}

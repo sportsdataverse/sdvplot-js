@@ -7,11 +7,11 @@ import { useEffect } from "react";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "MUI X Data Grid: the 2024 AFC East and West, logos and team-coloured rows",
+  title: "MUI X Data Grid: the 2024 AFC East and West, logos and team-colored rows",
   tags: ["react", "table", "mui-x-data-grid", "dataGridProps", "logo", "nfl"],
 } satisfies ExampleMeta;
 
-// the eight AFC East and West teams of the sample standings, each row filled with its team's colour
+// the eight AFC East and West teams of the sample standings, each row filled with its team's color
 const spec = defineTable<Standing>()
   .columns((c) => [
     c.logo("team", { league: "nfl", label: "Team", includeName: true, height: 28, width: "120px" }),

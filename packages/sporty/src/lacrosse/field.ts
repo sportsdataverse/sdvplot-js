@@ -55,8 +55,8 @@ export function lacrosseField(
       `Unknown lacrosse display range "${opts.displayRange}"; expected one of: ${LACROSSE_DISPLAY_RANGES.join(", ")}`,
     );
   const p = mergeParams(LACROSSE_SPECS[key], opts.updates, ["goal_fan_hash_mark_separation_from_center"]);
-  // Contrasting centre marker (geom-lacrosse.R 305-315, sportyR #65): after the user's colours merge, and only when the
-  // user did not pick the marker colour and it renders the same as the (possibly user-set) centre line (#94).
+  // Contrasting centre marker (geom-lacrosse.R 305-315, sportyR #65): after the user's colors merge, and only when the
+  // user did not pick the marker color and it renders the same as the (possibly user-set) centre line (#94).
   const merged = mergeColors(LACROSSE_DEFAULT_COLORS, opts.colorUpdates);
   const colors =
     (p.center_face_off_marker_color_contrasting ?? false) &&

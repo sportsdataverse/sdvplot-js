@@ -123,7 +123,7 @@ export interface ShotCellsOptions extends GeoPassThrough {
    * for cells from elsewhere, or copied into new objects.
    */
   shape?: BinShape;
-  /** Colour of each cell's shrunk FG% vs league; default `diffScale()`. */
+  /** Color of each cell's shrunk FG% vs league; default `diffScale()`. */
   scale?: DiffScale;
   /** `shrunkDiff` prior in attempts; default 25 (`main`), 0 = the raw difference (`master`). */
   prior?: number;
@@ -406,7 +406,7 @@ export function shotZones(areas: readonly BasketballZoneArea[], o: ShotZonesOpti
 
 /** Options for `shootingSignature`. */
 export interface ShootingSignatureOptions {
-  /** Colour of `colourDiff`; default `diffScale()`. */
+  /** Color of `colourDiff`; default `diffScale()`. */
   fill?: DiffScale;
   /** `"monotone-x"` (default, `main`) or `"basis"` (`master` `ShootingSignature/index.js:96`). */
   curve?: "monotone-x" | "basis";
@@ -428,7 +428,7 @@ export interface ShootingSignatureOptions {
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /**
- * The shooting signature: a ribbon along FG% by distance, as wide as the shot share and coloured along x by the
+ * The shooting signature: a ribbon along FG% by distance, as wide as the shot share and colored along x by the
  * shrunk FG% vs league (blazing-the-nets `main` `lib/charts/shootingSignature.ts:117-213`; `master`
  * `src/components/ShootingSignature/index.js`). Input: `signaturePoints(...)`; a null `fgPct` is a gap. The gradient
  * id is a hash of its stops and its pixel x range, so two signatures on a page, or one drawn at two widths, never
@@ -497,7 +497,7 @@ export function shootingSignature(
         if (g === null) return null;
         const x = scales.x as (v: number) => number;
         const [x1, x2] = [String(x(0)), String(x(maxFt))];
-        const id = gradientId(x1, x2); // hashes the pixel range with the colours (signatureGradient)
+        const id = gradientId(x1, x2); // hashes the pixel range with the colors (signatureGradient)
         g.setAttribute("fill", `url(#${id})`); // Plot sets a constant fill on the mark's <g>
         const doc = context.document;
         const grad = doc.createElementNS(SVG_NS, "linearGradient");

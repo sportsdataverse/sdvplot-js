@@ -4,7 +4,7 @@ sidebar_position: 16.7
 ---
 
 [sportsdataverse-js](https://js.sportsdataverse.org) (`sportsdataverse` on npm) fetches ESPN, NBA, NFL and other
-sports data and returns tidy rows. sdvplot-js draws them: team logos and colours from the rows' team ids, a court under
+sports data and returns tidy rows. sdvplot-js draws them: team logos and colors from the rows' team ids, a court under
 the rows' shots, a table of the rows' players. The two packages do not depend on each other; the rows are the
 contract.
 
@@ -32,10 +32,10 @@ mark takes one, so a number that is another provider's id for another team canno
 same teams for these ids but is a guess by design. The player ids (`athlete_id`) in the box score are ESPN's too; the
 headshot kind reads them as such.
 
-## Standings: logos on a scatter, in team colours
+## Standings: logos on a scatter, in team colors
 
 Final 2024-25 standings, `espnNbaStandings({ season: 2025, parsed: true })`: points scored and allowed per game, a
-logo per team from its `team_id`, and the dot behind it in the team's colour, from the same `team_id`.
+logo per team from its `team_id`, and the dot behind it in the team's color, from the same `team_id`.
 
 <Live id="sdvplot/sdvjs/standings-scatter" />
 
@@ -54,7 +54,7 @@ game (0022300979, committed as `fixtures/examples/nba_shotchartdetail_0022300979
 has the sign of `LOC_X` on all 94 shots more than 3 ft off centre on both sides, with none against (71 are nearer the
 centre, and 4 have no single match), as `examples/test/sdvjs-data.test.ts` asserts. So negative `x_legacy` is the
 shooter's left, which the hoop-at-the-bottom chart below draws on the screen's right, as seen from above.
-Each zone is filled by its FG% against the game's, shrunk toward it by 25 attempts: with a team's handful of shots per zone the shrunk difference is small, so read the counts, not the colours.
+Each zone is filled by its FG% against the game's, shrunk toward it by 25 attempts: with a team's handful of shots per zone the shrunk difference is small, so read the counts, not the colors.
 
 <Live id="sdvplot/sdvjs/game-zones" />
 

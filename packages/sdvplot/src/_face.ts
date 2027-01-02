@@ -11,7 +11,7 @@ export interface FaceOptions {
    * so there it needs `embed` too: the round picture is made from the photo's own data.
    */
   clip?: "circle";
-  /** Ring colour (e.g. the team colour), or a function of the player id. Read only with `clip`. Default none. */
+  /** Ring color (e.g. the team color), or a function of the player id. Read only with `clip`. Default none. */
   ring?: string | ((id: string) => string);
   /**
    * A disc behind the photo at 0.35 opacity, or a function of the player id. Read only with `clip`. Default none.

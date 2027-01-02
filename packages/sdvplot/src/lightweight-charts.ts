@@ -1,5 +1,5 @@
 /**
- * The TradingView Lightweight Charts adapter: chart options that keep TradingView's attribution on, team-coloured
+ * The TradingView Lightweight Charts adapter: chart options that keep TradingView's attribution on, team-colored
  * series options with prices read as probabilities or odds, and team logos drawn at points by a series primitive.
  * Pure: lightweight-charts is never imported (the types here are structural, read from lightweight-charts 5.2.1), so
  * everything can be built anywhere, a server included; only `createChart(...)` needs a browser. Call after
@@ -140,7 +140,7 @@ export interface LwcPriceFormat {
 }
 /** What `teamSeriesOptions` returns: a LineSeries' options. */
 export interface LwcTeamSeriesOptions {
-  /** The line's colour, `#rrggbb`. */
+  /** The line's color, `#rrggbb`. */
   color: string;
   /** With `units`: how the price scale, the crosshair label and the last-value label read the prices. */
   priceFormat?: LwcPriceFormat;
@@ -150,35 +150,35 @@ export interface TeamSeriesOptions {
   /** The league the team belongs to, e.g. "nfl". */
   league: League;
   /** Every team on the chart, in order (the team itself among them), so that with `background` each gets its own
-   *  colour. Default: the team alone. */
+   *  color. Default: the team alone. */
   teams?: readonly Value[];
   /** What the prices are: "probability" (a fraction in [0, 1], read "58.5%") or "american" (odds, read "+150").
    *  Default: Lightweight Charts' own number format. */
   units?: PriceUnits;
-  /** The season the team is resolved (and coloured) for. */
+  /** The season the team is resolved (and colored) for. */
   season?: SeasonInput;
   /** "primary" (default) or "secondary". */
   which?: Which;
   /** How the team values are read. Default "auto". */
   idSystem?: IdSystem;
-  /** The colour of a team that does not resolve. Default "#808080". */
+  /** The color of a team that does not resolve. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. Given, every colour keeps 3:1 contrast against it (dark mode): a team colour under that
-   * is swapped for the team's other colour, else moved towards white (on a dark background) or black (a light one)
-   * until it reads. A colour that would then sit too close to an earlier team's in `teams` (CIE76 ΔE under 20) takes
-   * the team's other colour, or the nearest colour to its own (lightness, hue or chroma stepped) that is distinct and
+   * The chart's background. Given, every color keeps 3:1 contrast against it (dark mode): a team color under that
+   * is swapped for the team's other color, else moved towards white (on a dark background) or black (a light one)
+   * until it reads. A color that would then sit too close to an earlier team's in `teams` (CIE76 ΔE under 20) takes
+   * the team's other color, or the nearest color to its own (lightness, hue or chroma stepped) that is distinct and
    * still reads; failing that it is kept, with one warning.
    */
   background?: string;
 }
 
 /**
- * A LineSeries' options in a team's colour, for `chart.addSeries(LineSeries, ...)`. With `units`, the prices read as
+ * A LineSeries' options in a team's color, for `chart.addSeries(LineSeries, ...)`. With `units`, the prices read as
  * probabilities ("58.5%") or American odds ("+150", "-120") on the price scale, the crosshair and the last-value line.
- * With `background`, the colour keeps 3:1 contrast against it and aims to stay distinct from the other `teams` on the
- * chart (when it cannot, it keeps the readable colour and warns once).
- * A team that does not resolve takes `fallback` and warns; it never moves a real team's colour.
+ * With `background`, the color keeps 3:1 contrast against it and aims to stay distinct from the other `teams` on the
+ * chart (when it cannot, it keeps the readable color and warns once).
+ * A team that does not resolve takes `fallback` and warns; it never moves a real team's color.
  *
  * @example
  * ```ts
@@ -206,7 +206,7 @@ export function teamSeriesOptions(team: Value, o: TeamSeriesOptions): LwcTeamSer
   const id = ids[at];
   let color = fallback;
   if (id !== undefined && id !== null) {
-    // the palette runs over the resolved teams only: an unresolved one never moves a real team's colour
+    // the palette runs over the resolved teams only: an unresolved one never moves a real team's color
     const known = [...new Set(ids.filter((x): x is NonNullable<typeof x> => x !== undefined && x !== null))];
     const which = o.which ?? "primary";
     const co = { ...season, idSystem: "team_id" as const };

@@ -5,14 +5,14 @@ import * as d3 from "d3";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "d3: bars through a team colour scale",
+  title: "d3: bars through a team color scale",
   tags: ["d3", "teamColorScale", "colors", "nfl"],
 } satisfies ExampleMeta;
 
 await loadLeague("nfl");
 const [width, height] = [640, 400];
 const teams = STANDINGS.map((s) => s.team);
-const color = teamColorScale("nfl", { values: teams }); // team -> primary colour; unknown -> "grey"
+const color = teamColorScale("nfl", { values: teams }); // team -> primary color; unknown -> "grey"
 const x = d3.scaleBand(teams, [40, width - 20]).padding(0.2);
 const y = d3.scaleLinear([0, 17], [height - 30, 20]);
 const svg = d3.select(document.createElement("div")).append("svg").attr("viewBox", [0, 0, width, height]);

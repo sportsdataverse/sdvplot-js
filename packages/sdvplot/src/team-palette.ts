@@ -1,5 +1,5 @@
 /**
- * Team colours for a chart background: each colour readable against it (3:1, WCAG 1.4.11) and distinct from the teams
+ * Team colors for a chart background: each color readable against it (3:1, WCAG 1.4.11) and distinct from the teams
  * before it (CIE76 ΔE). Internal, shared by the chart adapters that take a `background`; it depends only on
  * `contrast.ts` and `errors.ts`.
  */
@@ -9,7 +9,7 @@ import { warn } from "./errors.js";
 /** WCAG 1.4.11 (non-text contrast): a graphical object needs 3:1 against what is next to it. */
 export const MIN_CONTRAST = 3;
 /**
- * The smallest CIE76 ΔE (Lab distance) two teams' colours may sit apart. ΔE 2.3 is a just-noticeable difference for
+ * The smallest CIE76 ΔE (Lab distance) two teams' colors may sit apart. ΔE 2.3 is a just-noticeable difference for
  * two large patches side by side; a chart compares thin lines and small marks a legend away from each other, which
  * needs several times that (at 10, New England's and Kansas City's reds ended 10.2 apart on black). 20 is the
  * largest value measured (2026-10-18) to leave every team distinct with no warning: thresholds 10 to 20 on the full
@@ -17,7 +17,7 @@ export const MIN_CONTRAST = 3;
  * with this search, and 20 is the cap set for it (test/team-palette.test.ts holds every one of those cells at 20).
  */
 export const MIN_DELTA_E = 20;
-/** The step, as a fraction of the way to the target colour, of the readable and lightness mixes. */
+/** The step, as a fraction of the way to the target color, of the readable and lightness mixes. */
 const STEP = 0.05;
 
 const lin = (v: number): number => {
@@ -25,7 +25,7 @@ const lin = (v: number): number => {
   return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
 };
 const f = (t: number): number => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t) / 116 + 16 / 116);
-/** CIE Lab (D65) of a hex colour. */
+/** CIE Lab (D65) of a hex color. */
 function lab(color: string): [number, number, number] {
   const n = Number.parseInt(hex6(color, { dropAlpha: true }).slice(1), 16);
   const [r, g, b] = [lin(n >> 16), lin((n >> 8) & 255), lin(n & 255)];
@@ -42,7 +42,7 @@ const gamma = (v: number): string => {
     .toString(16)
     .padStart(2, "0");
 };
-/** The hex colour of a CIE Lab (D65) triple, clipped to sRGB. */
+/** The hex color of a CIE Lab (D65) triple, clipped to sRGB. */
 function fromLab([l, a, b]: readonly [number, number, number]): string {
   const fy = (l + 16) / 116;
   const [x, y, z] = [0.95047 * finv(fy + a / 500), finv(fy), 1.08883 * finv(fy - b / 200)];
@@ -50,17 +50,17 @@ function fromLab([l, a, b]: readonly [number, number, number]): string {
 }
 const dist = (p: readonly number[], q: readonly number[]): number =>
   Math.hypot((p[0] ?? 0) - (q[0] ?? 0), (p[1] ?? 0) - (q[1] ?? 0), (p[2] ?? 0) - (q[2] ?? 0));
-/** CIE76 ΔE: the Euclidean distance of two colours in Lab. */
+/** CIE76 ΔE: the Euclidean distance of two colors in Lab. */
 export function deltaE(a: string, b: string): number {
   return dist(lab(a), lab(b));
 }
 
-// The synthetic search grid around a team colour, in LCh: lightness, hue and chroma steps. ponytail: a fixed grid of
-// about 5,000 points per base colour, scanned only for a team whose brand colours both clash (milliseconds per palette).
+// The synthetic search grid around a team color, in LCh: lightness, hue and chroma steps. ponytail: a fixed grid of
+// about 5,000 points per base color, scanned only for a team whose brand colors both clash (milliseconds per palette).
 const L_STEPS = Array.from({ length: 25 }, (_, k) => (k % 2 === 0 ? 1 : -1) * 4 * Math.ceil(k / 2)); // 0, -4, 4, … ±48
 const H_STEPS = Array.from({ length: 36 }, (_, k) => (k % 2 === 0 ? 1 : -1) * 10 * Math.ceil(k / 2)); // 0, -10, 10, … 180
 const C_STEPS = [0, -15, 15, -30, 30, 45];
-/** Colours near `base`: its lightness, hue and chroma stepped, each clipped to sRGB. */
+/** Colors near `base`: its lightness, hue and chroma stepped, each clipped to sRGB. */
 function nearby(base: string): string[] {
   const [l, a, b] = lab(base);
   const c = Math.hypot(a, b);
@@ -89,15 +89,15 @@ export function readable(c: string, alt: string | null | undefined, bg: string):
 }
 
 /**
- * One colour per team for a chart on `background`, in order: each readable against it, and at least `MIN_DELTA_E`
- * from every earlier team's colour. A team whose readable colour is too close to an earlier one tries its other
- * colour (made readable); failing that, the colours near both (lightness, hue in LCh and chroma stepped) that are 3:1
- * and distinct, taking the one closest to the team's brand colour (ΔE; the first generated on a tie). Only when none
- * is left does it keep the readable colour and warn once. Deterministic: the same colours give the same palette. A
- * colour already readable and distinct is returned as it is.
+ * One color per team for a chart on `background`, in order: each readable against it, and at least `MIN_DELTA_E`
+ * from every earlier team's color. A team whose readable color is too close to an earlier one tries its other
+ * color (made readable); failing that, the colors near both (lightness, hue in LCh and chroma stepped) that are 3:1
+ * and distinct, taking the one closest to the team's brand color (ΔE; the first generated on a tie). Only when none
+ * is left does it keep the readable color and warn once. Deterministic: the same colors give the same palette. A
+ * color already readable and distinct is returned as it is.
  *
- * @param colors - each team's colour (`#rrggbb`).
- * @param alts - each team's other colour, or null.
+ * @param colors - each team's color (`#rrggbb`).
+ * @param alts - each team's other color, or null.
  * @param labels - names for the warning (default: the positions).
  */
 export function teamPalette(
@@ -125,7 +125,7 @@ export function teamPalette(
     if (clash(first) < 0) return keep(first);
     const second = alt === null ? null : readable(alt, null, bg);
     if (second !== null && ok(second)) return keep(second);
-    // the synthetic candidates, the one nearest the brand colour first
+    // the synthetic candidates, the one nearest the brand color first
     const pool = [first];
     for (let t = STEP; t < 1; t += STEP) pool.push(mix(first, ink, t), mix(first, bg, t));
     pool.push(...nearby(first));

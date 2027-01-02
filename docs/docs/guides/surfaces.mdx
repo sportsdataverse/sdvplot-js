@@ -36,7 +36,7 @@ from `@sportsdataverse/sporty/specs`.
 
 ## Changing the surface
 
-`updates` overrides any dimension of the league's spec, and `colorUpdates` recolours any colour key.
+`updates` overrides any dimension of the league's spec, and `colorUpdates` recolors any color key.
 
 <Live id="sporty/core/param-updates" />
 
@@ -100,7 +100,7 @@ painted by sdvplot's `surface`.
 ## Canvas: shots on a team-painted rink
 
 NHL api-web coordinates are already rink feet from centre ice, so drawScene's own mapping places them; the rink is
-painted in the home team's colours and each shot in the shooting team's.
+painted in the home team's colors and each shot in the shooting team's.
 
 <Live id="sporty/canvas/nhl-shots" />
 
@@ -171,10 +171,10 @@ Every error is a `SportyError`. A league name is any string at compile time, so 
 
 <Live id="sporty/core/errors" />
 
-## In team colours
+## In team colors
 
-sdvplot's `surface(league, { team })` paints a sporty surface in a team's colours (`colorUpdates` maps the colours to
-sporty's colour keys, `SURFACES` maps each sdvplot league to the sporty surface it draws) and returns Plot marks and scales; the same
+sdvplot's `surface(league, { team })` paints a sporty surface in a team's colors (`colorUpdates` maps the colors to
+sporty's color keys, `SURFACES` maps each sdvplot league to the sporty surface it draws) and returns Plot marks and scales; the same
 scene powers sdvplot's D3 and Chart.js surfaces.
 
 <Live id="api/sdvplot/surface" />

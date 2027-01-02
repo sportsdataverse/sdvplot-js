@@ -280,7 +280,7 @@ function layerOf(
 }
 /** `spec` plus `layer` as a layered spec: a unit spec is wrapped, its unit keys moving into layer[0]; a layered spec
  *  gains one layer. A layered spec's top-level encoding and transform move into a group around its own layers, so the
- *  image layer inherits neither (a shared colour field would add an empty legend entry for the images). */
+ *  image layer inherits neither (a shared color field would add an empty legend entry for the images). */
 function layered(spec: VegaLiteSpec, layer: ImageLayer): VegaLiteSpec {
   if (Array.isArray(spec.layer)) {
     const { encoding, transform, ...top } = spec;
@@ -500,7 +500,7 @@ export function withAxisLogos(spec: object, axis: "x" | "y", o: AxisOptions): ob
   return layered(base, layer);
 }
 
-/** `{ domain, range }` for `encoding.color.scale`: the values as given, their team colours. */
+/** `{ domain, range }` for `encoding.color.scale`: the values as given, their team colors. */
 export function teamColorScale(
   league: League,
   teams: readonly unknown[],

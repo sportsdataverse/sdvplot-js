@@ -4,11 +4,11 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "borderBars: colour bars above and below",
+  title: "borderBars: color bars above and below",
   tags: ["decoration", "borderBars", "gt_border_bars_top", "gt_border_bars_bottom"],
 } satisfies ExampleMeta;
 
-// Bars only: one bar per colour. With text (or an image): one bar in the first colour holding it.
+// Bars only: one bar per color. With text (or an image): one bar in the first color holding it.
 const spec = defineTable<Standing>()
   .columns((c) => [c.logo("team", { league: "nfl" }), c.int("wins"), c.int("losses")])
   .borderBars("top", ["#0B1A33", "#7FE6DC"], { barHeight: 6 })

@@ -9,7 +9,7 @@ The [table theme registry](/guides/table-theme-registry) lists 122 themes named 
 sdvtables, sdvplot and sdvplotR.
 :::
 
-A theme sets everything about a table that is not its data: fonts, colours, rules, spacing. sdvtables ships its house
+A theme sets everything about a table that is not its data: fonts, colors, rules, spacing. sdvtables ships its house
 themes (the 20 of sdvplotR and gtUtils) and the 27 of reactablefmtr, each one function call on the builder, so a table
 can match a site, a publication or a team without any CSS of your own. The
 [theme gallery](/gallery/sdvtables/#every-theme) shows every one on the same rows; the sources surveyed beyond these
@@ -21,9 +21,9 @@ are in the [registry](/guides/table-theme-registry).
 
 <Live id="sdvtables/themes/midnight" />
 
-## A team's own colours
+## A team's own colors
 
-`sdvTeam` fills the header with a team's primary colour: pass `{ league, team }` as its options. The title takes
+`sdvTeam` fills the header with a team's primary color: pass `{ league, team }` as its options. The title takes
 `onColor` of the fill, and the subtitle `secondaryOn`, a blend of the title ink toward the fill that still reads at
 4.5:1.
 
@@ -36,14 +36,14 @@ are in the [registry](/guides/table-theme-registry).
 The 27 themes of [reactablefmtr](https://kcuilla.github.io/reactablefmtr/) are registered as `fmtr-<name>`
 (`fmtr-espn`, `fmtr-nytimes`, `fmtr-fivethirtyeight`, ...), so they never collide with the house themes: the house
 `midnight` and reactablefmtr's `fmtr-midnight` are different tables. `no_lines` is `fmtr-no-lines`, and `GT_ALIASES`
-maps each reactablefmtr name to its theme. Colours, sizes, rules and padding are reactablefmtr's own, read from its
-source. Where a reactablefmtr colour is not readable, readable wins: sdvtables gates the reactablefmtr themes at
+maps each reactablefmtr name to its theme. Colors, sizes, rules and padding are reactablefmtr's own, read from its
+source. Where a reactablefmtr color is not readable, readable wins: sdvtables gates the reactablefmtr themes at
 4.5:1 for text (header labels, group headings, and body type on the ground, every gradient stop, and the stripe and
-hover fills) and at 3:1 for the row cues and the filter boxes, and moves a failing colour only as far as it must,
+hover fills) and at 3:1 for the row cues and the filter boxes, and moves a failing color only as far as it must,
 keeping its hue. The body type of espn, lux, minty, pff and spacelab and the stripe and hover fill of midnight were
 moved for the 3:1 cues; the text moves are:
 
-| Theme | Colour | reactablefmtr | sdvtables | Ratio before → after |
+| Theme | Color | reactablefmtr | sdvtables | Ratio before → after |
 |---|---|---|---|---|
 | cerulean | header fill (under `#cfe9f7` labels) | `#3ba9e8` | `#136c9f` | 2.07 → 4.53 |
 | cyborg | body (on the stripe) | `#888888` | `#8e8e8e` | 4.16 → 4.50 |
@@ -65,8 +65,8 @@ moved for the 3:1 cues; the text moves are:
 | sunrise | body (on the #f98d77 gradient stop) | `#8069ff` | `#403480` | 1.69 → 4.51 |
 
 On cerulean, journal and minty no lighter tint of the light header labels reaches 4.5:1, so the labels keep
-reactablefmtr's colour and the header fill darkens in its own hue instead. Ratios before are reactablefmtr's own colours on the same ground. reactablefmtr's column-group header styles (espn's rules, pff's band, fivethirtyeight's
-uppercase) dress sdvtables' row-group headings, its only group header. Not ported: the hover and sort colours of the
+reactablefmtr's color and the header fill darkens in its own hue instead. Ratios before are reactablefmtr's own colors on the same ground. reactablefmtr's column-group header styles (espn's rules, pff's band, fivethirtyeight's
+uppercase) dress sdvtables' row-group headings, its only group header. Not ported: the hover and sort colors of the
 header labels, reactable's 8px inset of the group heading's rule, and `&:not(:empty)` (sdvtables never renders an
 empty group heading).
 
@@ -79,8 +79,8 @@ in reactable. The highlight fills the row under the pointer (the engine's hovere
 
 <Live id="sdvtables/themes-api/fmtr-options" />
 
-`fmtr-team` is reactablefmtr's `default` look with the header filled in a team's primary colour (`{ league, team }`),
-the header ink picked by contrast, a rule in the secondary colour, and stripe and hover tints that keep the body type
+`fmtr-team` is reactablefmtr's `default` look with the header filled in a team's primary color (`{ league, team }`),
+the header ink picked by contrast, a rule in the secondary color, and stripe and hover tints that keep the body type
 at 4.5:1.
 
 <Live id="sdvtables/themes/fmtr-team" />

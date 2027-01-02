@@ -33,7 +33,7 @@ export const VOLLEYBALL_DISPLAY_RANGES = [
 ] as const;
 export type VolleyballDisplayRange = (typeof VOLLEYBALL_DISPLAY_RANGES)[number];
 
-/** The 12 argument names of `volleyball_features_set_colors()` (colour keys are NOT feature names). */
+/** The 12 argument names of `volleyball_features_set_colors()` (color keys are NOT feature names). */
 export const VOLLEYBALL_COLOR_KEYS = [
   "plot_background",
   "free_zone",

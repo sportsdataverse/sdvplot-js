@@ -4,7 +4,7 @@ import { hydrate, prepare, renderHTML } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "NFL EPA per play: all 32 teams, paged and sortable, with colour pills, a delta and a legend",
+  title: "NFL EPA per play: all 32 teams, paged and sortable, with color pills, a delta and a legend",
   tags: [
     "table",
     "recipe",

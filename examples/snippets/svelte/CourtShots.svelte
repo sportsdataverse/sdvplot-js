@@ -27,7 +27,7 @@
 >
   <Svg>
     <SurfaceBackdrop league="nba" team="DEN" displayRange="defense" />
-    <!-- made shots filled in the shooting team's colour, misses white with a ring in it -->
+    <!-- made shots filled in the shooting team's color, misses white with a ring in it -->
     {#each ["LAL", "DEN"] as team (team)}
       <Points data={shots.filter((s) => s.team === team && s.made)} r={5} fill={color(team)} />
       <Points

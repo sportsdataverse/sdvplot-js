@@ -38,7 +38,7 @@ export const browser = {
   lib: "plotly",
   figure: logos,
   label:
-    "The 2023-24 Pacific Division's wins, first place on top: the Clippers, Suns, Lakers, Kings and Warriors, each bar in its team's colour with its logo beside it",
+    "The 2023-24 Pacific Division's wins, first place on top: the Clippers, Suns, Lakers, Kings and Warriors, each bar in its team's color with its logo beside it",
 } as const;
 
 export default logos;

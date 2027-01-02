@@ -17,7 +17,7 @@ await loadLeague("nba");
 // The Plot shot chart's stats.nba.com shots (x_legacy/y_legacy, tenths of a foot from the hoop), in court feet.
 const shots = toSurfaceFrame(NBA_SHOTS, { from: "nba-legacy" });
 const court = surface("nba", { team: "DEN", displayRange: "defense" });
-// made shots filled in the shooting team's colour, misses white with a ring in it: both read on the wood and the paint
+// made shots filled in the shooting team's color, misses white with a ring in it: both read on the wood and the paint
 const color = teamColor(
   shots.map((s) => s.team),
   "nba",
@@ -56,7 +56,7 @@ export const browser = {
   width,
   height: Math.round((width * (y1 - y0)) / (x1 - x0)),
   label:
-    "The 38 fourth-quarter shots of the Lakers at the Nuggets, 24 October 2023, on the defensive half of a Nuggets-painted court: made shots filled in the team colour, misses white",
+    "The 38 fourth-quarter shots of the Lakers at the Nuggets, 24 October 2023, on the defensive half of a Nuggets-painted court: made shots filled in the team color, misses white",
 } as const;
 
 Chart.register(...registerables);

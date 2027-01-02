@@ -10,7 +10,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "react-chartjs-2: the AFC West's 2024 point differentials on a dark background, dark-mode team colours and logo ticks",
+    "react-chartjs-2: the AFC West's 2024 point differentials on a dark background, dark-mode team colors and logo ticks",
   tags: [
     "node",
     "network",
@@ -37,7 +37,7 @@ const diffs = teams.map((team) => {
 });
 const background = "#181a1b";
 // every bar keeps 3:1 against the background and stays apart from the others: Denver's navy and the Raiders' black,
-// as teamColor gives them, would sink into it (each takes its other colour, orange and silver)
+// as teamColor gives them, would sink into it (each takes its other color, orange and silver)
 const colors = teamColorPalette("nfl", teams, { background });
 const ink = "#e3e3e3";
 // Chart.js leaves the canvas transparent: paint the background first, so a saved PNG is dark too
@@ -79,7 +79,7 @@ export const browser = {
   width: 640,
   height: 360,
   label:
-    "The 2024 AFC West's point differentials on a dark background in team colours, each bar labelled by its team's logo: Kansas City +59, the Chargers +101, Denver +114, Las Vegas -125",
+    "The 2024 AFC West's point differentials on a dark background in team colors, each bar labelled by its team's logo: Kansas City +59, the Chargers +101, Denver +114, Las Vegas -125",
 } as const;
 
 // In Node the image helpers load marks through `loadImage`: fetch each URL and decode it on @napi-rs/canvas. Keep the

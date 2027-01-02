@@ -31,7 +31,7 @@ const afc = [...(await FileAttachment("data/standings.json").json())].sort((a, b
 await loadLeague("nfl");
 ```
 
-**Chart** picks the scatter (32 logos at each team's offensive and defensive EPA per play; the defence axis is reversed, so up is better) or the bars (the AFC's wins, in team colours, with a logo under each bar). **Logo size** is a fraction of the plot's height for Plotly, Vega-Lite and ECharts; Chart.js sizes images in pixels, so its logos are that fraction of the canvas height. Every chart follows this page's light or dark mode. Hover a logo or a bar in any of them for its numbers.
+**Chart** picks the scatter (32 logos at each team's offensive and defensive EPA per play; the defence axis is reversed, so up is better) or the bars (the AFC's wins, in team colors, with a logo under each bar). **Logo size** is a fraction of the plot's height for Plotly, Vega-Lite and ECharts; Chart.js sizes images in pixels, so its logos are that fraction of the canvas height. Every chart follows this page's light or dark mode. Hover a logo or a bar in any of them for its numbers.
 
 ```js
 const chart = view(select(["Offence vs defence (scatter)", "AFC wins (bars)"], { label: "Chart", value: "Offence vs defence (scatter)" }));
@@ -50,7 +50,7 @@ const fmt = (v) => `${v > 0 ? "+" : ""}${v.toFixed(3)}`;
 
 ## Plotly
 
-`withLogos(figure, rows, options)` adds one `layout.images` entry per row, which plotly.js loads itself; the scatter's own markers are invisible but keep Plotly's hover. `withAxisLogos(figure, "x", options)` hides the axis's category labels (they are hidden, not blanked, so hovering a bar still names its team) and draws a logo under each; `teamColorway` gives one colour per bar.
+`withLogos(figure, rows, options)` adds one `layout.images` entry per row, which plotly.js loads itself; the scatter's own markers are invisible but keep Plotly's hover. `withAxisLogos(figure, "x", options)` hides the axis's category labels (they are hidden, not blanked, so hovering a bar still names its team) and draws a logo under each; `teamColorway` gives one color per bar.
 
 ```js
 const plotlyDiv = document.createElement("div");
@@ -111,7 +111,7 @@ display(plotlyDiv);
 
 ## Vega-Lite
 
-`withLogos(spec, rows, options)` layers an image mark over the spec, one logo per row; `withAxisLogos(spec, "x", options)` blanks the axis labels and layers a logo under each tick. `teamColorScale` is a Vega-Lite colour scale of team colours. The image layers never take the tooltip, so the chart's own `tooltip` encoding is what shows. vega-embed draws it on the SVG renderer.
+`withLogos(spec, rows, options)` layers an image mark over the spec, one logo per row; `withAxisLogos(spec, "x", options)` blanks the axis labels and layers a logo under each tick. `teamColorScale` is a Vega-Lite color scale of team colors. The image layers never take the tooltip, so the chart's own `tooltip` encoding is what shows. vega-embed draws it on the SVG renderer.
 
 ```js
 const vegaDiv = document.createElement("div");
@@ -205,7 +205,7 @@ display(echartsDiv);
 
 ## Chart.js
 
-Chart.js draws on a canvas, so sdvplot's helpers are plugins: `logoPoints(teams, options)` turns each point into its team's logo (with `pointImages`, which redraws as each image lands), and `axisLogos("x", options)` paints a logo in place of each category label. `teamColor` gives one colour per bar. The tooltips are Chart.js's own.
+Chart.js draws on a canvas, so sdvplot's helpers are plugins: `logoPoints(teams, options)` turns each point into its team's logo (with `pointImages`, which redraws as each image lands), and `axisLogos("x", options)` paints a logo in place of each category label. `teamColor` gives one color per bar. The tooltips are Chart.js's own.
 
 ```js
 const canvas = document.createElement("canvas");

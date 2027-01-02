@@ -12,7 +12,7 @@ export const meta = {
   tags: ["react", "table", "mui-x-data-grid", "dataGridProps", "logo", "midnight", "dark mode", "nba"],
 } satisfies ExampleMeta;
 
-// the five Pacific rows, keyed by stats.nba.com's numeric TeamID: the logos and row colours resolve from the number
+// the five Pacific rows, keyed by stats.nba.com's numeric TeamID: the logos and row colors resolve from the number
 const rows = NBA_STANDINGS.map((s) => ({
   team_id: s.team_id,
   name: `${s.city} ${s.team}`,

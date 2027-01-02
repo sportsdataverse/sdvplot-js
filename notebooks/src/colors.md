@@ -1,10 +1,10 @@
 ---
-title: Team colours
+title: Team colors
 ---
 
-# Team colours
+# Team colors
 
-A league's palette, the contrast of any pair, `matchupColors` choosing a pair that reads on a light and a dark page, and team colours as an Observable Plot scale. The colours come from the bundled team index; the charts draw the 2024 NFL, 2023-24 NBA and 2025-26 NHL seasons.
+A league's palette, the contrast of any pair, `matchupColors` choosing a pair that reads on a light and a dark page, and team colors as an Observable Plot scale. The colors come from the bundled team index; the charts draw the 2024 NFL, 2023-24 NBA and 2025-26 NHL seasons.
 
 ```js
 import * as Plot from "@observablehq/plot";
@@ -15,11 +15,11 @@ import { select } from "./components/controls.js";
 
 ## A league's palette
 
-Every team's primary or secondary colour in one league, keyed by abbreviation (by `team_id` where two teams share one). Each label is drawn in the ink `onColor` picks for its swatch: black or white, whichever has the higher contrast.
+Every team's primary or secondary color in one league, keyed by abbreviation (by `team_id` where two teams share one). Each label is drawn in the ink `onColor` picks for its swatch: black or white, whichever has the higher contrast.
 
 ```js
 const league = view(select(LEAGUES, { label: "League", value: "nfl" }));
-const which = view(select(["primary", "secondary"], { label: "Colour", value: "primary" }));
+const which = view(select(["primary", "secondary"], { label: "Color", value: "primary" }));
 ```
 
 ```js
@@ -44,11 +44,11 @@ display(
 );
 ```
 
-${colors.length} ${league} teams have a ${which} colour.
+${colors.length} ${league} teams have a ${which} color.
 
 ## Two teams that clash
 
-Two teams' primary colours can be hard to tell apart: the Lakers' purple and the Kings' purple are a classic case. `matchupColors(teamA, teamB, { league })` returns one pair for a light page and one for a dark page. Each colour reads on its background (contrast at least 2.5:1) and the two stay apart (a CIEDE2000 distance of at least 20); when a primary fails, it tries the secondary, then moves the lightness. The numbers under each swatch are its contrast against that background.
+Two teams' primary colors can be hard to tell apart: the Lakers' purple and the Kings' purple are a classic case. `matchupColors(teamA, teamB, { league })` returns one pair for a light page and one for a dark page. Each color reads on its background (contrast at least 2.5:1) and the two stay apart (a CIEDE2000 distance of at least 20); when a primary fails, it tries the secondary, then moves the lightness. The numbers under each swatch are its contrast against that background.
 
 ```js
 const pairLeague = view(select(["nba", "nfl", "nhl", "mlb", "wnba", "cfb", "mbb"], { label: "League", value: "nba" }));
@@ -79,7 +79,7 @@ display(
     x: { axis: null, domain: [a, b], padding: 0.08 },
     y: { domain: rowsOrder, label: null, padding: 0.12 },
     marks: [
-      // each row's background, then the two colours on it
+      // each row's background, then the two colors on it
       Plot.cell(swatches, { x: "team", y: "row", fill: "bg", stroke: "#888", strokeOpacity: 0.3 }),
       Plot.cell(swatches, { x: "team", y: "row", fill: "color", inset: 8 }),
       Plot.text(swatches, {
@@ -94,9 +94,9 @@ display(
 );
 ```
 
-The raw primaries ${primaries[0]} and ${primaries[1]} have a contrast of ${contrast(primaries[0], primaries[1]).toFixed(2)}:1 with each other (1 is the same colour). On a light page `matchupColors` draws ${a} in ${pair.light[0]} and ${b} in ${pair.light[1]}; on a dark page, ${pair.dark[0]} and ${pair.dark[1]}.
+The raw primaries ${primaries[0]} and ${primaries[1]} have a contrast of ${contrast(primaries[0], primaries[1]).toFixed(2)}:1 with each other (1 is the same color). On a light page `matchupColors` draws ${a} in ${pair.light[0]} and ${b} in ${pair.light[1]}; on a dark page, ${pair.dark[0]} and ${pair.dark[1]}.
 
-## A team-coloured chart on a light or a dark page
+## A team-colored chart on a light or a dark page
 
 Every 2024 regular-season game of the Chiefs and the Eagles, as each team's running point differential by week. The two lines take `matchupColors("KC", "PHI")`: **Theme** follows this page's light or dark mode, or forces either one, and the chart takes the pair made for that background. Each line ends in its team's logo.
 
@@ -159,9 +159,9 @@ display(
 
 On the ${mode} background, Kansas City is ${kc} and Philadelphia ${phi}: contrast ${contrast(kc, mode === "dark" ? "#181a1b" : "#ffffff").toFixed(2)}:1 and ${contrast(phi, mode === "dark" ? "#181a1b" : "#ffffff").toFixed(2)}:1 against it.
 
-## Team colours as a Plot scale
+## Team colors as a Plot scale
 
-`teamFill(league, { values })` is an ordinal Plot colour scale whose range is each team's colour, so `fill: "team"` paints every bar in its own team's colour, and its legend names the teams. Logos sit at the bar ends. **Standings** switches between three real tables.
+`teamFill(league, { values })` is an ordinal Plot color scale whose range is each team's color, so `fill: "team"` paints every bar in its own team's color, and its legend names the teams. Logos sit at the bar ends. **Standings** switches between three real tables.
 
 ```js
 const STANDINGS = {

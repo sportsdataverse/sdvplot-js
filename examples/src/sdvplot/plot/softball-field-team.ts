@@ -11,7 +11,7 @@ export const meta = {
 
 await loadLeague("ncaa_softball");
 // ncaa_softball is both an sdv team league and a surface key: `team` resolves against the league's teams, and the
-// softball field takes no team paint of its own, so the team colour goes on through colorUpdates.
+// softball field takes no team paint of its own, so the team color goes on through colorUpdates.
 const orange = teamColorsSync("ncaa_softball", "TEX") ?? "#ffffff";
 const chalk = [
   "foul_line",

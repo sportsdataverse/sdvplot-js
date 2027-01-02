@@ -13,7 +13,7 @@ export interface TeamColorDomainOptions {
 }
 const has = (v: Value): v is string | number => v !== null && v !== undefined && !Number.isNaN(v);
 
-/** Plot-free: the ordinal domain and the matching team colours (undefined where a value resolves to no team). Shared by `teamColor` (Plot) and `teamColorScale` (d3). */
+/** Plot-free: the ordinal domain and the matching team colors (undefined where a value resolves to no team). Shared by `teamColor` (Plot) and `teamColorScale` (d3). */
 export function teamColorDomain(
   league: League,
   o: TeamColorDomainOptions = {},

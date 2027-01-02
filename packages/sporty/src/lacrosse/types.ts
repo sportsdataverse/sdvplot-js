@@ -56,7 +56,7 @@ export const LACROSSE_DISPLAY_RANGES = [
 ] as const;
 export type LacrosseDisplayRange = (typeof LACROSSE_DISPLAY_RANGES)[number];
 
-/** The 35 argument names of `lacrosse_features_set_colors()`, in R's declaration order (colour keys are NOT feature names). */
+/** The 35 argument names of `lacrosse_features_set_colors()`, in R's declaration order (color keys are NOT feature names). */
 export const LACROSSE_COLOR_KEYS = [
   "plot_background",
   "field_apron",

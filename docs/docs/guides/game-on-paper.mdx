@@ -6,10 +6,10 @@ sidebar_position: 15
 
 [Game on Paper](https://gameonpaper.com) renders its pages in Astro and draws its charts with Chart.js inside Svelte 5
 islands. sdvplot fits that stack without a wrapper: its Chart.js subpath returns plain dataset options and plugins, and
-`matchupColors` is Game on Paper's own "game colours" picker, so a page can choose a matchup's colours on the server
+`matchupColors` is Game on Paper's own "game colors" picker, so a page can choose a matchup's colors on the server
 and hand them to the island that draws. This guide follows one game page from the Astro frontmatter to the browser.
 
-## Colours for a game, chosen on the server
+## Colors for a game, chosen on the server
 
 In the page's frontmatter, `await loadLeague("cfb")` and call `matchupColorsSync(home, away, { league })`; pass the
 result to the island as a prop. It holds a `light` and a `dark` pair, home first, and the island picks one with
@@ -19,7 +19,7 @@ result to the island as a prop. It holds a `light` and a `dark` pair, home first
 
 ## The page, the island and the chart
 
-The Astro component picks the colours in its frontmatter and renders the chart as a `client:only="svelte"` island, so
+The Astro component picks the colors in its frontmatter and renders the chart as a `client:only="svelte"` island, so
 none of the chart code runs during server rendering.
 
 <Snippet file="game-on-paper/GameWinProbability.astro" />
@@ -34,16 +34,16 @@ the `.then` would not re-run the effect when it changes.
 Chart.js cannot draw under the jsdom these docs run examples in, so these two files are typechecked rather than run;
 the PNGs on this page are the same Chart.js calls drawn in Node.
 
-## A chart in those colours
+## A chart in those colors
 
 The pair goes on each dataset's `borderColor`, and `logoWatermarks([home, away])` puts faint team logos behind the
 lines, home top-left and away bottom-left, as on Game on Paper's win-probability chart.
 
 <Live id="sdvplot/chartjs/win-probability" />
 
-## Datasets in team colours
+## Datasets in team colors
 
-`teamColor(teams, league)` gives one colour per team for `backgroundColor` or `borderColor`, and `teamFill` the
+`teamColor(teams, league)` gives one color per team for `backgroundColor` or `borderColor`, and `teamFill` the
 translucent fill under a radar or area dataset. Both look teams up synchronously, so in the island call them after
 `loadLeague` resolves, as the chart above does.
 

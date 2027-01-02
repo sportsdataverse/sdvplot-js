@@ -5,7 +5,7 @@ sidebar_position: 7.96
 
 [Cytoscape.js](https://js.cytoscape.org/) draws graphs: nodes and the edges between them, which you can pan and move.
 `@sportsdataverse/sdvplot/cytoscape` builds one kind of graph, a passing network, with players as nodes and passes as
-edges in team colours. It never imports Cytoscape (install `cytoscape` 3.34.3 or later beside it, an optional peer),
+edges in team colors. It never imports Cytoscape (install `cytoscape` 3.34.3 or later beside it, an optional peer),
 so the network can be built anywhere, a server included. What it returns is plain JSON, the `elements` and `style`
 that `cytoscape({ container, elements, style })` takes. It is synchronous: load the league first (`loadLeague`).
 
@@ -41,12 +41,12 @@ A row with no passer, no receiver, or a missing coordinate or weight is left out
 ## Headshots, and the fallback node
 
 A player whose headshot resolves is drawn as it: the headshot is the node's `background-image`, clipped to the
-circle, with the team's colour as its border and the name below. `headshots` says what the ids are. It is `"espn"`
+circle, with the team's color as its border and the name below. `headshots` says what the ids are. It is `"espn"`
 by default (ESPN athlete ids, for the leagues sdvplot has ESPN headshots for), or `"gsis"` for nflverse ids, which
 needs `loadGsis()` first. Cytoscape loads a `background-image` cross-origin, so a headshot from a host that sends no
-CORS headers fails to load, and that node shows as a plain circle in the team's colour (ESPN's sends them).
+CORS headers fails to load, and that node shows as a plain circle in the team's color (ESPN's sends them).
 
-Any other player is the fallback node, a circle in the team's colour with the initials in black or white, whichever
+Any other player is the fallback node, a circle in the team's color with the initials in black or white, whichever
 reads on it. One warning names those players, as the other adapters warn about a mark they cannot draw.
 
 Soccer has no ESPN headshots, so every soccer player is drawn as the fallback node. `headshots: false` says you want
@@ -58,24 +58,24 @@ ends where socceraction's SPADL puts it, and its passer and receiver come from t
 
 <Live id="sdvplot/cytoscape/france-pass-network" />
 
-## Team colours: `teamStylesheet`
+## Team colors: `teamStylesheet`
 
 `passNetwork`'s `style` is `teamStylesheet(o)`, which you can also use on your own graph. Every node and edge whose
-`data.team` is a team's resolved id takes that team's colour:
+`data.team` is a team's resolved id takes that team's color:
 
 - a node's fill (a headshot node's border);
 - the node's initials, in the ink that reads on that fill;
 - an edge's line and arrow.
 
 Its base blocks also draw `passNetwork`'s elements: the node size, headshot and initials nodes, and edges as wide as
-`data.width`. `which: "secondary"` uses each team's other colour.
+`data.width`. `which: "secondary"` uses each team's other color.
 
-Pass the colour the graph is drawn on as `background` and every team colour keeps at least 3:1 contrast against it,
-as in dark mode. Each team's colour also aims to stay apart from the others' (a CIE76 ΔE of 20 or more), through
-sdvplot's shared team palette, which the other adapters use too; if no candidate is both, it keeps the readable colour
+Pass the color the graph is drawn on as `background` and every team color keeps at least 3:1 contrast against it,
+as in dark mode. Each team's color also aims to stay apart from the others' (a CIE76 ΔE of 20 or more), through
+sdvplot's shared team palette, which the other adapters use too; if no candidate is both, it keeps the readable color
 and warns once. A headshot node's name takes the ink that reads on the
 background. A team that does not resolve gets no rule: its elements keep `fallback` (default `#808080`) as given, its
-contrast unchecked, and it never moves a real team's colour.
+contrast unchecked, and it never moves a real team's color.
 
 ## Reading back what was drawn
 

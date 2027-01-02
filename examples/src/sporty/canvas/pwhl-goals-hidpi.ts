@@ -53,4 +53,4 @@ for (const g of goals) {
 
 const png = canvas.toBuffer("image/png").toString("base64");
 // The 2x bitmap shown at its CSS size: twice the pixels in the same box.
-export default `<img src="data:image/png;base64,${png}" width="${width}" height="${height}" alt="The four goals of PWHL Boston at Montreal, 2 March 2024, on a Montreal-painted rink, each in its scoring team's colour">`;
+export default `<img src="data:image/png;base64,${png}" width="${width}" height="${height}" alt="The four goals of PWHL Boston at Montreal, 2 March 2024, on a Montreal-painted rink, each in its scoring team's color">`;

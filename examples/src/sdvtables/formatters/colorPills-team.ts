@@ -4,12 +4,12 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "colorPills: a pill in each team's colour",
+  title: "colorPills: a pill in each team's color",
   tags: ["formatter", "colorPills", "pill_buttons", "reactablefmtr", "nfl"],
 } satisfies ExampleMeta;
 
-// reactablefmtr pill_buttons(color_ref): team + league (or colorRef, a colour column) give each row its own pill
-// colour; the text turns black or white to stay readable.
+// reactablefmtr pill_buttons(color_ref): team + league (or colorRef, a color column) give each row its own pill
+// color; the text turns black or white to stay readable.
 const spec = defineTable<Standing>()
   .columns((c) => [
     c.text("team"),

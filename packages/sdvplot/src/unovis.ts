@@ -1,11 +1,11 @@
 /**
  * The Unovis 1.7 adapter: accessor helpers in Unovis's own idiom, for `@unovis/ts` (plain JavaScript, Svelte, any
- * framework) and `@unovis/react`. Team colours as a function a colour accessor calls (`teamColorScale`: a Graph's
+ * framework) and `@unovis/react`. Team colors as a function a color accessor calls (`teamColorScale`: a Graph's
  * `nodeFill` / `nodeStroke` / `linkStroke`, a Sankey's `nodeColor` / `linkColor`, a Chord's `nodeColor`), or as a list
  * (`teamColorPalette`, for an XY component's `color`). Logos and headshots for a Graph's nodes (`logoIcons`,
  * `headshotIcons`): Unovis draws a node icon that starts with `#` as an SVG `<use>` of that id, and the icons' `svgDefs`
  * (for the container's `svgDefs`) hold one `<symbol>` per image. A Sankey's node icon is text only, so a Sankey takes
- * team colours, not logos. Pure: `@unovis/*` is never imported. Call after `loadLeague(league)` / `preloadAll()`.
+ * team colors, not logos. Pure: `@unovis/*` is never imported. Call after `loadLeague(league)` / `preloadAll()`.
  */
 import { type FaceOptions, faceMarkup, isFace, pickColor } from "./_face.js";
 import { aspect, colorPalette, imageSource } from "./_web.js";
@@ -19,27 +19,27 @@ import type { HeadshotIdSystem, IdSystem, League, SeasonInput, Variant, Which } 
 
 /** `teamColorPalette` / `teamColorScale` options. */
 export interface UnovisColorOptions {
-  /** "primary" (default) or "secondary" colour. */
+  /** "primary" (default) or "secondary" color. */
   which?: Which;
   /** The season the teams are resolved for (a number or string). */
   season?: SeasonInput;
   /** How the team values are read. Default "auto". */
   idSystem?: IdSystem;
-  /** The colour of an unresolved team. Default "#808080". */
+  /** The color of an unresolved team. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. Given, a team colour under 3:1 contrast against it is swapped for the team's other
-   * colour, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
-   * colour that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other colour, or
-   * the nearest colour to its own that is distinct and still reads; failing that it is kept, with one warning.
+   * The chart's background. Given, a team color under 3:1 contrast against it is swapped for the team's other
+   * color, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
+   * color that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other color, or
+   * the nearest color to its own that is distinct and still reads; failing that it is kept, with one warning.
    */
   background?: string;
 }
 
 /**
- * One colour per team, in order: an XY component's `color` (one per `y` accessor), or anything else that takes
- * colours by position. With `background`, every colour keeps 3:1 contrast against it (dark mode) and aims to stay
- * distinct from the others. `teamColorScale` gives the same colours keyed by team, for accessors.
+ * One color per team, in order: an XY component's `color` (one per `y` accessor), or anything else that takes
+ * colors by position. With `background`, every color keeps 3:1 contrast against it (dark mode) and aims to stay
+ * distinct from the others. `teamColorScale` gives the same colors keyed by team, for accessors.
  *
  * @example
  * ```ts
@@ -68,21 +68,21 @@ function distinct<T>(values: readonly T[]): T[] {
 }
 const shown = (v: unknown): string => (typeof v === "string" ? JSON.stringify(v) : String(v));
 
-/** A team's colour: call it from a Unovis colour accessor with the team value the datum holds. */
+/** A team's color: call it from a Unovis color accessor with the team value the datum holds. */
 export interface UnovisTeamColorScale<T = unknown> {
-  /** The colour of `team`: its own for a team of the domain (by any value naming it), else `fallback`. */
+  /** The color of `team`: its own for a team of the domain (by any value naming it), else `fallback`. */
   (team: unknown): string;
   /** The team values exactly as given (numbers stay numbers), each once and in order. */
   readonly domain: readonly T[];
-  /** Their colours, in the same order. */
+  /** Their colors, in the same order. */
   readonly range: readonly string[];
 }
 /**
- * Team colours for Unovis's colour accessors: `color(d.team)` from a Graph's `nodeFill`, `nodeStroke` or
+ * Team colors for Unovis's color accessors: `color(d.team)` from a Graph's `nodeFill`, `nodeStroke` or
  * `linkStroke`, a Sankey's `nodeColor` or `linkColor`, a Chord's `nodeColor`. Give every team the chart draws, so
- * the colours are worked out together: with `background` they read on it (dark mode) and stay distinct. The domain
- * keeps the values as the data holds them (12 and "12" are both kept); the colours are the resolved team's, so 12,
- * "12" and "KC" draw in one colour. A value outside the domain gets `fallback`, with one warning.
+ * the colors are worked out together: with `background` they read on it (dark mode) and stay distinct. The domain
+ * keeps the values as the data holds them (12 and "12" are both kept); the colors are the resolved team's, so 12,
+ * "12" and "KC" draw in one color. A value outside the domain gets `fallback`, with one warning.
  *
  * @example
  * ```ts
@@ -107,7 +107,7 @@ export function teamColorScale<T>(
   };
   const fallback = o.fallback ?? "#808080";
   const ids = resolveSync(domain as readonly Value[], league, ro);
-  // keyed by the resolved team: a team named twice (12 and "KC") is one team, with one colour
+  // keyed by the resolved team: a team named twice (12 and "KC") is one team, with one color
   const known = [...new Set(ids.filter((id) => id !== undefined))];
   const palette = colorPalette(league, known, {
     ...ro,

@@ -14,7 +14,7 @@ export const meta = {
 // zone, shrunk toward the league by 25 attempts, and labelled makes/attempts.
 const player = statsByZone(BKN_SHOTS_2026);
 const league = NBA_LEAGUE_2026.hex15.zones;
-const colour = diffScale();
+const color = diffScale();
 const diff = (z: BasketballZone): number | null => {
   const rate = league[z].fgPct;
   return rate === null ? null : shrunkDiff(player[z].makes, player[z].attempts, rate);
@@ -28,7 +28,7 @@ export default Plot.plot({
   marks: [
     ...court.marks,
     ...shotZones(basketballZones("nba", { scale: 10, top: 350 }), {
-      fill: (z) => colour(diff(z)),
+      fill: (z) => color(diff(z)),
       text: (z) => `${player[z].makes}/${player[z].attempts}`,
       frame: "nba-legacy-vertical",
       stats: player,

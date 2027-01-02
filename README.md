@@ -153,7 +153,7 @@ The [**sdvplot-js** documentation website](https://plot.sportsdataverse.org) has
 
 **Guides:**
 [Identity and resolution](https://plot.sportsdataverse.org/guides/identity) ·
-[Team colours](https://plot.sportsdataverse.org/guides/colors) ·
+[Team colors](https://plot.sportsdataverse.org/guides/colors) ·
 [Logos, wordmarks, headshots](https://plot.sportsdataverse.org/guides/marks) ·
 [Observable Plot](https://plot.sportsdataverse.org/guides/observable-plot) ·
 [D3](https://plot.sportsdataverse.org/guides/d3) ·
@@ -324,7 +324,7 @@ See the full ecosystem at [sportsdataverse.org](https://sportsdataverse.org/).
 ## **Cheat sheet**
 
 A printable four-page reference for **sdvplot-js**: team marks on seven chart libraries and React, sporty surfaces,
-shot charts, linked interactivity and sdvtables, in four colour themes, light and dark.
+shot charts, linked interactivity and sdvtables, in four color themes, light and dark.
 
 📄 **[Download the sdvplot-js cheat sheet (PDF)](https://sportsdataverse.org/cheatsheets/sdvplot-js.pdf)**
 

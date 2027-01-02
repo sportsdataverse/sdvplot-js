@@ -6,7 +6,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Ant Design Charts, dark: the AFC West's running 2024 point differential, dark-mode team colours, a logo at each line's end",
+    "Ant Design Charts, dark: the AFC West's running 2024 point differential, dark-mode team colors, a logo at each line's end",
   tags: ["react", "ant-design-charts", "g2", "logoMark", "teamColorScale", "dark", "nfl"],
 } satisfies ExampleMeta;
 
@@ -23,7 +23,7 @@ const rows = TEAMS.flatMap((team) => {
     margin: t.margins.slice(0, i + 1).reduce<number>((sum, m) => sum + (m ?? 0), 0),
   }));
 });
-// the colours read on the dark background (3:1): Denver's navy and the Raiders' black are lifted
+// the colors read on the dark background (3:1): Denver's navy and the Raiders' black are lifted
 const color = teamColorScale("nfl", TEAMS, { background: BACKGROUND });
 const ends = rows.filter((r) => r.week === 18);
 
@@ -50,10 +50,10 @@ export const browser = {
   width: 560,
   height: 360,
   label:
-    "The 2024 AFC West's point differential summed week by week on a dark background, each line in its team's dark-mode colour and ending in its logo: Denver +114, the Chargers +101, Kansas City +59, Las Vegas -125",
+    "The 2024 AFC West's point differential summed week by week on a dark background, each line in its team's dark-mode color and ending in its logo: Denver +114, the Chargers +101, Kansas City +59, Las Vegas -125",
 } as const;
 
-// Ant Design Charts draws only in a browser; without JavaScript the page shows each team's final margin and colour
+// Ant Design Charts draws only in a browser; without JavaScript the page shows each team's final margin and color
 export default ends.map((r) => ({
   team: r.team,
   margin: r.margin,

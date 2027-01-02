@@ -3,9 +3,9 @@ title: Cell kinds
 sidebar_position: 11
 ---
 
-A column's kind decides what its cells show: the value as written, a formatted number, a colour, a logo. sdvtables
+A column's kind decides what its cells show: the value as written, a formatted number, a color, a logo. sdvtables
 has 29 kinds, one `c.<kind>(key, options)` call each, with sdvplotR's defaults; all of them render on the same eight
-AFC teams, so you can compare them directly. Kinds that look a team up (`logo`, `wordmark`, the team colours) need
+AFC teams, so you can compare them directly. Kinds that look a team up (`logo`, `wordmark`, the team colors) need
 the league loaded, which `prepare` and `renderHTMLAsync` do. The eight reactablefmtr kinds (`dataBar`, `iconSet`,
 `iconAssign`, `mergeStack`, `bubble`, and the in-cell charts `sparkline`, `sparkbar` and `gauge`) and their options are
 on [Table formatters](./table-formatters.mdx).
@@ -32,9 +32,9 @@ missing value stays blank.
 
 <Live id="sdvtables/kinds/tally" />
 
-## Colour on a scale
+## Color on a scale
 
-`colorPills` puts each value in a pill coloured on a scale and `colorRanks` fills the cell, green to red
+`colorPills` puts each value in a pill colored on a scale and `colorRanks` fills the cell, green to red
 (`RANK_PALETTE`; `reverse` when lower is better). Pass a `domain` so two tables share a scale.
 
 <Live id="sdvtables/kinds/colorPills" />
@@ -71,8 +71,8 @@ headshot from the player id alone (`clip: "circle"` makes it round), and `image`
 
 <Live id="sdvtables/kinds/image" />
 
-`teamColorBar` draws a bar in the team colour, `teamColorBg` tints the cell, and `mergeStackTeamColor` stacks two
-values with the lower one in the team colour.
+`teamColorBar` draws a bar in the team color, `teamColorBg` tints the cell, and `mergeStackTeamColor` stacks two
+values with the lower one in the team color.
 
 <Live id="sdvtables/kinds/teamColorBar" />
 

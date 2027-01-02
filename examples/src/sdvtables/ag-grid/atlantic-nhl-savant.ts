@@ -6,7 +6,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "AG Grid on the striped savant theme: the 2025-26 NHL Atlantic Division, team-coloured rows over the stripes, rows selectable",
+    "AG Grid on the striped savant theme: the 2025-26 NHL Atlantic Division, team-colored rows over the stripes, rows selectable",
   tags: ["table", "ag-grid", "gridOptions", "teamRows", "logo", "savant", "nhl"],
 } satisfies ExampleMeta;
 
@@ -39,13 +39,13 @@ export const browser = {
         teamRows: { key: "team", league: "nhl" },
       }),
       domLayout: "autoHeight",
-      // click a row to select it (AG Grid Community's row selection): it keeps a shade of its team's colour
+      // click a row to select it (AG Grid Community's row selection): it keeps a shade of its team's color
       rowSelection: { mode: "singleRow", checkboxes: false, enableClickSelection: true },
     });
   },
   width: 480,
   label:
-    "The 2025-26 NHL Atlantic Division standings as an AG Grid on the striped savant theme, one row per team in its team colour with its logo",
+    "The 2025-26 NHL Atlantic Division standings as an AG Grid on the striped savant theme, one row per team in its team color with its logo",
 } as const;
 
 // AG Grid draws only in a browser; without JavaScript the page shows the same table as sdvtables' HTML

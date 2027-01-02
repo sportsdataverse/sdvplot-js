@@ -8,8 +8,8 @@ export const meta = {
   tags: ["kind", "sparkbar", "react_sparkbar", "reactablefmtr", "nfl"],
 } satisfies ExampleMeta;
 
-// reactablefmtr react_sparkbar: a bar per week standing on zero; the bye leaves an empty slot. highlightBars recolours
-// the best week, labels prints its value above the bar, and the table's text colour draws the label.
+// reactablefmtr react_sparkbar: a bar per week standing on zero; the bye leaves an empty slot. highlightBars recolors
+// the best week, labels prints its value above the bar, and the table's text color draws the label.
 const spec = defineTable<AfcWeeks>()
   .columns((c) => [
     c.text("team"),

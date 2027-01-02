@@ -181,7 +181,7 @@ export type OptionsOf<S extends Sport> = S extends "baseball"
                       : never;
 
 /**
- * Build a surface scene for any of the eleven sports. Options are typed per sport, so a misspelled option, colour key
+ * Build a surface scene for any of the eleven sports. Options are typed per sport, so a misspelled option, color key
  * or display range compiles to an error. A runtime `Sport` (or a union) goes through the generic overload; an unknown
  * sport (untyped callers) or league throws `UnknownLeagueError`.
  *

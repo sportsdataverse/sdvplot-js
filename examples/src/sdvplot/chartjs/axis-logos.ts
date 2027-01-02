@@ -40,7 +40,7 @@ export const browser = {
   width: 640,
   height: 320,
   label:
-    "2024 AFC West wins in team colours, each bar labelled by its team's logo: Kansas City 15, the Chargers 11, Denver 10, Las Vegas 4",
+    "2024 AFC West wins in team colors, each bar labelled by its team's logo: Kansas City 15, the Chargers 11, Denver 10, Las Vegas 4",
 } as const;
 
 // In Node the image helpers load marks through `loadImage`: fetch each URL and decode it on @napi-rs/canvas (whose

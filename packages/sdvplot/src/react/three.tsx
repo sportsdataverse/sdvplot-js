@@ -15,7 +15,7 @@ import type { IdSystem, League, SeasonInput, Which } from "../types.js";
 
 type Three = typeof import("three");
 type Fiber = typeof import("@react-three/fiber");
-/** What a drawn mesh needs: its buffers (positions, then colours or normals), indices and material. */
+/** What a drawn mesh needs: its buffers (positions, then colors or normals), indices and material. */
 interface Buffers {
   positions: Float32Array;
   indices: Uint32Array;
@@ -121,7 +121,7 @@ const SurfaceBody = lazy(async (): Promise<{ default: ComponentType<Surface3DPro
 /**
  * sporty's playing surface in a react-three-fiber scene: `surfaceMesh` as one mesh in the z = 0 plane, in the
  * surface's own units (feet for a baseball field or a rink, metres for a pitch), z up, so set the camera's
- * `up={[0, 0, 1]}`. Drawn unlit in sporty's colours, before the scene's other objects and without depth writes, so its
+ * `up={[0, 0, 1]}`. Drawn unlit in sporty's colors, before the scene's other objects and without depth writes, so its
  * features paint over each other in order with no z-fighting. Put it inside your `<Canvas>`. `three` and
  * `@react-three/fiber` (0.186.1 and 9.8.1 or later) and `@sportsdataverse/sporty` load when it first renders, never
  * with `sdvplot/react`; a missing peer throws `OptionalDependencyError` then. The failed load is kept until the page
@@ -137,7 +137,7 @@ export function Surface3D(props: Surface3DProps): ReactElement {
   );
 }
 
-/** `<Trajectory>` props: the path, the tube's radius in world units, and its colour or team. */
+/** `<Trajectory>` props: the path, the tube's radius in world units, and its color or team. */
 export interface TrajectoryProps {
   /** The path, `[x, y, z]` points in world units (`statcastPitchPath` gives a pitch's). */
   points: readonly (readonly [x: number, y: number, z: number])[];
@@ -145,18 +145,18 @@ export interface TrajectoryProps {
   radius: number;
   /** Vertices round each ring, 3 or more. Default 12. */
   radialSegments?: number;
-  /** The tube's colour, `#rrggbb`. Give this or `team` and `league`. */
+  /** The tube's color, `#rrggbb`. Give this or `team` and `league`. */
   color?: string;
-  /** The team whose colour the tube takes (abbreviation, name or id), with `league`. */
+  /** The team whose color the tube takes (abbreviation, name or id), with `league`. */
   team?: unknown;
   league?: League;
   season?: SeasonInput;
   idSystem?: IdSystem;
   /** "primary" (default) or "secondary". */
   which?: Which;
-  /** What the tube is seen against: the colour keeps 3:1 contrast against it (`teamColorPalette`). */
+  /** What the tube is seen against: the color keeps 3:1 contrast against it (`teamColorPalette`). */
   background?: string;
-  /** The colour of a team that does not resolve. Default "#808080". */
+  /** The color of a team that does not resolve. Default "#808080". */
   fallback?: string;
   /** The mesh's `renderOrder`. Default 0. */
   renderOrder?: number;
@@ -175,18 +175,18 @@ const TubeBody = lazy(
 );
 
 /**
- * A team-coloured tube along a 3D path (a pitch, a ball flight) in a react-three-fiber scene: `trajectoryTube` as one
- * mesh, `radius` round in the points' world units, drawn unlit and not tone-mapped so the team's colour shows as it
+ * A team-colored tube along a 3D path (a pitch, a ball flight) in a react-three-fiber scene: `trajectoryTube` as one
+ * mesh, `radius` round in the points' world units, drawn unlit and not tone-mapped so the team's color shows as it
  * is. Put it inside your `<Canvas>`, over a `<Surface3D>` in the same units. `three` and `@react-three/fiber` load
  * when it first renders, never with `sdvplot/react`; a missing peer throws `OptionalDependencyError` then (kept until
- * the page reloads, so installing the peer needs a reload), and a bad radius or colour throws `InputError`. With
- * `team`, the team's league must be loaded for its colour: until it is, the tube draws nothing (one warning), and in
+ * the page reloads, so installing the peer needs a reload), and a bad radius or color throws `InputError`. With
+ * `team`, the team's league must be loaded for its color: until it is, the tube draws nothing (one warning), and in
  * the browser it loads the league and then draws. A server render draws nothing.
  *
  * See it drawn in the Three.js guide (`sdvplot/three/statcast-pitches` in the gallery).
  */
 export function Trajectory({ points, renderOrder = 0, ...o }: TrajectoryProps): ReactElement | null {
-  // a team's colour needs its league loaded: until it is, draw nothing (a server render included), and load it here
+  // a team's color needs its league loaded: until it is, draw nothing (a server render included), and load it here
   const league = o.color === undefined ? o.league : undefined;
   const ready = league === undefined || loaded(league);
   const [, loadedNow] = useState(0);

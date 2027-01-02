@@ -6,7 +6,7 @@ sidebar_position: 7.52
 [visx](https://airbnb.io/visx/) is Airbnb's set of React components over D3's scales and shapes: you build the `<svg>`
 yourself from `@visx/scale`, `@visx/shape`, `@visx/axis` and friends. `@sportsdataverse/sdvplot/visx` gives those
 pieces team identity: team logos as an axis' `tickComponent`, team logos and player headshots as marks you place at a
-scale's output, and team colours for each mark's `fill` or `stroke`. It never imports `@visx/*` (the prop types are
+scale's output, and team colors for each mark's `fill` or `stroke`. It never imports `@visx/*` (the prop types are
 structural, read from visx 4), and it is synchronous, so load the league first (`loadLeague`). Each chart below is
 drawn by visx in your browser, except the last (the `embed` example), which makes network requests when it runs and so shows
 its prerendered output.
@@ -19,13 +19,13 @@ tell a tick component which axis it is on, so set `orientation` to the axis' sid
 `"right"`); without it the side is read from the tick's `textAnchor`, which is right for visx's own `<AxisLeft>`,
 `<AxisRight>` and `<AxisTop>` with their default `tickLabelProps`, and "bottom" otherwise. A tick with no logo is drawn
 as visx's `<Text>` draws it from the props the axis gives (`fill`, `fontSize`, `angle`, `verticalAnchor`, `className`,
-...) and has no styling of its own, so set the label's colour through `tickLabelProps`, as on this dark chart. It is a single
+...) and has no styling of its own, so set the label's color through `tickLabelProps`, as on this dark chart. It is a single
 line: `width` and `scaleToFit` are ignored (visx measures the text in the DOM to shrink it), so a long label is not shrunk.
 
-`teamColorPalette(league, teams, { background })` gives one colour per team, the palette the Recharts adapter gives.
-With `background`, a resolved team's colour under 3:1 contrast against it gives way to the team's other colour, or is lightened (on a
-dark background) or darkened until it reads, and a colour too close to an earlier team's takes the team's other colour
-or a nearby one that tells the two apart. The `fallback` colour for a team that does not resolve is never adjusted.
+`teamColorPalette(league, teams, { background })` gives one color per team, the palette the Recharts adapter gives.
+With `background`, a resolved team's color under 3:1 contrast against it gives way to the team's other color, or is lightened (on a
+dark background) or darkened until it reads, and a color too close to an earlier team's takes the team's other color
+or a nearby one that tells the two apart. The `fallback` color for a team that does not resolve is never adjusted.
 
 <Live id="sdvplot/visx/nba-pacific-logo-axis" />
 

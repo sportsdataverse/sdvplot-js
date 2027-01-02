@@ -12,9 +12,9 @@ export interface TeamColorOptions {
   season?: SeasonInput;
   idSystem?: IdSystem;
   strict?: boolean;
-  /** Colour for values that resolve to no team; default "grey". Never gets `alpha`. */
+  /** Color for values that resolve to no team; default "grey". Never gets `alpha`. */
   naValue?: string;
-  /** Opacity in [0, 1], appended as an 8-bit hex alpha to team colours only. */
+  /** Opacity in [0, 1], appended as an 8-bit hex alpha to team colors only. */
   alpha?: number;
   /** Domain = these distinct values; default every team_id and abbr of the league. */
   values?: readonly Value[];
@@ -22,8 +22,8 @@ export interface TeamColorOptions {
 }
 
 /**
- * Plot colour-scale options that colour a team column by team colour. The same scale serves `fill` and
- * `stroke` (Plot has one colour scale), so `teamFill` is this function. Without `values` the domain is every
+ * Plot color-scale options that color a team column by team color. The same scale serves `fill` and
+ * `stroke` (Plot has one color scale), so `teamFill` is this function. Without `values` the domain is every
  * `team_id` and `abbr`; some abbreviations are reused across eras, so pass `season` to avoid the
  * ambiguity warning. Needs `loadLeague(league)` first.
  *

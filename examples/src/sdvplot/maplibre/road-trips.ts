@@ -5,7 +5,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "MapLibre GL JS: the Chiefs' and the Eagles' 2024 road trips, airport to airport, each team's flights in its own colour",
+    "MapLibre GL JS: the Chiefs' and the Eagles' 2024 road trips, airport to airport, each team's flights in its own color",
   tags: ["maplibre", "routeLines", "logoSymbols", "addLogoImages", "basemap", "nfl", "map", "travel"],
 } satisfies ExampleMeta;
 
@@ -77,7 +77,7 @@ export const browser = {
     "Map of the United States with the Kansas City Chiefs' 2024 road trips as red lines from Kansas City and the Philadelphia Eagles' as green lines from Philadelphia, each team's logo at its home airport",
 } as const;
 
-// Without JavaScript the page shows each flight and its colour.
+// Without JavaScript the page shows each flight and its color.
 export default routes.source.data.features.map((f) => ({
   team: f.properties.team,
   week: legs[f.id]?.week,

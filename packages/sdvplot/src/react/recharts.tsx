@@ -12,11 +12,11 @@ import type { League, SeasonInput } from "../types.js";
 export interface SurfaceBackdropProps {
   /** The league whose court, field or rink to draw, e.g. "nba". */
   league: League;
-  /** The team whose colours paint the surface. */
+  /** The team whose colors paint the surface. */
   team?: Value;
-  /** The season the team's colours are taken from. */
+  /** The season the team's colors are taken from. */
   season?: SeasonInput;
-  /** Overrides on top of the team painting, keyed by sporty colour key (e.g. `{ painted_area: "#0e2240" }`). */
+  /** Overrides on top of the team painting, keyed by sporty color key (e.g. `{ painted_area: "#0e2240" }`). */
   colorUpdates?: Readonly<Record<string, string>>;
   /** Degrees to rotate the surface by. */
   rotation?: number;
@@ -134,7 +134,7 @@ const Backdrop = lazy(async (): Promise<{ default: ComponentType<SurfaceBackdrop
             <rect x={area.x} y={area.y} width={area.width} height={area.height} />
           </clipPath>
         </defs>
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: sporty's own SVG, its text and colours escaped by toSVG */}
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: sporty's own SVG, its text and colors escaped by toSVG */}
         <g clipPath={`url(#${clip})`} dangerouslySetInnerHTML={{ __html: drawn }} />
       </g>
     );

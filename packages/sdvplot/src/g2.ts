@@ -1,5 +1,5 @@
 /**
- * The G2 5 adapter, and so Ant Design Charts (`@ant-design/plots`), whose configs are G2 specs underneath: team colours
+ * The G2 5 adapter, and so Ant Design Charts (`@ant-design/plots`), whose configs are G2 specs underneath: team colors
  * as a `scale.color` (`teamColorScale`) or a list (`teamColorPalette`), logos / wordmarks / headshots as G2 `image`
  * marks (`logoMark`, `wordmarkMark`, `headshotMark`), and logos as a band axis' labels (`axisLogos`). Each returns
  * plain spec pieces: a mark goes in a view's `children` (`chart.options(...)`) or an Ant Design Charts config's
@@ -27,26 +27,26 @@ export { embedSources } from "./_web.js"; // public: build `embed` with it, as f
 
 /** `teamColorPalette` / `teamColorScale` options. */
 export interface G2ColorOptions {
-  /** "primary" (default) or "secondary" colour. */
+  /** "primary" (default) or "secondary" color. */
   which?: Which;
   /** The season the teams are resolved for (a number or string). */
   season?: SeasonInput;
   /** How the team values are read. Default "auto". */
   idSystem?: IdSystem;
-  /** The colour of an unresolved team. Default "#808080". */
+  /** The color of an unresolved team. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. Given, a team colour under 3:1 contrast against it is swapped for the team's other
-   * colour, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
-   * colour that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other colour, or
-   * the nearest colour to its own that is distinct and still reads; failing that it is kept, with one warning.
+   * The chart's background. Given, a team color under 3:1 contrast against it is swapped for the team's other
+   * color, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
+   * color that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other color, or
+   * the nearest color to its own that is distinct and still reads; failing that it is kept, with one warning.
    */
   background?: string;
 }
 /**
- * One colour per team, in order, for anything that takes colours by position. With `background`, every colour keeps
+ * One color per team, in order, for anything that takes colors by position. With `background`, every color keeps
  * 3:1 contrast against it (dark mode) and aims to stay distinct from the others. `teamColorScale` puts the same
- * colours on a G2 `scale.color`, keyed by team.
+ * colors on a G2 `scale.color`, keyed by team.
  *
  * @example
  * ```ts
@@ -65,19 +65,19 @@ export function teamColorPalette(
   return colorPalette(league, teams, o);
 }
 
-/** A G2 `scale.color`: an ordinal scale from each team value to its colour. */
+/** A G2 `scale.color`: an ordinal scale from each team value to its color. */
 export interface G2ColorScale<T = unknown> {
-  /** Ordinal: a numeric team column (ESPN ids, say) keeps one colour per id, never a gradient. */
+  /** Ordinal: a numeric team column (ESPN ids, say) keeps one color per id, never a gradient. */
   type: "ordinal";
   /** The team values exactly as the data holds them (numbers stay numbers), each once and in order. */
   domain: T[];
-  /** Their colours, in the same order. */
+  /** Their colors, in the same order. */
   range: string[];
 }
 /**
- * Team colours as a G2 `scale.color` (`{ type: "ordinal", domain, range }`): the mark's `encode.color` field holds the
- * team values, and each draws in its own colour; the legend lists the teams in this order. With `background` the
- * colours read on it (dark mode). Pass the teams as the data holds them: G2 matches the domain to the data by exact
+ * Team colors as a G2 `scale.color` (`{ type: "ordinal", domain, range }`): the mark's `encode.color` field holds the
+ * team values, and each draws in its own color; the legend lists the teams in this order. With `background` the
+ * colors read on it (dark mode). Pass the teams as the data holds them: G2 matches the domain to the data by exact
  * value, so a numeric id stays a number here (12, not "12"); a value given twice (also 12 and "12") is kept once.
  *
  * @example

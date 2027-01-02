@@ -1,8 +1,8 @@
 /**
  * The MUI X Data Grid adapter (`@mui/x-data-grid` 9, the MIT community package only): an sdvtables spec as a
  * `<DataGrid>`'s props. Columns keep sdvtables' number formats, alignment and px widths; logo, wordmark and headshot
- * columns draw their images through `renderCell`; team-coloured rows and cells take sdvplot's team palette with
- * black or white text by contrast; the theme's tokens (fonts, colours, density, stripes) become the grid's `sx`.
+ * columns draw their images through `renderCell`; team-colored rows and cells take sdvplot's team palette with
+ * black or white text by contrast; the theme's tokens (fonts, colors, density, stripes) become the grid's `sx`.
  * Pure: MUI is never imported (the props here are structural, read from `@mui/x-data-grid` 9.15 and checked against
  * its own types); React's `createElement` builds the images, so the grid also renders on the server.
  */
@@ -88,7 +88,7 @@ export interface SdvGridColDef<Row> {
   ) => ((a: unknown, b: unknown) => number) | undefined;
   /** A logo, wordmark or headshot image, or a rank with a superscript suffix. */
   renderCell?: (params: GridCellParamsLike<Row>) => ReactElement | string;
-  /** A team colour class (`teamColorBg`, `teamColorBar`) styled by the grid's `sx`. */
+  /** A team color class (`teamColorBg`, `teamColorBar`) styled by the grid's `sx`. */
   cellClassName?: (params: GridCellParamsLike<Row>) => string;
 }
 /** A nested `sx` style object: selectors map to CSS properties (and CSS variables). */
@@ -100,9 +100,9 @@ export interface SdvDataGridProps<Row> {
   columns: SdvGridColDef<Row>[];
   /** `String(row[spec.rowKey])`, else the row's index in `rows`; checked unique and not blank when built. */
   getRowId: (row: Row) => string;
-  /** The row's team colour class (`teamRows`), else the theme's stripe on odd rows. */
+  /** The row's team color class (`teamRows`), else the theme's stripe on odd rows. */
   getRowClassName: (params: GridRowClassParamsLike<Row>) => string;
-  /** The theme as MUI X Data Grid styles, plus the team colour classes. */
+  /** The theme as MUI X Data Grid styles, plus the team color classes. */
   sx: GridSx;
   /** The theme's density as MUI's: compact is "compact", comfortable is "standard" and social is "comfortable". */
   density: "compact" | "standard" | "comfortable";
@@ -112,8 +112,8 @@ export interface SdvDataGridProps<Row> {
 /** `dataGridProps` options. */
 export interface DataGridPropsOptions<Row> {
   /**
-   * Fill each row with its team's colour, from the row's `key` value (an abbreviation, a name or a numeric id).
-   * The colours are sdvplot's team palette for the theme's background (`teamColorPalette` from
+   * Fill each row with its team's color, from the row's `key` value (an abbreviation, a name or a numeric id).
+   * The colors are sdvplot's team palette for the theme's background (`teamColorPalette` from
    * `@sportsdataverse/sdvplot/mui`: 3:1 against it, distinct between teams) laid over it at `alpha` (default 0.4),
    * with black or white text, whichever reads better on the fill. A row whose team is not found keeps the theme.
    */
@@ -172,12 +172,12 @@ function image(
  *   (`num`, `int`, `pct`, `rank`) keep sdvtables' formats and sort as numbers.
  * - **Images**: `logo`, `wordmark` and `headshot` columns draw `<img>` cells `height` px tall. A team or player with no
  *   image keeps its text, with one warning. Team values may be abbreviations, names or numeric ids.
- * - **Team colours**: `teamColorBg` and `teamColorBar` columns, and whole rows with `teamRows`, take sdvplot's team
+ * - **Team colors**: `teamColorBg` and `teamColorBar` columns, and whole rows with `teamRows`, take sdvplot's team
  *   palette for the theme's background, with black or white text by contrast.
- * - **Theme**: the theme's fonts, colours, header style, rules and stripes as the grid's `sx`, its density as MUI's.
+ * - **Theme**: the theme's fonts, colors, header style, rules and stripes as the grid's `sx`, its density as MUI's.
  *
  * Other column kinds (pills, bars, sparklines...) show their plain value, with one warning per kind. Synchronous: call
- * `await prepare(spec)` (`@sportsdataverse/sdvtables/html`) first. Images and colours are worked out once, from
+ * `await prepare(spec)` (`@sportsdataverse/sdvtables/html`) first. Images and colors are worked out once, from
  * `rows`: build the props again (or `useMemo` on `rows`) when the rows change. MIT `@mui/x-data-grid` only: nothing
  * here needs the Pro or Premium packages.
  *
@@ -211,7 +211,7 @@ export function dataGridProps<Row>(
   const theme = resolveTheme(spec.theme);
   const t = theme.tokens;
   const bg = opaque(t);
-  const fills = new Map<string, Fill>(); // class -> colours, written into sx
+  const fills = new Map<string, Fill>(); // class -> colors, written into sx
   const bars = new Map<string, { width: number; color: string }>();
   let tallest = 0;
   const { scaled, labelSuffix } = scaleNotes(spec);

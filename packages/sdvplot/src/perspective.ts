@@ -1,6 +1,6 @@
 /**
- * Perspective 5.5 (`@perspective-dev/viewer`, with the `-datagrid` and `-charts` plugins): team colours, number formats,
- * a registry table theme's fonts and sign colours, and a logo column for a `<perspective-viewer>`, the JavaScript side of sdvplot's Python `sdvplot.perspective`. Both
+ * Perspective 5.5 (`@perspective-dev/viewer`, with the `-datagrid` and `-charts` plugins): team colors, number formats,
+ * a registry table theme's fonts and sign colors, and a logo column for a `<perspective-viewer>`, the JavaScript side of sdvplot's Python `sdvplot.perspective`. Both
  * functions return plain data: a viewer config (the argument of `viewer.restore()`) and rows with a logo URL column.
  * Given the same rows and options, `perspectiveConfig` returns what Python's `perspective_sdv_config` returns
  * (fixtures/perspective/oracle.json holds the Python answers; packages/sdvplot/test/perspective-parity.test.ts compares).
@@ -24,7 +24,7 @@ export type PerspectiveSchema = Readonly<Record<string, PerspectiveType>>;
 export type PerspectiveNumberFormat = { readonly [option: string]: string | number | boolean };
 /** One column's entry in `columns_config`: the keys sdvplot sets. */
 export type PerspectiveColumnConfig = {
-  /** The Datagrid's cell fill: "series", one palette colour per distinct value. */
+  /** The Datagrid's cell fill: "series", one palette color per distinct value. */
   bg_mode?: "series";
   /** The Datagrid's series palette: `linear-gradient(to right, #rrggbb, …)`. */
   bg_color?: string;
@@ -33,7 +33,7 @@ export type PerspectiveColumnConfig = {
   number_format?: PerspectiveNumberFormat;
   /** The Datagrid shows a URL column as links. */
   link?: true;
-  /** The Datagrid's number colours (a registry theme's): `linear-gradient(to right, <neg> 0%, <pos> 100%)`. */
+  /** The Datagrid's number colors (a registry theme's): `linear-gradient(to right, <neg> 0%, <pos> 100%)`. */
   fg_color?: string;
   /** The Datagrid's font for a number column: a registry theme's numeric face, when it is not the body face. */
   font_family?: string;
@@ -58,7 +58,7 @@ export interface PerspectiveTheme {
   readonly fonts: { readonly body?: string; readonly numeric?: string };
   /** `body`: the grid's font size in px. */
   readonly sizes: { readonly body: number };
-  /** The number colours: `neg` (low) to `pos` (high). */
+  /** The number colors: `neg` (low) to `pos` (high). */
   readonly palette: { readonly neg: string; readonly pos: string };
 }
 
@@ -76,15 +76,15 @@ export interface PerspectiveConfigOptions {
    * A registry table theme: best as a function of the mode, `(m) => tableThemeSpec(name, m)` from
    * `@sportsdataverse/sdvtables`, called with this call's `mode` on every plugin (so a light-only theme in dark mode
    * throws, as in Python). A spec object works too; it does not say its mode, so resolve it in the same `mode`.
-   * The Datagrid takes its body face and size (`plugin_config`), its sign colours on every number column (`fg_color`;
-   * Perspective reads only `#hex` and `rgb()` colours there) and, when the numeric face is not the body face, that face
+   * The Datagrid takes its body face and size (`plugin_config`), its sign colors on every number column (`fg_color`;
+   * Perspective reads only `#hex` and `rgb()` colors there) and, when the numeric face is not the body face, that face
    * on the number columns. Perspective takes each face as one family name, so the page loads the font (Google Fonts)
    * or the browser draws its default. A chart takes none of it.
    */
   theme?: PerspectiveTheme | ((mode: "light" | "dark") => PerspectiveTheme);
   /** A logo URL column (`perspectiveLogoColumn`) to show as links on the Datagrid, which draws no images. */
   logoCol?: string;
-  /** The colour the teams must read against. Default: the Perspective theme's (#ffffff Pro Light, #242526 Pro Dark). */
+  /** The color the teams must read against. Default: the Perspective theme's (#ffffff Pro Light, #242526 Pro Dark). */
   background?: string;
   /** Per column, a `number_format` to use instead of the default, or null for none. */
   formats?: Readonly<Record<string, PerspectiveNumberFormat | null>>;
@@ -196,19 +196,19 @@ function teamOrders(values: readonly unknown[], numeric: boolean, col: string): 
 const gradient = (colors: readonly string[]): string => `linear-gradient(to right, ${colors.join(", ")})`;
 
 /**
- * A Perspective viewer config that colours each team by its own colours, for the Datagrid or a chart: the argument of
- * `viewer.restore()`, as Python's `perspective_sdv_config` builds it (same keys, same colours, same order).
+ * A Perspective viewer config that colors each team by its own colors, for the Datagrid or a chart: the argument of
+ * `viewer.restore()`, as Python's `perspective_sdv_config` builds it (same keys, same colors, same order).
  *
- * The colours are the shared team palette (every adapter's, and Python's), taken over the teams in sorted order: each
- * team's colour, made 3:1 against the background and ΔE 20 from every earlier team's, so a team keeps one colour
- * whatever the rows' order. Perspective takes a palette, not a colour per value, so each palette lists those colours in
- * the order Perspective hands colours out (checked in Chromium on Perspective 5.5.1):
+ * The colors are the shared team palette (every adapter's, and Python's), taken over the teams in sorted order: each
+ * team's color, made 3:1 against the background and ΔE 20 from every earlier team's, so a team keeps one color
+ * whatever the rows' order. Perspective takes a palette, not a color per value, so each palette lists those colors in
+ * the order Perspective hands colors out (checked in Chromium on Perspective 5.5.1):
  *
  * - `plugin: "Datagrid"`: the team column's cells are filled (`bg_mode` "series"), in the order the grid first draws
  *   each value: the rows' order. Keep the grid in the rows' order (no `sort`) and to about one row per team. Null
- *   cells take no colour and no slot. Only a text team column is filled: Perspective fills no number column, so
+ *   cells take no color and no slot. Only a text team column is filled: Perspective fills no number column, so
  *   numeric team ids get none, with one warning.
- * - a chart: split a bar, line or area chart by the team (`split_by: [teamCol]`) and each series takes its colour
+ * - a chart: split a bar, line or area chart by the team (`split_by: [teamCol]`) and each series takes its color
  *   from every number column's `palette`, in sorted order (Perspective sorts split values; a null series comes first,
  *   so the palette then starts with the fallback grey). Put the team column in an "X/Y Scatter"'s Color slot (its
  *   third column) and each team's points take theirs from the team column's `palette`, in the rows' order.

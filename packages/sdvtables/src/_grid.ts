@@ -1,6 +1,6 @@
 /**
  * What the data grid adapters (`./mui` for MUI X Data Grid, `./aggrid` for AG Grid) share: reading cells, team ids and
- * colours, row ids and their checks, number formats (with a scaleNote and the rank suffix), the missing-last sort and the
+ * colors, row ids and their checks, number formats (with a scaleNote and the rank suffix), the missing-last sort and the
  * image lookups with their warnings. Internal, not a subpath. It imports neither grid: each adapter turns these values
  * into its own grid's shapes (MUI's `sx` classes and React cells, AG Grid's inline styles and DOM cell renderers).
  */
@@ -45,7 +45,7 @@ export type PaletteFn = (
   teams: readonly unknown[],
   o: { idSystem?: IdSystem; background?: string; which?: Which },
 ) => string[];
-/** A colour laid over the background, opaque, and its readable text colour. */
+/** A color laid over the background, opaque, and its readable text color. */
 export interface Fill {
   readonly fill: string;
   readonly ink: string;
@@ -61,7 +61,7 @@ const alphaHex = (a: number): string =>
   Math.round(checkAlpha(a) * 255)
     .toString(16)
     .padStart(2, "0");
-/** `color` over `bg` at `alpha`, opaque, with its readable text colour. */
+/** `color` over `bg` at `alpha`, opaque, with its readable text color. */
 export const tint = (color: string, alpha: number, bg: string): Fill => {
   const fill = solid(`${hex6(color, { dropAlpha: true })}${alphaHex(alpha)}`, bg);
   return { fill, ink: onColor(fill) };
@@ -87,7 +87,7 @@ export function teamIds(
   });
   return out;
 }
-/** Each team id -> its palette colour for `bg` (sdvplot's `teamColorPalette`, not a fork of it). */
+/** Each team id -> its palette color for `bg` (sdvplot's `teamColorPalette`, not a fork of it). */
 export function palette(
   teamColorPalette: PaletteFn,
   league: League,
@@ -102,7 +102,7 @@ export function palette(
   });
   return new Map(ids.map((id, i) => [id, colors[i] ?? "#808080"]));
 }
-/** A `teamColorBg` / `teamColorBar` column: each cell value's colour, its team's palette colour else `naColor`. */
+/** A `teamColorBg` / `teamColorBar` column: each cell value's color, its team's palette color else `naColor`. */
 export function teamColorOf<Row>(
   col: ColumnSpec<Row> & { kind: "teamColorBg" | "teamColorBar" },
   rows: readonly Row[],

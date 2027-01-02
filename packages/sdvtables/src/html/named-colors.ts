@@ -1,7 +1,7 @@
-// src/html/named-colors.ts — the 148 CSS Color Module Level 4 named colours, for data-driven colour columns
+// src/html/named-colors.ts — the 148 CSS Color Module Level 4 named colors, for data-driven color columns
 // (`colorRef`, `iconColorRef`); reactablefmtr users put "red" / "steelblue" in those columns and the browser reads them.
 
-/** Lower-case CSS colour name -> `#rrggbb` (CSS Color Module Level 4, 148 names; `transparent` deliberately absent). */
+/** Lower-case CSS color name -> `#rrggbb` (CSS Color Module Level 4, 148 names; `transparent` deliberately absent). */
 const NAMED: ReadonlyMap<string, string> = new Map(
   Object.entries({
     aliceblue: "f0f8ff",
@@ -156,8 +156,8 @@ const NAMED: ReadonlyMap<string, string> = new Map(
 );
 
 /**
- * The `#rrggbb` of a CSS colour name, case-insensitive and trimmed (`" SteelBlue "` -> `"#4682b4"`); undefined for
- * anything else. `transparent` is undefined on purpose: a data-driven colour column treats it as blank, not a fill.
+ * The `#rrggbb` of a CSS color name, case-insensitive and trimmed (`" SteelBlue "` -> `"#4682b4"`); undefined for
+ * anything else. `transparent` is undefined on purpose: a data-driven color column treats it as blank, not a fill.
  */
 export function namedColor(s: string): string | undefined {
   return NAMED.get(s.trim().toLowerCase());

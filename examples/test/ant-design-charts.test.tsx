@@ -10,7 +10,7 @@ import { AFC_WEEKS_2024, STANDINGS } from "../src/data.js";
 
 /**
  * sdvplot/g2's pieces through Ant Design Charts 2.6 (`@ant-design/plots`), in jsdom with G2's canvas renderer on
- * @napi-rs/canvas: a `<Column>`, `<Scatter>` and `<Line>` config takes the colour scale, the axis logos and the logo
+ * @napi-rs/canvas: a `<Column>`, `<Scatter>` and `<Line>` config takes the color scale, the axis logos and the logo
  * marks (in `annotations`) as they are, and G2 draws them where they belong, read back from G2's own scene graph.
  */
 const TEAMS = ["KC", "LAC", "DEN", "LV"];
@@ -97,13 +97,13 @@ test("<Scatter>: the logo marks in `annotations` sit on their own points, unchan
   expect(images.map((i) => i.style.src)).toEqual(TEAMS.map((t) => logoUrlSync(t, "nfl")));
   expect(images.map((i) => [i.style.width, i.style.height])).toEqual(TEAMS.map(() => [30, 30]));
   expect(images.map(centre)).toEqual(marks("point").map(centre));
-  // the team colours reach the points through the plot's own scale option
+  // the team colors reach the points through the plot's own scale option
   expect(marks("point").map((p) => p.style.stroke)).toEqual(color.range); // a hollow point: its ring
   expect(JSON.stringify(drawnMarks(logos))).toBe(before); // Ant Design Charts left the mark as it was
   act(() => root.unmount());
 });
 
-test("<Column>: team-coloured columns and the axis logos (G2's labelRender) through the plot's `axis`", async () => {
+test("<Column>: team-colored columns and the axis logos (G2's labelRender) through the plot's `axis`", async () => {
   const color = teamColorScale("nfl", TEAMS);
   const { root, find, marks } = await mount(
     <Column
@@ -126,7 +126,7 @@ test("<Column>: team-coloured columns and the axis logos (G2's labelRender) thro
   act(() => root.unmount());
 });
 
-test("<Line>: dark-mode team colours on the lines and a logo on each line's last point", async () => {
+test("<Line>: dark-mode team colors on the lines and a logo on each line's last point", async () => {
   const rows = TEAMS.flatMap((team) => {
     const t = AFC_WEEKS_2024.find((w) => w.team === team);
     if (t === undefined) throw new Error(`${team} is not in AFC_WEEKS_2024`);

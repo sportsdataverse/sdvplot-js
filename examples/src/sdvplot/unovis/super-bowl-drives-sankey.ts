@@ -5,7 +5,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Unovis: Super Bowl LIX's 26 drives as a Sankey, from where each started to how it ended, each team's flows in its colour",
+    "Unovis: Super Bowl LIX's 26 drives as a Sankey, from where each started to how it ended, each team's flows in its color",
   tags: ["unovis", "sankey", "teamColorScale", "nfl"],
 } satisfies ExampleMeta;
 
@@ -38,7 +38,7 @@ const nodes = ids.map((id) => ({
   label: id.slice(id.indexOf(":") + 1),
   team: id.startsWith("team:") ? id.slice(5) : undefined,
 }));
-// every flow in the colour of the team that had the ball; the band and result nodes stay grey
+// every flow in the color of the team that had the ball; the band and result nodes stay grey
 const color = teamColorScale("nfl", ["KC", "PHI"]);
 
 // In the browser: new SingleContainer(el, { component: new Sankey(config()), height: 420 }, data())
@@ -60,5 +60,5 @@ export const browser = {
     .join("; ")}`,
 } as const;
 
-// Unovis draws only in a browser; without JavaScript the page shows each flow, its drives and its colour
+// Unovis draws only in a browser; without JavaScript the page shows each flow, its drives and its color
 export default links.map((l) => ({ from: l.source, to: l.target, drives: l.value, color: color(l.team) }));

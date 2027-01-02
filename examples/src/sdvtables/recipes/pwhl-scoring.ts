@@ -4,7 +4,7 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "PWHL scoring summary: logos, scorers in team colour, a running score and a cutline per period",
+  title: "PWHL scoring summary: logos, scorers in team color, a running score and a cutline per period",
   tags: [
     "table",
     "recipe",

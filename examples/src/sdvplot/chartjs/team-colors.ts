@@ -8,7 +8,7 @@ import { Chart, type ChartConfiguration, registerables } from "chart.js";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Chart.js: points for and against, in team colours (a PNG in Node)",
+  title: "Chart.js: points for and against, in team colors (a PNG in Node)",
   tags: ["node", "chartjs", "teamColor", "teamFill", "png", "nfl"],
 } satisfies ExampleMeta;
 
@@ -21,7 +21,7 @@ const config = (): ChartConfiguration<"bar"> => ({
   data: {
     labels: teams,
     datasets: [
-      // one colour per bar: teamColor for the solid points-for bars, teamFill (0.2 opacity) under the outlined ones
+      // one color per bar: teamColor for the solid points-for bars, teamFill (0.2 opacity) under the outlined ones
       { label: "Points for", data: STANDINGS.map((s) => s.pf), backgroundColor: teamColor(teams, "nfl") },
       {
         label: "Points against",

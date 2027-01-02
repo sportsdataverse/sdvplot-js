@@ -134,12 +134,12 @@ export const GT_ALIASES: Readonly<Record<string, Alias>> = {
   gauge_chart: T("c.gauge", "fill_color_ref -> colorRef or team + league; an SVG arc"),
   color_tiles: T("c.colorRanks", "colorRef, bias, span, showText, evenBreaks"),
   color_scales: T("c.colorRanks", "colorRanks fills the whole cell, as color_scales does"),
-  pill_buttons: T("c.colorPills", "colorRef or team for a per-row colour"),
+  pill_buttons: T("c.colorPills", "colorRef or team for a per-row color"),
   highlight_min: T("c.highlight", 'when "min"'),
   highlight_max: T("c.highlight", 'when "max"'),
   highlight_min_max: T("c.highlight", 'when "both"'),
 };
 /** Look up the sdvtables equivalent of an sdvplotR/gtUtils function name. */
 export const aliasFor = (name: string): Alias | undefined => GT_ALIASES[name];
-/** The five-colour midnight palette (same values as sdvplotR `pal_midnight()`). */
+/** The five-color midnight palette (same values as sdvplotR `pal_midnight()`). */
 export const PAL_MIDNIGHT: readonly string[] = ["#5B8DEF", "#3FBF87", "#E8E9ED", "#9498A3", "#24272E"];

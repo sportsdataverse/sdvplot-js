@@ -1,5 +1,5 @@
 /**
- * The nivo adapter: team colours as a chart's `colors`, team logos as a custom layer over a Bump, SwarmPlot or Chord
+ * The nivo adapter: team colors as a chart's `colors`, team logos as a custom layer over a Bump, SwarmPlot or Chord
  * (`logoLayer`), and logos as the nodes themselves (`logoNode`, a SwarmPlot `circleComponent` or a Bump
  * `pointComponent`). Pure: nivo is never imported (the prop types here are structural, read from nivo 0.99); React's
  * `createElement` builds the SVG `<image>` each one returns. Call after `loadLeague(league)` / `preloadAll()`. The
@@ -322,27 +322,27 @@ export interface NivoColorOptions {
   by?: string;
   /** Every team the chart draws, in order. Needed with `background`: the palette keeps them apart from each other. */
   teams?: readonly unknown[];
-  /** "primary" (default) or "secondary" colour. */
+  /** "primary" (default) or "secondary" color. */
   which?: Which;
   /** The season the teams are resolved for (a number or string). */
   season?: SeasonInput;
   /** How the team values are read. Default "auto". */
   idSystem?: IdSystem;
-  /** The colour of an unresolved team. Default "#808080". */
+  /** The color of an unresolved team. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. Given, a team colour under 3:1 contrast against it is swapped for the team's other
-   * colour, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
-   * colour that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other colour, or
-   * the nearest colour to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
+   * The chart's background. Given, a team color under 3:1 contrast against it is swapped for the team's other
+   * color, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
+   * color that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other color, or
+   * the nearest color to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
    * is kept, with one warning.
    */
   background?: string;
 }
 /**
- * A nivo `colors` accessor: each datum's team colour. A Bump series and a Chord arc are read by `id`; for a SwarmPlot
- * pass `by: "<team field>"`. With `background` (and `teams`), every colour keeps 3:1 contrast against it (dark mode)
- * and aims to stay distinct from the others (when it cannot, it keeps the readable colour and warns once).
+ * A nivo `colors` accessor: each datum's team color. A Bump series and a Chord arc are read by `id`; for a SwarmPlot
+ * pass `by: "<team field>"`. With `background` (and `teams`), every color keeps 3:1 contrast against it (dark mode)
+ * and aims to stay distinct from the others (when it cannot, it keeps the readable color and warns once).
  *
  * @example
  * ```ts

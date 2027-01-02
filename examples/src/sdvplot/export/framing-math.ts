@@ -38,5 +38,5 @@ export default {
   ratio,
   canvas: { width, height },
   offsets: { north: at("north"), center: at("Center"), south: at("south") },
-  background: checkColor("background", "#f4f4f4"), // a CSS colour, refused if it could break out of the markup
+  background: checkColor("background", "#f4f4f4"), // a CSS color, refused if it could break out of the markup
 };

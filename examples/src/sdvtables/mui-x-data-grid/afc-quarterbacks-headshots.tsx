@@ -16,7 +16,7 @@ const spec = defineTable<Standing>()
   .columns((c) => [
     c.headshot("qb_espn_id", { league: "nfl", label: "", height: 44, sortable: false, width: "72px" }),
     c.text("qb", { label: "Quarterback", width: "170px" }),
-    // the team's abbreviation, edged in its colour
+    // the team's abbreviation, edged in its color
     c.teamColorBar("team", { league: "nfl", label: "Team", barWidth: 5 }),
     c.int("wins", { label: "Team wins" }),
     c.num("net_epa", { label: "Net EPA/play", digits: 3, forceSign: true, width: "130px" }),

@@ -131,8 +131,8 @@ Drift gates in CI: `pnpm codegen --check` (specs match the vendored JSON) and `t
 ## **Differences from sportyR**
 
 - An unknown `displayRange` throws `UnknownDisplayRangeError` (R silently falls back to `"full"`).
-- Vector colours recycle per copy of a feature (`colorAt`), as R `data.frame()` does. Curling's `house_rings` recycles too, so a single colour fills every ring; R indexes it per ring and leaves rings 2 and 3 `NA`.
-- A lane space mark takes its own set's colour; R reads row `i` (the lane index) of the set instead, which is `NA` once a court has more lanes than marks per set. Default leagues are unaffected.
+- Vector colors recycle per copy of a feature (`colorAt`), as R `data.frame()` does. Curling's `house_rings` recycles too, so a single color fills every ring; R indexes it per ring and leaves rings 2 and 3 `NA`.
+- A lane space mark takes its own set's color; R reads row `i` (the lane index) of the set instead, which is `NA` once a court has more lanes than marks per set. Default leagues are unaffected.
 - An `undefined`/`null` entry in `updates` or `colorUpdates` keeps the default.
 - The `custom` league builds a surface from its all-zero defaults in every sport; as in sportyR 2.4.5, a feature with no area and no stroke is left out, so the baseball, hockey and softball `custom` surfaces have no features. sportyR builds it for every sport but football, which errors in `seq()`.
 - A `custom` league with empty native units (every sport except volleyball, whose `custom` is in metres) reads them as feet, or as yards in flag football, so `units` converts it. sportyR 2.4.5 stops instead and asks for the units to be set first (e.g. `geom_curling("custom", sheet_units = "m")`).

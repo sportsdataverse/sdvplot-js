@@ -4,7 +4,7 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "legendContinuous: a stepped key for a colour scale",
+  title: "legendContinuous: a stepped key for a color scale",
   tags: ["decoration", "legendContinuous", "gt_legend_continuous", "gt_color_legend"],
 } satisfies ExampleMeta;
 

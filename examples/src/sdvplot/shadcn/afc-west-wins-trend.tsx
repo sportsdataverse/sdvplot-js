@@ -13,7 +13,7 @@ import {
 } from "../../vendor/shadcn/chart.js";
 
 export const meta = {
-  title: "shadcn/ui: the AFC West's 2024 wins week by week, in team colours with a logo legend",
+  title: "shadcn/ui: the AFC West's 2024 wins week by week, in team colors with a logo legend",
   tags: ["react", "shadcn", "recharts", "teamChartConfig", "nfl"],
 } satisfies ExampleMeta;
 
@@ -24,7 +24,7 @@ const west = TEAMS.map((team) => {
   if (t === undefined) throw new Error(`${team} is not in AFC_WEEKS_2024`);
   return t;
 });
-// a CSS-safe key per team: each line's dataKey and its colour, var(--color-<key>); the legend draws each logo
+// a CSS-safe key per team: each line's dataKey and its color, var(--color-<key>); the legend draws each logo
 const { config, keys } = teamChartConfig("nfl", TEAMS);
 // one row per week, one column per team (its key): wins so far, so a bye week keeps the total
 const rows = Array.from({ length: 18 }, (_, w) => ({

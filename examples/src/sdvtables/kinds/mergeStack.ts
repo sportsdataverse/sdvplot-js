@@ -8,7 +8,7 @@ export const meta = {
   tags: ["kind", "mergeStack", "merge_column", "reactablefmtr", "nfl"],
 } satisfies ExampleMeta;
 
-// reactablefmtr merge_column: the quarterback with his division below, each in its own size, colour and weight.
+// reactablefmtr merge_column: the quarterback with his division below, each in its own size, color and weight.
 const spec = defineTable<Standing>()
   .columns((c) => [
     c.mergeStack("qb", "division", {

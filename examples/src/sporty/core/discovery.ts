@@ -2,7 +2,7 @@ import { SPORTS, colorKeys, displayRanges, features, leagues } from "@sportsdata
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "What each sport offers: leagues, ranges, features, colour keys",
+  title: "What each sport offers: leagues, ranges, features, color keys",
   tags: ["discovery", "SPORTS", "leagues", "features", "displayRanges", "colorKeys"],
 } satisfies ExampleMeta;
 

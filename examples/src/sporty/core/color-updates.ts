@@ -3,11 +3,11 @@ import { toSVG } from "@sportsdataverse/sporty/svg";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Recolouring features with colorUpdates",
+  title: "Recoloring features with colorUpdates",
   tags: ["surface", "colorUpdates", "colorKeys", "basketball", "nba"],
 } satisfies ExampleMeta;
 
-// Any key of colorKeys("basketball") takes a colour; the rest keep the league's defaults.
+// Any key of colorKeys("basketball") takes a color; the rest keep the league's defaults.
 const court = surface("basketball", "nba", {
   colorUpdates: {
     painted_area: "#552583",
@@ -17,4 +17,4 @@ const court = surface("basketball", "nba", {
   },
 });
 
-export default `<figure style="margin:0">${toSVG(court, { width: 560, arcs: "svg" })}<figcaption>4 of the ${colorKeys("basketball").length} basketball colour keys changed</figcaption></figure>`;
+export default `<figure style="margin:0">${toSVG(court, { width: 560, arcs: "svg" })}<figcaption>4 of the ${colorKeys("basketball").length} basketball color keys changed</figcaption></figure>`;

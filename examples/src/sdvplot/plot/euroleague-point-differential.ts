@@ -5,7 +5,7 @@ import { logos, teamColor } from "@sportsdataverse/sdvplot/plot";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "EuroLeague point differential: bars in club colours, a crest at each end",
+  title: "EuroLeague point differential: bars in club colors, a crest at each end",
   tags: ["plot", "logos", "teamColor", "euroleague"],
 } satisfies ExampleMeta;
 

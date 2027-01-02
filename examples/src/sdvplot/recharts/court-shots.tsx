@@ -31,7 +31,7 @@ export default (
     <XAxis type="number" dataKey="x" domain={[x0, x1]} hide />
     <YAxis type="number" dataKey="y" domain={[y0, y1]} hide />
     <SurfaceBackdrop league="nba" team="DEN" displayRange="defense" />
-    {/* made shots filled in the shooting team's colour, misses white with a ring in it */}
+    {/* made shots filled in the shooting team's color, misses white with a ring in it */}
     <Scatter data={byTeam("LAL", true)} fill={lal} isAnimationActive={false} />
     <Scatter
       data={byTeam("LAL", false)}

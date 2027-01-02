@@ -77,7 +77,7 @@ export function footballField(
   }
 
   const p = mergeParams(FOOTBALL_SPECS[key], opts.updates, ARRAY_FIELDS);
-  // Bordered fields get a white border outline by default, before the user's colours (geom-football.R 667, sportyR #67)
+  // Bordered fields get a white border outline by default, before the user's colors (geom-football.R 667, sportyR #67)
   const defaults = p.field_bordered
     ? { ...FOOTBALL_DEFAULT_COLORS, field_border_outline: "#ffffff", red_zone_border_outline: "#ffffff" }
     : FOOTBALL_DEFAULT_COLORS;

@@ -9,7 +9,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "AG Grid in React on the dark midnight theme: the 2023-24 Pacific Division, logos and row colours by stats.nba.com team id",
+    "AG Grid in React on the dark midnight theme: the 2023-24 Pacific Division, logos and row colors by stats.nba.com team id",
   tags: [
     "react",
     "table",
@@ -25,7 +25,7 @@ export const meta = {
 
 ModuleRegistry.registerModules([AllCommunityModule]); // AG Grid Community: no enterprise module
 
-// the five Pacific rows, keyed by stats.nba.com's numeric TeamID: the logos and row colours resolve from the number
+// the five Pacific rows, keyed by stats.nba.com's numeric TeamID: the logos and row colors resolve from the number
 const rows = NBA_STANDINGS.map((s) => ({
   team_id: s.team_id,
   name: `${s.city} ${s.team}`,
@@ -48,7 +48,7 @@ const spec = defineTable<Row>()
   .rowKey("team_id")
   .build();
 await prepare(spec);
-// the midnight theme as AG Grid theme params over Quartz; every row in its team's dark-mode colour at 30%
+// the midnight theme as AG Grid theme params over Quartz; every row in its team's dark-mode color at 30%
 const options = gridOptions(spec, rows, {
   theme: themeQuartz,
   teamRows: { key: "team_id", league: "nba", alpha: 0.3 },
@@ -57,7 +57,7 @@ const options = gridOptions(spec, rows, {
 // the drawer passes onGridReady, to hand the grid to the render test
 function Pacific(props: Pick<AgGridReactProps<Row>, "onGridReady">) {
   useEffect(() => document.head.insertAdjacentHTML("beforeend", fontsLinkFor(spec)), []);
-  // click a row to select it (AG Grid Community's row selection): it keeps a shade of its team's colour
+  // click a row to select it (AG Grid Community's row selection): it keeps a shade of its team's color
   return (
     <AgGridReact<Row>
       {...options}
@@ -73,7 +73,7 @@ export const browser = {
   grid: () => <Pacific />,
   width: 600,
   label:
-    "The 2023-24 Pacific Division as an AG Grid on a dark background, each row in its team's colour with its logo, ranked by division",
+    "The 2023-24 Pacific Division as an AG Grid on a dark background, each row in its team's color with its logo, ranked by division",
 } as const;
 
 // AG Grid draws only in a browser; without JavaScript the page shows the same table as sdvtables' HTML

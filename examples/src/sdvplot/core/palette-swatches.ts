@@ -8,7 +8,7 @@ export const meta = {
   tags: ["palette", "colors", "nfl"],
 } satisfies ExampleMeta;
 
-// { team: "#hex" } keyed by your own values; Plot draws CSS colour strings as they are.
+// { team: "#hex" } keyed by your own values; Plot draws CSS color strings as they are.
 const colors = await palette(
   "nfl",
   STANDINGS.map((s) => s.team),

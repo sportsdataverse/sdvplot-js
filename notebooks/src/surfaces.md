@@ -4,7 +4,7 @@ title: Playing surfaces
 
 # Playing surfaces
 
-Every court, field, rink, pitch and sheet sporty draws, as Observable Plot marks; a league's surface in a team's colours; and real events moved onto each surface with `toSurfaceFrame`.
+Every court, field, rink, pitch and sheet sporty draws, as Observable Plot marks; a league's surface in a team's colors; and real events moved onto each surface with `toSurfaceFrame`.
 
 ```js
 import * as Plot from "@observablehq/plot";
@@ -46,9 +46,9 @@ display(
 
 ${sport} has ${specs.length} rule set${specs.length === 1 ? "" : "s"}, ${displayRanges(sport).length} display ranges and ${features(sport).length} features (from ${features(sport).slice(0, 3).join(", ")} to ${features(sport).at(-1)}).
 
-## In a team's colours
+## In a team's colors
 
-`surface(league, { team })` from `@sportsdataverse/sdvplot/plot` paints a team's primary and secondary colours on the surface its league plays on (${Object.keys(SURFACES).length} leagues have one). **Centre logo** puts the team's logo at centre court, centre ice or midfield, or in shallow centre field on a baseball or softball field (whose origin is home plate); on grass it is the team's dark-background logo.
+`surface(league, { team })` from `@sportsdataverse/sdvplot/plot` paints a team's primary and secondary colors on the surface its league plays on (${Object.keys(SURFACES).length} leagues have one). **Centre logo** puts the team's logo at centre court, centre ice or midfield, or in shallow centre field on a baseball or softball field (whose origin is home plate); on grass it is the team's dark-background logo.
 
 ```js
 const teamLeague = view(select(Object.keys(SURFACES), { label: "League", value: "nfl" }));
@@ -72,7 +72,7 @@ display(Plot.plot({ ...painted.scales, width: Math.min(width, 760), marks: paint
 
 ## Real events on each surface
 
-Every data source has its own coordinates. `toSurfaceFrame(rows, { from })` moves rows from a named frame into the surface's own (feet from the centre, for most surfaces), adding `surface_x` and `surface_y`. Pick a game; **Marks** draws each event as a dot in its team's colour, or a logo for each made shot, goal or touchdown.
+Every data source has its own coordinates. `toSurfaceFrame(rows, { from })` moves rows from a named frame into the surface's own (feet from the centre, for most surfaces), adding `surface_x` and `surface_y`. Pick a game; **Marks** draws each event as a dot in its team's color, or a logo for each made shot, goal or touchdown.
 
 - **NBA**: the fourth quarter of the Lakers at the Nuggets, 24 October 2023 (stats.nba.com `shotchartdetail`, game 0022300061; Denver won 119-107), from `nba-legacy`: tenths of a foot from the hoop.
 - **NHL**: the first period of game 7 of the 2024 Stanley Cup Final, Edmonton at Florida (NHL api-web play-by-play, game 2023030417; Florida won 2-1). NHL api-web already reports feet from centre ice, so no frame is needed.

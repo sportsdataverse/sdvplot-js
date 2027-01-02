@@ -22,7 +22,7 @@ export const meta = {
 const spec = defineTable<Standing>()
   .columns((c) => [
     c.headshot("qb_espn_id", { league: "nfl", label: "", sortable: false }),
-    // color: the top line, black by default, in midnight's text colour
+    // color: the top line, black by default, in midnight's text color
     c.mergeStackTeamColor("qb", "team", "team", { league: "nfl", label: "Quarterback", color: "#E8E9ED" }),
     c.text("division"),
     c.tally(["wins", "losses"], { label: "W-L" }),
@@ -30,7 +30,7 @@ const spec = defineTable<Standing>()
     c.colorPills("net_epa", { label: "Net EPA/play", digits: 3, domain: [-0.2, 0.2], naColor: "#3A3D45" }),
     c.text("result_last", { label: "Week 18", align: "center" }),
   ])
-  // the division column becomes a coloured left edge (and is hidden); Buffalo is lit, the rest dimmed
+  // the division column becomes a colored left edge (and is hidden); Buffalo is lit, the rest dimmed
   .rowAccent("division", { palette: { East: "#5B8DEF", West: "#E8A33D" }, width: 5 })
   .spotlight({ key: "team", op: "==", value: "BUF" }, { accentColor: "#C60C30" })
   .titleHeader("Josh Allen's Bills, and the rest of the AFC East and West", {

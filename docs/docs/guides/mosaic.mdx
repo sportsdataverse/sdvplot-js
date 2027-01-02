@@ -14,15 +14,15 @@ client that asks for exactly the rows or aggregates it draws, as SQL, and a brus
 queries of the others. In the browser the database is [DuckDB-WASM](https://duckdb.org/docs/api/wasm/overview), so a
 crossfilter over hundreds of thousands of plays never ships them all to the chart. `vgplot` (`@uwdata/vgplot`, 0.33.0
 or later, BSD-3-Clause) is Mosaic's grammar of graphics: Observable Plot marks over Mosaic queries, plus inputs such as
-a table. sdvplot gives it team colours through the shared palette every adapter uses.
+a table. sdvplot gives it team colors through the shared palette every adapter uses.
 
 ## Linked views of a season's plays
 
 Drag across the EPA histogram below. The brush is a Mosaic selection (`Selection.intersect()` with `intervalX`), and
 the bar chart and the table take it as `filterBy`: each brush move re-queries DuckDB for the plays per offence and the
-plays in range. The bars are coloured by `colorDomain` (the 32 offences) and `colorRange` (sdvplot's
-`teamColorPalette` for those teams, on the views' white background, so every colour reads at 3:1 and stays distinct).
-Any adapter's `teamColorPalette` gives the same colours; the example takes the Recharts one.
+plays in range. The bars are colored by `colorDomain` (the 32 offences) and `colorRange` (sdvplot's
+`teamColorPalette` for those teams, on the views' white background, so every color reads at 3:1 and stays distinct).
+Any adapter's `teamColorPalette` gives the same colors; the example takes the Recharts one.
 
 <Live id="sdvplot/mosaic/nfl-plays-epa-crossfilter" />
 

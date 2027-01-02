@@ -115,7 +115,7 @@ export function flagFootballField(
     reflectX: Math.abs(half - d) > 1e-9,
   });
 
-  // Layers, in R's order. Only the areas are outlined (in their own colour, so no seams show between them).
+  // Layers, in R's order. Only the areas are outlined (in their own color, so no seams show between them).
   const field = { fieldLength: p.field_length, fieldWidth: W, endzoneLength: ez };
   add(
     "field_apron",

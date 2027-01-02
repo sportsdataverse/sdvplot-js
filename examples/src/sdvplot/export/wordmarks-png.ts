@@ -10,7 +10,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "toPNG with a bundled font: AFC West wins in team colours, each bar topped by its wordmark (resvg, no browser)",
+    "toPNG with a bundled font: AFC West wins in team colors, each bar topped by its wordmark (resvg, no browser)",
   tags: ["node", "network", "export", "toPNG", "fonts", "wordmarks", "teamColor", "png", "nfl"],
 } satisfies ExampleMeta;
 
@@ -39,4 +39,4 @@ const png = await toPNG(svg, {
   background: "#ffffff",
   fonts: { files: [font], defaultFamily: "Source Sans 3", system: false },
 });
-export default `<img src="data:image/png;base64,${Buffer.from(png).toString("base64")}" width="560" height="340" alt="The 2024 AFC West's wins, best first: Kansas City, the Chargers, Denver and Las Vegas, each bar in its team's colour and topped by its wordmark">`;
+export default `<img src="data:image/png;base64,${Buffer.from(png).toString("base64")}" width="560" height="340" alt="The 2024 AFC West's wins, best first: Kansas City, the Chargers, Denver and Las Vegas, each bar in its team's color and topped by its wordmark">`;

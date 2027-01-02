@@ -4,12 +4,12 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "gauge: wins out of 17 as a half circle in each team's colour",
+  title: "gauge: wins out of 17 as a half circle in each team's color",
   tags: ["kind", "gauge", "gauge_chart", "reactablefmtr", "nfl"],
 } satisfies ExampleMeta;
 
 // reactablefmtr gauge_chart: the arc fills |value| of the way from minValue (0) to maxValue (here a 17-game season;
-// by default the column's largest value). team + league colour each gauge; showMinMax prints the scale's ends.
+// by default the column's largest value). team + league color each gauge; showMinMax prints the scale's ends.
 const spec = defineTable<Standing>()
   .columns((c) => [
     c.text("team"),

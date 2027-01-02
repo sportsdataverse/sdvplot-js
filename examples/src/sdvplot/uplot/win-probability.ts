@@ -6,7 +6,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "uPlot: Super Bowl LIX win probability in team colours, a logo at the end of each line (the options for new uPlot)",
+    "uPlot: Super Bowl LIX win probability in team colors, a logo at the end of each line (the options for new uPlot)",
   tags: ["uplot", "withTeamSeries", "logoPlugin", "nfl"],
 } satisfies ExampleMeta;
 
@@ -45,7 +45,7 @@ const opts = (): uPlot.Options =>
       ],
       plugins: [logoPlugin(ends, { x: "minute", y: "wp", team: "team", league: "nfl", height: 0.16 })],
     },
-    // row i colours series i + 1, so the lines and their logos share one team lookup
+    // row i colors series i + 1, so the lines and their logos share one team lookup
     [{ team: "PHI" }, { team: "KC" }],
     { team: "team", league: "nfl", background: "#ffffff" },
   );

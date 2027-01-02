@@ -4,7 +4,7 @@ import { renderHTMLAsync } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "colorPills: values in pills coloured on a scale",
+  title: "colorPills: values in pills colored on a scale",
   tags: ["kind", "colorPills", "gt_color_pills", "pill_buttons"],
 } satisfies ExampleMeta;
 

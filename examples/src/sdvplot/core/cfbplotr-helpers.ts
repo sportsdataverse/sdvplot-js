@@ -9,7 +9,7 @@ import {
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "cfbplotR's helpers: clean names, divisions, team order and alternate colours",
+  title: "cfbplotR's helpers: clean names, divisions, team order and alternate colors",
   tags: ["cleanNames", "teams", "teamFactor", "aliases", "palette", "cfb"],
 } satisfies ExampleMeta;
 
@@ -24,5 +24,5 @@ export default {
   "names the index knows for Utah": (await aliases("cfb"))
     .filter((a) => a.team_id === "254" && a.id_system === "name")
     .map((a) => a.value),
-  "Utah in its other colour": await palette("cfb", ["Utah", "BYU"], { altColors: "Utah" }),
+  "Utah in its other color": await palette("cfb", ["Utah", "BYU"], { altColors: "Utah" }),
 };

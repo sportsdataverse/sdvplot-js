@@ -19,7 +19,7 @@ examples show the figure rather than a render.
 
 <Live id="sdvplot/plotly/logos-scatter" />
 
-`withAxisLogos` puts logos under an axis's ticks and `teamColorway` gives one team colour per bar; `withHeadshots`
+`withAxisLogos` puts logos under an axis's ticks and `teamColorway` gives one team color per bar; `withHeadshots`
 and `withWordmarks` place images at each row's point.
 
 <Live id="sdvplot/plotly/axis-logos" />
@@ -43,7 +43,7 @@ left margin to fit them. stats.nba.com names teams by nickname, and sdvplot reso
 ## Vega-Lite
 
 The same verbs add a native `image` layer to a Vega-Lite spec; compile it and render it as usual. `logoLayer` is that
-layer on its own, to drop into a layered spec of your own, and `teamColorScale` gives a colour scale of team colours.
+layer on its own, to drop into a layered spec of your own, and `teamColorScale` gives a color scale of team colors.
 
 <Live id="sdvplot/vega/logos-scatter" />
 
@@ -56,7 +56,7 @@ layer on its own, to drop into a layered spec of your own, and `teamColorScale` 
 ## Vega-Lite: logos down the y axis
 
 On a nominal y axis, `withAxisLogos` blanks the labels and draws a logo left of each band, here for the NHL's Atlantic
-Division in team colours.
+Division in team colors.
 
 <Live id="sdvplot/vega/nhl-y-axis-logos" />
 
@@ -89,7 +89,7 @@ reads.
 ## ECharts: a logo at the end of each line
 
 `withLogos` places images at any row's point, so one row per team at its last value ends each line with its logo, and
-`teamColorPalette` colours the lines in series order.
+`teamColorPalette` colors the lines in series order.
 
 <Live id="sdvplot/echarts/season-margin-logos" />
 
@@ -107,7 +107,7 @@ or a page that has to work offline. Each of the three subpaths exports it.
 
 ## Chart.js
 
-`teamColor` and `teamFill` from `@sportsdataverse/sdvplot/chartjs` return Chart.js colours (one per team) for
+`teamColor` and `teamFill` from `@sportsdataverse/sdvplot/chartjs` return Chart.js colors (one per team) for
 `backgroundColor` and `borderColor`; `teamFill` is the translucent version for areas. These examples draw on
 [`@napi-rs/canvas`](https://github.com/Brooooooklyn/canvas) in Node and register a bundled font first, since a build
 server may have none; in your browser the same config is drawn on a canvas with the same font. In React, pass the same
@@ -140,52 +140,52 @@ copy rather than the full-size original.
 
 <Live id="sdvplot/chartjs/headshot-points" />
 
-## A matchup in two colours
+## A matchup in two colors
 
 `matchupColors(home, away)` returns a pair that reads apart on a light page and one for a dark page; here the light
-pair colours Super Bowl LIX's win probability, and `logoWatermarks` puts the two teams' logos faintly behind it.
+pair colors Super Bowl LIX's win probability, and `logoWatermarks` puts the two teams' logos faintly behind it.
 
 <Live id="sdvplot/chartjs/win-probability" />
 
 React chart libraries have guides of their own, among them [Recharts](recharts.mdx), [visx](visx.mdx), [shadcn/ui
-charts](shadcn.mdx) (Recharts inside shadcn's copy-paste `chart.tsx`, with team colours for its light and dark themes
-and logos in its legend and tooltip) and [MUI X Charts](mui-x-charts.mdx) (team colours that follow MUI's light and dark
+charts](shadcn.mdx) (Recharts inside shadcn's copy-paste `chart.tsx`, with team colors for its light and dark themes
+and logos in its legend and tooltip) and [MUI X Charts](mui-x-charts.mdx) (team colors that follow MUI's light and dark
 mode, and logos through MUI's marker, mark and axis tick label slots). For tables, an sdvtables spec also drives [MUI X
 Data Grid](mui-x-data-grid.mdx), [AG Grid](ag-grid.mdx) and the headless [TanStack Table](tanstack-table.mdx).
 
 ## G2 and Ant Design Charts
 
 AntV's G2 5 and Ant Design Charts, its React layer, have a guide of their own: [G2 and Ant Design Charts](g2.mdx),
-with team colours as a G2 colour scale, logos as G2 image marks and logos on a band axis.
+with team colors as a G2 color scale, logos as G2 image marks and logos on a band axis.
 
 ## TanStack Charts
 
 TanStack Charts, a grammar of graphics with React, Svelte and DOM adapters, has a guide of its own:
-[TanStack Charts](tanstack-charts.mdx), with team colours as the chart's `color` option and logos as dots filled with
+[TanStack Charts](tanstack-charts.mdx), with team colors as the chart's `color` option and logos as dots filled with
 SVG patterns (TanStack Charts has no image mark).
 
 ## MapLibre GL JS
 
 MapLibre GL JS, an open-source vector map library, has a guide of its own: [MapLibre GL JS](maplibre.mdx), with team
-logos at their venues as a native symbol layer, team-coloured travel lines, deck.gl layers over the map, and a free
+logos at their venues as a native symbol layer, team-colored travel lines, deck.gl layers over the map, and a free
 OpenFreeMap basemap that needs no API key.
 
 ## Unovis
 
 Unovis, a modular set of chart components (graphs, Sankey diagrams, chord diagrams, maps and XY charts) for plain
-JavaScript, React and other frameworks, has a guide of its own: [Unovis](unovis.mdx), with team colours as accessor
+JavaScript, React and other frameworks, has a guide of its own: [Unovis](unovis.mdx), with team colors as accessor
 functions for nodes, links and flows, and logos and headshots as a Graph's node icons.
 
 ## Mosaic (experimental)
 
 Mosaic, linked views over DuckDB-WASM, has a recipe rather than a subpath: [Mosaic](mosaic.mdx), an EPA histogram
-whose brush filters team-coloured bars and a table, with DuckDB-WASM served from your own site. It is experimental:
+whose brush filters team-colored bars and a table, with DuckDB-WASM served from your own site. It is experimental:
 Mosaic is pre-1.0 and depends on a development build of DuckDB-WASM.
 
 ## Perspective
 
 Perspective, a WebAssembly data grid and chart viewer, has a guide of its own: [Perspective](perspective.mdx), with a
-viewer config that colours each team in the Datagrid and in split charts (the same config sdvplot for Python builds), a
+viewer config that colors each team in the Datagrid and in split charts (the same config sdvplot for Python builds), a
 logo column, and play-by-play streamed into a table, all served from your own files.
 
 ## Every other library
@@ -215,7 +215,7 @@ adapter takes (`withLogos`, `withWordmarks` and `withHeadshots` are the mark ver
 | `clip`, `ring`, `placeholder` | `withHeadshots` | `clip: "circle"` draws round headshots, with an edge and a tint ([Round headshots](marks.mdx#round-headshots)); Plotly and Vega-Lite need `embed` with it |
 | `embed` | all | `await embedSources(urls)` (each subpath exports it): inlines the images as data URIs (offline HTML, static export) |
 
-An unknown team or player is skipped with one warning per call. The colour helpers (`teamColorway`, `teamColorScale`,
+An unknown team or player is skipped with one warning per call. The color helpers (`teamColorway`, `teamColorScale`,
 `teamColorPalette`) take `(league, teams, { which, season, idSystem, fallback })`: `which` is `"primary"` (default) or
 `"secondary"`, and an unknown team gets `fallback` (default `"#808080"`).
 
@@ -281,7 +281,7 @@ opacity and 75 px tall by default.
 - Dark theme: `variant: "dark"` (read `prefers-color-scheme`); a team with no dark mark falls back to a light one by
   polarity, so no `onerror` retry is needed.
 - Two teams on one chart: `teamColor(team, league, { which: "secondary" })` is the alternate. For a two-team chart use
-  `matchupColors` ([above](#a-matchup-in-two-colours)).
+  `matchupColors` ([above](#a-matchup-in-two-colors)).
 - `axisLogos` needs a category axis (any other scale is left as it is, with one warning); on `y` the axis widens to the
   widest mark, so wordmarks fit; unresolved labels keep their text; your own scale options are not modified, and
   replacing `chart.options` (`chart.options = next; chart.update()`) keeps the logos.

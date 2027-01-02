@@ -10,7 +10,7 @@ import { logoTickLabel, teamColorGetter } from "@sportsdataverse/sdvplot/mui";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "MUI X Charts: 2024 wins of eight AFC teams, each bar in its team's colour, logos on the axis",
+  title: "MUI X Charts: 2024 wins of eight AFC teams, each bar in its team's color, logos on the axis",
   tags: ["react", "mui-x-charts", "bar", "logoTickLabel", "teamColorGetter", "nfl"],
 } satisfies ExampleMeta;
 
@@ -22,7 +22,7 @@ const wins = teams.map((team) => {
   if (season === undefined) throw new Error(`no 2024 weeks for ${team}`);
   return season.margins.filter((m) => m !== null && m > 0).length;
 });
-// bar i takes teams[i]'s colour; the logos go on the team axis alone, as a prop of its <ChartsXAxis>
+// bar i takes teams[i]'s color; the logos go on the team axis alone, as a prop of its <ChartsXAxis>
 const tick = logoTickLabel({ league: "nfl", size: 30 });
 
 export default (

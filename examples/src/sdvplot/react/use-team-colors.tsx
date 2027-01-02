@@ -14,7 +14,7 @@ function Swatches(): ReactElement | null {
   const secondary = useTeamColors("nfl", { which: "secondary" });
   if (primary === undefined || secondary === undefined) return null;
   return (
-    <svg width={STANDINGS.length * 44} height={88} role="img" aria-label="AFC team colours">
+    <svg width={STANDINGS.length * 44} height={88} role="img" aria-label="AFC team colors">
       {STANDINGS.map((s, i) =>
         [primary, secondary].map((colors, row) => (
           <rect

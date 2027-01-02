@@ -5,12 +5,12 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Perspective's Datagrid: the 2024 NFL offences by EPA per play, each team's cell in its own colour and its logo as a link",
+    "Perspective's Datagrid: the 2024 NFL offences by EPA per play, each team's cell in its own color and its logo as a link",
   tags: ["perspective", "datagrid", "perspectiveConfig", "perspectiveLogoColumn", "table", "nfl"],
 } satisfies ExampleMeta;
 
 await loadLeague("nfl");
-// nflverse's 2024 regular season, best offence first: the grid hands each team its colour in this order
+// nflverse's 2024 regular season, best offence first: the grid hands each team its color in this order
 const offence = NFL_TEAM_EPA_2024.map((t) => ({
   team: t.team,
   plays: t.off_plays,
@@ -42,7 +42,7 @@ export const browser = {
     return () => void table.delete();
   },
   height: 520,
-  label: `The 2024 NFL offences by EPA per play in Perspective's Datagrid, best first, each team's cell in its own colour: ${rows
+  label: `The 2024 NFL offences by EPA per play in Perspective's Datagrid, best first, each team's cell in its own color: ${rows
     .map((r) => `${r.team} ${r.epa_per_play.toFixed(3)}`)
     .join(", ")}`,
 } as const;

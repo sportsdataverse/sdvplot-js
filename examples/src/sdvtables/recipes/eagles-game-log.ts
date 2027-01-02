@@ -4,7 +4,7 @@ import { hydrate, prepare, renderHTML } from "@sportsdataverse/sdvtables/html";
 import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
-  title: "Eagles game log in the team's own colours: opponent logos, results and margins, paged",
+  title: "Eagles game log in the team's own colors: opponent logos, results and margins, paged",
   tags: ["table", "recipe", "interactive", "sdvTeam", "logo", "colorResults", "delta", "tally", "nfl"],
 } satisfies ExampleMeta;
 
@@ -34,7 +34,7 @@ const spec = defineTable<(typeof rows)[number]>()
   .title("Philadelphia Eagles, 2024")
   .subtitle("Regular season: 14-3, then a Super Bowl win over Kansas City")
   .sourceNote("Source: nflverse games")
-  // sdvTeam: the heading in the team's primary colour, labels in a readable one
+  // sdvTeam: the heading in the team's primary color, labels in a readable one
   .theme("sdvTeam", { options: { league: "nfl", team: "PHI" } })
   .build();
 await prepare(spec);

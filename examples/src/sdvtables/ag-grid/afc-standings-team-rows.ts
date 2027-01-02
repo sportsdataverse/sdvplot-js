@@ -6,7 +6,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "AG Grid (plain JavaScript): the 2024 AFC East and West, each row in its team's colour with its logo, sorted by wins",
+    "AG Grid (plain JavaScript): the 2024 AFC East and West, each row in its team's color with its logo, sorted by wins",
   tags: ["table", "ag-grid", "gridOptions", "teamRows", "logo", "nfl"],
 } satisfies ExampleMeta;
 
@@ -24,7 +24,7 @@ const spec = defineTable<(typeof STANDINGS)[number]>()
   .theme("sdv")
   .rowKey("team")
   .build();
-await prepare(spec); // the NFL logos and colours; gridOptions itself is synchronous
+await prepare(spec); // the NFL logos and colors; gridOptions itself is synchronous
 
 // In the browser this page calls mount with ag-grid-community's module and the grid's element.
 export const browser = {
@@ -42,13 +42,13 @@ export const browser = {
       }),
       domLayout: "autoHeight",
       initialState: { sort: { sortModel: [{ colId: "wins", sort: "desc" }] } },
-      // click a row to select it (AG Grid Community's row selection): it keeps a shade of its team's colour
+      // click a row to select it (AG Grid Community's row selection): it keeps a shade of its team's color
       rowSelection: { mode: "singleRow", checkboxes: false, enableClickSelection: true },
     });
   },
   width: 600,
   label:
-    "The 2024 AFC East and West standings as an AG Grid, one row per team in its team colour with its logo, sorted by wins",
+    "The 2024 AFC East and West standings as an AG Grid, one row per team in its team color with its logo, sorted by wins",
 } as const;
 
 // AG Grid draws only in a browser; without JavaScript the page shows the same table as sdvtables' HTML

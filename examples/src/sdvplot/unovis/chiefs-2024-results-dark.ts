@@ -5,7 +5,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Unovis on a dark card: the Chiefs' 2024 regular season as a network of logos, a link from each game's winner to its loser in the winner's colour",
+    "Unovis on a dark card: the Chiefs' 2024 regular season as a network of logos, a link from each game's winner to its loser in the winner's color",
   tags: ["unovis", "graph", "logoIcons", "teamColorScale", "dark mode", "nfl"],
 } satisfies ExampleMeta;
 
@@ -23,7 +23,7 @@ const links = KC_PHI_GAMES_2024.filter((g) => g.home_team === "KC" || g.away_tea
 });
 const teams = [...new Set(links.flatMap((l) => [l.source, l.target]))];
 const nodes = teams.map((team) => ({ id: team, team }));
-// the card's background: every team colour keeps 3:1 contrast on it and the teams stay distinct, and the logos are
+// the card's background: every team color keeps 3:1 contrast on it and the teams stay distinct, and the logos are
 // their dark variants
 const BG = "#111827";
 const color = teamColorScale("nfl", teams, { background: BG });
@@ -49,7 +49,7 @@ export const browser = {
   }),
   data: () => ({ nodes: nodes.map((n) => ({ ...n })), links: links.map((l) => ({ ...l })) }),
   svgDefs: logos.svgDefs,
-  // Unovis's label colours for a dark card, in the docs' light and dark modes alike
+  // Unovis's label colors for a dark card, in the docs' light and dark modes alike
   style: {
     background: BG,
     "--vis-graph-node-label-text-color": "#e5e7eb",
@@ -59,10 +59,10 @@ export const browser = {
   },
   width: 680,
   height: 480,
-  label: `The Chiefs' 2024 regular season on a dark background: each team's logo, and a link from each game's winner to its loser in the winner's colour, as wide as the margin: ${links
+  label: `The Chiefs' 2024 regular season on a dark background: each team's logo, and a link from each game's winner to its loser in the winner's color, as wide as the margin: ${links
     .map((l) => `week ${l.week} ${l.source} beat ${l.target} by ${l.margin}`)
     .join("; ")}`,
 } as const;
 
-// Unovis draws only in a browser; without JavaScript the page shows each game and the colour of its link
+// Unovis draws only in a browser; without JavaScript the page shows each game and the color of its link
 export default links.map((l) => ({ week: l.week, winner: l.source, loser: l.target, color: color(l.team) }));

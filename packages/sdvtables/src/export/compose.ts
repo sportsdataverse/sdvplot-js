@@ -26,7 +26,7 @@ export interface StackOptions extends ComposeOptions {
  * Python `_STYLE_DEFAULTS` (_export.py:469-475) as one sheet: title 28px/700/#111111 centred, subtitle 16px/400/#666666
  * centred, caption 12px/400/#8A8A8A centred, source note 12px/400/#8A8A8A right, grid label 12px/600/#555555 left, all in
  * `system-ui, -apple-system, sans-serif` (:467). A title with no subtitle keeps the subtitle's 12px gap (:564-565);
- * `captionRule` is a 1px rule UNDER the caption in its colour, padded 6px (:566-567, :574).
+ * `captionRule` is a 1px rule UNDER the caption in its color, padded 6px (:566-567, :574).
  */
 const COMPOSE_CSS =
   ".sdvt-compose{display:inline-block;font-family:system-ui,-apple-system,sans-serif}" +

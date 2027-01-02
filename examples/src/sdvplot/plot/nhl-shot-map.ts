@@ -22,7 +22,7 @@ export default Plot.plot({
   color: teamColor("nhl", { values: NHL_SHOTS.map((s) => s.team), legend: true }),
   marks: [
     ...rink.marks,
-    // goals and shots on goal filled in the shooting team's colour, misses white with a ring in it
+    // goals and shots on goal filled in the shooting team's color, misses white with a ring in it
     Plot.dot(
       NHL_SHOTS.filter((s) => s.type !== "missed-shot"),
       { ...at, fill: "team", stroke: "white" },

@@ -8,7 +8,7 @@ import { logos } from "./marks.js";
 
 export { SURFACES, SURFACE_BASE, colorUpdates } from "../surfaces.js";
 
-/** Sporty's surface options plus `team` painting; `colorUpdates` overrides are keyed by sporty colour keys. */
+/** Sporty's surface options plus `team` painting; `colorUpdates` overrides are keyed by sporty color keys. */
 export interface SurfaceOpts extends SurfaceSceneOptions {
   /**
    * The team's logo at the surface centre, moved with `xTrans` / `yTrans` and `rotation` as the surface is: `true` is 0.25

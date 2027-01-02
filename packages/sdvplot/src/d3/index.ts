@@ -157,7 +157,7 @@ export function appendHeadshots<G extends SVGElement, D>(
 }
 
 /**
- * A d3 ordinal scale from team (id or abbr) to team colour; anything unresolved maps to `naValue` (default "grey").
+ * A d3 ordinal scale from team (id or abbr) to team color; anything unresolved maps to `naValue` (default "grey").
  *
  * @example
  * ```ts
@@ -193,7 +193,7 @@ export interface D3SurfaceOptions extends SurfaceSceneOptions {
   /** Describes the surface for assistive technology; default sporty's ("nba basketball surface" and so on). */
   ariaDescription?: string;
 }
-/** Paint a surface key's surface (in `team`'s colours) into `sel` through the caller's x/y scales. Throws InputError for a key with no surface (see `SURFACES`). */
+/** Paint a surface key's surface (in `team`'s colors) into `sel` through the caller's x/y scales. Throws InputError for a key with no surface (see `SURFACES`). */
 export function appendSurface<G extends SVGGElement | SVGSVGElement, D>(
   sel: Sel<G, D>,
   league: League | (string & {}),

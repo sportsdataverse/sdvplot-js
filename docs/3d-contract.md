@@ -23,7 +23,7 @@ The hints are set where the features are ADDED (`basketball/court.ts`, `hockey/r
 | sport | feature name | elevation | height | real-world note |
 |---|---|---|---|---|
 | hockey | `boards` | 0 | 3.5 ft | NHL boards are 40–48 in; 3.5 ft is sportyR's figure |
-| hockey | `goal_frame` | 0 | 4 ft | 6 ft × 4 ft frame; `goal_frame_fill` (the net, colour key `goal_fill`, `#a5acaf4d`) is a decal — see open question 3 |
+| hockey | `goal_frame` | 0 | 4 ft | 6 ft × 4 ft frame; `goal_frame_fill` (the net, color key `goal_fill`, `#a5acaf4d`) is a decal — see open question 3 |
 | basketball | `basket_ring` | 10 ft | 0 | the ring is a torus; extruding an annulus is the 2.5D stand-in |
 | basketball | `net` | 8.5 ft | 0 | hangs 15–18 in below the ring; a decal placeholder |
 | basketball | `backboard` | — | 3.5 ft | VERTICAL plane: the plan-view polygon is a 6 ft × 4 in sliver; see open question 1 |
@@ -51,7 +51,7 @@ sets the world unit; it never mixes units inside one scene.
 
 `@sportsdataverse/sporty` stays renderer-agnostic and dependency-free. `@sportsdataverse/sporty-3d` (later spec):
 `toThreeGroup(scene, opts) → THREE.Group`, with `three` as an optional peer; z-fighting handled by renderer-level
-polygon offset per zIndex; text as decals. Team-colour painting stays in `sdvplot` (J10).
+polygon offset per zIndex; text as decals. Team-color painting stays in `sdvplot` (J10).
 
 ## 6. Open questions (to resolve in the sporty-3d spec)
 

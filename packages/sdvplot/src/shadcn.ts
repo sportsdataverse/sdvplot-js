@@ -1,7 +1,7 @@
 /**
  * The shadcn/ui charts adapter. shadcn's charts are Recharts charts inside its copy-paste `chart.tsx`
  * (`<ChartContainer config>`, `<ChartLegendContent>`, `<ChartTooltipContent>`), configured by a `ChartConfig`:
- * `teamChartConfig` builds that config from teams, with CSS-safe keys, team colours for its light and dark themes,
+ * `teamChartConfig` builds that config from teams, with CSS-safe keys, team colors for its light and dark themes,
  * team names as labels and team logos as the legend's and tooltip's icons. Draw the series with `sdvplot/recharts`
  * (`logoTick`, `logoDot`) as for any Recharts chart. Pure: shadcn is not a package (you copy `chart.tsx` into your
  * app) and recharts is never imported, so the config's types are structural (read from shadcn's new-york-v4
@@ -17,12 +17,12 @@ import type { IdSystem, League, SeasonInput, Which } from "./types.js";
 
 /**
  * One team's entry in the config: shadcn's `ChartConfig` item with a `theme` (never a single `color`), so
- * `<ChartStyle>` writes the light colour under the chart and the dark one under `.dark`.
+ * `<ChartStyle>` writes the light color under the chart and the dark one under `.dark`.
  */
 export interface TeamChartConfigItem {
   /** The team's name, e.g. "Kansas City Chiefs" (its own value when it does not resolve). */
   label: string;
-  /** The team's colour on a light chart and on a dark one, each 3:1 or more against that theme's background. */
+  /** The team's color on a light chart and on a dark one, each 3:1 or more against that theme's background. */
   theme: { light: string; dark: string };
   /** The team's logo, at legend and tooltip size; absent when the team has no logo (shadcn draws its swatch). */
   icon?: ComponentType;
@@ -32,7 +32,7 @@ export interface TeamChartConfig {
   /** shadcn's `ChartConfig`, keyed by `keys`: pass it to `<ChartContainer config>`. */
   config: Record<string, TeamChartConfigItem>;
   /**
-   * `keys[i]` is `teams[i]`'s key in `config`: name a series' `dataKey` with it, colour it `var(--color-<key>)`, and
+   * `keys[i]` is `teams[i]`'s key in `config`: name a series' `dataKey` with it, color it `var(--color-<key>)`, and
    * put it in a row column for `<ChartTooltipContent nameKey>`. A clash is numbered in the order of `teams` (`lal`,
    * `lal-2`), so read the key here rather than recomputing it, and pass each team once.
    */
@@ -40,19 +40,19 @@ export interface TeamChartConfig {
 }
 /** `teamChartConfig` options. */
 export interface TeamChartConfigOptions {
-  /** The team colour taken first: "primary" (default) or "secondary". */
+  /** The team color taken first: "primary" (default) or "secondary". */
   which?: Which;
-  /** The season the teams (their names, colours and logos) are resolved for. */
+  /** The season the teams (their names, colors and logos) are resolved for. */
   season?: SeasonInput;
   /** How the `teams` values are read. Default "auto". */
   idSystem?: IdSystem;
   /**
-   * The chart backgrounds the colours must read on (3:1 contrast), as hex. Default shadcn's neutral theme: `light`
-   * #ffffff (its page and card), `dark` #171717 (its dark card, `oklch(0.205 0 0)`; a colour that reads on it reads
+   * The chart backgrounds the colors must read on (3:1 contrast), as hex. Default shadcn's neutral theme: `light`
+   * #ffffff (its page and card), `dark` #171717 (its dark card, `oklch(0.205 0 0)`; a color that reads on it reads
    * on the darker dark page, #0a0a0a, too).
    */
   background?: { light?: string; dark?: string };
-  /** `false`: no logos, so shadcn draws its colour swatch for every team. Default true. */
+  /** `false`: no logos, so shadcn draws its color swatch for every team. Default true. */
   icon?: boolean;
   /** The logo's height in px, 1 or more, rounded to a whole px. Default 16. */
   iconSize?: number;
@@ -111,9 +111,9 @@ function logoIcon(src: string, id: string, h: number, aspect: number): Component
 
 /**
  * shadcn's `ChartConfig` for teams: one entry per team, keyed for CSS (team names like "Trail Blazers" are not valid
- * custom property names), with the team's name as `label`, its colour on shadcn's light and dark backgrounds as
+ * custom property names), with the team's name as `label`, its color on shadcn's light and dark backgrounds as
  * `theme` (3:1 contrast on each, and distinct from the other teams'), and its logo as `icon`, which
- * `<ChartLegendContent>` and `<ChartTooltipContent>` draw in place of their colour swatch. A team with no logo has
+ * `<ChartLegendContent>` and `<ChartTooltipContent>` draw in place of their color swatch. A team with no logo has
  * no `icon` (shadcn falls back to the swatch) and warns once. The icons are the same components for the same logo
  * on every call, so building the config inside a component's render is safe.
  *

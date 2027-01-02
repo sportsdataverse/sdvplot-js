@@ -109,7 +109,7 @@ const TS: GridName = {
  *   A team or player with no image keeps its text, with one warning. Team values may be abbreviations, names or
  *   numeric ids.
  *
- * Other kinds (pills, bars, team colours, sparklines...) show their plain value, with one warning per kind.
+ * Other kinds (pills, bars, team colors, sparklines...) show their plain value, with one warning per kind.
  * Synchronous: call `await prepare(spec)` (`@sportsdataverse/sdvtables/html`) first. Images are worked out once, from
  * `rows`: build again when the rows change, and keep the result stable between renders (module scope or a memo).
  *

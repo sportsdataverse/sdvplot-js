@@ -26,7 +26,7 @@ export function ShotChart({ shots, team }: { shots: readonly Shot[]; team: strin
     let live = true;
     let drawn: SVGGElement[] = [];
     // A server component's loadLeague does not reach the browser bundle: load the league here, before the first
-    // helper call, or the team's colours are not there to paint the court with.
+    // helper call, or the team's colors are not there to paint the court with.
     loadLeague("nba").then(() => {
       if (!live) return;
       const court = appendSurface(select(svg), "nba", { team, displayRange: "defense", x, y });

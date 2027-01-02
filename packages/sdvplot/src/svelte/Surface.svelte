@@ -23,7 +23,7 @@
         <rect x="0" y="0" width={ctx.width} height={ctx.height} />
       </clipPath>
     </defs>
-    <!-- sporty's own SVG, its text and colours escaped by toSVG -->
+    <!-- sporty's own SVG, its text and colors escaped by toSVG -->
     <g clip-path="url(#{clip})">{@html markup}</g>
   </g>
 {/if}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // A LayerChart bump chart: each team's weekly rank as a line in its team colour, its logo at the last week.
+  // A LayerChart bump chart: each team's weekly rank as a line in its team color, its logo at the last week.
   // Call loadLeague("nfl") before this mounts (sdvplot/svelte reads the bundled team data synchronously).
   import { LogoMark, teamColorPalette } from "@sportsdataverse/sdvplot/svelte";
   import { Axis, Chart, Spline, Svg } from "layerchart";
@@ -11,7 +11,7 @@
     height: number;
   }
   const { rows, teams, width, height }: Props = $props();
-  // one colour per team, readable on the white card and distinct from each other
+  // one color per team, readable on the white card and distinct from each other
   const colors = $derived(teamColorPalette("nfl", teams, { background: "#ffffff" }));
   const last = $derived(Math.max(...rows.map((r) => r.week)));
 </script>

@@ -14,7 +14,7 @@ await loadLeague("nhl");
 const teams = NHL_STANDINGS.map((s) => s.team); // division order, first to eighth
 const option: echarts.EChartsOption = {
   tooltip: {}, // in the browser, hovering a bar shows its team and points
-  color: teamColorPalette("nhl", teams), // with colorBy "data", one colour per bar
+  color: teamColorPalette("nhl", teams), // with colorBy "data", one color per bar
   grid: { left: 70 }, // room for the logos left of the plot
   // inverse: the first category on top, as a standings table reads
   yAxis: { type: "category", data: teams, inverse: true },
@@ -30,7 +30,7 @@ export const browser = {
   width: 540,
   height: 400,
   label:
-    "The 2025-26 Atlantic Division's points, first place on top: Buffalo, Tampa Bay, Montreal, Boston, Ottawa, Detroit, Florida and Toronto, each bar in its team's colour with its logo beside it",
+    "The 2025-26 Atlantic Division's points, first place on top: Buffalo, Tampa Bay, Montreal, Boston, Ottawa, Detroit, Florida and Toronto, each bar in its team's color with its logo beside it",
 } as const;
 
 // SSR: no DOM, no canvas. The logos are <image href> links the browser loads when it shows the SVG.

@@ -11,7 +11,7 @@ import type { ExampleMeta } from "../../contract.js";
 
 export const meta = {
   title:
-    "Three.js: two strikeouts of 2024-06-15 pitch by pitch, each Statcast pitch's flight over sporty's 3D baseball field in the pitching team's colour (react-three-fiber)",
+    "Three.js: two strikeouts of 2024-06-15 pitch by pitch, each Statcast pitch's flight over sporty's 3D baseball field in the pitching team's color (react-three-fiber)",
   tags: ["three", "react-three-fiber", "Surface3D", "Trajectory", "statcastPitchPath", "mlb", "statcast"],
 } satisfies ExampleMeta;
 
@@ -38,15 +38,15 @@ const pitching = (p: (typeof pitches)[number]): string =>
   p.inning_topbot === "Bot" ? p.away_team : p.home_team;
 
 // Statcast's frame is sporty's baseball frame (home plate's point at the origin, y towards the mound, feet), so each
-// pitch's path draws over the field as it is. The tubes are a baseball's radius, and each team's colour is one that
+// pitch's path draws over the field as it is. The tubes are a baseball's radius, and each team's color is one that
 // reads on the outfield grass (the field's background) and stays distinct from the other's: the Yankees' gray and
-// the Royals' powder blue, their own second colours, where their navy and royal blue would sink into the grass.
+// the Royals' powder blue, their own second colors, where their navy and royal blue would sink into the grass.
 const field = surfaceMesh("baseball", "mlb");
 const grass = field.loops[0]?.color ?? "#395d33";
 const teams = [...new Set(pitches.map(pitching))];
 const colors = teamColorPalette("mlb", teams, { background: grass });
 if (String(colors) !== String(teamColorPalette("mlb", teams, { which: "secondary" })))
-  throw new Error(`expected each team's own second colour on the grass, got ${colors}`);
+  throw new Error(`expected each team's own second color on the grass, got ${colors}`);
 const BALL = 0.121; // a baseball's radius, ft (9 to 9.25 in around)
 const flights = pitches.map((p) => ({
   p,

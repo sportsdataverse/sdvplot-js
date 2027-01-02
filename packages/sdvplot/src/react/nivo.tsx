@@ -19,7 +19,7 @@ export interface LogoBumpProps {
   season?: SeasonInput;
   /** How the series' ids are read. Default "auto". */
   idSystem?: IdSystem;
-  /** The chart's background: the line colours keep 3:1 contrast against it and aim to stay distinct (`teamColors`). */
+  /** The chart's background: the line colors keep 3:1 contrast against it and aim to stay distinct (`teamColors`). */
   background?: string;
   /** Logo height as a fraction of the plot height, in (0, 1]. Default 0.08. */
   logoHeight?: number;
@@ -63,11 +63,11 @@ const Chart = lazy(async (): Promise<{ default: ComponentType<Record<string, unk
 });
 
 /**
- * A nivo bump chart of teams: each line in its team's colour (`teamColors`), a logo at the end of each line
+ * A nivo bump chart of teams: each line in its team's color (`teamColors`), a logo at the end of each line
  * (`logoLayer`). `@nivo/bump` (0.99 or later) loads when it first renders, never with `sdvplot/react`; missing, it
  * throws `OptionalDependencyError` then. A server render draws nothing (it loads on the client). For anything this
  * does not cover, use `teamColors` and `logoLayer` from `sdvplot/nivo` on nivo's own `Bump`. A `colors` prop replaces
- * the team colours (it is passed to nivo after them).
+ * the team colors (it is passed to nivo after them).
  */
 export function LogoBump({
   league,

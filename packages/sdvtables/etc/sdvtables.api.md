@@ -301,10 +301,10 @@ export type ColumnSpec<Row> = (ColumnBase<Row> & {
 })
 /**
 * reactablefmtr `data_bars`: a horizontal bar per cell, its length `|value| / max|value|` (or scaled between
-* `minValue` and `maxValue`). `align` ("left" | "right") is the side the bar grows from. One `fill` colour paints
+* `minValue` and `maxValue`). `align` ("left" | "right") is the side the bar grows from. One `fill` color paints
 * every bar; several are a ramp over the column's range (or, with `gradient`, a left-to-right gradient). A column
 * with negatives (or `posNeg: true`) draws diverging bars around a centre line, `fill[0]` left and `fill[1]` right
-* when two colours are given.
+* when two colors are given.
 */
 | (ColumnBase<Row, NumericKey<Row>> & ColorRefOpts<Row> & MarkOpts<Row> & {
     readonly kind: "dataBar";
@@ -322,8 +322,8 @@ export type ColumnSpec<Row> = (ColumnBase<Row> & {
     readonly posNeg?: boolean;
 })
 /**
-* reactablefmtr `icon_sets`: the value with an icon, icons and colours each assigned by equal-count buckets of the
-* column (dplyr::ntile): with three colours the bottom third gets `colors[0]`.
+* reactablefmtr `icon_sets`: the value with an icon, icons and colors each assigned by equal-count buckets of the
+* column (dplyr::ntile): with three colors the bottom third gets `colors[0]`.
 */
 | (ColumnBase<Row, NumericKey<Row>> & {
     readonly kind: "iconSet";
@@ -355,7 +355,7 @@ export type ColumnSpec<Row> = (ColumnBase<Row> & {
 })
 /**
 * reactablefmtr `merge_column`: the cell's value with a second column's value beside it (`position`), each with its
-* own size, colour, weight and style; optionally a logo, wordmark or headshot first.
+* own size, color, weight and style; optionally a logo, wordmark or headshot first.
 */
 | (ColumnBase<Row> & MarkOpts<Row> & {
     readonly kind: "mergeStack";
@@ -377,8 +377,8 @@ export type ColumnSpec<Row> = (ColumnBase<Row> & {
     readonly strict?: boolean;
 })
 /**
-* reactablefmtr `bubble_grid`: a circle (or square) per cell, `maxSize * |value| / max|value|` px across, coloured on
-* a ramp of the column's range (or the row's `colorRef` / `team` colour), with the value inside.
+* reactablefmtr `bubble_grid`: a circle (or square) per cell, `maxSize * |value| / max|value|` px across, colored on
+* a ramp of the column's range (or the row's `colorRef` / `team` color), with the value inside.
 */
 | (ColumnBase<Row, NumericKey<Row>> & ColorRefOpts<Row> & {
     readonly kind: "bubble";
@@ -396,7 +396,7 @@ export type ColumnSpec<Row> = (ColumnBase<Row> & {
 /**
 * reactablefmtr `react_sparkline`: each cell's array of numbers as a line, an inline `<svg role="img">` whose
 * `aria-label` (and `<title>`) gives the count, minimum, maximum and last value. A gap breaks the line; a point with
-* gaps on both sides draws as a dot. `colorRef` / `team` colours the line (and area) per row, a team colour checked
+* gaps on both sides draws as a dot. `colorRef` / `team` colors the line (and area) per row, a team color checked
 * for 3:1 contrast against the table background. Drawn without dataui: straight segments, no per-point tooltips.
 */
 | (ColumnBase<Row, SeriesKey<Row>> & ColorRefOpts<Row> & SeriesChartOpts & {

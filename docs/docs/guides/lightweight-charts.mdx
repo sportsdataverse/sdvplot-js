@@ -5,7 +5,7 @@ sidebar_position: 7.9
 
 [TradingView Lightweight Charts](https://www.tradingview.com/lightweight-charts/) draws time series on a canvas: price
 lines with a crosshair, a price scale and a live last-value label, which suits a betting line moving or a win
-probability swinging through a game. `@sportsdataverse/sdvplot/lightweight-charts` gives it team colours, prices read
+probability swinging through a game. `@sportsdataverse/sdvplot/lightweight-charts` gives it team colors, prices read
 as probabilities or odds, team logos at points, and the TradingView attribution its licence asks for. It never imports
 lightweight-charts (install `lightweight-charts` 5.2.1 or later beside it, an optional peer), so everything can be
 built anywhere, a server included; only `createChart(...)` needs a browser. It is synchronous: load the league first
@@ -49,9 +49,9 @@ about page the chart links to). Meeting the licence is then yours: the adapter c
 sdvplot does not bundle or redistribute Lightweight Charts; the repository's `NOTICE.md` records the notice all the
 same.
 
-## Team colours, and prices read as probabilities or odds
+## Team colors, and prices read as probabilities or odds
 
-`teamSeriesOptions(team, { league, units })` is a LineSeries' options in the team's colour, for
+`teamSeriesOptions(team, { league, units })` is a LineSeries' options in the team's color, for
 `chart.addSeries(LineSeries, ...)`. `units` says what the prices are, and sets the series' `priceFormat`, which the
 price scale, the crosshair label and the last-value label all read:
 
@@ -85,13 +85,13 @@ keeps the last play at each second.
 
 ## Dark mode, and several teams on one chart
 
-Pass the chart's background as `background` and the colour keeps at least 3:1 contrast against it (WCAG's minimum for
-graphics): a team colour under that gives way to the team's other colour, else is lightened (on a dark background) or
+Pass the chart's background as `background` and the color keeps at least 3:1 contrast against it (WCAG's minimum for
+graphics): a team color under that gives way to the team's other color, else is lightened (on a dark background) or
 darkened until it reads. Pass every team on the chart as `teams`, in order, and each also stays apart from the earlier
-ones (a CIE76 ΔE of 20 or more); if no candidate is both readable and distinct, it keeps the readable colour and warns
+ones (a CIE76 ΔE of 20 or more); if no candidate is both readable and distinct, it keeps the readable color and warns
 once. Call `teamSeriesOptions` once per series with the
-same `teams`. A colour that already reads and is distinct is kept; without `background` the colours are the teams' own.
-A team that does not resolve never moves a real team's colour. Set the chart's own `layout.background` and
+same `teams`. A color that already reads and is distinct is kept; without `background` the colors are the teams' own.
+A team that does not resolve never moves a real team's color. Set the chart's own `layout.background` and
 `layout.textColor` to match.
 
 ## Betting lines

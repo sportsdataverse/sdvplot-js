@@ -5,7 +5,7 @@
 /**
  * Svelte 5 components for LayerChart: `LogoMark` (team logos or wordmarks at data points), `HeadshotMark` and
  * `SurfaceBackdrop` (a team-painted court, field or rink in the chart's units), each a child of a LayerChart chart's
- * `<Svg>` layer, plus team colours for the series. The components are `.svelte` files, so this page lists their props
+ * `<Svg>` layer, plus team colors for the series. The components are `.svelte` files, so this page lists their props
  * and the TypeScript helpers; the Svelte guide (https://plot.sportsdataverse.org/guides/svelte) shows them in use.
  * Import everything from `@sportsdataverse/sdvplot/svelte`.
  * @module svelte

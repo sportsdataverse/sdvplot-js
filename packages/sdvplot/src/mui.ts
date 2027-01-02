@@ -1,6 +1,6 @@
 /**
- * The MUI X Charts adapter (`@mui/x-charts` 9, the MIT community package): team colours for a chart's `colors` (a
- * palette that follows MUI's light and dark mode) or a series' `colorGetter` (a colour per data point), and team logos
+ * The MUI X Charts adapter (`@mui/x-charts` 9, the MIT community package): team colors for a chart's `colors` (a
+ * palette that follows MUI's light and dark mode) or a series' `colorGetter` (a color per data point), and team logos
  * and player headshots through MUI's own slots: a scatter's `marker`, a line's `mark` and an axis' `axisTickLabel`.
  * Pure: MUI is never imported (the slot props here are structural, read from `@mui/x-charts` 9.15 and checked against
  * its own types); React's `createElement` builds the SVG `<image>` each slot returns, so the logos also render on the
@@ -20,28 +20,28 @@ export { embedSources } from "./_web.js"; // public: build `embed` with it, as f
 
 /** `teamColorPalette` and `teamColorGetter` options. */
 export interface MuiColorOptions {
-  /** "primary" (default) or "secondary" colour. */
+  /** "primary" (default) or "secondary" color. */
   which?: Which;
   /** The season the teams are resolved for (a number or string). */
   season?: SeasonInput;
   /** How the team values are read. Default "auto". */
   idSystem?: IdSystem;
-  /** The colour of an unresolved team. Default "#808080". */
+  /** The color of an unresolved team. Default "#808080". */
   fallback?: string;
   /**
-   * The chart's background. Given, a team colour under 3:1 contrast against it is swapped for the team's other
-   * colour, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
-   * colour that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other colour, or
-   * the nearest colour to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
+   * The chart's background. Given, a team color under 3:1 contrast against it is swapped for the team's other
+   * color, else moved towards white (on a dark background) or black (a light one) until it reads: dark mode. A
+   * color that would then sit too close to an earlier team's (CIE76 ΔE under 20) takes the team's other color, or
+   * the nearest color to its own (lightness, hue or chroma stepped) that is distinct and still reads; failing that it
    * is kept, with one warning.
    */
   background?: string;
 }
 
 /**
- * One colour per team, in order: a chart's `colors` (series i takes colour i) or a series' `color`. With
- * `background`, every colour keeps 3:1 contrast against it (dark mode) and aims to stay distinct from the others.
- * `teamColors` gives the same colours as a palette that follows MUI's light and dark mode.
+ * One color per team, in order: a chart's `colors` (series i takes color i) or a series' `color`. With
+ * `background`, every color keeps 3:1 contrast against it (dark mode) and aims to stay distinct from the others.
+ * `teamColors` gives the same colors as a palette that follows MUI's light and dark mode.
  *
  * @example
  * ```tsx
@@ -69,9 +69,9 @@ export interface MuiPaletteOptions extends Omit<MuiColorOptions, "background"> {
 export type MuiColorPalette = (mode: "light" | "dark") => string[];
 
 /**
- * Team colours as a chart's `colors`, MUI's palette callback: MUI calls it with the theme's mode, so under a dark
- * `ThemeProvider` every series takes its team colour readable on the dark background (3:1 contrast, distinct from the
- * others), and under a light one readable on white. Series i takes `teams[i]`'s colour: give the series in the same
+ * Team colors as a chart's `colors`, MUI's palette callback: MUI calls it with the theme's mode, so under a dark
+ * `ThemeProvider` every series takes its team color readable on the dark background (3:1 contrast, distinct from the
+ * others), and under a light one readable on white. Series i takes `teams[i]`'s color: give the series in the same
  * order. Each mode's palette is worked out once, when MUI first asks for it, so build it once (module scope or
  * `useMemo`): a new one on every render works the palettes out again.
  *
@@ -119,9 +119,9 @@ export interface MuiColorCallbackValue {
   dataIndex: number;
 }
 /**
- * A colour per data point, for a series' `colorGetter` (bar, scatter, line): `teams[i]` is the team of data point
- * i, so each bar or point takes its own team's colour. A team that repeats keeps one colour. With `background`, every
- * colour keeps 3:1 contrast against it (dark mode). A point past the end of `teams` takes `fallback`.
+ * A color per data point, for a series' `colorGetter` (bar, scatter, line): `teams[i]` is the team of data point
+ * i, so each bar or point takes its own team's color. A team that repeats keeps one color. With `background`, every
+ * color keeps 3:1 contrast against it (dark mode). A point past the end of `teams` takes `fallback`.
  *
  * @example
  * ```tsx
